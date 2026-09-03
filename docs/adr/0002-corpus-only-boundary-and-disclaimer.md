@@ -1,0 +1,3 @@
+# The copilot answers only from the corpus and is informative, not legal advice
+
+Every factual answer must be traceable to cited Corpus passages; anything not supported by the Corpus triggers an explicit insufficient-evidence Abstention. The public application displays a disclaimer that it is informational and not legal advice, and the evaluation set deliberately includes questions whose correct behavior is to abstain or to disclaim. Rationale: auditability is the flagship's core promise, and abstention is only testable if the boundary is absolute.

@@ -1,0 +1,3 @@
+# Retrieval units are structural sections with stable IDs, not fixed-size chunks
+
+The keyword baseline and the future vector retrieval rank discrete units of the Corpus. We decided that units are structural — legal articles, headed sections of guidance, whole short statements — identified by a stable `doc_id#locator` scheme (e.g. `FADP#art-30`), rather than fixed-size character chunks. Rationale: structural units match how professionals cite these documents, make citations precise and verifiable, and give the Seed Evaluation Set unambiguous expected evidence. Fixed-size chunking is a deliberate later comparison (plan step 8), measured against these units.

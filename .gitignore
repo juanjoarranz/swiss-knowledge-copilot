@@ -41,6 +41,9 @@ Thumbs.db
 .agents/
 .claude/
 .scratch/
-docs/
 AGENTS.md
 skills-lock.json
+docs/agents/
+
+# Raw corpus downloads (fetched and verified by scripts/fetch_corpus.py)
+data/raw/

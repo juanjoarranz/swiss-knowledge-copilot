@@ -1,0 +1,3 @@
+# Manage Python dependencies with uv
+
+We chose uv over pip+venv for dependency management. The sibling thin-slice project (AI_FastAPI_Slice) uses pip+venv with hand-maintained requirements files; we accept the divergence. Rationale: the flagship must run identically on any machine over a 16-month build (portfolio requirement), which demands an exact lockfile (`uv.lock`) rather than loose requirements; and `uv run` removes the venv-activation and global-install pitfalls that are most costly for a Python learner. Dependencies stay minimal for now: pypdf (PDF text), pyyaml (seed set), pytest and ruff as dev tools, Python 3.13.

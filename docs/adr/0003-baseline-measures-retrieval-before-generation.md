@@ -1,0 +1,3 @@
+# The first baseline is non-AI and retrieval-only
+
+Before any LLM call or embedding, we measure a keyword-search baseline that only ranks corpus units against the Seed Evaluation Set (Recall@5, MRR), with a simple no-lexical-overlap rule as the abstention proxy. Rationale: retrieval quality sets the ceiling of the whole RAG system, so it must be measured first and reported separately from generation; the baseline also gives an honest, non-AI comparison point that any later RAG result must beat.
