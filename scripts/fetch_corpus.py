@@ -25,7 +25,7 @@ import http.cookiejar
 import sys
 import time
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -43,7 +43,7 @@ OPENER = urllib.request.build_opener(
     urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())
 )
 
-FETCH_DATE = date.today().isoformat()
+FETCH_DATE = datetime.now(UTC).date().isoformat()
 
 # The bounded public corpus (ADR-0001, ADR-0007). Canonical URL = the
 # document's stable public page; download_url = what the script fetches.
@@ -305,7 +305,7 @@ def download(url: str, fmt: str) -> bytes:
                 data = response.read()
                 check_signature(data, fmt, url)  # wrong format = wait page, retry
                 return data
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - retry boundary
             last_error = exc
             print(
                 f"         attempt {attempt}/{RETRY_ATTEMPTS} failed: {exc}", flush=True
@@ -368,6 +368,17 @@ def write_manifest(records: list[dict]) -> None:
     """Generate docs/corpus-manifest.md from the verified fetch records."""
     manifest_dir = REPO_ROOT / "docs"
     manifest_dir.mkdir(exist_ok=True)
+    manifest_path = manifest_dir / "corpus-manifest.md"
+    manual_heading = "## Manual inspection"
+    manual_section = ""
+
+    if manifest_path.exists():
+        existing_manifest = manifest_path.read_text(encoding="utf-8")
+        _, separator, suffix = existing_manifest.partition(manual_heading)
+
+        if separator:
+            manual_section = separator + suffix
+
     lines = [
         "# Corpus Manifest",
         "",
@@ -376,7 +387,7 @@ def write_manifest(records: list[dict]) -> None:
         "git-ignored and reproducible from this manifest (with the manual",
         "exceptions documented per entry and in ADR-0007).",
         "",
-        f"- Generated: {datetime.now(timezone.utc).isoformat(timespec='seconds')}",
+        f"- Generated: {datetime.now(UTC).isoformat(timespec='seconds')}",
         f"- Files: {len(records)} (8 documents, EN/FR variants)",
         "- Integrity: SHA-256 per file; any byte change at the source or on",
         "  disk will produce a different hash and must be re-verified.",
@@ -408,7 +419,10 @@ def write_manifest(records: list[dict]) -> None:
         ]:
             row += f" {field} |"
         lines.append(row)
-    manifest_path = manifest_dir / "corpus-manifest.md"
+
+    if manual_section:
+        lines.extend(["", manual_section.rstrip()])
+
     manifest_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Manifest written to {manifest_path}")
 
@@ -425,7 +439,7 @@ def main() -> int:
                 record = verify_manual(entry)
             else:
                 record = fetch_auto(entry)
-        except Exception as exc:  # collected and reported at the end
+        except Exception as exc:  # noqa: BLE001 - aggregate file failures
             failures.append(f"{name}: {exc}")
             print(f"         FAILED: {exc}")
             continue
