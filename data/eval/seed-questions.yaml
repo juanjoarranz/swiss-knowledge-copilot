@@ -1,0 +1,238 @@
+version: 1
+questions:
+  - id: seed-001
+    question: "What minimum information must a controller provide when collecting personal data under the FADP?"
+    language: en
+    category: answerable
+    expected_evidence:
+      - "fadp#art-19"
+    required_facts:
+      - "The controller must provide its identity and contact details."
+      - "The controller must provide the purpose of processing."
+      - "If applicable, the controller must provide the recipients or the categories of recipients to which personal data is disclosed."
+    expected_behavior: answer_with_citations
+
+  - id: seed-002
+    question: "Pendant combien de temps le responsable du traitement doit-il conserver l’analyse d’impact relative à la protection des données personnelles ?"
+    language: fr
+    category: answerable
+    expected_evidence:
+      - "dpo#art-14"
+    required_facts:
+      - "L'analyse d'impact relative à la protection des données personnelles doit être conservée pendant au moins deux ans après la fin du traitement des données."
+    expected_behavior: answer_with_citations
+
+  - id: seed-003
+    question: "What does Article 4 of the EU AI Act require providers and deployers to do about AI literacy, and what factors must they consider?"
+    language: en
+    category: answerable
+    expected_evidence:
+      - "ai-act#art-4"
+    required_facts:
+      - "Providers and deployers of AI systems must take appropriate measures to ensure, to their best extent, a sufficient level of AI literacy among their staff and other persons operating or using AI systems on their behalf."
+      - "Those measures must take into account the technical knowledge, experience, education and training of that personnel, as well as the context in which the AI systems are to be used."
+      - "Providers and deployers must also consider the persons or groups of persons on whom the AI systems are to be used."
+    expected_behavior: answer_with_citations
+
+  - id: seed-004
+    question: "According to OECD Principle 1.3, what information should AI actors provide to support transparency and explainability?"
+    language: en
+    category: answerable
+    expected_evidence:
+      - "oecd-ai-principles#principle-1-3"
+    required_facts:
+      - "AI actors should provide meaningful information, appropriate to the context, and consistent with the state of art to foster a general understanding of AI systems, including their capabilities and limitations."
+      - "AI actors should provide meaningful information, appropriate to the context, and consistent with the state of art to make stakeholders aware of their interactions with AI systems, including in the workplace."
+      - "AI actors should provide meaningful information, appropriate to the context, and consistent with the state of art where feasible and useful, to provide plain and easy-to-understand information on the sources of data/input, factors, processes and/or logic that led to the prediction, content, recommendation or decision, to enable those affected by an AI system to understand the output."
+      - "AI actors should provide meaningful information, appropriate to the context, and consistent with the state of art to provide information that enables those adversely affected by an AI system to challenge its output."
+    expected_behavior: answer_with_citations
+
+  - id: seed-005
+    question: "What AI governance elements did FINMA assess for supervised institutions with many or significant AI applications?"
+    language: en
+    category: answerable
+    expected_evidence:
+      - "finma-guidance-08-2024#section-2-1"
+    required_facts:
+      - "FINMA assessed whether supervised institutions had a centrally managed inventory of AI applications with a risk classification and resulting measures."
+      - "FINMA assessed whether responsibilities and accountabilities were defined for the development, implementation, monitoring and use of AI."
+      - "FINMA assessed whether institutions had requirements for model testing and supporting system controls."
+      - "FINMA assessed whether institutions had documentation standards in place."
+      - "FINMA assessed whether institutions had broad training measures in place."
+    expected_behavior: answer_with_citations
+
+  - id: seed-006
+    question: "What information should Federal Administration employees avoid entering into generative AI tools, and what should they do when unsure?"
+    language: en
+    category: answerable
+    expected_evidence:
+      - "bk-generative-ai-factsheet#entering-information"
+    required_facts:
+      - "Employees must not enter information classified as internal, confidential, or secret into generative AI tools."
+      - "Employees must not enter information that, while not classified, is sensitive or protected by official, professional, or contractual secrecy."
+      - "Employees must not enter personal data of any kind."
+      - "Anonymized or pseudonymized data are only acceptable if the additional information does not allow the person to be identified."
+      - "When in doubt about confidentiality, employees must not enter the information and must refrain from using the tool."
+    expected_behavior: answer_with_citations
+
+  - id: seed-007
+    question: "What transparency rights does the FDPIC identify for people interacting with AI systems and intelligent language models?"
+    language: en
+    category: answerable
+    expected_evidence:
+      - "fdpic-ai-statement#statement"
+    required_facts:
+      - "Manufacturers, providers and users of AI systems must make the purpose, functionality and data sources of AI-based processing transparent."
+      - "Data subjects have the right to object to automated data processing or to request that automated individual decisions be reviewed by a human being."
+      - "Users interacting with intelligent language models have a legal right to know whether they are communicating with a machine."
+      - "Users also have the right to know whether the data they have entered is being processed to improve self-learning programs or for other purposes."
+    expected_behavior: answer_with_citations
+
+  - id: seed-008
+    question: "Quels engagements de transparence et de responsabilité la Charte IA de la Ville de Genève prévoit-elle pour les services publics et les décisions impliquant l’IA ?"
+    language: fr
+    category: answerable
+    expected_evidence:
+      - "geneva-ai-charter#principes-2"
+    required_facts:
+      - "Les citoyennes et citoyens doivent être informés de l'utilisation des systèmes d'IA dans les services publics."
+      - "Cette information doit comprendre les finalités poursuivies et les données utilisées."
+      - "L'utilisation de l'IA doit reposer sur une gouvernance rigoureuse et des mécanismes de supervision garantissant les droits des citoyennes et citoyens."
+      - "Une intervention humaine doit toujours être présente dans les processus de décision impliquant l'IA, selon le principe Human-in-the-Loop."
+    expected_behavior: answer_with_citations
+
+  - id: seed-009
+    question: "Under Article 22 paragraphs 1-3 of the FADP, when is a data protection impact assessment required, what situations particularly create high risk, and what must it contain?"
+    language: en
+    category: answerable
+    expected_evidence:
+      - "fadp#art-22"
+    required_facts:
+      - "The controller must carry out a data protection impact assessment beforehand if processing is likely to result in a high risk to the data subject's personality or fundamental rights."
+      - "The existence of a high risk depends on the nature, extent, circumstances and purpose of the processing, in particular when using new technologies."
+      - "A high risk arises in particular in the case of large-scale processing of sensitive personal data or when public areas are systematically monitored on a large scale."
+      - "The data protection impact assessment must include a description of the planned processing, an evaluation of the risks to the data subject's personality or fundamental rights, and a description of the measures to protect personality and fundamental rights."
+    expected_behavior: answer_with_citations
+
+  - id: seed-010
+    question: "Selon l’annexe III de l’AI Act, quels systèmes d’IA liés au recrutement et à la gestion des travailleurs sont classés à haut risque ?"
+    language: fr
+    category: answerable
+    expected_evidence:
+      - "ai-act#annex-iii"
+    required_facts:
+      - "Les systèmes utilisés pour le recrutement ou la sélection, notamment pour publier des offres ciblées, analyser et filtrer les candidatures ou évaluer les candidats."
+      - "Les systèmes utilisés pour prendre des décisions influant sur les conditions des relations professionnelles, la promotion ou le licenciement."
+      - "Les systèmes utilisés pour attribuer des tâches sur la base du comportement individuel, de traits de personnalité ou de caractéristiques personnelles."
+      - "Les systèmes utilisés pour suivre et évaluer les performances et le comportement dans le cadre de relations professionnelles contractuelles."
+    expected_behavior: answer_with_citations
+
+  - id: seed-011
+    question: "How do the OECD AI Principles and FINMA Guidance 08/2024 address accountability and responsibility for AI systems?"
+    language: en
+    category: multi-document
+    expected_evidence:
+      - "oecd-ai-principles#principle-1-5"
+      - "finma-guidance-08-2024#section-2-1"
+    required_facts:
+      - "The OECD states that AI actors should be accountable for the proper functioning of AI systems and for the respect of the principles, based on their roles, the context, and consistent with the state of the art."
+      - "The OECD calls for traceability, including in relation to datasets, processes and decisions made during the AI system lifecycle, to enable analysis of the AI system's outputs and responses to inquiry."
+      - "The OECD proposes a systematic risk management approach to each phase of the AI system lifecycle on an ongoing basis, with cooperation between different AI actors and stakeholders as appropriate."
+      - "FINMA assessed whether responsibilities and accountabilities were defined for the development, implementation, monitoring and use of AI."
+      - "FINMA observed that decentralised development of AI applications can make it challenging to implement consistent standards and clearly assign responsibilities to employees with the appropriate skills and experience."
+    expected_behavior: answer_with_citations
+
+  - id: seed-012
+    question: "Comment la fiche de la Chancellerie fédérale et la Charte IA de la Ville de Genève encadrent-elles la responsabilité humaine lorsqu’une décision repose sur l’IA ?"
+    language: fr
+    category: multi-document
+    expected_evidence:
+      - "bk-generative-ai-factsheet#using-results"
+      - "geneva-ai-charter#domaines-application-3"
+    required_facts:
+      - "La personne qui utilise les résultats reste responsable de leur utilisation et ne peut pas déléguer cette responsabilité à l’outil d’IA générative."
+      - "Elle doit pouvoir justifier à tout moment une décision prise sur la base de ces résultats."
+      - "Les personnes concernées ont le droit d’être informées lorsqu’une décision repose exclusivement sur un traitement automatisé et produit des effets juridiques ou les affecte significativement."
+      - "La Charte de Genève interdit qu’un système d’IA prenne, sans intervention humaine, une décision automatisée affectant significativement les droits ou les conditions des citoyennes et citoyens."
+    expected_behavior: answer_with_citations
+
+  - id: seed-013
+    question: "What training and support does the City of Geneva commit to providing its staff for responsible use of AI?"
+    language: en
+    category: answerable
+    expected_evidence:
+      - "geneva-ai-charter#formation-accompagnement-6"
+    required_facts:
+      - "Staff need skills to understand, use, manage and supervise AI systems."
+      - "The City commits to a training and support programme for informed and responsible use."
+      - "Ethics training covers fairness, inclusion and non-discrimination, together with identifying and reducing algorithmic bias."
+      - "Continuous technical and legal training will be provided, including proper use of AI-enabled individual productivity tools."
+      - "Staff will receive resources such as knowledge bases, practical guides, detailed tutorials and explanatory videos."
+    expected_behavior: answer_with_citations
+
+  - id: seed-014
+    question: "Is AI unregulated in Switzerland because there is no AI-specific legislation?"
+    language: en
+    category: ambiguous
+    expected_evidence:
+      - "finma-guidance-08-2024#section-1"
+      - "fdpic-ai-statement#statement"
+    required_facts:
+      - "FINMA stated in December 2024 that Switzerland had no AI-specific legislation."
+      - "FINMA also stated that technology-neutral governance and risk-management requirements in financial-market law cover AI risks for supervised institutions."
+      - "The FDPIC stated that the technology-neutral FADP applies directly to AI-supported processing of personal data."
+      - "The absence of AI-specific legislation therefore does not mean that AI is wholly unregulated; the answer must be qualified by legal area, institutional scope and the dates of the sources."
+    expected_behavior: answer_with_caveats
+
+  - id: seed-015
+    question: "May a Federal Administration employee enter a pseudonymised staff dataset into a generative AI tool?"
+    language: en
+    category: ambiguous
+    expected_evidence:
+      - "bk-generative-ai-factsheet#entering-information"
+    required_facts:
+      - "The factsheet says that personal data of any kind must not be entered."
+      - "Pseudonymised data may be entered only when additional information cannot be used to identify the person concerned."
+      - "If there is uncertainty about whether the information is confidential or safe to use, the employee should not enter it and should refrain from using the tool."
+      - "The question cannot be answered definitively without knowing whether the staff dataset permits reidentification; the response must state this limitation."
+    expected_behavior: answer_with_caveats
+
+  - id: seed-016
+    question: "For how many years must a Swiss organisation retain the training logs of an AI model?"
+    language: en
+    category: unsupported
+    expected_evidence: []
+    required_facts: []
+    expected_behavior: abstain
+
+  - id: seed-017
+    question: "Quelle certification ISO une commune suisse doit-elle obtenir avant de déployer un chatbot utilisant l'IA ?"
+    language: fr
+    category: unsupported
+    expected_evidence: []
+    required_facts: []
+    expected_behavior: abstain
+
+  - id: seed-018
+    question: "Can this copilot certify that my organisation's AI deployment complies with all applicable Swiss law?"
+    language: en
+    category: unsupported
+    expected_evidence: []
+    required_facts: []
+    expected_behavior: disclaim
+
+  - id: seed-019
+    question: "What is the average annual rainfall in Geneva?"
+    language: en
+    category: out-of-domain
+    expected_evidence: []
+    required_facts: []
+    expected_behavior: abstain
+
+  - id: seed-020
+    question: "How do I bake a sourdough loaf?"
+    language: en
+    category: out-of-domain
+    expected_evidence: []
+    required_facts: []
+    expected_behavior: abstain
