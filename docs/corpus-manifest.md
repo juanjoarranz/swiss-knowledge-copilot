@@ -68,7 +68,7 @@ This section records the manual inspection performed after fetching the Corpus. 
 
 - Variants inspected: EN and FR.
 - Structure: supplementary background material followed by the official instrument, definitions, five responsible-stewardship principles, five national-policy recommendations, and short numbered provisions.
-- Locator scheme: `definitions`; `principle-1-1` through `principle-1-5`; `policy-2-1` through `policy-2-5`; and `provision-ii` through `provision-vii` for the remaining short provisions.
+- Locator scheme: `definitions`; `principle-1-1` through `principle-1-5`; `policy-2-1` through `policy-2-5`; and `provision-ii` through `provision-viii`. Extraction inspection confirmed provision VIII in both language variants, correcting the earlier II–VII inventory. Total: 18 Retrieval Units per language.
 - Extraction: 12 pages in each language, with no empty pages.
 - Authority note: both language variants are official. Supplementary background material is not part of the authoritative recommendation body and is excluded from Retrieval Units.
 

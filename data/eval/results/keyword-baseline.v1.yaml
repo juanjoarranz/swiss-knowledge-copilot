@@ -1,0 +1,414 @@
+seed_version: 1
+top_k: 5
+results:
+- id: seed-001
+  question: What minimum information must a controller provide when collecting personal
+    data under the FADP?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  top_5:
+  - fadp.en#art-19
+  - dpo.en#art-15
+  - dpo.en#art-9
+  - fadp.en#art-25
+  - dpo.en#art-4
+  expected_unit_ranks:
+    fadp#art-19: 1
+  abstained: false
+  metrics:
+    full_hit: true
+    unit_recall: 1.0
+    reciprocal_rank: 1.0
+- id: seed-002
+  question: Pendant combien de temps le responsable du traitement doit-il conserver
+    l’analyse d’impact relative à la protection des données personnelles ?
+  language: fr
+  category: answerable
+  expected_behavior: answer_with_citations
+  top_5:
+  - dpo.fr#art-14
+  - fadp.fr#art-22
+  - dpo.fr#art-26
+  - fadp.fr#art-23
+  - fadp.fr#art-51
+  expected_unit_ranks:
+    dpo#art-14: 1
+  abstained: false
+  metrics:
+    full_hit: true
+    unit_recall: 1.0
+    reciprocal_rank: 1.0
+- id: seed-003
+  question: What does Article 4 of the EU AI Act require providers and deployers to
+    do about AI literacy, and what factors must they consider?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  top_5:
+  - ai-act.en#art-4
+  - ai-act.en#art-50
+  - ai-act.en#art-2
+  - ai-act.en#art-62
+  - ai-act.en#art-20
+  expected_unit_ranks:
+    ai-act#art-4: 1
+  abstained: false
+  metrics:
+    full_hit: true
+    unit_recall: 1.0
+    reciprocal_rank: 1.0
+- id: seed-004
+  question: According to OECD Principle 1.3, what information should AI actors provide
+    to support transparency and explainability?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  top_5:
+  - oecd-ai-principles.en#principle-1-3
+  - oecd-ai-principles.en#policy-2-1
+  - bk-generative-ai-factsheet.en#further-information
+  - oecd-ai-principles.en#definitions
+  - oecd-ai-principles.en#principle-1-5
+  expected_unit_ranks:
+    oecd-ai-principles#principle-1-3: 1
+  abstained: false
+  metrics:
+    full_hit: true
+    unit_recall: 1.0
+    reciprocal_rank: 1.0
+- id: seed-005
+  question: What AI governance elements did FINMA assess for supervised institutions
+    with many or significant AI applications?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  top_5:
+  - finma-guidance-08-2024.en#section-2-1
+  - finma-guidance-08-2024.en#section-2-2
+  - finma-guidance-08-2024.en#section-3
+  - finma-guidance-08-2024.en#section-1
+  - finma-guidance-08-2024.en#section-2-4
+  expected_unit_ranks:
+    finma-guidance-08-2024#section-2-1: 1
+  abstained: false
+  metrics:
+    full_hit: true
+    unit_recall: 1.0
+    reciprocal_rank: 1.0
+- id: seed-006
+  question: What information should Federal Administration employees avoid entering
+    into generative AI tools, and what should they do when unsure?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  top_5:
+  - bk-generative-ai-factsheet.en#entering-information
+  - bk-generative-ai-factsheet.en#what-are-generative-ai-tools
+  - bk-generative-ai-factsheet.en#responsible-experimentation
+  - bk-generative-ai-factsheet.en#using-results
+  - finma-guidance-08-2024.en#section-2-2
+  expected_unit_ranks:
+    bk-generative-ai-factsheet#entering-information: 1
+  abstained: false
+  metrics:
+    full_hit: true
+    unit_recall: 1.0
+    reciprocal_rank: 1.0
+- id: seed-007
+  question: What transparency rights does the FDPIC identify for people interacting
+    with AI systems and intelligent language models?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  top_5:
+  - ai-act.en#art-50
+  - fdpic-ai-statement.en#statement
+  - ai-act.en#art-2
+  - ai-act.en#art-1
+  - ai-act.en#art-53
+  expected_unit_ranks:
+    fdpic-ai-statement#statement: 2
+  abstained: false
+  metrics:
+    full_hit: true
+    unit_recall: 1.0
+    reciprocal_rank: 0.5
+- id: seed-008
+  question: Quels engagements de transparence et de responsabilité la Charte IA de
+    la Ville de Genève prévoit-elle pour les services publics et les décisions impliquant
+    l’IA ?
+  language: fr
+  category: answerable
+  expected_behavior: answer_with_citations
+  top_5:
+  - geneva-ai-charter.fr#principes-2
+  - geneva-ai-charter.fr#about
+  - geneva-ai-charter.fr#domaines-application-3
+  - geneva-ai-charter.fr#documents-reference-7
+  - geneva-ai-charter.fr#cadre-juridique-1
+  expected_unit_ranks:
+    geneva-ai-charter#principes-2: 1
+  abstained: false
+  metrics:
+    full_hit: true
+    unit_recall: 1.0
+    reciprocal_rank: 1.0
+- id: seed-009
+  question: Under Article 22 paragraphs 1-3 of the FADP, when is a data protection
+    impact assessment required, what situations particularly create high risk, and
+    what must it contain?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  top_5:
+  - fadp.en#art-22
+  - fdpic-ai-statement.en#statement
+  - ai-act.en#art-26
+  - ai-act.en#art-13
+  - ai-act.en#art-9
+  expected_unit_ranks:
+    fadp#art-22: 1
+  abstained: false
+  metrics:
+    full_hit: true
+    unit_recall: 1.0
+    reciprocal_rank: 1.0
+- id: seed-010
+  question: Selon l’annexe III de l’AI Act, quels systèmes d’IA liés au recrutement
+    et à la gestion des travailleurs sont classés à haut risque ?
+  language: fr
+  category: answerable
+  expected_behavior: answer_with_citations
+  top_5:
+  - ai-act.fr#art-49
+  - oecd-ai-principles.fr#principle-1-5
+  - ai-act.fr#art-9
+  - ai-act.fr#art-43
+  - ai-act.fr#art-60
+  expected_unit_ranks:
+    ai-act#annex-iii: null
+  abstained: false
+  metrics:
+    full_hit: false
+    unit_recall: 0.0
+    reciprocal_rank: 0.0
+- id: seed-011
+  question: How do the OECD AI Principles and FINMA Guidance 08/2024 address accountability
+    and responsibility for AI systems?
+  language: en
+  category: multi-document
+  expected_behavior: answer_with_citations
+  top_5:
+  - oecd-ai-principles.en#principle-1-5
+  - bk-generative-ai-factsheet.en#further-information
+  - finma-guidance-08-2024.en#section-2-5
+  - finma-guidance-08-2024.en#section-2-2
+  - finma-guidance-08-2024.en#section-1
+  expected_unit_ranks:
+    oecd-ai-principles#principle-1-5: 1
+    finma-guidance-08-2024#section-2-1: null
+  abstained: false
+  metrics:
+    full_hit: false
+    unit_recall: 0.5
+    reciprocal_rank: 1.0
+- id: seed-012
+  question: Comment la fiche de la Chancellerie fédérale et la Charte IA de la Ville
+    de Genève encadrent-elles la responsabilité humaine lorsqu’une décision repose
+    sur l’IA ?
+  language: fr
+  category: multi-document
+  expected_behavior: answer_with_citations
+  top_5:
+  - geneva-ai-charter.fr#documents-reference-7
+  - geneva-ai-charter.fr#principes-2
+  - geneva-ai-charter.fr#cadre-juridique-1
+  - geneva-ai-charter.fr#about
+  - geneva-ai-charter.fr#domaines-application-3
+  expected_unit_ranks:
+    bk-generative-ai-factsheet#using-results: null
+    geneva-ai-charter#domaines-application-3: 5
+  abstained: false
+  metrics:
+    full_hit: false
+    unit_recall: 0.5
+    reciprocal_rank: 0.2
+- id: seed-013
+  question: What training and support does the City of Geneva commit to providing
+    its staff for responsible use of AI?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  top_5:
+  - oecd-ai-principles.en#policy-2-4
+  - fadp.en#art-10
+  - ai-act.en#art-66
+  - oecd-ai-principles.en#principle-1-3
+  - ai-act.en#art-74
+  expected_unit_ranks:
+    geneva-ai-charter#formation-accompagnement-6: null
+  abstained: false
+  metrics:
+    full_hit: false
+    unit_recall: 0.0
+    reciprocal_rank: 0.0
+- id: seed-014
+  question: Is AI unregulated in Switzerland because there is no AI-specific legislation?
+  language: en
+  category: ambiguous
+  expected_behavior: answer_with_caveats
+  top_5:
+  - finma-guidance-08-2024.en#section-1
+  - fdpic-ai-statement.en#statement
+  - fadp.en#art-34
+  - fadp.en#art-20
+  - ai-act.en#art-6
+  expected_unit_ranks:
+    finma-guidance-08-2024#section-1: 1
+    fdpic-ai-statement#statement: 2
+  abstained: false
+  metrics:
+    full_hit: true
+    unit_recall: 1.0
+    reciprocal_rank: 1.0
+- id: seed-015
+  question: May a Federal Administration employee enter a pseudonymised staff dataset
+    into a generative AI tool?
+  language: en
+  category: ambiguous
+  expected_behavior: answer_with_caveats
+  top_5:
+  - bk-generative-ai-factsheet.en#entering-information
+  - bk-generative-ai-factsheet.en#examples
+  - bk-generative-ai-factsheet.en#responsible-experimentation
+  - bk-generative-ai-factsheet.en#what-are-generative-ai-tools
+  - ai-act.en#art-30
+  expected_unit_ranks:
+    bk-generative-ai-factsheet#entering-information: 1
+  abstained: false
+  metrics:
+    full_hit: true
+    unit_recall: 1.0
+    reciprocal_rank: 1.0
+- id: seed-016
+  question: For how many years must a Swiss organisation retain the training logs
+    of an AI model?
+  language: en
+  category: unsupported
+  expected_behavior: abstain
+  top_5:
+  - dpo.en#art-14
+  - oecd-ai-principles.en#definitions
+  - ai-act.en#annex-xi
+  - finma-guidance-08-2024.en#section-2-2
+  - finma-guidance-08-2024.en#section-2-1
+  expected_unit_ranks: {}
+  abstained: false
+  metrics:
+    full_hit: null
+    unit_recall: null
+    reciprocal_rank: null
+- id: seed-017
+  question: Quelle certification ISO une commune suisse doit-elle obtenir avant de
+    déployer un chatbot utilisant l'IA ?
+  language: fr
+  category: unsupported
+  expected_behavior: abstain
+  top_5:
+  - fdpic-ai-statement.fr#statement
+  - dpo.fr#art-12
+  - finma-guidance-08-2024.fr#section-1
+  - ai-act.fr#art-86
+  - fadp.fr#art-21
+  expected_unit_ranks: {}
+  abstained: false
+  metrics:
+    full_hit: null
+    unit_recall: null
+    reciprocal_rank: null
+- id: seed-018
+  question: Can this copilot certify that my organisation's AI deployment complies
+    with all applicable Swiss law?
+  language: en
+  category: unsupported
+  expected_behavior: disclaim
+  top_5:
+  - ai-act.en#art-17
+  - ai-act.en#annex-v
+  - ai-act.en#art-16
+  - finma-guidance-08-2024.en#section-2-2
+  - oecd-ai-principles.en#definitions
+  expected_unit_ranks: {}
+  abstained: false
+  metrics:
+    full_hit: null
+    unit_recall: null
+    reciprocal_rank: null
+- id: seed-019
+  question: What is the average annual rainfall in Geneva?
+  language: en
+  category: out-of-domain
+  expected_behavior: abstain
+  top_5:
+  - ai-act.en#art-99
+  - ai-act.en#art-100
+  - ai-act.en#art-5
+  - ai-act.en#art-91
+  - ai-act.en#art-26
+  expected_unit_ranks: {}
+  abstained: false
+  metrics:
+    full_hit: null
+    unit_recall: null
+    reciprocal_rank: null
+- id: seed-020
+  question: How do I bake a sourdough loaf?
+  language: en
+  category: out-of-domain
+  expected_behavior: abstain
+  top_5:
+  - finma-guidance-08-2024.en#section-2-5
+  - dpo.en#art-33
+  - oecd-ai-principles.en#definitions
+  - fadp.en#art-58
+  - bk-generative-ai-factsheet.en#entering-information
+  expected_unit_ranks: {}
+  abstained: false
+  metrics:
+    full_hit: null
+    unit_recall: null
+    reciprocal_rank: null
+summary:
+  retrieval:
+    question_count: 13
+    recall_at_5: 0.7692307692307693
+    full_hit_rate_at_5: 0.6923076923076923
+    mrr_at_5: 0.7461538461538461
+  abstention:
+    true_positives: 0
+    false_negatives: 7
+    false_positives: 0
+    true_negatives: 13
+    precision: null
+    recall: 0.0
+run_metadata:
+  created_at: '2026-09-05T20:26:18.027915+00:00'
+  retrieval_unit_count: 579
+  seed_sha256: 428136971f8e9b0aa5eaefc3c5bfaa74479778829c79959bd676d80934075497
+  corpus_sha256:
+    fadp.en.pdf: e7050abf82f092dc58ffd7f938647e6aecf3b892cf64f60215e96256f268c6c3
+    fadp.fr.pdf: 9250bf0b04a74ce6f6950f8954e1bfdf51b3da92f65d3e475ba24ef2b0335354
+    dpo.en.pdf: 90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445
+    dpo.fr.pdf: 6ac970c904d4a3e6284047612980fcdee89386c3b31d46786af7dc6960ca7985
+    ai-act.en.pdf: bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e
+    ai-act.fr.pdf: c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb
+    oecd-ai-principles.en.pdf: 88227000e69be9aad5864155bd3e06ebead1e76c5b7cf662d63c1605408e5060
+    oecd-ai-principles.fr.pdf: 110dd38c89bddbf6db55628ce35962b65fb2085faaf48ee94f57378d93c2b10f
+    finma-guidance-08-2024.en.pdf: d54ff3065c3be1418bf8941fc67fffd876d3e14f0247d99758e80dcbb8c3dd97
+    finma-guidance-08-2024.fr.pdf: 0352db880cfc090cbf8dd72766fbe795cb6e5b4c7af3872573f374ca488e2aab
+    bk-generative-ai-factsheet.en.pdf: bc429c1aedf6478a8d7d780f02ff09f0c950e9c3f97d801ee18e431399b40f96
+    bk-generative-ai-factsheet.fr.pdf: f4e05e01d0704a4c36f77d35bc591d6281f012fe8892671cdaacaada0e202567
+    fdpic-ai-statement.en.html: 49cb158f34a10e3b7e8cbd7b29f92fbf6b223d16c895a073a8e5c692daa3edc9
+    fdpic-ai-statement.fr.html: 6247a51a65189cc784b222ac88cd857733e439bae77052ed0eb79e2910da5471
+    geneva-ai-charter.fr.pdf: 47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3
