@@ -29,7 +29,7 @@ The arrow between the model answer and citations represents the conceptual flow:
 
 ## Retrieval evaluation
 
-The **Seed Evaluation Set** contains 20 questions, and each search returns up to five Retrieval Units. Retrieval metrics are computed over the 13 answerable questions. **Recall@5** measures what proportion of the expected evidence is recovered among those five results, averaged per question. **MRR@5** measures the position of the first expected result: finding it earlier yields a higher score. These metrics evaluate evidence retrieval; they do not evaluate generated answers.
+The **Seed Evaluation Set** contains 20 questions, and each search returns up to five Retrieval Units. Retrieval metrics are computed over the 13 answerable questions. **Recall@5** measures what proportion of the expected evidence is recovered among those five results, averaged per question. **MRR@5** measures the position of the first expected result: finding it earlier yields a higher score, and a question contributes zero when no expected unit appears among the top five results. These metrics evaluate evidence retrieval; they do not evaluate generated answers.
 
 See [Keyword Baseline v1](evaluation/keyword-baseline.md) for measured results and failure analysis.
 
