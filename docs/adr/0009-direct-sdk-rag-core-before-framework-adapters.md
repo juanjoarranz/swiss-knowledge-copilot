@@ -1,0 +1,5 @@
+# Build the RAG core with direct SDKs before framework adapters
+
+Build 7–13 extends the existing corpus loader, BM25 baseline and evaluation code using ordinary Python, provider SDKs and focused libraries, rather than making LangChain or LlamaIndex the central framework. Domain concepts, evidence Locators and evaluation annotations remain independent of provider or framework types; small integration boundaries are introduced where needed by the implementation. This choice prioritizes the learner's ability to understand and measure each stage and preserves the existing evaluation reference, at the cost of writing explicit orchestration and integration code.
+
+LangChain is a possible later adapter when it offers a demonstrable benefit; implementing or comparing that adapter is not a Build 7–13 requirement. Direct implementation does not mean implementing embeddings, vector storage or model inference from scratch. The learner selected this option in the Build 7–13 specification session (round 1, Q1, 2026-09-24).

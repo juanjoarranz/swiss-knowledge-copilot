@@ -1,0 +1,7 @@
+# Use FAISS locally before an Azure AI Search deployment variant
+
+Build 7–13 uses FAISS for local vector retrieval. The learner chose this route after comparing FAISS, PostgreSQL with pgvector and Azure AI Search, prioritizing guided learning of the retrieval pipeline without adding database or cloud-service administration at this stage. The application must preserve searchable text, metadata and evidence provenance alongside the FAISS index; FAISS is not the authoritative repository of the Corpus or evaluation annotations.
+
+Azure AI Search is a later retrieval and deployment variant for a public portfolio demo that may accept interruptions and usage limits. Its Free or Serverless offering will be selected against actual index size, measured usage, availability and then-current terms; it is not implemented or provisioned in Build 7–13. The local implementation must keep domain records and evaluation independent of backend-specific types so the later variant can reuse the ingestion outputs and evidence annotations and be evaluated against the same references. Reindexing and retrieval integration remain real migration work.
+
+PostgreSQL with pgvector is not a required intermediate step. The trade-off is explicit: we avoid running a database now, while taking responsibility for local index/metadata consistency, filtering and pipeline integration. Future demo operating-cost figures are planning estimates, not committed Azure spending or guaranteed monthly prices.

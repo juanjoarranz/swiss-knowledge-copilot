@@ -20,13 +20,25 @@ _Avoid_: customer, end user
 
 ### Retrieval
 
+**Source Unit**:
+A structural part of a Corpus document with a stable Locator, such as a legal article, an annex, a headed section or an entire short statement. It is the source to which retrieved evidence is traced.
+_Avoid_: document (when referring to only one structural part)
+
 **Retrieval Unit**:
-The smallest corpus unit that the search ranks and cites: a legal article for laws and ordinances, a headed section for guidance documents, the whole document for short statements.
-_Avoid_: chunk, fragment, snippet
+A passage that search ranks, representing all or part of a Source Unit and retaining its provenance. In the keyword baseline, each Retrieval Unit coincides with a complete Source Unit.
+_Avoid_: chunk, fragment, snippet as competing domain names
+
+**Evidence Span**:
+The part of a Source Unit that supports a particular required fact or factual claim. Finding a Retrieval Unit with the right Locator is insufficient if its text omits the needed Evidence Span.
+_Avoid_: treating a matching article identifier alone as proof of support
 
 **Locator**:
-The stable identifier of a Retrieval Unit inside a document, used for expected evidence and citations, e.g. `FADP#art-30`.
+The stable identifier of a Source Unit inside a document, used for expected evidence and citations, e.g. `fadp#art-30`.
 _Avoid_: page number
+
+**Citation**:
+The trace from a factual claim in an Auditable Answer to its supporting Evidence Span and Source Unit, with a source link and page where one exists.
+_Avoid_: a bare document title without inspectable support
 
 ### Evaluation
 
@@ -39,7 +51,7 @@ The evaluation set once it has grown beyond the Seed Evaluation Set (50+ questio
 _Avoid_: conflating it with the Seed Evaluation Set
 
 **Abstention**:
-The system's explicit response that the Corpus contains insufficient evidence to answer.
+The system's explicit response that it lacks sufficient retrieved Corpus evidence to substantiate an answer. It does not claim to have proved that no such evidence exists anywhere in the Corpus.
 _Avoid_: refusal, "I don't know"
 
 ### Question categories

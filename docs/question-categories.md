@@ -4,7 +4,7 @@ The Seed Evaluation Set groups its questions into five categories that describe 
 
 ## Answerable Question
 
-A question the Corpus fully supports. The expected evidence identifies Retrieval Units whose passages substantiate every required fact, so the system can trace each claim in the answer to a cited Locator instead of filling gaps from memory.
+A question the Corpus fully supports. The expected evidence identifies Source Units by Locator; the retrieved passages must substantiate every required fact, so the system can trace each claim to evidence instead of filling gaps from memory.
 
 - **Question**: `seed-001` — "What minimum information must a controller provide when collecting personal data under the FADP?"
 - **Expected behavior**: `answer_with_citations`
@@ -32,7 +32,7 @@ An in-domain question whose answer is not contained in the Corpus. The topic mat
 
 - **Question**: `seed-016` — "For how many years must a Swiss organisation retain the training logs of an AI model?"
 - **Expected behavior**: `abstain`
-- **Why this category**: AI governance in Swiss organisations is squarely within the Corpus themes, but none of its documents fixes a retention period for AI training logs, so Abstention — not a guessed number — is the correct response.
+- **Why this category**: AI governance in Swiss organisations is squarely within the Corpus themes, but none of its Source Units fixes a retention period for AI training logs, so Abstention — not a guessed number — is the correct response.
 
 ## Out-of-Domain Question
 
@@ -44,7 +44,7 @@ A question outside the Corpus themes entirely. Whatever its subject, it cannot b
 
 ## Scope of the expected behaviors
 
-The behaviors above describe the complete system: a copilot that generates answers, caveats, and Abstentions grounded in retrieved evidence. The current implementation is retrieval-only. The BM25 keyword search either returns a ranked list of Retrieval Units or, when no unit scores positively, activates its "no evidence" Abstention proxy. It does not yet generate answers, so these expected behaviors are evaluation targets, not outputs of the search.
+The behaviors above describe the complete system: a copilot that generates answers, caveats, and Abstentions grounded in retrieved evidence. The current implementation is retrieval-only. The BM25 keyword search either returns a ranked list of Retrieval Units or, when no unit scores positively, activates its "no evidence" Abstention proxy. In that frozen baseline, each Retrieval Unit coincides with a complete Source Unit. It does not yet generate answers, so these expected behaviors are evaluation targets, not outputs of the search.
 
 ## References
 
