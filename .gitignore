@@ -47,3 +47,6 @@ docs/agents/
 
 # Raw corpus downloads (fetched and verified by scripts/fetch_corpus.py)
 data/raw/
+
+# Derived corpus data
+data/derived/
