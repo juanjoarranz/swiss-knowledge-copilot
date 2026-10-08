@@ -1,0 +1,17 @@
+{
+  "schema_version": "embedding-smoke.v1",
+  "checked_at": "2026-10-02T15:45:56.834385+00:00",
+  "model": "text-embedding-3-small",
+  "dimensions": 1536,
+  "input_count": 2,
+  "texts": [
+    "Public information about Swiss organizations.",
+    "Informations publiques sur les organisations suisses."
+  ],
+  "usage_ledger": "data/eval/results/api-usage.v1.jsonl",
+  "cost_before_usd": "0",
+  "cost_after_usd": "3.2E-7",
+  "cost_delta_usd": "3.2E-7",
+  "cache_reuse_passed": true,
+  "normalization_passed": true
+}

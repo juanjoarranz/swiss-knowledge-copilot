@@ -1,0 +1,19 @@
+{
+  "schema_version": "vector-build.v1",
+  "embedding": {
+    "model": "text-embedding-3-small",
+    "dimensions": 1536,
+    "encoding_format": "float"
+  },
+  "batch_limits": {
+    "max_items": 64,
+    "max_tokens": 20000,
+    "max_input_tokens": 8000
+  },
+  "index": {
+    "type": "IndexFlatIP",
+    "metric": "inner_product",
+    "normalization": "l2",
+    "tie_break": "row_ascending"
+  }
+}

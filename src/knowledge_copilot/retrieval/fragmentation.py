@@ -48,6 +48,28 @@ class RetrievalUnit:
 def fragment_source_b(
     unit: SourceUnit, size: int = 1500, overlap: int = 200
 ) -> list[RetrievalUnit]:
+    """Fragment a Source Unit into overlapping fixed-size windows.
+
+    The text is split into consecutive windows of at most `size` characters,
+    each starting `size - overlap` characters after the previous one, so that
+    adjacent windows share `overlap` characters. Every window becomes a
+    RetrievalUnit with a deterministic ID of the form
+    "{unit_id}|b:c{size}:o{overlap}:v1:{index:04d}".
+
+    Args:
+        unit: The Source Unit to fragment.
+        size: Maximum number of characters per window. Must be positive.
+        overlap: Number of characters shared by consecutive windows. Must
+            be non-negative and smaller than `size`.
+
+    Returns:
+        One RetrievalUnit per window, in document order. The list is empty
+        when the source text is empty.
+
+    Raises:
+        ValueError: If `size` is not positive, or if `overlap` is negative
+            or not smaller than `size`.
+    """
     windows = window_offsets(unit.text, size, overlap)
 
     retrieval_units: list[RetrievalUnit] = []
@@ -70,6 +92,22 @@ def fragment_source_b(
 
 
 def fragment_source_a(unit: SourceUnit) -> list[RetrievalUnit]:
+    """Fragment a Source Unit into a single whole-text Retrieval Unit.
+
+    The source text is not split; it is kept intact as one RetrievalUnit
+    spanning the full text, with a deterministic ID of the form
+    "{unit_id}|a:whole:v1:0000". This strategy preserves the complete
+    context of a unit and is intended for short sources that fit
+    within the retrieval window without fragmentation.
+
+    Args:
+        unit: The Source Unit to fragment.
+
+    Returns:
+        A one-element list containing a RetrievalUnit whose text is the
+        full source text, with char_start=0 and char_end=len(unit.text).
+        The text is empty when the source text is empty.
+    """
     retrieval_units: list[RetrievalUnit] = [
         RetrievalUnit(
             retrieval_id=f"{unit.unit_id}|a:whole:v1:0000",

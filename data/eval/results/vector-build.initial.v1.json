@@ -1,0 +1,25 @@
+{
+  "schema_version": "vector-build.v1",
+  "created_at_utc": "2026-10-07T19:15:06.938864+00:00",
+  "model": "text-embedding-3-small",
+  "dimensions": 1536,
+  "strategies": {
+    "a": {
+      "rows": 579,
+      "missing_unique": 579,
+      "input_fingerprint": "ff0c35a82622183dec032cdce3a9accfa02df5ac2f9de5bfa26a02bb3bcbed27",
+      "action": "build",
+      "bundle_path": "data/derived/vector-index.a.v1"
+    },
+    "b": {
+      "rows": 1046,
+      "missing_unique": 1046,
+      "input_fingerprint": "57a6f7c0b3ab436d7253bfae64c16998575ad0173f65dde67ed8c47aee9f4040",
+      "action": "build",
+      "bundle_path": "data/derived/vector-index.b.v1"
+    }
+  },
+  "spent_before_usd": "3.2E-7",
+  "spent_after_usd": "0.00901520",
+  "spent_delta_usd": "0.00901488"
+}
