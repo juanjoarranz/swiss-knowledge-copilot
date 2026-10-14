@@ -1,0 +1,10 @@
+{
+  "schema_version": "reranker.v1",
+  "model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+  "max_sequence_tokens": 512,
+  "candidate_limit": 20,
+  "window_overlap_tokens": 64,
+  "batch_size": 8,
+  "device": "cpu"
+}

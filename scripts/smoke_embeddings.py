@@ -18,6 +18,13 @@ from knowledge_copilot.retrieval.vector_index import normalized_matrix
 
 
 def main() -> None:
+    """Run the embedding smoke check with explicit ``--allow-paid`` consent.
+
+    Embed two English/French sample texts, verify cache reuse without provider
+    calls or ledger changes, and check the normalized matrix shape and unit
+    vector norms. Write a JSON report with the recorded cost delta and print
+    the check results. Initial cache misses may incur API charges.
+    """
     parser = argparse.ArgumentParser()
     parser.add_argument("--allow-paid", action="store_true")
     args = parser.parse_args()
