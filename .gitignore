@@ -50,3 +50,6 @@ data/raw/
 
 # Derived corpus data
 data/derived/
+
+# Raw development captures include supplied Corpus text; keep compact summaries tracked.
+data/eval/results/generation-smokes/

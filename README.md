@@ -2,4 +2,41 @@
 
 Auditable Knowledge Copilot for Swiss Organizations: a RAG system that answers questions about a bounded public corpus of Swiss and EU AI-governance documents with evidence-backed, auditable answers.
 
-Work in progress: keyword baseline (BM25) first, semantic retrieval later. See `GLOSSARY.md` for the domain glossary and `docs/adr/` for decision records.
+The local terminal application now supports independent English and French questions, BM25/vector/RRF retrieval, optional local multilingual reranking and structured cited generation. It returns a complete answer, a partial answer or Abstention. Formal answer-quality evaluation and final retrieval selection remain pending.
+
+## Local checks
+
+From a configured repository checkout, lint before other checks:
+
+```powershell
+uv run --locked --extra reranking `
+    ruff check src scripts tests
+```
+
+```powershell
+uv run --locked --extra reranking `
+    pytest -q
+```
+
+```powershell
+uv run --locked --extra reranking `
+    python scripts/answer_question.py --help
+```
+
+## Environment and answering
+
+The measured development runtime is Python 3.13.17. Install the locked project, development tools and optional reranker backend with:
+
+```powershell
+uv sync --locked `
+    --python 3.13.17 `
+    --extra reranking
+```
+
+Actual answering requires `OPENAI_API_KEY` in the environment or an ignored local `.env`, frozen raw Corpus files, current derived records and validated vector bundles. Generation uses `gpt-6-luna` with `reasoning.effort="none"`; embeddings use `text-embedding-3-small`. Normal answer commands make API requests; ordinary tests and CLI help do not.
+
+The [Build 11 report](docs/evaluation/generation-build-11.md) documents prerequisites, provenance, paid-run reproduction, failures and limits. The compact [smoke summary](data/eval/results/generation-smoke-build-11.v1.json) preserves prompt revisions and development outcomes. Full smoke captures remain local and ignored.
+
+The application is informational and cannot certify legal compliance. Literal evidence checks establish traceability; human evaluation must still assess whether evidence supports the claims.
+
+See [GLOSSARY.md](GLOSSARY.md) for domain terms, [docs/adr](docs/adr/) for decisions and the [Build 10 report](docs/evaluation/retrieval-build-10.md) for the preceding retrieval experiment.

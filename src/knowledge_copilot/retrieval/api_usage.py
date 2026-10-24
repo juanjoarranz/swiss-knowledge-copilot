@@ -181,6 +181,22 @@ def _read_usage_records(path: Path) -> tuple[Decimal, set[str]]:
 
 
 def append_usage_record(path: Path, record: dict[str, object]) -> None:
+    """Validate and append a usage record to a JSON Lines ledger.
+
+    Existing records are validated before appending, and duplicate call IDs
+    are rejected. Create parent directories as needed and flush the record
+    to disk before returning.
+
+    Args:
+        path: Path to the usage ledger file.
+        record: Usage record conforming to the ``api-usage.v1`` schema.
+
+    Raises:
+        TypeError: If the record is not a JSON object.
+        ValueError: If the record or existing ledger is invalid, or its
+            ``call_id`` is already present.
+        OSError: If the ledger cannot be read or written.
+    """
     _validate_usage_record(record)
 
     serialized = json.dumps(record, allow_nan=False, separators=(",", ":"))

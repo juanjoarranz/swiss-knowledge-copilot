@@ -1,25 +1,25 @@
 {
   "schema_version": "vector-build.v1",
-  "created_at_utc": "2026-10-08T17:40:36.501903+00:00",
+  "created_at_utc": "2026-10-24T09:43:21.655782+00:00",
   "model": "text-embedding-3-small",
   "dimensions": 1536,
   "strategies": {
     "a": {
       "rows": 579,
       "missing_unique": 0,
-      "input_fingerprint": "03fafecc52901781668508683b2fac81f39cbea906b44deb57ff128f52b9f16b",
-      "action": "reuse",
+      "input_fingerprint": "70a2da10ee36c16244ae232784150ae1d612e87099b3012d9cf3e275423c2d65",
+      "action": "rebuild",
       "bundle_path": "data/derived/vector-index.a.v1"
     },
     "b": {
       "rows": 1046,
       "missing_unique": 0,
-      "input_fingerprint": "a743ee0b6a6afcfd4a5a0b36ca397c68dd7603d2411dca33c2ca241ea72b02d6",
-      "action": "reuse",
+      "input_fingerprint": "bdf1f5ea57cc37f5c9f3a25b60bceb85d41f9d766a7491b6f28b2a4f5404b49b",
+      "action": "rebuild",
       "bundle_path": "data/derived/vector-index.b.v1"
     }
   },
-  "spent_before_usd": "0.00901530",
-  "spent_after_usd": "0.00901530",
-  "spent_delta_usd": "0E-8"
+  "spent_before_usd": "0.011601440",
+  "spent_after_usd": "0.011601440",
+  "spent_delta_usd": "0E-9"
 }
