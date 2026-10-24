@@ -48,5 +48,5 @@ The behaviors above describe the complete system: a copilot that generates answe
 
 ## References
 
-- [Domain glossary](../CONTEXT.md)
+- [Domain glossary](../GLOSSARY.md)
 - [Seed Evaluation Set](../data/eval/seed-questions.yaml)
