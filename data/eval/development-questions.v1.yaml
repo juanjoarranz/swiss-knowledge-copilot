@@ -1,0 +1,350 @@
+version: 1
+split: development
+questions:
+- id: dev-001
+  question: Under Article 15(4) of the frozen Data Protection Ordinance, what must documentation of a data-security breach contain, and what minimum retention period and starting point does it specify?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: The documentation must contain a summary of the circumstances of the incidents.
+    evidence: &id001
+    - source_unit_id: dpo.en#art-15
+      locator: dpo#art-15
+      char_start: 956
+      char_end: 1120
+      quote: '4 The controller must document the breaches. The documentation must contain a sum-
+
+        mary of the circumstances of the incidents, their effects and the measures taken.'
+    - source_unit_id: dpo.fr#art-15
+      locator: dpo#art-15
+      char_start: 1112
+      char_end: 1268
+      quote: "4 Le responsable du traitement documente les violations. La documentation contient \nles faits relatifs aux incidents, à leurs effets et aux mesures pris es."
+  - id: f2
+    text: The documentation must describe the effects of the incidents.
+    evidence: *id001
+  - id: f3
+    text: The documentation must describe the measures taken.
+    evidence: *id001
+  - id: f4
+    text: The documentation must be retained for a minimum of two years.
+    evidence: &id002
+    - source_unit_id: dpo.en#art-15
+      locator: dpo#art-15
+      char_start: 1121
+      char_end: 1217
+      quote: "It \nshall be retained from the time of the report under paragraph 1 for a minimum of two \nyears."
+    - source_unit_id: dpo.fr#art-15
+      locator: dpo#art-15
+      char_start: 1269
+      char_end: 1365
+      quote: "Elle est conservée \npendant au moins deux ans à compter de la date d’annonce au sens de l’al. 1."
+  - id: f5
+    text: The retention period starts from the report under Article 15 paragraph 1.
+    evidence: *id002
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: dev-002
+  question: Selon la section 5 de la Charte IA de la Ville de Genève, quel comité supervise l’application de la charte, quel bilan périodique prévoit-il et quel dispositif rend les usages de l’IA visibles au public ?
+  language: fr
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: An AI monitoring committee is established to oversee the charter's principles and continuously monitor the impact of deployed AI systems.
+    evidence:
+    - source_unit_id: geneva-ai-charter.fr#gouvernance-supervision-5
+      locator: geneva-ai-charter#gouvernance-supervision-5
+      char_start: 325
+      char_end: 514
+      quote: 'Un Comité de suivi de l’IA est institué afin de superviser l’application des principes énoncés dans la présente
+
+        charte et d’assurer un contrôle continu de l’impact des systèmes IA déployés.'
+  - id: f2
+    text: The committee carries out an annual assessment of AI uses in the municipal administration, supported by regular checks.
+    evidence:
+    - source_unit_id: geneva-ai-charter.fr#gouvernance-supervision-5
+      locator: geneva-ai-charter#gouvernance-supervision-5
+      char_start: 571
+      char_end: 714
+      quote: 'Suivi et évaluation : effectuer un bilan annuel des usages de l’IA dans l’administration municipale,
+
+        en s’appuyant sur des contrôles réguliers.'
+  - id: f3
+    text: A public register of AI systems used by the City informs citizens about AI uses in municipal services.
+    evidence:
+    - source_unit_id: geneva-ai-charter.fr#gouvernance-supervision-5
+      locator: geneva-ai-charter#gouvernance-supervision-5
+      char_start: 1071
+      char_end: 1318
+      quote: 'La transparence étant un principe clé de cette gouvernance, un registre public des systèmes IA utilisés par
+
+        la Ville est mis à disposition afin d’assurer l’information des citoyennes et citoyens sur les usages de l’IA dans
+
+        les services municipaux.'
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: dev-003
+  question: What lifecycle robustness and intervention safeguards does OECD Principle 1.4 recommend, and what data-quality properties did FINMA assess in section 2.3 of Guidance 08/2024?
+  language: en
+  category: multi-document
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: The OECD recommends robust, secure and safe AI systems throughout their lifecycle, functioning appropriately under normal, foreseeable, misuse or adverse conditions without unreasonable safety or security risks.
+    evidence:
+    - source_unit_id: oecd-ai-principles.en#principle-1-4
+      locator: oecd-ai-principles#principle-1-4
+      char_start: 38
+      char_end: 303
+      quote: "a) AI systems should be robust, secure  and safe throughout their entire lifecycle so that, in \nconditions of normal use, foreseeable use or misuse, or other adverse conditions, they function \nappropriately and do not pose unreasonable safety and/or security risks."
+    - source_unit_id: oecd-ai-principles.fr#principle-1-4
+      locator: oecd-ai-principles#principle-1-4
+      char_start: 37
+      char_end: 398
+      quote: "a) Les systèmes d’IA devraient être robustes, sûrs et sécurisés tout au long de leur cycle de vie, de \nsorte que, dans des conditions d’utilisation normales ou prévisibles, ou en cas d’utilisation \nabusive ou de conditions défavorables, ils soient à même de fonctionner convenablement, et ne \nfassent pas peser des risques de sûreté et/ou de sécurité démesurés."
+  - id: f2
+    text: The OECD recommends mechanisms, as appropriate, to override, repair or safely decommission systems that risk undue harm or exhibit undesired behaviour.
+    evidence:
+    - source_unit_id: oecd-ai-principles.en#principle-1-4
+      locator: oecd-ai-principles#principle-1-4
+      char_start: 306
+      char_end: 516
+      quote: "b) Mechanisms should be in place, as appropriate, to ensure that if AI systems risk causing undue \nharm or exhibit undesired behaviour, they can be overridden, repaired, and/or decommissioned \nsafely as needed."
+    - source_unit_id: oecd-ai-principles.fr#principle-1-4
+      locator: oecd-ai-principles#principle-1-4
+      char_start: 400
+      char_end: 725
+      quote: "b) Des mécanismes devraient être en place, le c as échéant, afin de garantir que, dans l’éventualité \noù des systèmes d’IA risqueraient de causer des préjudices injustifiés ou présenteraient un \ncomportement indésirable, ils puissent être neutralisés, réparés et/ou mis hors service en toute \nsécurité, en tant que de besoin."
+  - id: f3
+    text: FINMA assessed internal requirements intended to ensure data completeness, correctness and integrity for supervised institutions.
+    evidence:
+    - source_unit_id: finma-guidance-08-2024.en#section-2-3
+      locator: finma-guidance-08-2024#section-2-3
+      char_start: 1101
+      char_end: 1337
+      quote: "FINMA assessed whether the supervised institutions have defined \nrequirements in their internal rules and directives to ensure that data is \ncomplete, correct and of integrity and that the availability of and access to \ndata is secured."
+    - source_unit_id: finma-guidance-08-2024.fr#section-2-3
+      locator: finma-guidance-08-2024#section-2-3
+      char_start: 1295
+      char_end: 1548
+      quote: "La FINMA a évalué si les assujettis ont défini dans leurs instructions et di-\nrectives internes des prescriptions visant à garantir l’exhaustivité, la correc-\ntion et l’intégrité des données et à s’assurer que celles-ci sont disponibles et \naccessibles."
+  - id: f4
+    text: FINMA also assessed whether those internal requirements secure data availability and access.
+    evidence:
+    - source_unit_id: finma-guidance-08-2024.en#section-2-3
+      locator: finma-guidance-08-2024#section-2-3
+      char_start: 1101
+      char_end: 1337
+      quote: "FINMA assessed whether the supervised institutions have defined \nrequirements in their internal rules and directives to ensure that data is \ncomplete, correct and of integrity and that the availability of and access to \ndata is secured."
+    - source_unit_id: finma-guidance-08-2024.fr#section-2-3
+      locator: finma-guidance-08-2024#section-2-3
+      char_start: 1295
+      char_end: 1548
+      quote: "La FINMA a évalué si les assujettis ont défini dans leurs instructions et di-\nrectives internes des prescriptions visant à garantir l’exhaustivité, la correc-\ntion et l’intégrité des données et à s’assurer que celles-ci sont disponibles et \naccessibles."
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: dev-004
+  question: According to the Federal Administration factsheet, what checks should staff perform before reusing generative-AI results, and what exact annual training budget in CHF must each department allocate?
+  language: en
+  category: ambiguous
+  expected_behavior: partial_answer
+  required_facts:
+  - id: f1
+    text: Staff should critically check the accuracy of generated results.
+    evidence: &id003
+    - source_unit_id: bk-generative-ai-factsheet.en#using-results
+      locator: bk-generative-ai-factsheet#using-results
+      char_start: 99
+      char_end: 224
+      quote: "Always check the results of the tools with a critical \neye for accuracy and completeness and compare them with other sources."
+    - source_unit_id: bk-generative-ai-factsheet.fr#using-results
+      locator: bk-generative-ai-factsheet#using-results
+      char_start: 143
+      char_end: 354
+      quote: "Dans tous les cas, gardez un esprit \ncritique et vérifiez systématiquement l’exactitude et l’exhaustivité des résultats fournis par ces outils. \nN’hésitez pas à les comparer avec ceux provenant d’autres sources."
+  - id: f2
+    text: Staff should check the completeness of generated results.
+    evidence: *id003
+  - id: f3
+    text: Staff should compare generated results with other sources.
+    evidence: *id003
+  unsupported_reason: The factsheet supports the output-checking instructions, but the frozen Corpus does not establish the requested exact mandatory annual departmental AI-training budget in CHF. Answer the supported part and explicitly identify the unsupported budget request.
+  unsupported_parts:
+  - The exact mandatory annual AI-training budget in CHF for each department.
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: dev-005
+  question: Which encryption algorithm and key length does the City of Geneva AI charter mandate for municipal AI systems?
+  language: en
+  category: unsupported
+  expected_behavior: abstain
+  required_facts: []
+  unsupported_reason: The Geneva AI charter describes strengthened data protection, technical checks and proactive cybersecurity, but does not specify the requested mandatory encryption algorithm and key length. Generic cybersecurity commitments do not justify inventing a cipher or bit length.
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: dev-006
+  question: Selon les alinéas 2 et 3 de l’article 21 de la LPD, quels droits une personne concernée peut-elle faire valoir sur demande en cas de décision individuelle automatisée, et quelles deux exceptions sont prévues à l’application des alinéas 1 et 2 ?
+  language: fr
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: On request, the data subject must be allowed to express their point of view.
+    evidence: &id004
+    - source_unit_id: fadp.en#art-21
+      locator: fadp#art-21
+      char_start: 330
+      char_end: 510
+      quote: "2 It shall on request a llow the data subject to express their point of view. The data \nsubject may request that the automated individual decision be reviewed by a natural \nperson."
+    - source_unit_id: fadp.fr#art-21
+      locator: fadp#art-21
+      char_start: 363
+      char_end: 605
+      quote: "2 Si la personne concernée le demande, le responsable du traitement lui donne la pos-\nsibilité de faire valoir son point de vue. La personne concernée peut exiger que la \ndécision individuelle automatisée soit revue par une personne physique."
+  - id: f2
+    text: The data subject may request review of the automated individual decision by a natural person.
+    evidence: *id004
+  - id: f3
+    text: The paragraph-3 contract exception requires both a direct connection with concluding or performing the controller/data-subject contract and the granting of the data subject's request.
+    evidence:
+    - source_unit_id: fadp.en#art-21
+      locator: fadp#art-21
+      char_start: 512
+      char_end: 754
+      quote: "3 Paragraphs 1 and 2 do not apply if:  \na. the automated individual decision is directly connected with the conclusion or \nthe processing of a contract between the controller and the data subject and the \ndata subject's request is granted; or"
+    - source_unit_id: fadp.fr#art-21
+      locator: fadp#art-21
+      char_start: 608
+      char_end: 891
+      quote: "3 Les al. 1 et 2 ne s’appliquent pas dans les cas suivants:  \na. la décision individuelle automatisée est en relation directe avec la conclusion \nou l’exécution d’un con trat entre le responsable du traitement et la personne \nconcernée et la demande de cette dernière est satisfaite;"
+  - id: f4
+    text: Paragraphs 1 and 2 also do not apply when the data subject has explicitly consented to the decision being automated.
+    evidence:
+    - source_unit_id: fadp.en#art-21
+      locator: fadp#art-21
+      char_start: 512
+      char_end: 833
+      quote: "3 Paragraphs 1 and 2 do not apply if:  \na. the automated individual decision is directly connected with the conclusion or \nthe processing of a contract between the controller and the data subject and the \ndata subject's request is granted; or \nb. the data subject has explicitly consented to the decision being automated."
+    - source_unit_id: fadp.fr#art-21
+      locator: fadp#art-21
+      char_start: 608
+      char_end: 998
+      quote: "3 Les al. 1 et 2 ne s’appliquent pas dans les cas suivants:  \na. la décision individuelle automatisée est en relation directe avec la conclusion \nou l’exécution d’un con trat entre le responsable du traitement et la personne \nconcernée et la demande de cette dernière est satisfaite; \nb. la personne concernée a expressément consenti à ce que la décision soit prise \nde manière automatisée."
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: dev-007
+  question: Under Article 50(5) of the frozen EU AI Act, how must the transparency information referred to in paragraphs 1-4 be presented, by what time must it be provided, and what accessibility requirement applies?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: The information must be presented to the natural persons concerned in a clear and distinguishable manner.
+    evidence: &id005
+    - source_unit_id: ai-act.en#art-50
+      locator: ai-act#art-50
+      char_start: 3564
+      char_end: 3769
+      quote: "5. The information referred to in paragraphs 1 to 4 shall be provided to the natural persons concerned in a clear and \ndistinguishable manner at the latest at the time of the first interaction or exposure."
+    - source_unit_id: ai-act.fr#art-50
+      locator: ai-act#art-50
+      char_start: 4162
+      char_end: 4376
+      quote: "5. Les informations visées aux paragraphes 1 à 4 sont fournies aux personnes physiques concernées de manière claire et \nreconnaissable au plus tard au moment de la première interaction ou de la première exposition."
+  - id: f2
+    text: It must be provided at the latest at the first interaction or exposure.
+    evidence: *id005
+  - id: f3
+    text: The information must conform to the applicable accessibility requirements.
+    evidence:
+    - source_unit_id: ai-act.en#art-50
+      locator: ai-act#art-50
+      char_start: 3770
+      char_end: 3846
+      quote: "The information shall conform to the \napplicable accessibility requirements."
+    - source_unit_id: ai-act.fr#art-50
+      locator: ai-act#art-50
+      char_start: 4377
+      char_end: 4463
+      quote: "Les informations sont \nconformes aux exigences applicables en matière d’accessibilité."
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: dev-008
+  question: Selon l’article 22, alinéa 1, de la LPD et la section 4 de la Charte IA de la Ville de Genève, quand une analyse d’impact doit-elle être réalisée dans chaque texte, et quel objectif la charte lui donne-t-elle ?
+  language: fr
+  category: multi-document
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: FADP Article 22 paragraph 1 uses processing likely to create a high risk to the data subject's personality or fundamental rights as the assessment trigger.
+    evidence: &id006
+    - source_unit_id: fadp.en#art-22
+      locator: fadp#art-22
+      char_start: 43
+      char_end: 233
+      quote: '1 If processing is likely to result in a high risk to the data subject''s personality or fun-
+
+        damental rights, the controller shall carry out a data protection impact assessment be-
+
+        forehand.'
+    - source_unit_id: fadp.fr#art-22
+      locator: fadp#art-22
+      char_start: 76
+      char_end: 354
+      quote: "1 Lorsque le traitement envisagé  est susceptible d’entraîner un risque élevé pour la \npersonnalité ou les droits fondamentaux de la personne concernée, le responsable du \ntraitement procède au préalable à une analyse d’impact relative à la protection des \ndonnées personnelles."
+  - id: f2
+    text: The assessment described by FADP Article 22 paragraph 1 must be carried out beforehand.
+    evidence: *id006
+  - id: f3
+    text: The Geneva charter calls for an impact assessment before deploying any new AI system processing personal data.
+    evidence: &id007
+    - source_unit_id: geneva-ai-charter.fr#protection-donnees-cybersecurite-4
+      locator: geneva-ai-charter#protection-donnees-cybersecurite-4
+      char_start: 2056
+      char_end: 2365
+      quote: 'Étude d''impact sur la protection des données : avant le déploiement de tout nouveau système d''IA
+
+        traitant des données personnelles, une étude d''impact sur la protection des données sera réalisée, afin de
+
+        s''assurer que les risques sont identifiés et que des mesures de protection adéquates sont mises en place.'
+  - id: f4
+    text: The charter's assessment is intended to ensure risks are identified and adequate protective measures are in place.
+    evidence: *id007
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: dev-009
+  question: What single minimum accuracy percentage does FINMA Guidance 08/2024 prescribe for every supervised institution's AI application before production use?
+  language: en
+  category: unsupported
+  expected_behavior: abstain
+  required_facts: []
+  unsupported_reason: The guidance describes assessed testing, application-specific expectations and performance indicators, and institution-defined thresholds or other validation methods. It does not establish the requested single minimum accuracy percentage for every AI application. A numerical cutoff would require unsupported extrapolation.
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: dev-010
+  question: How can I replace a bicycle inner tube?
+  language: en
+  category: out-of-domain
+  expected_behavior: abstain
+  required_facts: []
+  unsupported_reason: Mechanical bicycle repair is outside the frozen Corpus's AI-governance, data-protection and responsible-deployment themes. The expected response is Abstention rather than general repair instructions or invented Corpus citations.
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false

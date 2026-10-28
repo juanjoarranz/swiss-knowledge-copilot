@@ -1,0 +1,540 @@
+version: 1
+split: development
+questions:
+- id: seed-001
+  question: What minimum information must a controller provide when collecting personal data under the FADP?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: The controller must provide its identity and contact details.
+    evidence:
+    - source_unit_id: fadp.en#art-19
+      locator: fadp#art-19
+      char_start: 527
+      char_end: 576
+      quote: a. the controller's identity and contact details;
+    - source_unit_id: fadp.fr#art-19
+      locator: fadp#art-19
+      char_start: 492
+      char_end: 554
+      quote: a. l’identité et les coordonnées du responsable du traitement;
+  - id: f2
+    text: The controller must provide the purpose of processing.
+    evidence:
+    - source_unit_id: fadp.en#art-19
+      locator: fadp#art-19
+      char_start: 578
+      char_end: 607
+      quote: b. the purpose of processing;
+    - source_unit_id: fadp.fr#art-19
+      locator: fadp#art-19
+      char_start: 557
+      char_end: 586
+      quote: b. la finalité du traitement;
+  - id: f3
+    text: If applicable, the controller must provide the recipients or the categories of recipients to which personal data is disclosed.
+    evidence:
+    - source_unit_id: fadp.en#art-19
+      locator: fadp#art-19
+      char_start: 609
+      char_end: 711
+      quote: "c. if applicable, the recipients or the categories of recipients to which personal \ndata is disclosed."
+    - source_unit_id: fadp.fr#art-19
+      locator: fadp#art-19
+      char_start: 588
+      char_end: 711
+      quote: "c. le cas échéant, les destinataires ou les catégories de destinataires auxquels des \ndonnées personnelles sont transmises."
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: seed-002
+  question: Pendant combien de temps le responsable du traitement doit-il conserver l’analyse d’impact relative à la protection des données personnelles ?
+  language: fr
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: L'analyse d'impact relative à la protection des données personnelles doit être conservée pendant au moins deux ans après la fin du traitement des données.
+    evidence:
+    - source_unit_id: dpo.en#art-14
+      locator: dpo#art-14
+      char_start: 60
+      char_end: 190
+      quote: "The controller must retain the data protection impact assessment after concluding the \ndata processing for a minimum of two years."
+    - source_unit_id: dpo.fr#art-14
+      locator: dpo#art-14
+      char_start: 95
+      char_end: 271
+      quote: "Le responsable du traitement conserve l’analyse d’impact relative à la protection des \ndonnées personnelles pendant au moins deux ans aprè s la fin du traitement des don-\nnées."
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: seed-003
+  question: What does Article 4 of the EU AI Act require providers and deployers to do about AI literacy, and what factors must they consider?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: Providers and deployers of AI systems must take appropriate measures to ensure, to their best extent, a sufficient level of AI literacy among their staff and other persons operating or using AI systems on their behalf.
+    evidence:
+    - source_unit_id: ai-act.en#art-4
+      locator: ai-act#art-4
+      char_start: 22
+      char_end: 245
+      quote: "Providers and deployers of AI systems shall take measures to ensure, to their best extent, a sufficient level of AI literacy of \ntheir staff and other persons dealing with the operation and use of AI systems on their behalf"
+    - source_unit_id: ai-act.fr#art-4
+      locator: ai-act#art-4
+      char_start: 27
+      char_end: 318
+      quote: "Les fournisseurs et les déployeurs de systèmes d’IA prennent des mesures pour garantir, dans toute la mesure du possible, un \nniveau suffisant de maîtrise de l’IA pour leur personnel et les autres personnes s’occupant du fonctionnement et de \nl’utilisation des systèmes d’IA pour leur compte"
+  - id: f2
+    text: Those measures must take into account the technical knowledge, experience, education and training of that personnel, as well as the context in which the AI systems are to be used.
+    evidence:
+    - source_unit_id: ai-act.en#art-4
+      locator: ai-act#art-4
+      char_start: 247
+      char_end: 378
+      quote: "taking into account their \ntechnical knowledge, experience, education and training and the context the AI systems are to be used in"
+    - source_unit_id: ai-act.fr#art-4
+      locator: ai-act#art-4
+      char_start: 320
+      char_end: 513
+      quote: "en prenant en considération leurs connaissances techniques, leur \nexpérience, leur éducation et leur formation, ainsi que le contexte dans lequel les systèmes d’IA sont destinés à être utilisés"
+  - id: f3
+    text: Providers and deployers must also consider the persons or groups of persons on whom the AI systems are to be used.
+    evidence:
+    - source_unit_id: ai-act.en#art-4
+      locator: ai-act#art-4
+      char_start: 380
+      char_end: 468
+      quote: "and considering \nthe persons or groups of persons on whom the AI systems are to be used."
+    - source_unit_id: ai-act.fr#art-4
+      locator: ai-act#art-4
+      char_start: 516
+      char_end: 646
+      quote: "et en tenant compte des personnes ou des groupes de personnes à l’égard desquels les systèmes d’IA sont destinés à être \nutilisés."
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: seed-004
+  question: According to OECD Principle 1.3, what information should AI actors provide to support transparency and explainability?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: AI actors should provide meaningful information, appropriate to the context, and consistent with the state of art to foster a general understanding of AI systems, including their capabilities and limitations.
+    evidence:
+    - source_unit_id: oecd-ai-principles.en#principle-1-3
+      locator: oecd-ai-principles#principle-1-3
+      char_start: 38
+      char_end: 350
+      quote: "AI Actors should commit to transparency and responsible disclosure regarding AI systems. To this end, \nthey should provide meaningful information, appropriate to the context, and consistent with the state of art:  \ni. to foster a general understanding of AI systems, including their capabilities and limitations,"
+    - source_unit_id: oecd-ai-principles.fr#principle-1-3
+      locator: oecd-ai-principles#principle-1-3
+      char_start: 36
+      char_end: 405
+      quote: "Les acteurs de l’IA devraient s’engager à assurer la transparence et une divulgation responsable des \ninformations liées aux systèmes d’IA. À cet effet, ils devraient fournir des informations pertinentes, \nadaptées au contexte et à l’état de l’art, afin : \ni. de favoriser une compréhension générale des systèmes d’IA, y compris de leurs capacités \net de leurs limites,"
+  - id: f2
+    text: AI actors should provide meaningful information, appropriate to the context, and consistent with the state of art to make stakeholders aware of their interactions with AI systems, including in the workplace.
+    evidence:
+    - source_unit_id: oecd-ai-principles.en#principle-1-3
+      locator: oecd-ai-principles#principle-1-3
+      char_start: 38
+      char_end: 449
+      quote: "AI Actors should commit to transparency and responsible disclosure regarding AI systems. To this end, \nthey should provide meaningful information, appropriate to the context, and consistent with the state of art:  \ni. to foster a general understanding of AI systems, including their capabilities and limitations,\nii. to make stakeholders aware of their interactions with AI systems, including in the \nworkplace,"
+    - source_unit_id: oecd-ai-principles.fr#principle-1-3
+      locator: oecd-ai-principles#principle-1-3
+      char_start: 36
+      char_end: 533
+      quote: "Les acteurs de l’IA devraient s’engager à assurer la transparence et une divulgation responsable des \ninformations liées aux systèmes d’IA. À cet effet, ils devraient fournir des informations pertinentes, \nadaptées au contexte et à l’état de l’art, afin : \ni. de favoriser une compréhension générale des systèmes d’IA, y compris de leurs capacités \net de leurs limites, \nii. d’informer les parties prenantes de le urs interactions avec les systèmes d’IA, y compris \ndans la sphère professionnelle,"
+  - id: f3
+    text: AI actors should provide meaningful information, appropriate to the context, and consistent with the state of art where feasible and useful, to provide plain and easy-to-understand information on the sources of data/input, factors, processes and/or logic that led to the prediction, content, recommendation or decision, to enable those affected by an AI system to understand the output.
+    evidence:
+    - source_unit_id: oecd-ai-principles.en#principle-1-3
+      locator: oecd-ai-principles#principle-1-3
+      char_start: 38
+      char_end: 737
+      quote: "AI Actors should commit to transparency and responsible disclosure regarding AI systems. To this end, \nthey should provide meaningful information, appropriate to the context, and consistent with the state of art:  \ni. to foster a general understanding of AI systems, including their capabilities and limitations,\nii. to make stakeholders aware of their interactions with AI systems, including in the \nworkplace, \niii. where feasible and useful, to provide plain and easy -to-understand information on the \nsources of data/input, factors, processes and/or logic that led to the prediction, content, \nrecommendation or decision, to enable those affected by an AI system to understand the \noutput, and,"
+    - source_unit_id: oecd-ai-principles.fr#principle-1-3
+      locator: oecd-ai-principles#principle-1-3
+      char_start: 36
+      char_end: 902
+      quote: "Les acteurs de l’IA devraient s’engager à assurer la transparence et une divulgation responsable des \ninformations liées aux systèmes d’IA. À cet effet, ils devraient fournir des informations pertinentes, \nadaptées au contexte et à l’état de l’art, afin : \ni. de favoriser une compréhension générale des systèmes d’IA, y compris de leurs capacités \net de leurs limites, \nii. d’informer les parties prenantes de le urs interactions avec les systèmes d’IA, y compris \ndans la sphère professionnelle, \niii. de donner, lorsque cela est réalisable et utile, des informations claires et facilement \ncompréhensibles sur les sources des données/entrées, les facteurs, les processus et/o u la \nlogique ayant abouti à la prévision, au contenu, à la recommandation ou à la décision, \npour permettre aux personnes concernées par un système d’IA d’en appréhender le \nrésultat, et"
+  - id: f4
+    text: AI actors should provide meaningful information, appropriate to the context, and consistent with the state of art to provide information that enables those adversely affected by an AI system to challenge its output.
+    evidence:
+    - source_unit_id: oecd-ai-principles.en#principle-1-3
+      locator: oecd-ai-principles#principle-1-3
+      char_start: 38
+      char_end: 844
+      quote: "AI Actors should commit to transparency and responsible disclosure regarding AI systems. To this end, \nthey should provide meaningful information, appropriate to the context, and consistent with the state of art:  \ni. to foster a general understanding of AI systems, including their capabilities and limitations,\nii. to make stakeholders aware of their interactions with AI systems, including in the \nworkplace, \niii. where feasible and useful, to provide plain and easy -to-understand information on the \nsources of data/input, factors, processes and/or logic that led to the prediction, content, \nrecommendation or decision, to enable those affected by an AI system to understand the \noutput, and, \niv. to provide information that enable those adversely affected by an AI system to challenge \nits output."
+    - source_unit_id: oecd-ai-principles.fr#principle-1-3
+      locator: oecd-ai-principles#principle-1-3
+      char_start: 36
+      char_end: 1043
+      quote: "Les acteurs de l’IA devraient s’engager à assurer la transparence et une divulgation responsable des \ninformations liées aux systèmes d’IA. À cet effet, ils devraient fournir des informations pertinentes, \nadaptées au contexte et à l’état de l’art, afin : \ni. de favoriser une compréhension générale des systèmes d’IA, y compris de leurs capacités \net de leurs limites, \nii. d’informer les parties prenantes de le urs interactions avec les systèmes d’IA, y compris \ndans la sphère professionnelle, \niii. de donner, lorsque cela est réalisable et utile, des informations claires et facilement \ncompréhensibles sur les sources des données/entrées, les facteurs, les processus et/o u la \nlogique ayant abouti à la prévision, au contenu, à la recommandation ou à la décision, \npour permettre aux personnes concernées par un système d’IA d’en appréhender le \nrésultat, et \niv. de fournir des informations permettant aux personnes qui subissent les effets néfastes \nd’un système d’IA\
+        \ d’en contester les résultats."
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: seed-005
+  question: What AI governance elements did FINMA assess for supervised institutions with many or significant AI applications?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: FINMA assessed whether supervised institutions had a centrally managed inventory of AI applications with a risk classification and resulting measures.
+    evidence: &id001
+    - source_unit_id: finma-guidance-08-2024.en#section-2-1
+      locator: finma-guidance-08-2024#section-2-1
+      char_start: 705
+      char_end: 1149
+      quote: "FINMA assessed whether supervised institutions with many or significant \napplications have AI governance in place, including a centrally managed \ninventory with a risk classification and resulting measures, the definition of \nresponsibilities and accountabilities for the development, implementation, \nmonitoring and use of AI, requirements for model testing and supporting \nsystem controls, documentation standards and broad training measures."
+    - source_unit_id: finma-guidance-08-2024.fr#section-2-1
+      locator: finma-guidance-08-2024#section-2-1
+      char_start: 875
+      char_end: 1455
+      quote: "La FINMA a évalué si les assujettis ayant recours à de nombreuses applica-\ntions ou à des applications importantes disposaient d’une gouvernance en \nmatière d’IA comprenant notamment un inventaire centralisé, y compris une \nclassification des risques et les mesures qui en découlent, la détermination \ndes compétences et des responsabilités pour le développement, la mise en \nœuvre, la surveillance et l’utilisation de l’IA, des prescriptions relatives aux \ntests des modèles et aux contrôles auxiliaires du système, des normes de \ndocumentation ainsi que des formations étendues."
+  - id: f2
+    text: FINMA assessed whether responsibilities and accountabilities were defined for the development, implementation, monitoring and use of AI.
+    evidence: *id001
+  - id: f3
+    text: FINMA assessed whether institutions had requirements for model testing and supporting system controls.
+    evidence: *id001
+  - id: f4
+    text: FINMA assessed whether institutions had documentation standards in place.
+    evidence: *id001
+  - id: f5
+    text: FINMA assessed whether institutions had broad training measures in place.
+    evidence: *id001
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: seed-006
+  question: What information should Federal Administration employees avoid entering into generative AI tools, and what should they do when unsure?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: Employees must not enter information classified as internal, confidential, or secret into generative AI tools.
+    evidence:
+    - source_unit_id: bk-generative-ai-factsheet.en#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 115
+      char_end: 189
+      quote: Do not enter information classified as internal, confidential or secret 4;
+    - source_unit_id: bk-generative-ai-factsheet.fr#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 139
+      char_end: 226
+      quote: ne saisissez pas d’informations classées comme internes, confidentielles ou secrètes 4;
+  - id: f2
+    text: Employees must not enter information that, while not classified, is sensitive or protected by official, professional, or contractual secrecy.
+    evidence:
+    - source_unit_id: bk-generative-ai-factsheet.en#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 192
+      char_end: 421
+      quote: do not enter texts that although not classified still contain sensitive information, for example because they are protected by data secrecy (official secrecy, special (professional) secrets, contractually protected information)5;
+    - source_unit_id: bk-generative-ai-factsheet.fr#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 231
+      char_end: 503
+      quote: "ne saisissez aucun texte qui, bien que non classifié, contient des informations sensibles, p.  ex. \nparce qu’il est soumis à une obligation de confidentialité (secrets de fonction, secrets (professionnels) particuliers, informations expressément protégées par un accord)5."
+  - id: f3
+    text: Employees must not enter personal data of any kind.
+    evidence:
+    - source_unit_id: bk-generative-ai-factsheet.en#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 533
+      char_end: 573
+      quote: Do not enter personal data6 of any kind.
+    - source_unit_id: bk-generative-ai-factsheet.fr#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 652
+      char_end: 727
+      quote: ne saisissez jamais de données personnelles6 de quelque nature que ce soit.
+  - id: f4
+    text: Anonymized or pseudonymized data are only acceptable if the additional information does not allow the person to be identified.
+    evidence:
+    - source_unit_id: bk-generative-ai-factsheet.en#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 574
+      char_end: 892
+      quote: "In the case of anonymised or pseudonymised entries, \nensure conclusions cannot be drawn about the person concerned on the basis of additional \ninformation (for example, the name has been changed, but the person in question can be identified relatively easily based on the date of birth, gender and place of residence)."
+    - source_unit_id: bk-generative-ai-factsheet.fr#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 728
+      char_end: 1099
+      quote: "Lors de la saisie \nde données anonymisées ou pseudonymisées, veillez bien à ce qu’il soit impossible d’identifier \nles personnes concernées sur la base d’informations complémentaires (si p. ex. vous changez \nle nom d’une personne, mais conservez sa date de naissance, son sexe ou son quartier de \nrésidence, il est relativement facile de retrouver la personne concernée)."
+  - id: f5
+    text: When in doubt about confidentiality, employees must not enter the information and must refrain from using the tool.
+    evidence:
+    - source_unit_id: bk-generative-ai-factsheet.en#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 895
+      char_end: 1049
+      quote: "If you are unsure whether the information and data you wish to use qualify as confidential, do not enter \nthem and refrain from using generative AI tools."
+    - source_unit_id: bk-generative-ai-factsheet.fr#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 1102
+      char_end: 1263
+      quote: Si vous doutez que les informations et les données puissent être utilisées avec l’IA, renoncez purement et simplement à les saisir dans un outil d’IA générative.
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: seed-007
+  question: What transparency rights does the FDPIC identify for people interacting with AI systems and intelligent language models?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: Manufacturers, providers and users of AI systems must make the purpose, functionality and data sources of AI-based processing transparent.
+    evidence:
+    - source_unit_id: fdpic-ai-statement.en#statement
+      locator: fdpic-ai-statement#statement
+      char_start: 2045
+      char_end: 2234
+      quote: In view of these requirements set out in the FADP, manufacturers, providers and users of AI systems must make the purpose, functionality and data sources of AI-based processing transparent.
+    - source_unit_id: fdpic-ai-statement.fr#statement
+      locator: fdpic-ai-statement#statement
+      char_start: 2388
+      char_end: 2608
+      quote: Compte-tenu des exigences de la LPD, les fabricants, fournisseurs et exploitants de systèmes d’IA doivent rendre transparent la finalité, le fonctionnement et la source de données traités par l’intelligence artificielle.
+  - id: f2
+    text: Data subjects have the right to object to automated data processing or to request that automated individual decisions be reviewed by a human being.
+    evidence:
+    - source_unit_id: fdpic-ai-statement.en#statement
+      locator: fdpic-ai-statement#statement
+      char_start: 2235
+      char_end: 2473
+      quote: The legal right to transparency is closely linked to the right of data subjects to object to automated data processing or to request that automated individual decisions be reviewed by a human being - as expressly provided for in the FADP.
+    - source_unit_id: fdpic-ai-statement.fr#statement
+      locator: fdpic-ai-statement#statement
+      char_start: 2609
+      char_end: 2875
+      quote: Le droit à la transparence est étroitement lié au droit des personnes concernées de s’opposer à un traitement automatisé de données ou d’exiger que des décisions individuelles automatisées soient contrôlées par un être humain - tel que prévu expressément par la LPD.
+  - id: f3
+    text: Users interacting with intelligent language models have a legal right to know whether they are communicating with a machine.
+    evidence:
+    - source_unit_id: fdpic-ai-statement.en#statement
+      locator: fdpic-ai-statement#statement
+      char_start: 2474
+      char_end: 2749
+      quote: In the case of intelligent language models that communicate directly, users have a legal right to know whether they are speaking or corresponding with a machine and whether the data they have entered is being processed to improve self-learning programs or for other purposes.
+    - source_unit_id: fdpic-ai-statement.fr#statement
+      locator: fdpic-ai-statement#statement
+      char_start: 2876
+      char_end: 3202
+      quote: Dans le cas d’un modèle intelligent de langage qui communiquerait directement avec un utilisateur, ce dernier a le droit de savoir s’il parle ou écrit à une machine et si les données qu’il a entré dans le système sont traitées ultérieurement pour améliorer les programmes d’auto-apprentissage de la machine ou à d’autres fins.
+  - id: f4
+    text: Users also have the right to know whether the data they have entered is being processed to improve self-learning programs or for other purposes.
+    evidence:
+    - source_unit_id: fdpic-ai-statement.en#statement
+      locator: fdpic-ai-statement#statement
+      char_start: 2474
+      char_end: 2749
+      quote: In the case of intelligent language models that communicate directly, users have a legal right to know whether they are speaking or corresponding with a machine and whether the data they have entered is being processed to improve self-learning programs or for other purposes.
+    - source_unit_id: fdpic-ai-statement.fr#statement
+      locator: fdpic-ai-statement#statement
+      char_start: 2876
+      char_end: 3202
+      quote: Dans le cas d’un modèle intelligent de langage qui communiquerait directement avec un utilisateur, ce dernier a le droit de savoir s’il parle ou écrit à une machine et si les données qu’il a entré dans le système sont traitées ultérieurement pour améliorer les programmes d’auto-apprentissage de la machine ou à d’autres fins.
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: seed-008
+  question: Quels engagements de transparence et de responsabilité la Charte IA de la Ville de Genève prévoit-elle pour les services publics et les décisions impliquant l’IA ?
+  language: fr
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: Les citoyennes et citoyens doivent être informés de l'utilisation des systèmes d'IA dans les services publics.
+    evidence:
+    - source_unit_id: geneva-ai-charter.fr#principes-2
+      locator: geneva-ai-charter#principes-2
+      char_start: 337
+      char_end: 498
+      quote: |-
+        Les citoyennes et citoyens doivent être informés de l’utilisation des systèmes IA dans les
+        services publics, des finalités poursuivies, et des données utilisées.
+  - id: f2
+    text: Cette information doit comprendre les finalités poursuivies et les données utilisées.
+    evidence:
+    - source_unit_id: geneva-ai-charter.fr#principes-2
+      locator: geneva-ai-charter#principes-2
+      char_start: 337
+      char_end: 498
+      quote: |-
+        Les citoyennes et citoyens doivent être informés de l’utilisation des systèmes IA dans les
+        services publics, des finalités poursuivies, et des données utilisées.
+  - id: f3
+    text: L'utilisation de l'IA doit reposer sur une gouvernance rigoureuse et des mécanismes de supervision garantissant les droits des citoyennes et citoyens.
+    evidence:
+    - source_unit_id: geneva-ai-charter.fr#principes-2
+      locator: geneva-ai-charter#principes-2
+      char_start: 643
+      char_end: 823
+      quote: |-
+        L’utilisation de l’IA par la Ville doit reposer sur une gouvernance rigoureuse et la mise
+        en place de mécanismes de supervision pour garantir les droits des citoyennes et citoyens.
+  - id: f4
+    text: Une intervention humaine doit toujours être présente dans les processus de décision impliquant l'IA, selon le principe Human-in-the-Loop.
+    evidence:
+    - source_unit_id: geneva-ai-charter.fr#principes-2
+      locator: geneva-ai-charter#principes-2
+      char_start: 824
+      char_end: 981
+      quote: |-
+        En outre, la
+        Ville s’assure qu’il y ait toujours une intervention humaine dans les processus de décision impliquant de
+        l’IA (principe « Human-in-the-loop »).
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: seed-009
+  question: Under Article 22 paragraphs 1-3 of the FADP, when is a data protection impact assessment required, what situations particularly create high risk, and what must it contain?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: The controller must carry out a data protection impact assessment beforehand if processing is likely to result in a high risk to the data subject's personality or fundamental rights.
+    evidence:
+    - source_unit_id: fadp.en#art-22
+      locator: fadp#art-22
+      char_start: 43
+      char_end: 233
+      quote: |-
+        1 If processing is likely to result in a high risk to the data subject's personality or fun-
+        damental rights, the controller shall carry out a data protection impact assessment be-
+        forehand.
+    - source_unit_id: fadp.fr#art-22
+      locator: fadp#art-22
+      char_start: 76
+      char_end: 354
+      quote: "1 Lorsque le traitement envisagé  est susceptible d’entraîner un risque élevé pour la \npersonnalité ou les droits fondamentaux de la personne concernée, le responsable du \ntraitement procède au préalable à une analyse d’impact relative à la protection des \ndonnées personnelles."
+  - id: f2
+    text: The existence of a high risk depends on the nature, extent, circumstances and purpose of the processing, in particular when using new technologies.
+    evidence:
+    - source_unit_id: fadp.en#art-22
+      locator: fadp#art-22
+      char_start: 329
+      char_end: 480
+      quote: "2 The existence of a high risk, in particular when using new technologies, depends on \nthe nature, extent, circumstances and purpose of the processing."
+    - source_unit_id: fadp.fr#art-22
+      locator: fadp#art-22
+      char_start: 478
+      char_end: 661
+      quote: |-
+        2 L’existence d’un risque élevé, en particulier lors du recours à de nouvelles techno-
+        logies, dépend de la nature, de l’étendue, des circonstances e t de la finalité du traite-
+        ment.
+  - id: f3
+    text: A high risk arises in particular in the case of large-scale processing of sensitive personal data or when public areas are systematically monitored on a large scale.
+    evidence:
+    - source_unit_id: fadp.en#art-22
+      locator: fadp#art-22
+      char_start: 481
+      char_end: 657
+      quote: "A high risk arises in \nparticular:  \na. in the case of the large-scale processing of sensitive personal data; \nb. if public areas are systematically monitored on a large scale."
+    - source_unit_id: fadp.fr#art-22
+      locator: fadp#art-22
+      char_start: 662
+      char_end: 838
+      quote: "Un tel risque existe notamment dans les cas suivants:  \na. traitement de données sensibles à grande échelle; \nb. surveillance systématique de grandes parties du domaine public."
+  - id: f4
+    text: The data protection impact assessment must include a description of the planned processing, an evaluation of the risks to the data subject's personality or fundamental rights, and a description of the measures to protect personality and fundamental rights.
+    evidence:
+    - source_unit_id: fadp.en#art-22
+      locator: fadp#art-22
+      char_start: 659
+      char_end: 920
+      quote: "3 The data protection impact assessment shall include a description of the planned pro-\ncessing, an evaluation of the risks to the data subject's personality or fundamental \nrights and a description of the measures to protect personality and fundamental rights."
+    - source_unit_id: fadp.fr#art-22
+      locator: fadp#art-22
+      char_start: 840
+      char_end: 1102
+      quote: "3 L’analyse d’impact contient une description du traitement envisagé, une évaluation \ndes risques pour la personnalité ou les droits fondamentaux de la personne concernée, \nainsi que les mesures prévues pour protéger sa personnalité et ses droits fondamen-\ntaux."
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: seed-010
+  question: Selon l’annexe III de l’AI Act, quels systèmes d’IA liés au recrutement et à la gestion des travailleurs sont classés à haut risque ?
+  language: fr
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: Les systèmes utilisés pour le recrutement ou la sélection, notamment pour publier des offres ciblées, analyser et filtrer les candidatures ou évaluer les candidats.
+    evidence:
+    - source_unit_id: ai-act.en#annex-iii
+      locator: ai-act#annex-iii
+      char_start: 1907
+      char_end: 2115
+      quote: "(a) AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted \njob advertisements, to analyse and filter job applications, and to evaluate candidates;"
+    - source_unit_id: ai-act.fr#annex-iii
+      locator: ai-act#annex-iii
+      char_start: 2270
+      char_end: 2492
+      quote: "a) systèmes d'IA destinés à être utilisés pour le recrutement ou la sélection de personnes physiques, en particulier \npour publier des offres d'emploi ciblées, analyser et filtrer les candidatures et évaluer les candidats;"
+  - id: f2
+    text: Les systèmes utilisés pour prendre des décisions influant sur les conditions des relations professionnelles, la promotion ou le licenciement.
+    evidence:
+    - source_unit_id: ai-act.en#annex-iii
+      locator: ai-act#annex-iii
+      char_start: 2116
+      char_end: 2287
+      quote: "(b) AI systems intended to be used to make decisions affecting terms of work-related relationships, the promotion or \ntermination of work-related contractual relationships"
+    - source_unit_id: ai-act.fr#annex-iii
+      locator: ai-act#annex-iii
+      char_start: 2493
+      char_end: 2713
+      quote: "b) systèmes d'IA destinés à être utilisés pour prendre des décisions influant sur les conditions des relations \nprofessionnelles, la promotion ou le licenciement dans le cadre de relations professionnelles contractuelles"
+  - id: f3
+    text: Les systèmes utilisés pour attribuer des tâches sur la base du comportement individuel, de traits de personnalité ou de caractéristiques personnelles.
+    evidence:
+    - source_unit_id: ai-act.en#annex-iii
+      locator: ai-act#annex-iii
+      char_start: 2289
+      char_end: 2375
+      quote: "to allocate tasks based on individual behaviour or personal \ntraits or characteristics"
+    - source_unit_id: ai-act.fr#annex-iii
+      locator: ai-act#annex-iii
+      char_start: 2721
+      char_end: 2859
+      quote: "attribuer des tâches sur la base du comportement individuel, de traits de personnalité ou de caractéristiques \npersonnelles ou pour suivre"
+  - id: f4
+    text: Les systèmes utilisés pour suivre et évaluer les performances et le comportement dans le cadre de relations professionnelles contractuelles.
+    evidence:
+    - source_unit_id: ai-act.en#annex-iii
+      locator: ai-act#annex-iii
+      char_start: 2379
+      char_end: 2467
+      quote: "to monitor and evaluate the performance and behaviour of persons in such \nrelationships."
+    - source_unit_id: ai-act.fr#annex-iii
+      locator: ai-act#annex-iii
+      char_start: 2853
+      char_end: 2955
+      quote: "suivre et évaluer les performances et le comportement de personnes dans le cadre de telles \nrelations."
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false

@@ -89,3 +89,78 @@ def validate_nonempty_string(
     """
     if not isinstance(value, str) or not value.strip():
         raise ValueError(error_message)
+
+
+def validate_dict_fields(
+    input_dict: dict,
+    required_envelope_fields: tuple,
+    envelope_name: str | None = None,
+) -> None:
+    """Validate that a mapping holds exactly the required fields.
+
+    Args:
+        input_dict: The mapping to validate.
+        required_envelope_fields: The tuple of required field names.
+        envelope_name: Optional name of the envelope, used to improve the error message.
+
+    Raises:
+        ValueError: If the value is not a mapping, if a required field is missing,
+            or if the mapping holds fields outside the required ones.
+    """
+    label = f"'{envelope_name}'" if envelope_name else "envelope"
+    if not isinstance(input_dict, dict):
+        raise ValueError(  # noqa: TRY004
+            f"Invalid {label} value: expected a mapping, got {input_dict!r}."
+        )
+
+    missing_fields = [
+        name for name in required_envelope_fields if name not in input_dict
+    ]
+    if missing_fields:
+        raise ValueError(
+            f"Invalid {label} fields: expected exactly "
+            f"{list(required_envelope_fields)}, got missing {missing_fields}."
+        )
+
+    unknown_fields = sorted(set(input_dict) - set(required_envelope_fields), key=repr)
+    if unknown_fields:
+        raise ValueError(
+            f"Invalid {label} fields: expected exactly "
+            f"{list(required_envelope_fields)}, got unexpected {unknown_fields}."
+        )
+
+
+def validate_nonempty_list(
+    value,
+    error_message: str = "Value must be a non-empty list",
+) -> None:
+    """Validate that value is a list containing at least one element.
+
+    Args:
+        value: The value to validate.
+        error_message: The error message to use when validation fails.
+
+    Raises:
+        ValueError: If value is not a list or is empty.
+    """
+    if not isinstance(value, list) or not value:
+        raise ValueError(error_message)
+
+
+def validate_non_duplicate_value(
+    value, value_set: set, field_name: str | None = None
+) -> None:
+    """Validate that value is not already present in value_set, adding it if absent.
+
+    Args:
+        value: The value to validate.
+        value_set: The set of already seen values.
+        field_name: Optional name of the field, used to improve the error message.
+
+    Raises:
+        ValueError: If value is already present in value_set.
+    """
+    if value in value_set:
+        label = f" for field '{field_name}'" if field_name else ""
+        raise ValueError(f"Duplicate value{label}: {value!r}.")
+    value_set.add(value)

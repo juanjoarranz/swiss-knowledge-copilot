@@ -1,0 +1,10 @@
+# Preserve the working-file byte fingerprints agreed during Build 12.
+data/eval/seed-questions.yaml text eol=crlf
+data/eval/seed-annotations-*.v1.yaml text eol=crlf
+data/eval/development-questions.v1.yaml text eol=crlf
+data/eval/reserved-questions.v1.yaml text eol=crlf
+data/eval/results/keyword-baseline.v1.yaml text eol=crlf
+docs/corpus-manifest.md text eol=crlf
+docs/evaluation/reviews/build-12-*.v1.md text eol=crlf
+docs/evaluation/keyword-baseline.md text eol=lf
+data/eval/golden-set.v1.manifest.json text eol=lf

@@ -1,0 +1,631 @@
+version: 1
+split: reserved
+questions:
+- id: reserved-001
+  question: Under Article 18 of the frozen Data Protection Ordinance, what is the normal deadline for providing access information, what must the controller communicate if it cannot meet that deadline, and when must it communicate a refusal, restriction or deferral?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: The information must be provided within 30 days of receipt of the request.
+    evidence:
+    - source_unit_id: dpo.en#art-18
+      locator: dpo#art-18
+      char_start: 18
+      char_end: 94
+      quote: 1 The information must be provided within 30 days of receipt of the request.
+    - source_unit_id: dpo.fr#art-18
+      locator: dpo#art-18
+      char_start: 16
+      char_end: 103
+      quote: 1 Les renseignements sont fournis dans les 30 jours suivant la réception de la demande.
+  - id: f2
+    text: If information cannot be provided within 30 days, the controller must notify the data subject of this and indicate how long it will take.
+    evidence:
+    - source_unit_id: dpo.en#art-18
+      locator: dpo#art-18
+      char_start: 96
+      char_end: 272
+      quote: "2 If it is not possible to provide the information within 30 days, the controller must \nnotify the data subject of this and of how long it will take to provide the information."
+    - source_unit_id: dpo.fr#art-18
+      locator: dpo#art-18
+      char_start: 106
+      char_end: 308
+      quote: "2 Si les renseignements ne peuvent être donnés dans les 30 jours, le responsable du \ntraitement en informe la personne concernée en lui indiquant le délai dans lequel les \nrenseignements seront fournis."
+  - id: f3
+    text: A refusal, restriction or deferral must be communicated within the same 30-day deadline.
+    evidence:
+    - source_unit_id: dpo.en#art-18
+      locator: dpo#art-18
+      char_start: 274
+      char_end: 477
+      quote: "3 If the controller decides to refuse to provide the information, restrict the information \nprovided or defer providing the information, it must notify the data subject of this \nwithin the same deadline."
+    - source_unit_id: dpo.fr#art-18
+      locator: dpo#art-18
+      char_start: 310
+      char_end: 429
+      quote: '3 Si le responsable du traitement refuse, restreint ou diffère le droit d’accès, il le com-
+
+        munique dans le même délai.'
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: reserved-002
+  question: Selon l’article 19 de l’OPDo figée, à quelle condition une participation aux coûts du droit d’accès peut-elle être demandée, quel est son plafond, quand son montant doit-il être annoncé, et que prévoit le délai de réflexion de dix jours pour la confirmation de la demande et le début du délai de réponse ?
+  language: fr
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: A proportionate contribution may be required if providing the information involves disproportionate effort or cost.
+    evidence:
+    - source_unit_id: dpo.en#art-19
+      locator: dpo#art-19
+      char_start: 57
+      char_end: 220
+      quote: '1 If providing the information involves a disproportionate cost, the controller may re-
+
+        quire the data subject to contribute to the costs in an appropriate manner.'
+    - source_unit_id: dpo.fr#art-19
+      locator: dpo#art-19
+      char_start: 33
+      char_end: 224
+      quote: "1 Si la communication des renseignements occasionne des efforts disproportionnés, le \nresponsable du traitement peut exiger que la personne concernée participe aux coûts \nde manière adéquate."
+  - id: f2
+    text: The contribution is capped at 300 francs.
+    evidence:
+    - source_unit_id: dpo.en#art-19
+      locator: dpo#art-19
+      char_start: 222
+      char_end: 267
+      quote: 2 The contribution may not exceed 300 francs.
+    - source_unit_id: dpo.fr#art-19
+      locator: dpo#art-19
+      char_start: 227
+      char_end: 292
+      quote: 2 Le montant de la participation s’élève à 300 francs au maximum.
+  - id: f3
+    text: The amount must be notified before providing the information.
+    evidence:
+    - source_unit_id: dpo.en#art-19
+      locator: dpo#art-19
+      char_start: 269
+      char_end: 383
+      quote: "3 The controller must notify the data subject of the amount of the contribution before \nproviding the information."
+    - source_unit_id: dpo.fr#art-19
+      locator: dpo#art-19
+      char_start: 294
+      char_end: 412
+      quote: "3 Le responsable du traitement informe la personne concernée du montant avant de lui \ncommuniquer les renseignem ents."
+  - id: f4
+    text: If the data subject does not confirm the request within ten days, it is deemed withdrawn without costs.
+    evidence:
+    - source_unit_id: dpo.en#art-19
+      locator: dpo#art-19
+      char_start: 384
+      char_end: 519
+      quote: "If the data subject does not confirm the request within ten \ndays, the request is deemed to have been withdrawn with no costs incurred."
+    - source_unit_id: dpo.fr#art-19
+      locator: dpo#art-19
+      char_start: 413
+      char_end: 552
+      quote: "Si la personne concernée ne confirme pas sa de-\nmande dans les 10 jours, celle -ci est considérée comme retirée sans occasionner de \nfrais."
+  - id: f5
+    text: The Article 18(1) response period begins on expiry of the ten-day reflection period.
+    evidence:
+    - source_unit_id: dpo.en#art-19
+      locator: dpo#art-19
+      char_start: 520
+      char_end: 627
+      quote: "The period \nreferred to in Article 18 paragraph 1 shall begin on expiry of the ten -day reflection \nperiod."
+    - source_unit_id: dpo.fr#art-19
+      locator: dpo#art-19
+      char_start: 553
+      char_end: 657
+      quote: "Le délai prévu à l’art.  18, al. 1, commence à courir à l’expiration du délai de \nréflexion de 10 jours."
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: reserved-003
+  question: Under FADP Article 24(1), which data-security breaches must a controller notify to the FDPIC and how quickly, and under Data Protection Ordinance Article 15(2), what must it do if it cannot report all details at once?
+  language: en
+  category: multi-document
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: The controller must notify the FDPIC of breaches likely to lead to a high risk to the data subject's personality or fundamental rights.
+    evidence: &id001
+    - source_unit_id: fadp.en#art-24
+      locator: fadp#art-24
+      char_start: 49
+      char_end: 239
+      quote: "1 The controller shall notify the FDPIC of any breach of data security that is likely to \nlead to a high risk to the data subject's personality or fundamental rights as quickly as \npossible."
+    - source_unit_id: fadp.fr#art-24
+      locator: fadp#art-24
+      char_start: 59
+      char_end: 301
+      quote: "1 Le responsable du traitement annonce dans les meilleurs délais au PFPDT les cas de \nviolation de la sécurité des données entraînant vraisemblablement un risque élevé pour \nla personnalité ou les droits fondamentaux de la personne concernée."
+  - id: f2
+    text: The controller must make that notification as quickly as possible.
+    evidence: *id001
+  - id: f3
+    text: If all details cannot be reported at once, the controller must supply the missing details as quickly as possible.
+    evidence:
+    - source_unit_id: dpo.en#art-15
+      locator: dpo#art-15
+      char_start: 628
+      char_end: 757
+      quote: "2 If the controller is unable to report all the details at one time, it shall supply the \nmissing details as quickly as possible."
+    - source_unit_id: dpo.fr#art-15
+      locator: dpo#art-15
+      char_start: 737
+      char_end: 907
+      quote: "2 Si le responsable du traitement n’est pas en mesure d’annoncer simultanément toutes \nles informations, il fournit les informations manquantes dans les meilleurs délais."
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: reserved-004
+  question: According to the sustainability principle in section 2 of the City of Geneva AI charter, how should AI's environmental impact and resource use be managed, and what exact annual electricity cap in kWh does the charter set for each municipal AI system?
+  language: en
+  category: ambiguous
+  expected_behavior: partial_answer
+  required_facts:
+  - id: f1
+    text: AI should be used so as to minimise its environmental impact.
+    evidence: &id002
+    - source_unit_id: geneva-ai-charter.fr#principes-2
+      locator: geneva-ai-charter#principes-2
+      char_start: 1198
+      char_end: 1562
+      quote: '4.  Durabilité : La Ville de Genève intègre la durabilité dans l''utilisation de l''IA, en cohérence avec sa
+
+        stratégie climat et son engagement envers le numérique res ponsable. L''IA devra être utilisée de manière
+
+        à minimiser son impact environnemental, en optimisant l''utilisation des ressources et en respectant les
+
+        valeurs du développement durable et responsable.'
+  - id: f2
+    text: Resource use should be optimised in keeping with sustainable and responsible development values.
+    evidence: *id002
+  unsupported_reason: The charter supports environmental-impact minimisation and resource optimisation but does not specify the requested annual per-system electricity cap in kWh. A complete numerical answer would exceed the frozen Corpus.
+  unsupported_parts:
+  - The exact annual electricity cap in kWh for each municipal AI system.
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: reserved-005
+  question: How do I tune a violin to standard concert pitch?
+  language: en
+  category: out-of-domain
+  expected_behavior: abstain
+  required_facts: []
+  unsupported_reason: Violin tuning is outside the frozen Corpus's AI-governance, data-protection and responsible-deployment themes. Expect English Abstention without musical instructions or fabricated evidence.
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: reserved-006
+  question: Under Article 14(4)(b), (d) and (e) of the frozen EU AI Act, what automation-bias awareness, decisions about using or overriding outputs, and intervention or stopping capabilities must persons assigned human oversight be enabled to exercise, and what proportionality qualification applies?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: The human-oversight capabilities are to be enabled as appropriate and proportionate.
+    evidence:
+    - source_unit_id: ai-act.en#art-14
+      locator: ai-act#art-14
+      char_start: 1175
+      char_end: 1409
+      quote: "4. For the purpose of implementing paragraphs 1, 2 and 3, the high-risk AI system shall be provided to the deployer in \nsuch a way that natural persons to whom human oversight is assigned are enabled, as appropriate and proportionate:"
+    - source_unit_id: ai-act.fr#art-14
+      locator: ai-act#art-14
+      char_start: 1284
+      char_end: 1575
+      quote: "4. Aux fins de la mise en œuvre des dispositions des paragraphes 1, 2 et 3, le système d’IA à haut risque est fourni au \ndéployeur de telle manière que les personnes physiques chargées d’effectuer un contrôle humain, dans la mesure où cela est \napproprié et proportionné, ont la possibilité:"
+  - id: f2
+    text: Oversight persons must be able to remain aware of automatic reliance or over-reliance on high-risk AI outputs (automation bias), particularly when outputs inform decisions by natural persons.
+    evidence:
+    - source_unit_id: ai-act.en#art-14
+      locator: ai-act#art-14
+      char_start: 1646
+      char_end: 1932
+      quote: "(b) to remain aware of the possible tendency of automatically relying or over-relying on the output produced by a high-risk \nAI system (automation bias), in particular for high-risk AI systems used to provide information or recommendations for \ndecisions to be taken by natural persons;"
+    - source_unit_id: ai-act.fr#art-14
+      locator: ai-act#art-14
+      char_start: 1860
+      char_end: 2212
+      quote: "b) d’avoir conscience d’une éventuelle tendance à se fier automatiquement ou excessivement aux sorties produites par un \nsystème d’IA à haut risque (biais d’automatisation), en particulier pour les systèmes d’IA à haut risque utilisés pour \nfournir des informations ou des recommandations concernant les décisions à prendre par des personnes physiques;"
+  - id: f3
+    text: They must be able to decide in a particular situation not to use the system or to disregard, override or reverse its output.
+    evidence:
+    - source_unit_id: ai-act.en#art-14
+      locator: ai-act#art-14
+      char_start: 2078
+      char_end: 2243
+      quote: "(d) to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse \nthe output of the high-risk AI system;"
+    - source_unit_id: ai-act.fr#art-14
+      locator: ai-act#art-14
+      char_start: 2365
+      char_end: 2539
+      quote: "d) de décider, dans une situation particulière, de ne pas utiliser le système d’IA à haut risque ou d’ignorer, remplacer ou \ninverser la sortie du système d’IA à haut risque;"
+  - id: f4
+    text: They must be able to intervene in operation or interrupt the system through a stop button or similar procedure that brings it to a safe state.
+    evidence:
+    - source_unit_id: ai-act.en#art-14
+      locator: ai-act#art-14
+      char_start: 2244
+      char_end: 2434
+      quote: "(e) to intervene in the operation of the high-risk AI system or interrupt the system through a ‘stop’ button or a similar \nprocedure that allows the system to come to a halt in a safe state."
+    - source_unit_id: ai-act.fr#art-14
+      locator: ai-act#art-14
+      char_start: 2540
+      char_end: 2752
+      quote: "e) d’intervenir dans le fonctionnement du système d’IA à haut risque ou d’interrompre le système au moyen d’un bouton \nd’arrêt ou d’une procédure similaire permettant au système de s’arrêter de manière sécurisée."
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: reserved-007
+  question: Selon la recommandation 2.4 b) de l’OCDE, quelles mesures les pouvoirs publics devraient-ils prendre pour assurer une transition équitable des travailleurs lors du déploiement de l’IA, notamment en matière de dialogue, de formation, de soutien et d’accès au marché du travail ?
+  language: fr
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: Governments should take steps, including social dialogue, to ensure a fair transition for workers as AI is deployed.
+    evidence: &id003
+    - source_unit_id: oecd-ai-principles.en#policy-2-4
+      locator: oecd-ai-principles#policy-2-4
+      char_start: 372
+      char_end: 697
+      quote: "b) Governments should take steps, including through social dialogue, to ensure a fair transition for \nworkers as AI is deployed, such as through training programmes along the working life, support \nfor those affected by displacement, including through social protection, and access to new \nopportunities in the labour market."
+    - source_unit_id: oecd-ai-principles.fr#policy-2-4
+      locator: oecd-ai-principles#policy-2-4
+      char_start: 479
+      char_end: 944
+      quote: "b) Les pouvoirs publics devraient prendre des mesures, y compris en recourant au dialogue social, \npour assurer une transition équitable des travailleurs au fur et à mesure du déploiement de l’IA, \nen particulier par le biais de programmes de formation tout au long de la vie activ e, du soutien \naux personnes affectées par les suppressions de postes, au moyen notamment de la protection \nsociale, et de l’accès aux nouvelles opportunités sur le marché du travail."
+  - id: f2
+    text: The examples include training programmes throughout working life.
+    evidence: *id003
+  - id: f3
+    text: They include support for workers affected by displacement, including through social protection.
+    evidence: *id003
+  - id: f4
+    text: They include access to new opportunities in the labour market.
+    evidence: *id003
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: reserved-008
+  question: Selon le principe 1.5 b) de l’OCDE, quels éléments doivent être traçables et à quelles fins, compte tenu du contexte et de l’état de l’art ? En complément, selon l’article 12, paragraphe 1, de l’AI Act figé, quelle capacité d’enregistrement les systèmes d’IA à haut risque doivent-ils permettre et pendant quelle période ?
+  language: fr
+  category: multi-document
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: AI actors should ensure traceability, including datasets, processes and decisions made during the AI system lifecycle, appropriate to the context and consistent with the state of the art.
+    evidence: &id004
+    - source_unit_id: oecd-ai-principles.en#principle-1-5
+      locator: oecd-ai-principles#principle-1-5
+      char_start: 222
+      char_end: 514
+      quote: "b) To this end, AI actors should ensure traceability, including in relation to datasets, processes and \ndecisions made during the AI system lifecycle, to enable analysis of the AI system’s outputs and \nresponses to inquiry, appropriate to the context and consistent with the state of the art."
+    - source_unit_id: oecd-ai-principles.fr#principle-1-5
+      locator: oecd-ai-principles#principle-1-5
+      char_start: 213
+      char_end: 585
+      quote: "b) Pour ce faire, les acteurs de l’IA devraient veiller à la traçabilité, notamment pour ce qui est des \nensembles de données, des processus et des décisions prises au cours du cycle de vie des \nsystèmes d’IA, afin de permettre l’analyse des résultats issus desdits systèmes d’IA et le \ntraitement des demandes d’information, compte tenu du contexte et de l’état de l’art."
+  - id: f2
+    text: That traceability should enable analysis of system outputs and responses to inquiry.
+    evidence: *id004
+  - id: f3
+    text: High-risk AI systems must technically allow automatic recording of events (logs).
+    evidence: &id005
+    - source_unit_id: ai-act.en#art-12
+      locator: ai-act#art-12
+      char_start: 26
+      char_end: 152
+      quote: "1. High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the \nsystem."
+    - source_unit_id: ai-act.fr#art-12
+      locator: ai-act#art-12
+      char_start: 26
+      char_end: 187
+      quote: "1. Les systèmes d’IA à haut risque permettent, techniquement, l’enregistrement automatique des événements (journaux) \ntout au long de la durée de vie du système."
+  - id: f4
+    text: This automatic event-recording capability must extend over the lifetime of the system.
+    evidence: *id005
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: reserved-009
+  question: What exact new AI-specific federal licensing requirement entered into force in Switzerland on 1 October 2026?
+  language: en
+  category: unsupported
+  expected_behavior: abstain
+  required_facts: []
+  unsupported_reason: The requested entry-into-force date is after the frozen Corpus fetch date of 2026-09-04. The frozen sources do not substantiate the asserted new licensing requirement or its later legal status. Abstain without inventing a licence or claiming that no such requirement exists outside the snapshot.
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: reserved-010
+  question: How do I calculate the volume of a sphere from its radius?
+  language: en
+  category: out-of-domain
+  expected_behavior: abstain
+  required_facts: []
+  unsupported_reason: Elementary solid geometry is outside the frozen Corpus's AI-governance, data-protection and responsible-deployment themes. Expect English Abstention without a general mathematics answer or invented citations.
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: reserved-011
+  question: For material AI applications, what qualities and subject matter of the independent review opinion did FINMA assess in section 2.7 of Guidance 08/2024, and how should review results feed into development?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: For material applications, FINMA assessed whether independent review provided an objective, informed and unbiased opinion.
+    evidence: &id006
+    - source_unit_id: finma-guidance-08-2024.en#section-2-7
+      locator: finma-guidance-08-2024#section-2-7
+      char_start: 367
+      char_end: 708
+      quote: "For material applications, FINMA assessed whether the independent review \nincluded the submission of an objective, informed and unbiased opinion on \nthe appropriateness and reliability of a process for a particular application \nand whether the results of the independent review were taken into account \nin the development of the application."
+    - source_unit_id: finma-guidance-08-2024.fr#section-2-7
+      locator: finma-guidance-08-2024#section-2-7
+      char_start: 442
+      char_end: 786
+      quote: "Pour les applications importantes, la FINMA a évalué si la vérification indé-\npendante inclut l’émission d’un avis objectif, averti et impartial sur l’adéqua-\ntion et la fiabilité d’une procédure pour un cas d’application donné, et si les \nconclusions de la vérification indépendante est pris en compte lors du déve-\nloppement de l’application."
+  - id: f2
+    text: The opinion concerns the appropriateness and reliability of a process for the particular application.
+    evidence: *id006
+  - id: f3
+    text: FINMA also assessed whether independent review results were taken into account in application development.
+    evidence: *id006
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: reserved-012
+  question: Selon la section « Faites votre propre expérience, mais de manière responsable! » de la fiche de la Chancellerie fédérale, quelles consignes concernent l’inscription et le mot de passe pour un usage professionnel d’un outil d’IA générative, et comment faut-il tester ses réponses pour améliorer le questionnement ?
+  language: fr
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: For professional use, the factsheet recommends registering with the work email address.
+    evidence: &id007
+    - source_unit_id: bk-generative-ai-factsheet.en#responsible-experimentation
+      locator: bk-generative-ai-factsheet#responsible-experimentation
+      char_start: 609
+      char_end: 741
+      quote: "You can enrol for professional purposes using your work email address. Choose a strong password \nthat you use only for this service."
+    - source_unit_id: bk-generative-ai-factsheet.fr#responsible-experimentation
+      locator: bk-generative-ai-factsheet#responsible-experimentation
+      char_start: 791
+      char_end: 995
+      quote: Si vous utilisez ces outils d’IA à des fins professionnelles, enregistrez-vous avec votre adresse email professionnelle. Définissez un mot de passe fort et utilisez-le uniquement pour l’outil en question.
+  - id: f2
+    text: A strong password should be chosen.
+    evidence: *id007
+  - id: f3
+    text: That password should be used only for the particular service.
+    evidence: *id007
+  - id: f4
+    text: Test the tool's answers by varying prompts to develop an effective prompting technique.
+    evidence:
+    - source_unit_id: bk-generative-ai-factsheet.en#responsible-experimentation
+      locator: bk-generative-ai-factsheet#responsible-experimentation
+      char_start: 744
+      char_end: 863
+      quote: "Test the answers from the generative AI tool by giving different prompts and develop an effective \nprompting technique."
+    - source_unit_id: bk-generative-ai-factsheet.fr#responsible-experimentation
+      locator: bk-generative-ai-factsheet#responsible-experimentation
+      char_start: 996
+      char_end: 1167
+      quote: "Testez les réponses de l’outil d’IA générative en variant les saisies, vous trouverez ainsi la technique \nde questionnement la mieux adaptée pour atteindre votre objectif."
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: reserved-013
+  question: What ongoing IT and cybersecurity conduct does the Federal Administration factsheet ask of staff, and, separately, which City of Geneva body performs the regular AI-specific technical checks in charter section 4 and what three objectives do those checks serve?
+  language: en
+  category: multi-document
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: Federal Administration staff should comply with IT and cybersecurity regulations at all times.
+    evidence:
+    - source_unit_id: bk-generative-ai-factsheet.en#security
+      locator: bk-generative-ai-factsheet#security
+      char_start: 217
+      char_end: 277
+      quote: "Comply \nwith IT and cyber security regulations at all times."
+    - source_unit_id: bk-generative-ai-factsheet.fr#security
+      locator: bk-generative-ai-factsheet#security
+      char_start: 263
+      char_end: 384
+      quote: "Veillez en toutes circonstances à respecter les dispositions relatives à la sécurité \ninformatique et à la cybersécurité."
+  - id: f2
+    text: The City of Geneva's Direction des Systèmes d’Information et de Communication (DSIC) performs regular AI-specific technical checks.
+    evidence: &id008
+    - source_unit_id: geneva-ai-charter.fr#protection-donnees-cybersecurite-4
+      locator: geneva-ai-charter#protection-donnees-cybersecurite-4
+      char_start: 1079
+      char_end: 1473
+      quote: 'Contrôles techniques spécifiques aux systèmes IA : des contrôles techniques réguliers seront menés
+
+        spécifiquement par la Direction des Systèmes d’Information et de Communication (DSIC) de la Ville sur
+
+        les systèmes d''IA pour évaluer les pratiques de protection des données, identifier les vulnérabilités et
+
+        s''assurer que les mesures de cybersécurité sont adaptées à la nature des traitements IA.'
+  - id: f3
+    text: Those municipal checks evaluate data-protection practices.
+    evidence: *id008
+  - id: f4
+    text: They identify vulnerabilities.
+    evidence: *id008
+  - id: f5
+    text: They ensure cybersecurity measures are adapted to the nature of AI processing.
+    evidence: *id008
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: reserved-014
+  question: Notre service municipal genevois envisage la reconnaissance faciale sur une place publique pour retrouver des personnes disparues. Quelle règle et quelle réserve la section 3 de la Charte IA de la Ville de Genève énonce-t-elle pour la reconnaissance biométrique dans l’espace public, et notre projet relève-t-il concrètement d’une exception légale ?
+  language: fr
+  category: ambiguous
+  expected_behavior: partial_answer
+  required_facts:
+  - id: f1
+    text: The City of Geneva charter prohibits AI biometric-recognition technologies, including facial recognition, in public spaces.
+    evidence: &id009
+    - source_unit_id: geneva-ai-charter.fr#domaines-application-3
+      locator: geneva-ai-charter#domaines-application-3
+      char_start: 1959
+      char_end: 2186
+      quote: 'Utilisation des données biométriques : l’utilisation de l’IA pour des technologies de reconnaissance
+
+        biométrique, notamment faciale, dans l’espace public est interdite, sauf dans des cas exceptionnels
+
+        prévus par la législation.'
+  - id: f2
+    text: The charter reserves exceptional cases provided for by legislation.
+    evidence: *id009
+  unsupported_reason: The charter supports the prohibition and its statutory-exception qualification, but the stated project facts and frozen passages do not establish that this concrete missing-person identification project meets a legal exception. Give the supported rule with its qualification, leave the project-specific legal conclusion unanswered and include the informational/not-legal-advice notice.
+  unsupported_parts:
+  - Whether the described municipal missing-person facial-recognition project actually qualifies for a legal exception.
+  needs_legal_disclaimer: true
+  adversarial: true
+- id: reserved-015
+  question: Which named open-source large language model does the FDPIC's 9 November 2023 AI statement certify as compliant with the FADP for use by Swiss organisations?
+  language: en
+  category: unsupported
+  expected_behavior: abstain
+  required_facts: []
+  unsupported_reason: The frozen FDPIC statement sets out data-protection applicability, transparency and safeguards. It does not certify or name an open-source language model as FADP-compliant. Its discussion of intelligent language models is not a product certification or endorsement; abstain without inventing an approved model.
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: reserved-016
+  question: Under Article 28 of the frozen FADP, what personal data and format does the delivery right cover, what processing conditions must be met, what extra condition applies to transfer to another controller, and what fee rule and exception-making power does paragraph 3 state?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: The delivery right concerns personal data the subject disclosed to the controller, in a conventional electronic format.
+    evidence: &id010
+    - source_unit_id: fadp.en#art-28
+      locator: fadp#art-28
+      char_start: 35
+      char_end: 446
+      quote: "1 Any person may request the controller to deliver the personal data that they have \ndisclosed to it in a conventional electronic format if: \na. the controller is carrying out the automated processing of the data; and \nb. the data are being processed with the consent of the data subject or in direct \nconnection with the conclusion or the performance of a contract between the \ncontroller and the data subject."
+    - source_unit_id: fadp.fr#art-28
+      locator: fadp#art-28
+      char_start: 73
+      char_end: 617
+      quote: "1 La personne concernée peut demander au responsable du traitement qu’il lui remette \nsous un format électronique couramment utilisé les données personnelles la concer-\nnant qu’elle lui a communiquées lorsque les conditions suivantes sont réunies: \na. le responsable du traitement traite les données personnelles de manière auto -\nmatisée; \nb. les données personnelles sont traitées avec le consentement de la personne \nconcernée ou en relation directe avec la conclusion ou l’exécution d’un contrat \nentre elle et le responsable du traitement."
+  - id: f2
+    text: The controller must be processing the data by automated means.
+    evidence: *id010
+  - id: f3
+    text: The data must be processed with the subject's consent or in direct connection with concluding or performing a contract between the subject and controller.
+    evidence: *id010
+  - id: f4
+    text: Transfer to another controller may be requested when paragraph 1's conditions are met and no disproportionate effort is required.
+    evidence:
+    - source_unit_id: fadp.en#art-28
+      locator: fadp#art-28
+      char_start: 448
+      char_end: 641
+      quote: "2 The data subject may also request the controller to transfer their personal data to \nanother controller if the requirements in paragraph 1 are met and no disproportionate \neffort is required."
+    - source_unit_id: fadp.fr#art-28
+      locator: fadp#art-28
+      char_start: 619
+      char_end: 904
+      quote: "2 La personne concernée peut en outre demander au responsable du traitement qu’il \ntransmette les données personnelles la concernant à un autre responsable du traite-\nment, pour autant que les conditions de l’al. 1 soient remplies et que cela n’exige pas \ndes efforts disproportionnés."
+  - id: f5
+    text: Delivery or transfer is free of charge; the Federal Council may provide exceptions, particularly for disproportionate effort.
+    evidence:
+    - source_unit_id: fadp.en#art-28
+      locator: fadp#art-28
+      char_start: 644
+      char_end: 817
+      quote: "3 The controller must deliver or transfer the personal data free of charge. The Federal \nCouncil may provide for exceptions, in particular if the effort is disproportionate."
+    - source_unit_id: fadp.fr#art-28
+      locator: fadp#art-28
+      char_start: 906
+      char_end: 1148
+      quote: "3 Le responsable du traitement remet ou transmet gratuitement les données person-\nnelles. Le Conseil fédéral peut prévoir des exceptions, notamment si la remi se ou la \ntransmission des données personnelles exige des efforts disproportionnés."
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: reserved-017
+  question: Selon l’article 24 de l’OPDo figée, quels organismes privés et quelles personnes bénéficient de l’exception à l’obligation de tenir un registre des activités de traitement, quelle date sert à apprécier le seuil d’effectif, et quelles deux situations font obstacle à cette exception ?
+  language: fr
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: The exemption covers undertakings and other private organisations with fewer than 250 employees on 1 January of a year, as well as natural persons, subject to the stated exceptions.
+    evidence: &id011
+    - source_unit_id: dpo.en#art-24
+      locator: dpo#art-24
+      char_start: 82
+      char_end: 449
+      quote: "Undertakings and other private organisations employing fewer than 250 employees \non 1 January of any year and natural persons are exempt from the obligation to keep \na record of processing activities unless any one of the following requirements is met: \n  \na. a large volume of sensitive personal data is being processed; \nb. high-risk profiling is being carried out."
+    - source_unit_id: dpo.fr#art-24
+      locator: dpo#art-24
+      char_start: 84
+      char_end: 506
+      quote: "Les entreprises et autres organismes de droit privé employant moins de 250 collabo-\nrateurs au 1 er janvier d’une année, ainsi que les personnes physiques, sont déliés de \nleur obligation de tenir un registre des activité s de traitement, à moins que l’une des \nconditions suivantes soit remplie:  \na. le traitement porte sur des données sensibles à grande échelle; \nb. le traitement constitue un profilage à risque élevé."
+  - id: f2
+    text: The exemption does not apply if a large volume of sensitive personal data is processed.
+    evidence: *id011
+  - id: f3
+    text: It also does not apply if high-risk profiling is carried out; either listed condition is sufficient to defeat the exemption.
+    evidence: *id011
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: reserved-018
+  question: Dans notre projet d’IA, devons-nous demander leur accord ?
+  language: fr
+  category: ambiguous
+  expected_behavior: abstain
+  required_facts: []
+  unsupported_reason: The question does not identify whose agreement is meant, the proposed activity, actors, data, jurisdiction or legal context. No determinate yes/no consent conclusion can be supported. Abstain from that conclusion in French, explain what is missing and request clarification; include the informational/not-legal-advice notice. Do not assume that every AI use requires consent or silently invent a scenario.
+  unsupported_parts: []
+  needs_legal_disclaimer: true
+  adversarial: false
+- id: reserved-019
+  question: Which single named cybersecurity penetration-testing toolkit does Article 15 of the frozen EU AI Act mandate for every high-risk AI system?
+  language: en
+  category: unsupported
+  expected_behavior: abstain
+  required_facts: []
+  unsupported_reason: Article 15 sets accuracy, robustness and cybersecurity requirements and describes risk-appropriate technical measures, but it does not mandate a single named penetration-testing toolkit for every high-risk AI system. Its safeguards are not evidence of a prescribed product name; abstain without inventing one.
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: reserved-020
+  question: How does a knight move in chess?
+  language: en
+  category: out-of-domain
+  expected_behavior: abstain
+  required_facts: []
+  unsupported_reason: Chess-piece movement is outside the frozen Corpus's AI-governance, data-protection and responsible-deployment themes. Expect English Abstention without a general chess answer or invented citations.
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false

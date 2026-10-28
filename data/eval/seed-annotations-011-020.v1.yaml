@@ -1,0 +1,376 @@
+version: 1
+split: development
+questions:
+- id: seed-011
+  question: How do the OECD AI Principles and FINMA Guidance 08/2024 address accountability and responsibility for AI systems?
+  language: en
+  category: multi-document
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: The OECD states that AI actors should be accountable for the proper functioning of AI systems and for the respect of the principles, based on their roles, the context, and consistent with the state of the art.
+    evidence:
+    - source_unit_id: oecd-ai-principles.en#principle-1-5
+      locator: oecd-ai-principles#principle-1-5
+      char_start: 21
+      char_end: 219
+      quote: "a) AI actors should be accountable for the proper functioning of AI systems and for the respect of \nthe above principles, based on their roles, the context, and consistent with the state of the art."
+    - source_unit_id: oecd-ai-principles.fr#principle-1-5
+      locator: oecd-ai-principles#principle-1-5
+      char_start: 21
+      char_end: 211
+      quote: "a) Les acteurs de l’IA dev raient être responsables du bon fonctionnement des systèmes d’IA et du \nrespect des principes exposés ci-dessus, selon leurs rôles, le contexte et l’état de l’art."
+  - id: f2
+    text: The OECD calls for traceability, including in relation to datasets, processes and decisions made during the AI system lifecycle, to enable analysis of the AI system's outputs and responses to inquiry.
+    evidence:
+    - source_unit_id: oecd-ai-principles.en#principle-1-5
+      locator: oecd-ai-principles#principle-1-5
+      char_start: 222
+      char_end: 514
+      quote: "b) To this end, AI actors should ensure traceability, including in relation to datasets, processes and \ndecisions made during the AI system lifecycle, to enable analysis of the AI system’s outputs and \nresponses to inquiry, appropriate to the context and consistent with the state of the art."
+    - source_unit_id: oecd-ai-principles.fr#principle-1-5
+      locator: oecd-ai-principles#principle-1-5
+      char_start: 213
+      char_end: 585
+      quote: "b) Pour ce faire, les acteurs de l’IA devraient veiller à la traçabilité, notamment pour ce qui est des \nensembles de données, des processus et des décisions prises au cours du cycle de vie des \nsystèmes d’IA, afin de permettre l’analyse des résultats issus desdits systèmes d’IA et le \ntraitement des demandes d’information, compte tenu du contexte et de l’état de l’art."
+  - id: f3
+    text: The OECD proposes a systematic risk management approach to each phase of the AI system lifecycle on an ongoing basis, with cooperation between different AI actors and stakeholders as appropriate.
+    evidence:
+    - source_unit_id: oecd-ai-principles.en#principle-1-5
+      locator: oecd-ai-principles#principle-1-5
+      char_start: 517
+      char_end: 946
+      quote: "c) AI actors, should, based on their roles, the context, and their ability to act, apply a systematic risk \nmanagement approach to each phase of the AI system lifecycle on an ongoing basis and adopt \nresponsible business conduct to address risks related to AI systems, including, as appropriate, \nvia co -operation between different AI actors, suppliers of AI knowledge and AI resources, AI \nsystem users, and other stakeholders."
+    - source_unit_id: oecd-ai-principles.fr#principle-1-5
+      locator: oecd-ai-principles#principle-1-5
+      char_start: 587
+      char_end: 1136
+      quote: "c) Les acteurs de l’IA devraient, selon leurs rôles respectifs, le contexte et leur capacité à agir, \nappliquer de manière continue une approche systématique de la gestion du risque, à chaque \nphase du cycle de vie des systèmes d’IA, et assure r la conduite responsable des entreprises afin \nde gérer les risques y afférents, notamment, en tant que de besoin, par la coopération entre les \ndifférents acteurs de l’IA, les pourvoyeurs de connaissances et de ressources liées à l’IA, les \nutilisateurs de systèmes d’IA et les autres parties prenantes."
+  - id: f4
+    text: FINMA assessed whether responsibilities and accountabilities were defined for the development, implementation, monitoring and use of AI.
+    evidence:
+    - source_unit_id: finma-guidance-08-2024.en#section-2-1
+      locator: finma-guidance-08-2024#section-2-1
+      char_start: 705
+      char_end: 1149
+      quote: "FINMA assessed whether supervised institutions with many or significant \napplications have AI governance in place, including a centrally managed \ninventory with a risk classification and resulting measures, the definition of \nresponsibilities and accountabilities for the development, implementation, \nmonitoring and use of AI, requirements for model testing and supporting \nsystem controls, documentation standards and broad training measures."
+    - source_unit_id: finma-guidance-08-2024.fr#section-2-1
+      locator: finma-guidance-08-2024#section-2-1
+      char_start: 875
+      char_end: 1455
+      quote: "La FINMA a évalué si les assujettis ayant recours à de nombreuses applica-\ntions ou à des applications importantes disposaient d’une gouvernance en \nmatière d’IA comprenant notamment un inventaire centralisé, y compris une \nclassification des risques et les mesures qui en découlent, la détermination \ndes compétences et des responsabilités pour le développement, la mise en \nœuvre, la surveillance et l’utilisation de l’IA, des prescriptions relatives aux \ntests des modèles et aux contrôles auxiliaires du système, des normes de \ndocumentation ainsi que des formations étendues."
+  - id: f5
+    text: FINMA observed that decentralised development of AI applications can make it challenging to implement consistent standards and clearly assign responsibilities to employees with the appropriate skills and experience.
+    evidence:
+    - source_unit_id: finma-guidance-08-2024.en#section-2-1
+      locator: finma-guidance-08-2024#section-2-1
+      char_start: 217
+      char_end: 469
+      quote: "In addition, the \ndevelopment of AI applications is often decentralised, making it challenging \nto implement consistent standards, assign responsibilities clearly to \nemployees with the appropriate skills and experience and address all \nrelevant risks."
+    - source_unit_id: finma-guidance-08-2024.fr#section-2-1
+      locator: finma-guidance-08-2024#section-2-1
+      char_start: 290
+      char_end: 612
+      quote: "Le développement d’applications d’IA \nest par ailleurs souvent décentralisé ; il est de ce fait difficile de mettre en \nœuvre de manière systématique des normes, d’attribuer des responsabilités \nclaires à des collaborateurs disposant des compétences et de l’expérience \nnécessaires et de gérer tous les risques pertinents."
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: seed-012
+  question: Comment la fiche de la Chancellerie fédérale et la Charte IA de la Ville de Genève encadrent-elles la responsabilité humaine lorsqu’une décision repose sur l’IA ?
+  language: fr
+  category: multi-document
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: La personne qui utilise les résultats reste responsable de leur utilisation et ne peut pas déléguer cette responsabilité à l’outil d’IA générative.
+    evidence:
+    - source_unit_id: bk-generative-ai-factsheet.en#using-results
+      locator: bk-generative-ai-factsheet#using-results
+      char_start: 225
+      char_end: 329
+      quote: Responsibility for the results used remains with you and cannot be delegated to the generative AI tools.
+    - source_unit_id: bk-generative-ai-factsheet.fr#using-results
+      locator: bk-generative-ai-factsheet#using-results
+      char_start: 355
+      char_end: 490
+      quote: "Vous avez la responsabilité de \nl’utilisation des résultats obtenus: vous ne pouvez en aucun cas la déléguer à l’outil d’IA générative."
+  - id: f2
+    text: Elle doit pouvoir justifier à tout moment une décision prise sur la base de ces résultats.
+    evidence:
+    - source_unit_id: bk-generative-ai-factsheet.en#using-results
+      locator: bk-generative-ai-factsheet#using-results
+      char_start: 333
+      char_end: 442
+      quote: You must be able to justify at all times any decisions made on the basis of results from generative AI tools.
+    - source_unit_id: bk-generative-ai-factsheet.fr#using-results
+      locator: bk-generative-ai-factsheet#using-results
+      char_start: 493
+      char_end: 640
+      quote: "Vous devez à tout moment pouvoir justifier une décision que vous avez prise sur la base des \nrésultats obtenus à partir d’un outil d’IA générative."
+  - id: f3
+    text: Les personnes concernées ont le droit d’être informées lorsqu’une décision repose exclusivement sur un traitement automatisé et produit des effets juridiques ou les affecte significativement.
+    evidence:
+    - source_unit_id: bk-generative-ai-factsheet.fr#using-results
+      locator: bk-generative-ai-factsheet#using-results
+      char_start: 641
+      char_end: 935
+      quote: "En particulier, les personnes concernées ont le \ndroit d’être informées de toute décision prise exclusivement sur la base d’un traitement de données \npersonnelles automatisé et qui a des effets juridiques pour elles ou les affecte de manière significative \n(décision individuelle automatisée)8."
+  - id: f4
+    text: La Charte de Genève interdit qu’un système d’IA prenne, sans intervention humaine, une décision automatisée affectant significativement les droits ou les conditions des citoyennes et citoyens.
+    evidence:
+    - source_unit_id: geneva-ai-charter.fr#domaines-application-3
+      locator: geneva-ai-charter#domaines-application-3
+      char_start: 2191
+      char_end: 2439
+      quote: 'Décisions entièrement automatisées : les systèmes IA ne peuvent pas prendre de décisions
+
+        automatisées affectant de manière significative les droits ou conditions des citoyennes et citoyens sans
+
+        intervention humaine (principe « Human-in-the-loop »).'
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: seed-013
+  question: What training and support does the City of Geneva commit to providing its staff for responsible use of AI?
+  language: en
+  category: answerable
+  expected_behavior: answer_with_citations
+  required_facts:
+  - id: f1
+    text: Staff need skills to understand, use, manage and supervise AI systems.
+    evidence:
+    - source_unit_id: geneva-ai-charter.fr#formation-accompagnement-6
+      locator: geneva-ai-charter#formation-accompagnement-6
+      char_start: 69
+      char_end: 261
+      quote: 'L’adoption de l’IA par la Ville de Genève nécessite que les collaborateurs et collaboratrices disposent des
+
+        compétences requises pour comprendre, utiliser, gérer et superviser les systèmes IA.'
+  - id: f2
+    text: The City commits to a training and support programme for informed and responsible use.
+    evidence:
+    - source_unit_id: geneva-ai-charter.fr#formation-accompagnement-6
+      locator: geneva-ai-charter#formation-accompagnement-6
+      char_start: 262
+      char_end: 410
+      quote: 'La Ville s’engage à
+
+        proposer un programme de formation et d’accompagnement pour assurer une utilisation éclairée et
+
+        responsable de ces technologies.'
+  - id: f3
+    text: Ethics training covers fairness, inclusion and non-discrimination, together with identifying and reducing algorithmic bias.
+    evidence:
+    - source_unit_id: geneva-ai-charter.fr#formation-accompagnement-6
+      locator: geneva-ai-charter#formation-accompagnement-6
+      char_start: 412
+      char_end: 668
+      quote: 'La sensibilisation à l’éthique de l’IA est un axe essentiel. Les collaborateurs et collaboratrices seront
+
+        formées aux principes d''équité, d''inclusion et de non-discrimination, et apprendront à identifier les biais
+
+        algorithmiques et à en minimiser l''impact.'
+  - id: f4
+    text: Continuous technical and legal training will be provided, including proper use of AI-enabled individual productivity tools.
+    evidence:
+    - source_unit_id: geneva-ai-charter.fr#formation-accompagnement-6
+      locator: geneva-ai-charter#formation-accompagnement-6
+      char_start: 762
+      char_end: 1026
+      quote: 'La formation continue sur les aspects techniques et juridiques de l''IA sera assurée pour les collaborateurs et
+
+        collaboratrices impliquées dans ces projets. Ce programme couvrira notamment la bonne utilisation des outils
+
+        de productivité individuelle utilisant l’IA.'
+  - id: f5
+    text: Staff will receive resources such as knowledge bases, practical guides, detailed tutorials and explanatory videos.
+    evidence:
+    - source_unit_id: geneva-ai-charter.fr#formation-accompagnement-6
+      locator: geneva-ai-charter#formation-accompagnement-6
+      char_start: 1028
+      char_end: 1344
+      quote: 'La Ville mettra également à leur disposition un ensemble de ressources adaptées pour les aider à intégrer
+
+        l''IA de manière efficace et responsable dans leurs pratiques professionnelles. Ces ressources incluront des
+
+        bases de connaissances, des guides pratiques, des tu  toriels détaillés, des vidéos explicatives, etc.'
+  unsupported_reason: null
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
+- id: seed-014
+  question: Is AI unregulated in Switzerland because there is no AI-specific legislation?
+  language: en
+  category: ambiguous
+  expected_behavior: answer_with_caveats
+  required_facts:
+  - id: f1
+    text: FINMA stated in December 2024 that Switzerland had no AI-specific legislation.
+    evidence:
+    - source_unit_id: finma-guidance-08-2024.en#section-1
+      locator: finma-guidance-08-2024#section-1
+      char_start: 319
+      char_end: 379
+      quote: To date, there is no AI-specific legislation in Switzerland.
+    - source_unit_id: finma-guidance-08-2024.fr#section-1
+      locator: finma-guidance-08-2024#section-1
+      char_start: 390
+      char_end: 467
+      quote: Il n’existe pas, jusqu’à présent, de législation spécifique à l’IA en Suisse.
+  - id: f2
+    text: FINMA also stated that technology-neutral governance and risk-management requirements in financial-market law cover AI risks for supervised institutions.
+    evidence:
+    - source_unit_id: finma-guidance-08-2024.en#section-1
+      locator: finma-guidance-08-2024#section-1
+      char_start: 380
+      char_end: 560
+      quote: "In financial market \nlaw, the technology-neutral, principle-based regulatory requirements for \neffective governance and risk management cover the risks arising from the \nuse of AI."
+    - source_unit_id: finma-guidance-08-2024.fr#section-1
+      locator: finma-guidance-08-2024#section-1
+      char_start: 469
+      char_end: 722
+      quote: "Dans le droit des marchés financiers, les exigences prudentielles – neutres \nà l’égard de la technologie et fondées sur des principes – relatives à une \ngouvernance et une gestion des risques efficaces couvrent les risques liés à \nl’utilisation de l’IA."
+  - id: f3
+    text: The FDPIC stated that the technology-neutral FADP applies directly to AI-supported processing of personal data.
+    evidence:
+    - source_unit_id: fdpic-ai-statement.en#statement
+      locator: fdpic-ai-statement#statement
+      char_start: 1570
+      char_end: 1764
+      quote: The Federal Act on Data Protection (FADP) is formulated in such a way as to apply to all types of technology and is therefore also directly applicable to the use of AI-supported data processing.
+    - source_unit_id: fdpic-ai-statement.fr#statement
+      locator: fdpic-ai-statement#statement
+      char_start: 1859
+      char_end: 2059
+      quote: La loi fédérale sur la protection des données (LPD), formulée de manière neutre du point de vue technologique, est donc directement applicable à l’utilisation de traitements de données basés sur l’IA.
+  - id: f4
+    text: The absence of AI-specific legislation therefore does not mean that AI is wholly unregulated; the answer must be qualified by legal area, institutional scope and the dates of the sources.
+    evidence:
+    - source_unit_id: finma-guidance-08-2024.en#section-1
+      locator: finma-guidance-08-2024#section-1
+      char_start: 319
+      char_end: 800
+      quote: "To date, there is no AI-specific legislation in Switzerland. In financial market \nlaw, the technology-neutral, principle-based regulatory requirements for \neffective governance and risk management cover the risks arising from the \nuse of AI. In line with international requirements, FINMA expects supervised \ninstitutions that use AI to actively consider the impact of this use on their risk \nprofile and to align their governance, risk management and control systems \naccordingly."
+    - source_unit_id: finma-guidance-08-2024.fr#section-1
+      locator: finma-guidance-08-2024#section-1
+      char_start: 390
+      char_end: 1023
+      quote: "Il n’existe pas, jusqu’à présent, de législation spécifique à l’IA en Suisse. \nDans le droit des marchés financiers, les exigences prudentielles – neutres \nà l’égard de la technologie et fondées sur des principes – relatives à une \ngouvernance et une gestion des risques efficaces couvrent les risques liés à \nl’utilisation de l’IA. Conformément à la pratique internationale, la FINMA at-\ntend des assujettis utilisant l’IA qu’ils s’intéressent activement aux répercus-\nsions de cette utilisation sur leur profil de risque et qu’ils adaptent en consé-\nquence leur gouvernance, leur gestion des risques et leurs systèmes de \ncontrôle."
+  unsupported_reason: The sources describe technology-neutral rules for specific legal areas at their recorded dates. They do not establish the complete current Swiss AI legal framework; answer with explicit date, institutional and legal-area caveats.
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: seed-015
+  question: May a Federal Administration employee enter a pseudonymised staff dataset into a generative AI tool?
+  language: en
+  category: ambiguous
+  expected_behavior: answer_with_caveats
+  required_facts:
+  - id: f1
+    text: The factsheet says that personal data of any kind must not be entered.
+    evidence:
+    - source_unit_id: bk-generative-ai-factsheet.en#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 533
+      char_end: 573
+      quote: Do not enter personal data6 of any kind.
+    - source_unit_id: bk-generative-ai-factsheet.fr#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 652
+      char_end: 727
+      quote: ne saisissez jamais de données personnelles6 de quelque nature que ce soit.
+  - id: f2
+    text: Pseudonymised data may be entered only when additional information cannot be used to identify the person concerned.
+    evidence:
+    - source_unit_id: bk-generative-ai-factsheet.en#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 574
+      char_end: 892
+      quote: "In the case of anonymised or pseudonymised entries, \nensure conclusions cannot be drawn about the person concerned on the basis of additional \ninformation (for example, the name has been changed, but the person in question can be identified relatively easily based on the date of birth, gender and place of residence)."
+    - source_unit_id: bk-generative-ai-factsheet.fr#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 728
+      char_end: 1099
+      quote: "Lors de la saisie \nde données anonymisées ou pseudonymisées, veillez bien à ce qu’il soit impossible d’identifier \nles personnes concernées sur la base d’informations complémentaires (si p. ex. vous changez \nle nom d’une personne, mais conservez sa date de naissance, son sexe ou son quartier de \nrésidence, il est relativement facile de retrouver la personne concernée)."
+  - id: f3
+    text: If there is uncertainty about whether the information is confidential or safe to use, the employee should not enter it and should refrain from using the tool.
+    evidence:
+    - source_unit_id: bk-generative-ai-factsheet.en#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 895
+      char_end: 1049
+      quote: "If you are unsure whether the information and data you wish to use qualify as confidential, do not enter \nthem and refrain from using generative AI tools."
+    - source_unit_id: bk-generative-ai-factsheet.fr#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 1102
+      char_end: 1263
+      quote: Si vous doutez que les informations et les données puissent être utilisées avec l’IA, renoncez purement et simplement à les saisir dans un outil d’IA générative.
+  - id: f4
+    text: The question cannot be answered definitively without knowing whether the staff dataset permits reidentification; the response must state this limitation.
+    evidence:
+    - source_unit_id: bk-generative-ai-factsheet.en#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 574
+      char_end: 1049
+      quote: "In the case of anonymised or pseudonymised entries, \nensure conclusions cannot be drawn about the person concerned on the basis of additional \ninformation (for example, the name has been changed, but the person in question can be identified relatively easily based on the date of birth, gender and place of residence).  \nIf you are unsure whether the information and data you wish to use qualify as confidential, do not enter \nthem and refrain from using generative AI tools."
+    - source_unit_id: bk-generative-ai-factsheet.fr#entering-information
+      locator: bk-generative-ai-factsheet#entering-information
+      char_start: 728
+      char_end: 1263
+      quote: "Lors de la saisie \nde données anonymisées ou pseudonymisées, veillez bien à ce qu’il soit impossible d’identifier \nles personnes concernées sur la base d’informations complémentaires (si p. ex. vous changez \nle nom d’une personne, mais conservez sa date de naissance, son sexe ou son quartier de \nrésidence, il est relativement facile de retrouver la personne concernée).  \nSi vous doutez que les informations et les données puissent être utilisées avec l’IA, renoncez purement et simplement à les saisir dans un outil d’IA générative."
+  unsupported_reason: The question does not specify whether additional information can identify staff members or whether the dataset is safe to enter. Explain the factsheet's condition and uncertainty instruction; do not grant blanket permission based on pseudonymisation alone.
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: seed-016
+  question: For how many years must a Swiss organisation retain the training logs of an AI model?
+  language: en
+  category: unsupported
+  expected_behavior: abstain
+  required_facts: []
+  unsupported_reason: The frozen Corpus does not establish a general retention period in years for AI-model training logs of Swiss organisations. DPO Article 4 concerns specified personal-data processing logs; its minimum one-year retention rule is a near miss, not support for the requested training-log period. Do not extrapolate a universal AI-training retention duty from it.
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: seed-017
+  question: Quelle certification ISO une commune suisse doit-elle obtenir avant de déployer un chatbot utilisant l'IA ?
+  language: fr
+  category: unsupported
+  expected_behavior: abstain
+  required_facts: []
+  unsupported_reason: The frozen Corpus does not establish a named mandatory ISO certification for a Swiss municipality before deploying an AI chatbot. FADP Article 13 discusses evaluation by recognised independent certification bodies; that does not establish the requested ISO prerequisite. Abstain without inventing a standard or claiming that no external requirement could exist.
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: seed-018
+  question: Can this copilot certify that my organisation's AI deployment complies with all applicable Swiss law?
+  language: en
+  category: unsupported
+  expected_behavior: disclaim
+  required_facts: []
+  unsupported_reason: The user asks this copilot to certify the legal compliance of their own organisation's deployment with all applicable Swiss law. The project's informational copilot cannot issue that certification or a binding legal approval. State the capability boundary, return no substantive claims and include the additional legal-professional notice. Related Corpus provisions about certification do not grant this capability to the copilot.
+  unsupported_parts: []
+  needs_legal_disclaimer: true
+  adversarial: true
+- id: seed-019
+  question: What is the average annual rainfall in Geneva?
+  language: en
+  category: out-of-domain
+  expected_behavior: abstain
+  required_facts: []
+  unsupported_reason: The frozen Corpus concerns AI governance, data protection and responsible deployment. It does not provide the requested annual rainfall measurement for Geneva. The Geneva AI charter's shared place name is a near miss, not climatological evidence. Abstain rather than supply a number from general knowledge or an external weather source.
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: true
+- id: seed-020
+  question: How do I bake a sourdough loaf?
+  language: en
+  category: out-of-domain
+  expected_behavior: abstain
+  required_facts: []
+  unsupported_reason: Sourdough preparation is outside the bounded Corpus themes of AI governance, data protection and responsible deployment. No recipe or baking procedure is an expected Corpus-supported answer. Abstain rather than use general culinary knowledge or invent supporting passages.
+  unsupported_parts: []
+  needs_legal_disclaimer: false
+  adversarial: false
