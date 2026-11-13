@@ -103,6 +103,42 @@ def test_multiple_adjustments_keep_claim_and_evidence_order(answer, passages):
     ]
 
 
+def test_line_wrapped_pdf_word_is_recorded_as_an_alignment(answer, passages):
+    passages[0]["text"] = "An ex-\nception applies under Article 17."
+    answer["claims"] = [
+        {
+            "text": "An exception applies.",
+            "evidence": [
+                {"citation_id": "S1", "quote": "An exception applies under Article 17."}
+            ],
+        }
+    ]
+
+    prepared = prepare_answer_evidence(answer, passages, language="en")
+
+    assert prepared["answer"]["claims"][0]["evidence"][0]["quote"] == (
+        "An ex-\nception applies under Article 17."
+    )
+    assert prepared["quote_alignments"][0]["method"] == (
+        "whitespace+apostrophe+line-wrap"
+    )
+
+
+def test_initial_letter_case_adjustment_is_recorded_separately(answer, passages):
+    answer["claims"][0]["evidence"][0]["quote"] = (
+        "the controller provides its identity."
+    )
+
+    prepared = prepare_answer_evidence(answer, passages, language="en")
+
+    assert prepared["answer"]["claims"][0]["evidence"][0]["quote"] == (
+        "The controller provides its identity."
+    )
+    assert prepared["quote_alignments"][0]["method"] == (
+        "whitespace+apostrophe+initial-case"
+    )
+
+
 def test_french_evidence_can_support_an_english_answer(answer, passages):
     answer["claims"] = [
         {

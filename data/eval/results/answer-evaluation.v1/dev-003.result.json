@@ -1,0 +1,58 @@
+{
+  "schema_version": "answer-attempt.v1",
+  "plan_fingerprint": "ea86b49de05535d84ba30b97ba60d5883f786ba35bbd873a04e0e28a783a3000",
+  "question_id": "dev-003",
+  "split": "development",
+  "category": "multi-document",
+  "expected_behavior": "answer_with_citations",
+  "required_fact_ids": [
+    "f1",
+    "f2",
+    "f3",
+    "f4"
+  ],
+  "status": "operational_failure",
+  "result": null,
+  "error": {
+    "class": "QuoteAlignmentError",
+    "message": "Quote not found in the passage, not even after whitespace normalization"
+  },
+  "elapsed_ms": 9235.50469998736,
+  "question": "What lifecycle robustness and intervention safeguards does OECD Principle 1.4 recommend, and what data-quality properties did FINMA assess in section 2.3 of Guidance 08/2024?",
+  "language": "en",
+  "usage": {
+    "records": [
+      {
+        "schema_version": "api-usage.v1",
+        "operation": "generation",
+        "call_id": "118107bf-c019-4408-b1c8-cc07b3e33da0",
+        "model": "gpt-6-luna",
+        "response_model": "gpt-6-luna",
+        "status": "completed",
+        "cost_basis": "provider_tokens",
+        "cost_usd": "0.001274925",
+        "input_tokens": 8816,
+        "output_tokens": 346,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 8813,
+        "counted_input_tokens": 8816,
+        "max_output_tokens": 2048,
+        "reasoning_effort": "none",
+        "service_tier": "default",
+        "answer_format_name": "auditable_answer_v1",
+        "response_id": "resp_09f338c4237aae1e016af1a601892887d2b52b35d8304f1e76",
+        "provider_request_id": "req_6dc57ce770c44a38afcbd95e93d3658c",
+        "request_sha256": "d4983228ff475fe420f406e430830d959b794a014a74cd78826aaa42dfec6d61",
+        "created_at": "2026-11-09T10:52:52.610771+00:00",
+        "generation_latency_ms": 3169.156500021927,
+        "price_checked_on": "2026-10-17",
+        "price_source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
+    "observed_usd": "0.001274925",
+    "embedding_call_count": 0,
+    "generation_call_count": 1
+  },
+  "retry_count": 0,
+  "capture_dir": "dev-003"
+}

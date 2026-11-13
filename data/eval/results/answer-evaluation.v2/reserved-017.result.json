@@ -1,0 +1,57 @@
+{
+  "schema_version": "answer-attempt.v1",
+  "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+  "question_id": "reserved-017",
+  "split": "reserved",
+  "category": "answerable",
+  "expected_behavior": "answer_with_citations",
+  "required_fact_ids": [
+    "f1",
+    "f2",
+    "f3"
+  ],
+  "status": "operational_failure",
+  "result": null,
+  "error": {
+    "class": "QuoteAlignmentError",
+    "message": "Quote not found in the passage after whitespace, apostrophe, and line-wrap normalization"
+  },
+  "elapsed_ms": 13975.385199999437,
+  "question": "Selon l’article 24 de l’OPDo figée, quels organismes privés et quelles personnes bénéficient de l’exception à l’obligation de tenir un registre des activités de traitement, quelle date sert à apprécier le seuil d’effectif, et quelles deux situations font obstacle à cette exception ?",
+  "language": "fr",
+  "usage": {
+    "records": [
+      {
+        "schema_version": "api-usage.v1",
+        "operation": "generation",
+        "call_id": "7eb77602-b6cd-4a58-a618-199dcd52774d",
+        "model": "gpt-6-luna",
+        "response_model": "gpt-6-luna",
+        "status": "completed",
+        "cost_basis": "provider_tokens",
+        "cost_usd": "0.001968425",
+        "input_tokens": 14736,
+        "output_tokens": 253,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 14733,
+        "counted_input_tokens": 14736,
+        "max_output_tokens": 2048,
+        "reasoning_effort": "none",
+        "service_tier": "default",
+        "answer_format_name": "auditable_answer_v1",
+        "response_id": "resp_0c3196750f1b20ae016af2eb935aa887d2bdc9b2deca0bf7e7",
+        "provider_request_id": "req_e8948347e4774b09ba54c8be20691b35",
+        "request_sha256": "ad471dd7c62d2cfa4c99a73ca74449f7f94a12041a50e7b02c6edf81dcea5058",
+        "created_at": "2026-11-10T10:02:00.121248+00:00",
+        "generation_latency_ms": 4886.91239990294,
+        "price_checked_on": "2026-10-17",
+        "price_source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
+    "observed_usd": "0.001968425",
+    "embedding_call_count": 0,
+    "generation_call_count": 1
+  },
+  "retry_count": 0,
+  "capture_dir": "reserved-017"
+}

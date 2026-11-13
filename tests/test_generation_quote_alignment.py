@@ -1,8 +1,9 @@
-"""Whitespace-only alignment must recover an actual original source substring.
+"""Quote alignment must recover an actual original source substring.
 
-Alignment is separate from strict answer validation. It never changes words,
-punctuation, case, accents or hyphens, and never guesses between multiple
-whitespace-equivalent occurrences. Production integration is tested separately.
+Alignment is separate from strict answer validation. It preserves the original
+source excerpt and permits whitespace, apostrophe, PDF line-wrap hyphen, and
+lowercase-to-uppercase initial-letter equivalence only when that identifies
+one source excerpt. Production integration is tested separately.
 """
 
 import pytest
@@ -49,7 +50,6 @@ def test_returns_the_original_substring_for_exact_or_unique_whitespace_matches(
     [
         ("data controller", "data processor"),
         ("Data subject", "data subject"),
-        ("exception", "ex-\nception"),
         ("identity, purpose", "identity; purpose"),
         ("identity ... purpose", "identity and purpose"),
         ("prote\u0301ge\u0301", "protégé"),
@@ -57,7 +57,7 @@ def test_returns_the_original_substring_for_exact_or_unique_whitespace_matches(
         ("personal data", "données personnelles"),
     ],
 )
-def test_rejects_every_difference_other_than_whitespace(quote, passage):
+def test_rejects_substantive_differences(quote, passage):
     with pytest.raises(QuoteAlignmentError):
         align_quote_to_passage(quote, passage)
 
@@ -148,3 +148,117 @@ def test_the_aligned_excerpt_only_differs_from_the_quote_in_whitespace(quote, pa
 def test_a_failed_alignment_does_not_return_a_partial_excerpt():
     with pytest.raises(QuoteAlignmentError):
         align_quote_to_passage("data controller", "the data processor acts")
+
+
+@pytest.mark.parametrize(
+    ("quote", "passage", "expected"),
+    [
+        (
+            "l’utilisation de leurs données",
+            "Le texte décrit l'utilisation de leurs données.",
+            "l'utilisation de leurs données",
+        ),
+        (
+            "l'utilisation de leurs données",
+            "Le texte décrit l’utilisation de leurs données.",
+            "l’utilisation de leurs données",
+        ),
+        (
+            "l’utilisation de leurs données",
+            "Le texte décrit l'utilisation de leurs\n données.",
+            "l'utilisation de leurs\n données",
+        ),
+    ],
+)
+def test_apostrophe_equivalence_returns_the_literal_source_excerpt(
+    quote, passage, expected
+):
+    result = align_quote_to_passage(quote, passage)
+
+    assert result == expected
+    assert result in passage
+
+
+def test_apostrophe_equivalence_does_not_permit_other_punctuation_changes():
+    with pytest.raises(QuoteAlignmentError):
+        align_quote_to_passage("l’utilisation;", "Le texte dit l'utilisation,")
+
+
+def test_apostrophe_equivalence_does_not_permit_added_words():
+    with pytest.raises(QuoteAlignmentError):
+        align_quote_to_passage(
+            "personal personal data", "The source says personal data."
+        )
+
+
+def test_apostrophe_fallback_rejects_two_possible_source_excerpts():
+    with pytest.raises(QuoteAlignmentError):
+        align_quote_to_passage(
+            "l’utilisation d'organisation",
+            "l'utilisation d'organisation; l’utilisation d’organisation",
+        )
+
+
+def test_literal_apostrophe_match_takes_precedence_over_fallback_ambiguity():
+    passage = "l'utilisation; l’utilisation"
+
+    assert align_quote_to_passage("l’utilisation", passage) == "l’utilisation"
+
+
+def test_initial_letter_case_variant_returns_literal_source_excerpt():
+    quote = "la loi fédérale sur la protection des données (LPD) s’applique."
+    passage = "La loi fédérale sur la protection des données (LPD) s’applique."
+
+    assert align_quote_to_passage(quote, passage) == passage
+
+
+@pytest.mark.parametrize(
+    ("quote", "passage"),
+    [
+        ("la loi fédérale s’applique.", "La Loi fédérale s’applique."),
+        ("la loi fédérale s’applique.", "La loi fédérale ne s’applique pas."),
+        ("la loi fédérale s’applique.", "La loi cantonale s’applique."),
+    ],
+)
+def test_initial_letter_case_variant_preserves_other_differences(quote, passage):
+    with pytest.raises(QuoteAlignmentError):
+        align_quote_to_passage(quote, passage)
+
+
+def test_initial_letter_case_variant_rejects_ambiguous_source_excerpts():
+    with pytest.raises(QuoteAlignmentError):
+        align_quote_to_passage("la loi s’applique.", "La loi s’applique. La loi s’applique.")
+
+
+@pytest.mark.parametrize(
+    ("quote", "passage", "expected"),
+    [
+        ("exception", "an ex-\nception applies", "ex-\nception"),
+        ("exception", "an ex-\r\n  ception applies", "ex-\r\n  ception"),
+        ("exception", "an ex- \n ception applies", "ex- \n ception"),
+        (
+            "the application of an exception under Article 17.",
+            "the application of an ex-\nception under Article 17.",
+            "the application of an ex-\nception under Article 17.",
+        ),
+    ],
+)
+def test_pdf_line_wrap_hyphen_returns_the_original_source_excerpt(
+    quote, passage, expected
+):
+    assert align_quote_to_passage(quote, passage) == expected
+
+
+@pytest.mark.parametrize(
+    ("quote", "passage"),
+    [
+        ("exception", "ex-ception"),
+        ("exception", "ex- ception"),
+        ("exception", "ex-\nCreation"),
+        ("exceptions", "ex-\nception"),
+        ("exception", "ex-\nception; ex-\nception"),
+    ],
+)
+def test_pdf_line_wrap_fallback_does_not_hide_other_differences(quote, passage):
+    with pytest.raises(QuoteAlignmentError):
+        align_quote_to_passage(quote, passage)

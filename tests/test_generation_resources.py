@@ -16,6 +16,7 @@ import pytest
 from knowledge_copilot.corpus.schema import SourceUnit
 from knowledge_copilot.corpus.storage import write_source_units
 from knowledge_copilot.generation import resources
+from knowledge_copilot.retrieval import vector_manifest_v2
 from knowledge_copilot.retrieval.api_usage import EMBEDDING_MODEL
 from knowledge_copilot.retrieval.vector_index import load_vector_bundle
 from knowledge_copilot.retrieval.vector_manifest import (
@@ -124,6 +125,31 @@ def test_source_lookup_contains_sourceunit_objects_with_original_text_and_metada
         assert source.fetch_date == "2026-09-04"
         assert source.source_date_precision == "year"
         assert (source.pdf_page_start, source.pdf_page_end) == (4, 6)
+
+
+def test_v2_resource_loading_uses_separate_sources_and_vector_bundle(
+    project, monkeypatch
+):
+    source_v2 = project.root / "data/derived/source-units.v2.jsonl"
+    write_source_units(project.sources, source_v2)
+    integrity = Mock(return_value={})
+    manifest = Mock(return_value=project.manifest)
+    bundle = Mock(return_value=(sentinel.vector_index, project.rows))
+    monkeypatch.setattr(vector_manifest_v2, "validate_derived_inputs_v2", integrity)
+    monkeypatch.setattr(vector_manifest_v2, "vector_input_manifest_v2", manifest)
+    monkeypatch.setattr(resources, "load_vector_bundle", bundle)
+
+    result = resources.load_answer_resources(project.root, "a", corpus_version="v2")
+
+    integrity.assert_called_once_with(project.root)
+    manifest.assert_called_once_with(project.root, "a", 2)
+    bundle.assert_called_once_with(
+        project.root / "data/derived/vector-index.a.v2",
+        expected_input_manifest=project.manifest,
+    )
+    assert result["sources_by_id"] == {
+        source.unit_id: source for source in project.sources
+    }
 
 
 def test_bm25_is_built_from_the_same_complete_rows_as_the_vector_bundle(project):

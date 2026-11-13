@@ -1,0 +1,59 @@
+{
+  "schema_version": "answer-attempt.v1",
+  "plan_fingerprint": "ea86b49de05535d84ba30b97ba60d5883f786ba35bbd873a04e0e28a783a3000",
+  "question_id": "seed-013",
+  "split": "development",
+  "category": "answerable",
+  "expected_behavior": "answer_with_citations",
+  "required_fact_ids": [
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5"
+  ],
+  "status": "operational_failure",
+  "result": null,
+  "error": {
+    "class": "QuoteAlignmentError",
+    "message": "Quote not found in the passage, not even after whitespace normalization"
+  },
+  "elapsed_ms": 12977.310599992052,
+  "question": "What training and support does the City of Geneva commit to providing its staff for responsible use of AI?",
+  "language": "en",
+  "usage": {
+    "records": [
+      {
+        "schema_version": "api-usage.v1",
+        "operation": "generation",
+        "call_id": "669369f8-0b97-4f8e-9a41-fb98bc5dc52c",
+        "model": "gpt-6-luna",
+        "response_model": "gpt-6-luna",
+        "status": "completed",
+        "cost_basis": "provider_tokens",
+        "cost_usd": "0.001508425",
+        "input_tokens": 9408,
+        "output_tokens": 665,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 9405,
+        "counted_input_tokens": 9408,
+        "max_output_tokens": 2048,
+        "reasoning_effort": "none",
+        "service_tier": "default",
+        "answer_format_name": "auditable_answer_v1",
+        "response_id": "resp_01be74986b1660a6016af1a476a79c87d2a546e64133b2d15b",
+        "provider_request_id": "req_3909b091779e4eda992ac57fba9619d1",
+        "request_sha256": "79124cee092d9a62e13699f431e807905137ffb4929ca67ab7748222ebef6f82",
+        "created_at": "2026-11-09T10:46:20.276258+00:00",
+        "generation_latency_ms": 5719.552799942903,
+        "price_checked_on": "2026-10-17",
+        "price_source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
+    "observed_usd": "0.001508425",
+    "embedding_call_count": 0,
+    "generation_call_count": 1
+  },
+  "retry_count": 0,
+  "capture_dir": "seed-013"
+}

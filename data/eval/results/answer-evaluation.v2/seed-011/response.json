@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_0b616c977d20238b016af2e6f912a887d299f56e99a7e79852",
+    "access_programs": null,
+    "created_at": 1794303737.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_0b616c977d20238b016af2e6f9b2b487d29e0dc67117775759",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"complete\",\"language\":\"en\",\"claims\":[{\"text\":\"The OECD Principles frame accountability broadly across AI actors: they should be accountable for proper system functioning and respect for the principles, with accountability shaped by each actor’s role and context. They also call for lifecycle traceability and ongoing, role-sensitive risk management.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"AI actors should be accountable for the proper functioning of AI systems and for the respect of\"},{\"citation_id\":\"S1\",\"quote\":\"AI actors should ensure traceability, including in relation to datasets, processes and\"},{\"citation_id\":\"S1\",\"quote\":\"apply a systematic risk\"}]},{\"text\":\"FINMA addresses responsibility through governance arrangements for supervised institutions, including clearly assigned responsibilities and accountabilities across AI development, implementation, monitoring and use, supported by controls, testing, documentation and training.\",\"evidence\":[{\"citation_id\":\"S2\",\"quote\":\"the definition of responsibilities and accountabilities for the development, implementation, monitoring and use of AI\"},{\"citation_id\":\"S2\",\"quote\":\"requirements for model testing and supporting system controls, documentation standards and broad training measures\"}]},{\"text\":\"For outsourcing, FINMA’s guidance assesses whether institutions have additional tests, controls and contractual provisions addressing responsibilities and liability, and verify that third parties have the necessary skills and experience.\",\"evidence\":[{\"citation_id\":\"S2\",\"quote\":\"additional tests, controls and contractual clauses governing responsibilities and liability issues\"},{\"citation_id\":\"S2\",\"quote\":\"ensured that the third parties entrusted with the outsourcing had the necessary skills and experience\"}]},{\"text\":\"The emphasis differs: the OECD passage sets out general expectations for AI actors throughout the lifecycle, while FINMA’s passage describes governance and oversight measures it assessed in supervised financial institutions, including responses to risks from diffuse responsibilities and third-party dependence.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"each phase of the AI system lifecycle on an ongoing basis\"},{\"citation_id\":\"S2\",\"quote\":\"FINMA assessed whether supervised institutions with many or significant applications have AI governance in place\"},{\"citation_id\":\"S7\",\"quote\":\"challenges in the allocation of responsibilities due to the autonomous and difficult-to-explain actions of these systems and scattered responsibilities for AI applications at supervised institutions\"}]}],\"unsupported_parts\":[],\"caveats\":[\"This comparison is limited to the supplied passages; FINMA’s wording describes what it assessed and observed, rather than establishing a complete account of every institution’s obligations.\"],\"abstention_reason\":null,\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794303742.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 8267,
+      "input_tokens_details": {
+        "cache_write_tokens": 8264,
+        "cached_tokens": 0
+      },
+      "output_tokens": 524,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 8791
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "oecd-ai-principles.en#principle-1-5|a:whole:v2:0000",
+      "source_unit_id": "oecd-ai-principles.en#principle-1-5",
+      "text": "1.5. Accountability \na) AI actors should be accountable for the proper functioning of AI systems and for the respect of \nthe above principles, based on their roles, the context, and consistent with the state of the art.  \nb) To this end, AI actors should ensure traceability, including in relation to datasets, processes and \ndecisions made during the AI system lifecycle, to enable analysis of the AI system’s outputs and \nresponses to inquiry, appropriate to the context and consistent with the state of the art.  \nc) AI actors, should, based on their roles, the context, and their ability to act, apply a systematic risk \nmanagement approach to each phase of the AI system lifecycle on an ongoing basis and adopt \nresponsible business conduct to address risks related to AI systems, including, as appropriate, \nvia co -operation between different AI actors, suppliers of AI knowledge and AI resources, AI \nsystem users, and other stakeholders. Risks include those related to harmful bias, human rights \nincluding safety, security, and privacy, as well as labour and intellectual property rights.",
+      "char_start": 0,
+      "char_end": 1098,
+      "doc_id": "oecd-ai-principles",
+      "language": "en",
+      "locator": "oecd-ai-principles#principle-1-5",
+      "title": "Recommendation of the Council on Artificial Intelligence",
+      "publisher": "OECD",
+      "canonical_url": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "OECD/LEGAL-0449, amended 2024-05-03",
+      "source_date_kind": "amended",
+      "source_date_value": "2024-05-03",
+      "source_date_precision": "day",
+      "raw_file": "oecd-ai-principles.en.pdf",
+      "raw_sha256": "88227000e69be9aad5864155bd3e06ebead1e76c5b7cf662d63c1605408e5060",
+      "source_format": "pdf",
+      "pdf_page_start": 9,
+      "pdf_page_end": 9
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "finma-guidance-08-2024.en#section-2-1|a:whole:v2:0000",
+      "source_unit_id": "finma-guidance-08-2024.en#section-2-1",
+      "text": "2.1 Governance  \nFINMA observed that supervised institutions focus primarily on data \nprotection risks, but less on model risks such as lack of robustness and \ncorrectness, bias, lack of stability and explainability. In addition, the \ndevelopment of AI applications is often decentralised, making it challenging \nto implement consistent standards, assign responsibilities clearly to \nemployees with the appropriate skills and experience and address all \nrelevant risks. In the case of externally purchased applications and services, \nthe supervised institutions sometimes had difficulties determining whether AI \nis included, which data and methods are used and whether sufficient due \ndiligence exists. \nFINMA assessed whether supervised institutions with many or significant \napplications have AI governance in place, including a centrally managed \ninventory with a risk classification and resulting measures, the definition of \nresponsibilities and accountabilities for the development, implementation, \nmonitoring and use of AI, requirements for model testing and supporting \nsystem controls, documentation standards and broad training measures. In \nthe case of outsourcing, it assessed whether the supervised institutions had \nimplemented additional tests, controls and contractual clauses governing \nresponsibilities and liability issues and ensured that the third parties \nentrusted with the outsourcing had the necessary skills and experience.",
+      "char_start": 0,
+      "char_end": 1451,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "en",
+      "locator": "finma-guidance-08-2024#section-2-1",
+      "title": "FINMA Guidance 08/2024: Governance and risk management when using AI",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official (FINMA translation)",
+      "fetch_date": "2026-09-04",
+      "source_version": "published 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.en.pdf",
+      "raw_sha256": "d54ff3065c3be1418bf8941fc67fffd876d3e14f0247d99758e80dcbb8c3dd97",
+      "source_format": "pdf",
+      "pdf_page_start": 4,
+      "pdf_page_end": 4
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "finma-guidance-08-2024.fr#section-2-1|a:whole:v2:0000",
+      "source_unit_id": "finma-guidance-08-2024.fr#section-2-1",
+      "text": "2.1 Gouvernance  \nLa FINMA a constaté que les assujettis se focalisent en premier lieu sur les \nrisques liés à la protection des données, mais moins sur les risques liés aux \nmodèles tels que le manque de robustesse et d’exactitude, les biais ou le \nmanque de stabilité et d’explicabilité. Le développement d’applications d’IA \nest par ailleurs souvent décentralisé ; il est de ce fait difficile de mettre en \nœuvre de manière systématique des normes, d’attribuer des responsabilités \nclaires à des collaborateurs disposant des compétences et de l’expérience \nnécessaires et de gérer tous les risques pertinents. En ce qui concerne les \napplications et les services acquis auprès de tiers, il est parfois difficile pour \nles assujettis de déterminer si elles impliquent de l’IA, quelles données et \nméthodes sont utilisées et si une diligence raisonnable suffisante existe. \nLa FINMA a évalué si les assujettis ayant recours à de nombreuses applica-\ntions ou à des applications importantes disposaient d’une gouvernance en \nmatière d’IA comprenant notamment un inventaire centralisé, y compris une \nclassification des risques et les mesures qui en découlent, la détermination \ndes compétences et des responsabilités pour le développement, la mise en \nœuvre, la surveillance et l’utilisation de l’IA, des prescriptions relatives aux \ntests des modèles et aux contrôles auxiliaires du système, des normes de \ndocumentation ainsi que des formations étendues. En cas d’externalisation, \nelle a évalué si les assujettis avaient mis en place des tests, des contrôles et \ndes clauses contractuelles supplémentaires régissant les compétences et \nles questions de responsabilité et s’ils s’étaient assurés que les tiers aux-\nquels ils faisaient appel disposaient des compétences et de l’expérience né-\ncessaires.",
+      "char_start": 0,
+      "char_end": 1803,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "fr",
+      "locator": "finma-guidance-08-2024#section-2-1",
+      "title": "FINMA Circulaire / Communication 08/2024: gouvernance et gestion des risques lors de l'utilisation de l'IA",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/fr/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "publiée le 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.fr.pdf",
+      "raw_sha256": "0352db880cfc090cbf8dd72766fbe795cb6e5b4c7af3872573f374ca488e2aab",
+      "source_format": "pdf",
+      "pdf_page_start": 4,
+      "pdf_page_end": 4
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "finma-guidance-08-2024.en#section-2-2|a:whole:v2:0000",
+      "source_unit_id": "finma-guidance-08-2024.en#section-2-2",
+      "text": "2.2 Inventory and risk classification \nFINMA observed that some supervised institutions defined AI narrowly in \norder to focus on supposedly larger or new risks. For many supervisors, it \nwas a challenge to ensure the completeness of inventories, as AI \ndevelopment and use is often widely spread across the organisation and, \nsince the advent of generative AI, applications are accessible to everyone. \nFurthermore, not all supervised institutions had established consistent \ncriteria for identifying applications that require special attention in risk \nmanagement due to their materiality, specific risks and probability of these \nmaterialising.5   \nFINMA assessed whether the supervised institutions had a sufficiently broad \ndefinition of AI,6 as traditional applications can also present similar risks and\nthe same risks must be addressed in the same way. 7 It then assessed the \nexistence and completeness of AI inventories and the risk classification of AI \napplications.\n\n5 Risks tend to be higher when AI is used to comply with supervisory law or to perform critical \nfunctions, or when customers or employees are strongly affected by its results. The criteria for \nclassification should be defined by the supervised institutions.\n6 See the OECD’s definition approach: OECD, Explanatory Memorandum on the Updated OECD \nDefinition of an AI System, OECD Artificial Intelligence Papers, March 2024 (No. 8).\n7 AI is not a high-risk application per se. The risk associated with it depends on the complexity, \nadaptivity and autonomy of the respective application, its area of application and its integration into \nprocesses.",
+      "char_start": 0,
+      "char_end": 1628,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "en",
+      "locator": "finma-guidance-08-2024#section-2-2",
+      "title": "FINMA Guidance 08/2024: Governance and risk management when using AI",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official (FINMA translation)",
+      "fetch_date": "2026-09-04",
+      "source_version": "published 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.en.pdf",
+      "raw_sha256": "d54ff3065c3be1418bf8941fc67fffd876d3e14f0247d99758e80dcbb8c3dd97",
+      "source_format": "pdf",
+      "pdf_page_start": 4,
+      "pdf_page_end": 5
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "finma-guidance-08-2024.en#section-1|a:whole:v2:0000",
+      "source_unit_id": "finma-guidance-08-2024.en#section-1",
+      "text": "1 Introduction \nThe use of artificial intelligence (AI) in the financial market is increasing. 1 For \nsupervised institutions, this is associated with both opportunities and risks. In \nthis guidance, FINMA draws attention to the corresponding risks and the \nneed to adequately identify, limit and control these risks. \nTo date, there is no AI-specific legislation in Switzerland. In financial market \nlaw, the technology-neutral, principle-based regulatory requirements for \neffective governance and risk management cover the risks arising from the \nuse of AI. In line with international requirements, FINMA expects supervised \ninstitutions that use AI to actively consider the impact of this use on their risk \nprofile and to align their governance, risk management and control systems \naccordingly. Besides the size, complexity, structure and risk profile of the \nsupervised institutions, the materiality of the AI applications used and the \nprobability that the risks resulting from the use of these applications will \nmaterialise must be taken into account. 2\n\n1 On the adoption of AI in the financial market, see FSB, The Financial Stability Implications of Artificial \nIntelligence, 14 November 2024 (hereinafter: FSB), p. 3 ff.\n2 Possible (non-exhaustive) factors that influence the materiality of an application are: Significance for \ncompliance with financial market legislation, financial impact on the company, legal and reputational \nrisks, relevance of the product for the company, number of clients or investors affected, types of \nclients or investors (retail/institutional), importance of the product for clients or investors, \nconsequences of errors or failure. Possible (non-exhaustive) factors that influence the probability of \nthe events associated with the risks materialising are as follows: Complexity (e.g. explainability, \npredictability), type and amount of data used (e.g. unstructured data, integrity, appropriateness, \npersonal data), unsuitable development or monitoring processes, degree of autonomy and process \nintegration, dynamics (e.g. short calibration cycles), linkage of several models, potential for attacks \nor failures (e.g. increased due to outsourcing).",
+      "char_start": 0,
+      "char_end": 2198,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "en",
+      "locator": "finma-guidance-08-2024#section-1",
+      "title": "FINMA Guidance 08/2024: Governance and risk management when using AI",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official (FINMA translation)",
+      "fetch_date": "2026-09-04",
+      "source_version": "published 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.en.pdf",
+      "raw_sha256": "d54ff3065c3be1418bf8941fc67fffd876d3e14f0247d99758e80dcbb8c3dd97",
+      "source_format": "pdf",
+      "pdf_page_start": 3,
+      "pdf_page_end": 3
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "ai-act.en#art-57|a:whole:v2:0000",
+      "source_unit_id": "ai-act.en#art-57",
+      "text": "Article 57\nAI regulatory sandboxes\n1. Member States shall ensure that their competent authorities establish at least one AI regulatory sandbox at national \nlevel, which shall be operational by 2 August 2026. That sandbox may also be established jointly with the competent \nauthorities of other Member States. The Commission may provide technical support, advice and tools for the establishment \nand operation of AI regulatory sandboxes.\nThe obligation under the first subparagraph may also be fulfilled by participating in an existing sandbox in so far as that \nparticipation provides an equivalent level of national coverage for the participating Member States.\n2. Additional AI regulatory sandboxes at regional or local level, or established jointly with the competent authorities of \nother Member States may also be established.\n3. The European Data Protection Supervisor may also establish an AI regulatory sandbox for Union institutions, bodies, \noffices and agencies, and may exercise the roles and the tasks of national competent authorities in accordance with this \nChapter.\n4. Member States shall ensure that the competent authorities referred to in paragraphs 1 and 2 allocate sufficient \nresources to comply with this Article effectively and in a timely manner. Where appropriate, national competent authorities \nshall cooperate with other relevant authorities, and may allow for the involvement of other actors within the AI ecosystem. \nThis Article shall not affect other regulatory sandboxes established under Union or national law. Member States shall ensure \nan appropriate level of cooperation between the authorities supervising those other sandboxes and the national competent \nauthorities.\n5. AI regulatory sandboxes established under paragraph 1 shall provide for a controlled environment that fosters \ninnovation and facilitates the development, training, testing and validation of innovative AI systems for a limited time \nbefore their being placed on the market or put into service pursuant to a specific sandbox plan agreed between the \nproviders or prospective providers and the competent authority. Such sandboxes may include testing in real world \nconditions supervised therein.\n6. Competent authorities shall provide, as appropriate, guidance, supervision and support within the AI regulatory \nsandbox with a view to identifying risks, in particular to fundamental rights, health and safety, testing, mitigation measures, \nand their effectiveness in relation to the obligations and requirements of this Regulation and, where relevant, other Union \nand national law supervised within the sandbox.\n7. Competent authorities shall provide providers and prospective providers participating in the AI regulatory sandbox \nwith guidance on regulatory expectations and how to fulfil the requirements and obligations set out in this Regulation.\nUpon request of the provider or prospective provider of the AI system, the competent authority shall provide a written \nproof of the activities successfully carried out in the sandbox. The competent authority shall also provide an exit report \ndetailing the activities carried out in the sandbox and the related results and learning outcomes. Providers may use such \ndocumentation to demonstrate their compliance with this Regulation through the conformity assessment process or \nrelevant market surveillance activities. In this regard, the exit reports and the written proof provided by the national \ncompetent authority shall be taken positively into account by market surveillance authorities and notified bodies, with \na view to accelerating conformity assessment procedures to a reasonable extent.\n8. Subject to the confidentiality provisions in Article 78, and with the agreement of the provider or prospective provider, \nthe Commission and the Board shall be authorised to access the exit reports and shall take them into account, as \nappropriate, when exercising their tasks under this Regulation. If both the provider or prospective provider and the national \ncompetent authority explicitly agree, the exit report may be made publicly available through the single information \nplatform referred to in this Article.\n9. The establishment of AI regulatory sandboxes shall aim to contribute to the following objectives:\n(a) improving legal certainty to achieve regulatory compliance with this Regulation or, where relevant, other applicable \nUnion and national law;\n\n(b) supporting the sharing of best practices through cooperation with the authorities involved in the AI regulatory \nsandbox;\n(c) fostering innovation and competitiveness and facilitating the development of an AI ecosystem;\n(d) contributing to evidence-based regulatory learning;\n(e) facilitating and accelerating access to the Union market for AI systems, in particular when provided by SMEs, including \nstart-ups.\n10. National competent authorities shall ensure that, to the extent the innovative AI systems involve the processing of \npersonal data or otherwise fall under the supervisory remit of other national authorities or competent authorities providing \nor supporting access to data, the national data protection authorities and those other national or competent authorities are \nassociated with the operation of the AI regulatory sandbox and involved in the supervision of those aspects to the extent of \ntheir respective tasks and powers.\n11. The AI regulatory sandboxes shall not affect the supervisory or corrective powers of the competent authorities \nsupervising the sandboxes, including at regional or local level. Any significant risks to health and safety and fundamental \nrights identified during the development and testing of such AI systems shall result in an adequate mitigation. National \ncompetent authorities shall have the power to temporarily or permanently suspend the testing process, or the participation \nin the sandbox if no effective mitigation is possible, and shall inform the AI Office of such decision. National competent \nauthorities shall exercise their supervisory powers within the limits of the relevant law, using their discretionary powers \nwhen implementing legal provisions in respect of a specific AI regulatory sandbox project, with the objective of supporting \ninnovation in AI in the Union.\n12. Providers and prospective providers participating in the AI regulatory sandbox shall remain liable under applicable \nUnion and national liability law for any damage inflicted on third parties as a result of the experimentation taking place in \nthe sandbox. However, provided that the prospective providers observe the specific plan and the terms and conditions for \ntheir participation and follow in good faith the guidance given by the national competent authority, no administrative fines \nshall be imposed by the authorities for infringements of this Regulation. Where other competent authorities responsible for \nother Union and national law were actively involved in the supervision of the AI system in the sandbox and provided \nguidance for compliance, no administrative fines shall be imposed regarding that law.\n13. The AI regulatory sandboxes shall be designed and implemented in such a way that, where relevant, they facilitate \ncross-border cooperation between national competent authorities.\n14. National competent authorities shall coordinate their activities and cooperate within the framework of the Board.\n15. National competent authorities shall inform the AI Office and the Board of the establishment of a sandbox, and may \nask them for support and guidance. The AI Office shall make publicly available a list of planned and existing sandboxes and \nkeep it up to date in order to encourage more interaction in the AI regulatory sandboxes and cross-border cooperation.\n16. National competent authorities shall submit annual reports to the AI Office and to the Board, from one year after \nthe establishment of the AI regulatory sandbox and every year thereafter until its termination, and a final report. Those \nreports shall provide information on the progress and results of the implementation of those sandboxes, including best \npractices, incidents, lessons learnt and recommendations on their setup and, where relevant, on the application and possible \nrevision of this Regulation, including its delegated and implementing acts, and on the application of other Union law \nsupervised by the competent authorities within the sandbox. The national competent authorities shall make those annual \nreports or abstracts thereof available to the public, online. The Commission shall, where appropriate, take the annual \nreports into account when exercising its tasks under this Regulation.\n17. The Commission shall develop a single and dedicated interface containing all relevant information related to AI \nregulatory sandboxes to allow stakeholders to interact with AI regulatory sandboxes and to raise enquiries with competent \nauthorities, and to seek non-binding guidance on the conformity of innovative products, services, business models \nembedding AI technologies, in accordance with Article 62(1), point (c). The Commission shall proactively coordinate with \nnational competent authorities, where relevant.",
+      "char_start": 0,
+      "char_end": 9209,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-57",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 88,
+      "pdf_page_end": 89
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "finma-guidance-08-2024.en#section-2|a:whole:v2:0000",
+      "source_unit_id": "finma-guidance-08-2024.en#section-2",
+      "text": "2 Findings from supervision \nThe risks from the use of AI are mainly in the area of operational risks, 3 in \nparticular model risks (e.g. lack of robustness, correctness, bias and \nexplainability) as well as IT and cyber risks. They also result from a growing \ndependence on third parties such as providers of hardware solutions, \nmodels or cloud services in an increasingly concentrated market.4 Finally, \nthere are legal and reputational risks as well as challenges in the allocation \nof responsibilities due to the autonomous and difficult-to-explain actions of \nthese systems and scattered responsibilities for AI applications at \nsupervised institutions. \nThe following are examples of measures to address specific risks resulting \nfrom AI applications that FINMA has observed as part of its ongoing \nsupervision, namely during supervisory discussions and in initial specific on-\nsite supervisory reviews. This is intended to support supervised institutions \nin identifying, assessing, managing and monitoring risks from internal and \nexternal AI applications.\n\n3  See Art. 89 CAO: The term “operational risk” refers to the risk of loss resulting from the \ninappropriateness or failure of internal procedures, people or systems, or from external events.\n4 See also FSB, p. 16 ff.",
+      "char_start": 0,
+      "char_end": 1284,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "en",
+      "locator": "finma-guidance-08-2024#section-2",
+      "title": "FINMA Guidance 08/2024: Governance and risk management when using AI",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official (FINMA translation)",
+      "fetch_date": "2026-09-04",
+      "source_version": "published 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.en.pdf",
+      "raw_sha256": "d54ff3065c3be1418bf8941fc67fffd876d3e14f0247d99758e80dcbb8c3dd97",
+      "source_format": "pdf",
+      "pdf_page_start": 3,
+      "pdf_page_end": 4
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "finma-guidance-08-2024.fr#section-2-2|a:whole:v2:0000",
+      "source_unit_id": "finma-guidance-08-2024.fr#section-2-2",
+      "text": "2.2 Inventaire et classification des risques \nLa FINMA a constaté que les assujettis définissaient parfois l’IA de manière \nétroite pour se concentrer sur des risques considérés comme plus impor-\ntants ou nouveaux. Pour de nombreux assujettis, il est difficile de garantir \nl’exhaustivité des inventaires, car le développement et l’utilisation de l’IA\nsont souvent largement répandus dans l’entreprise. De plus, des applica-\ntions sont accessibles à tous depuis l’avènement de l’IA générative. Tous les \nassujettis n’ont par ailleurs pas établi de critères systématiques pour identi-\nfier les applications qui, en raison de leur importance, des risques spéci-\nfiques qu’elles impliquent et de la probabilité de réalisation desdits risques, \nnécessitent une attention particulière dans la gestion des risques. 5   \nLa FINMA a évalué si les assujettis avaient une définition suffisamment \nlarge de l’IA ;6 les applications classiques peuvent en effet présenter des \nrisques similaires et les mêmes risques doivent être traités de la même ma-\nnière.7 Elle a ensuite évalué l’existence et l’exhaustivité des inventaires d’IA \nainsi que la classification des risques des applications d’IA.\n\n5 Les risques sont généralement plus importants lorsque l’IA est utilisée pour respecter le droit de la \nsurveillance ou pour exécuter des fonctions critiques, ou lorsque la clientèle ou les collaborateurs \nsont fortement concernés par ses résultats. Les assujettis devraient définir les critères de classifica-\ntion.\n6 Voir la définition de l’OCDE : OCDE, « Explanatory memorandum on the Updated OECD Definition \nof an AI System », OECD Artificial Intelligence Papers, mars 2024 (no 8).\n7 L’IA n’est pas en soi une application à haut risque. Le risque associé à l’IA dépend de la complexité, \nde l’adaptabilité et de l’autonomie de l’application en question, de son champ d’application et de son \nintégration dans les processus.",
+      "char_start": 0,
+      "char_end": 1915,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "fr",
+      "locator": "finma-guidance-08-2024#section-2-2",
+      "title": "FINMA Circulaire / Communication 08/2024: gouvernance et gestion des risques lors de l'utilisation de l'IA",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/fr/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "publiée le 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.fr.pdf",
+      "raw_sha256": "0352db880cfc090cbf8dd72766fbe795cb6e5b4c7af3872573f374ca488e2aab",
+      "source_format": "pdf",
+      "pdf_page_start": 4,
+      "pdf_page_end": 5
+    }
+  ],
+  "language": "en"
+}

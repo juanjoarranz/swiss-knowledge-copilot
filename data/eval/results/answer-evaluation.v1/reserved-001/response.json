@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_08b79d04cffce6f6016af1a783660087d295ca88a472e1718c",
+    "access_programs": null,
+    "created_at": 1794221955.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_08b79d04cffce6f6016af1a784337887d28df9cc69b80a2ad9",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"complete\",\"language\":\"en\",\"claims\":[{\"text\":\"The normal deadline is within 30 days of receiving the request.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"The information must be provided within 30 days of receipt of the request.\"}]},{\"text\":\"If the controller cannot provide the information within 30 days, it must notify the data subject that it cannot meet the deadline and state how long providing the information will take.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"notify the data subject of this and of how long it will take to provide the information.\"}]},{\"text\":\"If the controller decides to refuse, restrict, or defer providing the information, it must notify the data subject within the same deadline.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"it must notify the data subject of this within the same deadline.\"}]}],\"unsupported_parts\":[],\"caveats\":[],\"abstention_reason\":null,\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794221957.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 5689,
+      "input_tokens_details": {
+        "cache_write_tokens": 5686,
+        "cached_tokens": 0
+      },
+      "output_tokens": 215,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 5904
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "dpo.en#art-18|a:whole:v1:0000",
+      "source_unit_id": "dpo.en#art-18",
+      "text": "Art. 18 Deadline \n1 The information must be provided within 30 days of receipt of the request. \n2 If it is not possible to provide the information within 30 days, the controller must \nnotify the data subject of this and of how long it will take to provide the information. \n3 If the controller decides to refuse to provide the information, restrict the information \nprovided or defer providing the information, it must notify the data subject of this \nwithin the same deadline.",
+      "char_start": 0,
+      "char_end": 477,
+      "doc_id": "dpo",
+      "language": "en",
+      "locator": "dpo#art-18",
+      "title": "Ordinance on Data Protection (SR 235.11)",
+      "publisher": "Swiss Federal Council (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.en.pdf",
+      "raw_sha256": "90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445",
+      "source_format": "pdf",
+      "pdf_page_start": 8,
+      "pdf_page_end": 8
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "dpo.fr#art-18|a:whole:v1:0000",
+      "source_unit_id": "dpo.fr#art-18",
+      "text": "Art. 18 Délais \n1 Les renseignements sont fournis dans les 30 jours suivant la réception de la demande.  \n2 Si les renseignements ne peuvent être donnés dans les 30 jours, le responsable du \ntraitement en informe la personne concernée en lui indiquant le délai dans lequel les \nrenseignements seront fournis. \n3 Si le responsable du traitement refuse, restreint ou diffère le droit d’accès, il le com-\nmunique dans le même délai.",
+      "char_start": 0,
+      "char_end": 429,
+      "doc_id": "dpo",
+      "language": "fr",
+      "locator": "dpo#art-18",
+      "title": "Ordonnance sur la protection des données (RS 235.11)",
+      "publisher": "Conseil fédéral suisse (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/fr",
+      "authority": "authentic text (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.fr.pdf",
+      "raw_sha256": "6ac970c904d4a3e6284047612980fcdee89386c3b31d46786af7dc6960ca7985",
+      "source_format": "pdf",
+      "pdf_page_start": 9,
+      "pdf_page_end": 9
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "dpo.en#art-19|a:whole:v1:0000",
+      "source_unit_id": "dpo.en#art-19",
+      "text": "Art. 19 Exception to the requirement not to charge fees \n1 If providing the information involves a disproportionate cost, the controller may re-\nquire the data subject to contribute to the costs in an appropriate manner. \n2 The contribution may not exceed 300 francs. \n3 The controller must notify the data subject of the amount of the contribution before \nproviding the information. If the data subject does not confirm the request within ten \ndays, the request is deemed to have been withdrawn with no costs incurred. The period \nreferred to in Article 18 paragraph 1 shall begin on expiry of the ten -day reflection \nperiod.",
+      "char_start": 0,
+      "char_end": 627,
+      "doc_id": "dpo",
+      "language": "en",
+      "locator": "dpo#art-19",
+      "title": "Ordinance on Data Protection (SR 235.11)",
+      "publisher": "Swiss Federal Council (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.en.pdf",
+      "raw_sha256": "90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445",
+      "source_format": "pdf",
+      "pdf_page_start": 8,
+      "pdf_page_end": 8
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "fadp.fr#art-26|a:whole:v1:0000",
+      "source_unit_id": "fadp.fr#art-26",
+      "text": "Art. 26 Restrictions au droit d’accès  \n1 Le responsable du traitement peut refuser, restreindre ou différer la communication \ndes renseignements dans les cas suivants:  \na. une loi au sens formel le prévoit , notamment pour protéger un secret pro fes-\nsionnel; \nb. les intérêts prépondérants d’un tiers l’exigent;  \nc. la demande d’accès est manifestement infondée notamment parce qu’elle \npoursuit un but contraire à la protection des don nées ou est manifeste ment \nprocédurière. \n2 Il est au surplus possible de refuser, de restreindre ou de différer la communication \ndes renseignements dans les cas suivants:  \na. lorsque le responsable du traitement est une personne privée et que les condi-\ntions suivantes sont remplies: \n1. ses intérêts prépondérants l’exigent, \n2. il ne communique pas les données à un tiers. \nb. lorsque le responsable du traitement est un organe fédéral:  \n1. si un intérêt public prépondérant, en particulier la sûreté intérieure ou \nextérieure de la Suisse, l’exige, ou  \n2. si la communication des informations est susceptible de compromettre \nune enquête, une instruction ou une procédure judiciaire ou adminis tra-\ntive. \n3 Les entreprises appartenant au même groupe ne sont pas considérées comme des \ntiers au sens de l’al. 2, let. a, ch. 27. \n4 Le responsable du traitement indique le motif pour lequel il refuse, restreint ou dif-\nfère la communication des informations.  \n  \n7 Rectifié par la Commission de rédaction de l’Ass. féd. (art. 58, al. 1, LParl; RS 171.10).",
+      "char_start": 0,
+      "char_end": 1506,
+      "doc_id": "fadp",
+      "language": "fr",
+      "locator": "fadp#art-26",
+      "title": "Loi fédérale sur la protection des données (RS 235.1)",
+      "publisher": "Confédération suisse (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/fr",
+      "authority": "authentic text (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.fr.pdf",
+      "raw_sha256": "9250bf0b04a74ce6f6950f8954e1bfdf51b3da92f65d3e475ba24ef2b0335354",
+      "source_format": "pdf",
+      "pdf_page_start": 13,
+      "pdf_page_end": 13
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "fadp.en#art-26|a:whole:v1:0000",
+      "source_unit_id": "fadp.en#art-26",
+      "text": "Art. 26 Limitations on the right to information \n1 The controller may refuse to provide information, or restrict or delay the provision \nof information if: \na. a formal law so provides, in particular in order to preserve professional se-\ncrecy; \nb. this is required to safeguard overriding third-party interests; or \nc. the request for information is obviously unjustified, in particular if does not \nserve the purpose of data protection or is clearly frivolous. \n2 Furthermore, it is possible to refuse, restrict or delay the provision of information in \nthe following cases:  \na. The controller is a private person and the following requirements are satisfied: \n1. The controller's own overriding interests require the measure. \n2. The controller does not intend to disclose the personal data to third par-\nties. \nb. The controller is a federal body, and one of the following requirements is sat-\nisfied: \n1. The measure is required to satisfy overriding public interests, in particular \nSwitzerland's internal or external security.  \n2. The communication of the information may compromise an enquiry, an \ninvestigation or administrative or judicial proceedings. \n3 Legal entities that belong to the same group of companies are not third parties within \nthe meaning of paragraph 2 letter a number 2. \n4 The controller must indicate why it is refusing, restricting or delaying the provision \nof the information.",
+      "char_start": 0,
+      "char_end": 1412,
+      "doc_id": "fadp",
+      "language": "en",
+      "locator": "fadp#art-26",
+      "title": "Federal Act on Data Protection (SR 235.1)",
+      "publisher": "Swiss Confederation (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.en.pdf",
+      "raw_sha256": "e7050abf82f092dc58ffd7f938647e6aecf3b892cf64f60215e96256f268c6c3",
+      "source_format": "pdf",
+      "pdf_page_start": 12,
+      "pdf_page_end": 13
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "fadp.en#art-36|a:whole:v1:0000",
+      "source_unit_id": "fadp.en#art-36",
+      "text": "Art. 36 Disclosure of personal data \n1 Federal bodies may only disclose personal data if there is a statutory basis for doing \nso in accordance with Article 34 paragraphs 1–3. \n2 They may disclose personal data in specific cases in derogation from paragraph 1, if \nany one of the following requirements is satisfied: \na. The data must be disclosed in order for the controller or the recipient to fulfil \na statutory duty. \nb. The data subject has consented to disclosure. \nc. The data must be disclosed in order to protect the life or physical integrity of \nthe data subject or of a third party and it is not possible to obtain the consent \nof the data subject within a reasonable time. \nd. The data subject has made their personal data generally accessible and has not \nexplicitly prohibited any processing.  \ne. The recipient has credibly shown that the data subject has refused consent or \nobjected to the disclosure in order to prevent the recipient from enforcing legal \nrights or exercising other legitimate interests; the data subject must be given \nthe opportunity beforehand to comment, unless this is impossible or requires \ndisproportionate effort. \n3 The federal bodies may fur thermore disclose personal data as part of official infor-\nmation provided to the public or based on the Freedom of Information Act of 17  De-\ncember 20048 if: \na. the data is connected with the fulfilment of public duties; and \nb. there is an overriding public interest in the disclosure. \n4 They may also disclose a person’s surname, first name, address and date of birth on \nrequest even if the requirements in paragraphs 1 or 2 are not satisfied. \n5 They may make personal data generally accessible by means of automa ted infor-\nmation and communications services if there is a legal basis for publishing the data or \nif they disclose data based on paragraph 3. If there is no longer a public interest in \nmaking the data generally accessible, the data concerned shall be delete d from the \nautomated information and communications service. \n  \n  \n8 SR 152.3 \n6 The federal bodies shall refuse or restrict disclosure or make disclosure subject to \nrequirements if: \na. essential public interests or the manifestly legitimate interests of the data sub-\nject so require; or \nb. statutory duties of confidentiality or special data protection regulations so re-\nquire.",
+      "char_start": 0,
+      "char_end": 2358,
+      "doc_id": "fadp",
+      "language": "en",
+      "locator": "fadp#art-36",
+      "title": "Federal Act on Data Protection (SR 235.1)",
+      "publisher": "Swiss Confederation (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.en.pdf",
+      "raw_sha256": "e7050abf82f092dc58ffd7f938647e6aecf3b892cf64f60215e96256f268c6c3",
+      "source_format": "pdf",
+      "pdf_page_start": 17,
+      "pdf_page_end": 18
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "dpo.en#art-15|a:whole:v1:0000",
+      "source_unit_id": "dpo.en#art-15",
+      "text": "Art. 15 Report of breaches of data security \n1 The report to the FDPIC of a breach of data security must include the following \ninformation: \na. the form of breach; \nb. the time and duration, if possible; \nc. the categories and approximate amount of personal data concerned, if possi-\nble; \nd. the categories and the approximate number of data subjects, if possible; \ne. the consequences, including any risks, for the data subjects; \nf. the measures that have been taken or are planned in order to remedy the breach \nand mitigate the consequences, including any risks; \ng. the name and the contact details of a contact person. \n2 If the controller is unable to report all the details at one time, it shall supply the \nmissing details as quickly as possible. \n3 If the controller is required to inform the data subject, it shall provide the data subject \nwith the details specified in paragraph 1 letters a and e–g in simple and comprehensi-\nble language. \n4 The controller must document the breaches. The documentation must contain a sum-\nmary of the circumstances of the incidents, their effects and the measures taken. It \nshall be retained from the time of the report under paragraph 1 for a minimum of two \nyears.",
+      "char_start": 0,
+      "char_end": 1217,
+      "doc_id": "dpo",
+      "language": "en",
+      "locator": "dpo#art-15",
+      "title": "Ordinance on Data Protection (SR 235.11)",
+      "publisher": "Swiss Federal Council (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.en.pdf",
+      "raw_sha256": "90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445",
+      "source_format": "pdf",
+      "pdf_page_start": 7,
+      "pdf_page_end": 7
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "fadp.en#art-24|a:whole:v1:0000",
+      "source_unit_id": "fadp.en#art-24",
+      "text": "Art. 24 Notifications of data security breaches \n1 The controller shall notify the FDPIC of any breach of data security that is likely to \nlead to a high risk to the data subject's personality or fundamental rights as quickly as \npossible.  \n2 In the notification, it shall as a minimum specify the nature of the breach of data \nsecurity, its consequences and the measures taken or planned.  \n3 The processor shall notify the controller of any breach of data security as quickly as \npossible. \n4 The controller shall inform the data subject if this is required for their protection or \nif the FDPIC so requests.  \n5 It may limit, delay or dispense with the provision of information to the data subject \nif: \na. there is a reason for doing so pursuant to A rticle 26 paragraph 1 letter b or \nparagraph 2 letter b or the provision of information is prohibited by a statutory \nduty of confidentiality;  \nb. the provision of information is impossible or requires disproportionate effort; \nor \nc. the provision of information to the data subject is equally guaranteed by mak-\ning a public announcement.  \n6 A notification made pursuant to this Article may only be used against the person \nrequired to notify in criminal proceedings with that person's consent.",
+      "char_start": 0,
+      "char_end": 1254,
+      "doc_id": "fadp",
+      "language": "en",
+      "locator": "fadp#art-24",
+      "title": "Federal Act on Data Protection (SR 235.1)",
+      "publisher": "Swiss Confederation (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.en.pdf",
+      "raw_sha256": "e7050abf82f092dc58ffd7f938647e6aecf3b892cf64f60215e96256f268c6c3",
+      "source_format": "pdf",
+      "pdf_page_start": 11,
+      "pdf_page_end": 11
+    }
+  ],
+  "language": "en"
+}

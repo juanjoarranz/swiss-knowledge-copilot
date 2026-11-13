@@ -15,7 +15,7 @@ def _parse_args(argv) -> argparse.Namespace:
 
     Returns:
         An ``argparse.Namespace`` with the parsed arguments: ``question``,
-        ``language``, ``strategy``, ``retrieval_path``, ``doc_id``,
+        ``language``, ``strategy``, ``corpus_version``, ``retrieval_path``, ``doc_id``,
         ``source_language``, ``publisher``, ``max_output_tokens`` and
         ``width``.
 
@@ -48,6 +48,12 @@ def _parse_args(argv) -> argparse.Namespace:
     parser.add_argument("--language", required=True, choices=("en", "fr"))
     parser.add_argument("--strategy", required=True, choices=("a", "b"))
     parser.add_argument(
+        "--corpus-version",
+        choices=("v1", "v2"),
+        default="v2",
+        help="Corpus representation to query; v2 is the repaired reading order.",
+    )
+    parser.add_argument(
         "--retrieval-path",
         required=True,
         choices=("bm25", "vector", "rrf", "reranked"),
@@ -75,7 +81,7 @@ def terminal_main(argv=None, *, answer_question) -> int:
             ``sys.argv``.
         answer_question: Callable that accepts the question as first
             positional argument and returns the answer result to render.
-            It must accept the ``language``, ``strategy``,
+            It must accept the ``language``, ``strategy``, ``corpus_version``,
             ``retrieval_path``, ``doc_id``, ``source_language``,
             ``publisher`` and ``max_output_tokens`` keyword arguments;
             ``doc_id``, ``source_language`` and ``publisher`` may be
@@ -103,6 +109,7 @@ def terminal_main(argv=None, *, answer_question) -> int:
             args.question,
             language=args.language,
             strategy=args.strategy,
+            corpus_version=args.corpus_version,
             retrieval_path=args.retrieval_path,
             doc_id=args.doc_id,
             source_language=args.source_language,

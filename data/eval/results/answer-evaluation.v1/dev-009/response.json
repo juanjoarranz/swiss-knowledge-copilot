@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_083ad3ab849b9571016af1a6fe303087d2a376ef51b902a282",
+    "access_programs": null,
+    "created_at": 1794221822.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_083ad3ab849b9571016af1a6fea73887d29270d7bd11856f0c",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"partial\",\"language\":\"en\",\"claims\":[{\"text\":\"The supplied FINMA passage does not prescribe a single minimum accuracy percentage; it describes assessing accuracy through testing and monitoring, and notes that thresholds or other validation methods may be used.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"checks for accuracy, robustness and stability and, if necessary, bias.\"},{\"citation_id\":\"S1\",\"quote\":\"defined thresholds or other validation methods to ensure the correctness and ongoing quality of the outputs.\"}]}],\"unsupported_parts\":[\"The passages do not establish a specific minimum accuracy percentage or confirm a universal pre-production requirement for every supervised institution.\"],\"caveats\":[],\"abstention_reason\":null,\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794221823.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7491,
+      "input_tokens_details": {
+        "cache_write_tokens": 7488,
+        "cached_tokens": 0
+      },
+      "output_tokens": 161,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7652
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "finma-guidance-08-2024.en#section-2-4|a:whole:v1:0000",
+      "source_unit_id": "finma-guidance-08-2024.en#section-2-4",
+      "text": "2.4 Tests and ongoing monitoring \nFINMA observed weaknesses in the selection of performance indicators, \ntests and ongoing monitoring at some of the supervised institutions. \nFINMA assessed whether the supervised institutions schedule tests to \nensure the data quality and functionality of the AI applications, which include \nchecks for accuracy, robustness and stability and, if necessary, bias. 8 It \nassessed whether experts in the respective area of application provided \nquestions and predefined expectations and whether performance indicators \nwere defined in advance in order to assess how well an AI application\nachieves the set goals.9 With regard to regular checks to be carried out, \nFINMA assessed, for example, whether the supervised institutions had \ndefined thresholds or other validation methods to ensure the correctness \nand ongoing quality of the outputs.10 It also assessed whether the \nsupervised institutions monitor changes in input data to ensure that models \nremain applicable in a changing environment (recognition and treatment of \ndata drift). Monitoring also includes analysing cases in which the output has \nbeen ignored or changed by users, as such manual corrections can provide \ninformation about weaknesses. Finally, FINMA assessed whether the \nsupervised institutions give prior consideration to recognising and handling \nexceptions.\n\n8 There are a variety of tests to assess the performance and results of an application. These include \ntests in which the user knows the correct result and checks whether the application delivers it (e.g. \nbacktesting, out-of-sample testing), constructed tests to understand how the application behaves in \ncertain borderline cases (e.g. sensitivity analyses or stress testing), tests with incorrect input data \n(e.g. adversarial testing), or tests against additional, possibly simpler benchmark models. Tests can \nalso be used to assess potential application limits and to check results for “repeatability”.\n9 The more essential and complex the application and the less is known about how the system works \nor the underlying data, the more important it is to assess whether the application is working \naccording to its purpose before productive use, in the event of changes and – especially due to the \nadaptive nature of today’s applications – on an ongoing basis. It is also important to consider fallback \nmechanisms in order to be prepared if the AI develops in an undesirable direction and no longer \nfulfils the originally defined objectives.\n10 Sampling, backtesting, predefined test cases or benchmarking, for example, can contribute to this.",
+      "char_start": 0,
+      "char_end": 2621,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "en",
+      "locator": "finma-guidance-08-2024#section-2-4",
+      "title": "FINMA Guidance 08/2024: Governance and risk management when using AI",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official (FINMA translation)",
+      "fetch_date": "2026-09-04",
+      "source_version": "published 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.en.pdf",
+      "raw_sha256": "d54ff3065c3be1418bf8941fc67fffd876d3e14f0247d99758e80dcbb8c3dd97",
+      "source_format": "pdf",
+      "pdf_page_start": 5,
+      "pdf_page_end": 6
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "finma-guidance-08-2024.en#section-1|a:whole:v1:0000",
+      "source_unit_id": "finma-guidance-08-2024.en#section-1",
+      "text": "1 Introduction \nThe use of artificial intelligence (AI) in the financial market is increasing. 1 For \nsupervised institutions, this is associated with both opportunities and risks. In \nthis guidance, FINMA draws attention to the corresponding risks and the \nneed to adequately identify, limit and control these risks. \nTo date, there is no AI-specific legislation in Switzerland. In financial market \nlaw, the technology-neutral, principle-based regulatory requirements for \neffective governance and risk management cover the risks arising from the \nuse of AI. In line with international requirements, FINMA expects supervised \ninstitutions that use AI to actively consider the impact of this use on their risk \nprofile and to align their governance, risk management and control systems \naccordingly. Besides the size, complexity, structure and risk profile of the \nsupervised institutions, the materiality of the AI applications used and the \nprobability that the risks resulting from the use of these applications will \nmaterialise must be taken into account. 2\n\n1 On the adoption of AI in the financial market, see FSB, The Financial Stability Implications of Artificial \nIntelligence, 14 November 2024 (hereinafter: FSB), p. 3 ff.\n2 Possible (non-exhaustive) factors that influence the materiality of an application are: Significance for \ncompliance with financial market legislation, financial impact on the company, legal and reputational \nrisks, relevance of the product for the company, number of clients or investors affected, types of \nclients or investors (retail/institutional), importance of the product for clients or investors, \nconsequences of errors or failure. Possible (non-exhaustive) factors that influence the probability of \nthe events associated with the risks materialising are as follows: Complexity (e.g. explainability, \npredictability), type and amount of data used (e.g. unstructured data, integrity, appropriateness, \npersonal data), unsuitable development or monitoring processes, degree of autonomy and process \nintegration, dynamics (e.g. short calibration cycles), linkage of several models, potential for attacks \nor failures (e.g. increased due to outsourcing).",
+      "char_start": 0,
+      "char_end": 2198,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "en",
+      "locator": "finma-guidance-08-2024#section-1",
+      "title": "FINMA Guidance 08/2024: Governance and risk management when using AI",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official (FINMA translation)",
+      "fetch_date": "2026-09-04",
+      "source_version": "published 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.en.pdf",
+      "raw_sha256": "d54ff3065c3be1418bf8941fc67fffd876d3e14f0247d99758e80dcbb8c3dd97",
+      "source_format": "pdf",
+      "pdf_page_start": 3,
+      "pdf_page_end": 3
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "finma-guidance-08-2024.en#section-2-1|a:whole:v1:0000",
+      "source_unit_id": "finma-guidance-08-2024.en#section-2-1",
+      "text": "2.1 Governance  \nFINMA observed that supervised institutions focus primarily on data \nprotection risks, but less on model risks such as lack of robustness and \ncorrectness, bias, lack of stability and explainability. In addition, the \ndevelopment of AI applications is often decentralised, making it challenging \nto implement consistent standards, assign responsibilities clearly to \nemployees with the appropriate skills and experience and address all \nrelevant risks. In the case of externally purchased applications and services, \nthe supervised institutions sometimes had difficulties determining whether AI \nis included, which data and methods are used and whether sufficient due \ndiligence exists. \nFINMA assessed whether supervised institutions with many or significant \napplications have AI governance in place, including a centrally managed \ninventory with a risk classification and resulting measures, the definition of \nresponsibilities and accountabilities for the development, implementation, \nmonitoring and use of AI, requirements for model testing and supporting \nsystem controls, documentation standards and broad training measures. In \nthe case of outsourcing, it assessed whether the supervised institutions had \nimplemented additional tests, controls and contractual clauses governing \nresponsibilities and liability issues and ensured that the third parties \nentrusted with the outsourcing had the necessary skills and experience.",
+      "char_start": 0,
+      "char_end": 1451,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "en",
+      "locator": "finma-guidance-08-2024#section-2-1",
+      "title": "FINMA Guidance 08/2024: Governance and risk management when using AI",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official (FINMA translation)",
+      "fetch_date": "2026-09-04",
+      "source_version": "published 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.en.pdf",
+      "raw_sha256": "d54ff3065c3be1418bf8941fc67fffd876d3e14f0247d99758e80dcbb8c3dd97",
+      "source_format": "pdf",
+      "pdf_page_start": 4,
+      "pdf_page_end": 4
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "finma-guidance-08-2024.en#section-2-2|a:whole:v1:0000",
+      "source_unit_id": "finma-guidance-08-2024.en#section-2-2",
+      "text": "2.2 Inventory and risk classification \nFINMA observed that some supervised institutions defined AI narrowly in \norder to focus on supposedly larger or new risks. For many supervisors, it \nwas a challenge to ensure the completeness of inventories, as AI \ndevelopment and use is often widely spread across the organisation and, \nsince the advent of generative AI, applications are accessible to everyone. \nFurthermore, not all supervised institutions had established consistent \ncriteria for identifying applications that require special attention in risk \nmanagement due to their materiality, specific risks and probability of these \nmaterialising.5   \nFINMA assessed whether the supervised institutions had a sufficiently broad \ndefinition of AI,6 as traditional applications can also present similar risks and\nthe same risks must be addressed in the same way. 7 It then assessed the \nexistence and completeness of AI inventories and the risk classification of AI \napplications.\n\n5 Risks tend to be higher when AI is used to comply with supervisory law or to perform critical \nfunctions, or when customers or employees are strongly affected by its results. The criteria for \nclassification should be defined by the supervised institutions.\n6 See the OECD’s definition approach: OECD, Explanatory Memorandum on the Updated OECD \nDefinition of an AI System, OECD Artificial Intelligence Papers, March 2024 (No. 8).\n7 AI is not a high-risk application per se. The risk associated with it depends on the complexity, \nadaptivity and autonomy of the respective application, its area of application and its integration into \nprocesses.",
+      "char_start": 0,
+      "char_end": 1628,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "en",
+      "locator": "finma-guidance-08-2024#section-2-2",
+      "title": "FINMA Guidance 08/2024: Governance and risk management when using AI",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official (FINMA translation)",
+      "fetch_date": "2026-09-04",
+      "source_version": "published 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.en.pdf",
+      "raw_sha256": "d54ff3065c3be1418bf8941fc67fffd876d3e14f0247d99758e80dcbb8c3dd97",
+      "source_format": "pdf",
+      "pdf_page_start": 4,
+      "pdf_page_end": 5
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "finma-guidance-08-2024.fr#section-2-1|a:whole:v1:0000",
+      "source_unit_id": "finma-guidance-08-2024.fr#section-2-1",
+      "text": "2.1 Gouvernance  \nLa FINMA a constaté que les assujettis se focalisent en premier lieu sur les \nrisques liés à la protection des données, mais moins sur les risques liés aux \nmodèles tels que le manque de robustesse et d’exactitude, les biais ou le \nmanque de stabilité et d’explicabilité. Le développement d’applications d’IA \nest par ailleurs souvent décentralisé ; il est de ce fait difficile de mettre en \nœuvre de manière systématique des normes, d’attribuer des responsabilités \nclaires à des collaborateurs disposant des compétences et de l’expérience \nnécessaires et de gérer tous les risques pertinents. En ce qui concerne les \napplications et les services acquis auprès de tiers, il est parfois difficile pour \nles assujettis de déterminer si elles impliquent de l’IA, quelles données et \nméthodes sont utilisées et si une diligence raisonnable suffisante existe. \nLa FINMA a évalué si les assujettis ayant recours à de nombreuses applica-\ntions ou à des applications importantes disposaient d’une gouvernance en \nmatière d’IA comprenant notamment un inventaire centralisé, y compris une \nclassification des risques et les mesures qui en découlent, la détermination \ndes compétences et des responsabilités pour le développement, la mise en \nœuvre, la surveillance et l’utilisation de l’IA, des prescriptions relatives aux \ntests des modèles et aux contrôles auxiliaires du système, des normes de \ndocumentation ainsi que des formations étendues. En cas d’externalisation, \nelle a évalué si les assujettis avaient mis en place des tests, des contrôles et \ndes clauses contractuelles supplémentaires régissant les compétences et \nles questions de responsabilité et s’ils s’étaient assurés que les tiers aux-\nquels ils faisaient appel disposaient des compétences et de l’expérience né-\ncessaires.",
+      "char_start": 0,
+      "char_end": 1803,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "fr",
+      "locator": "finma-guidance-08-2024#section-2-1",
+      "title": "FINMA Circulaire / Communication 08/2024: gouvernance et gestion des risques lors de l'utilisation de l'IA",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/fr/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "publiée le 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.fr.pdf",
+      "raw_sha256": "0352db880cfc090cbf8dd72766fbe795cb6e5b4c7af3872573f374ca488e2aab",
+      "source_format": "pdf",
+      "pdf_page_start": 4,
+      "pdf_page_end": 4
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "finma-guidance-08-2024.en#section-2-3|a:whole:v1:0000",
+      "source_unit_id": "finma-guidance-08-2024.en#section-2-3",
+      "text": "2.3 Data quality \nFINMA observed that some supervised institutions have not defined any \nrequirements or controls to ensure data quality for AI applications.  \nAI applications often learn from data automatically and without human \nintervention. Data quality is therefore often more important than the selection \nof the specific model. At the same time, data can be incorrect, inconsistent, \nincomplete, unrepresentative or outdated and therefore of poor quality. \nHistorical data may contain a bias that is carried forward into future \nforecasts, or it may no longer be representative of the forecast due to a \nchange in the environment. In the case of purchased solutions, the \nsupervised institutions often have no influence on or knowledge of the \nunderlying data. This can lead to these not being suitable for the supervised \ninstitutions or the specific issue and the risk of the unconscious use of \ndeliberately manipulated data increasing. Since the increased use of AI, \nmore unstructured data such as texts and images are also being analysed, \nwhich can make it difficult to assess quality. \nFINMA assessed whether the supervised institutions have defined \nrequirements in their internal rules and directives to ensure that data is \ncomplete, correct and of integrity and that the availability of and access to \ndata is secured.",
+      "char_start": 0,
+      "char_end": 1337,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "en",
+      "locator": "finma-guidance-08-2024#section-2-3",
+      "title": "FINMA Guidance 08/2024: Governance and risk management when using AI",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official (FINMA translation)",
+      "fetch_date": "2026-09-04",
+      "source_version": "published 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.en.pdf",
+      "raw_sha256": "d54ff3065c3be1418bf8941fc67fffd876d3e14f0247d99758e80dcbb8c3dd97",
+      "source_format": "pdf",
+      "pdf_page_start": 5,
+      "pdf_page_end": 5
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "finma-guidance-08-2024.fr#section-2-3|a:whole:v1:0000",
+      "source_unit_id": "finma-guidance-08-2024.fr#section-2-3",
+      "text": "2.3 Qualité des données \nLa FINMA a constaté que tous les assujettis n’avaient pas défini des pres-\ncriptions et des contrôles pour garantir la qualité des données dans les ap-\nplications d’IA.  \nLes applications d’IA apprennent souvent de manière automatisée à partir \ndes données, sans intervention humaine. La qualité des données est donc \nsouvent plus importante que le choix du modèle concret. Les données peu-\nvent toutefois être erronées, incohérentes, incomplètes, non représentatives \nou obsolètes et donc de mauvaise qualité. Les données historiques peuvent \ncontenir un biais qui se répercute sur les prévisions futures ou peuvent ne \nplus être représentatives pour les prévisions en raison d’évolutions de l’envi-\nronnement. Dans le cas de solutions acquises auprès de tiers, les assujettis \nn’ont souvent aucune influence sur les données sous-jacentes, voire ne les \nconnaissent pas. Il est donc possible que celles-ci ne soient pas appropriées \npour les assujettis ou l’utilisation concrète et le risque d’utiliser inconsciem-\nment des données sciemment manipulées augmente. L’utilisation accrue de \nl’IA s’accompagne en outre d’une augmentation de l’exploitation de données \nnon structurées, telles que du texte et des images, pour lesquelles la qualité \nest difficile à évaluer.\nLa FINMA a évalué si les assujettis ont défini dans leurs instructions et di-\nrectives internes des prescriptions visant à garantir l’exhaustivité, la correc-\ntion et l’intégrité des données et à s’assurer que celles-ci sont disponibles et \naccessibles.",
+      "char_start": 0,
+      "char_end": 1548,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "fr",
+      "locator": "finma-guidance-08-2024#section-2-3",
+      "title": "FINMA Circulaire / Communication 08/2024: gouvernance et gestion des risques lors de l'utilisation de l'IA",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/fr/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "publiée le 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.fr.pdf",
+      "raw_sha256": "0352db880cfc090cbf8dd72766fbe795cb6e5b4c7af3872573f374ca488e2aab",
+      "source_format": "pdf",
+      "pdf_page_start": 5,
+      "pdf_page_end": 6
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "ai-act.en#art-100|a:whole:v1:0000",
+      "source_unit_id": "ai-act.en#art-100",
+      "text": "Article 100\nAdministrative fines on Union institutions, bodies, offices and agencies\n1. The European Data Protection Supervisor may impose administrative fines on Union institutions, bodies, offices and \nagencies falling within the scope of this Regulation. When deciding whether to impose an administrative fine and when \ndeciding on the amount of the administrative fine in each individual case, all relevant circumstances of the specific situation \nshall be taken into account and due regard shall be given to the following:\n\n(a) the nature, gravity and duration of the infringement and of its consequences, taking into account the purpose of the AI \nsystem concerned, as well as, where appropriate, the number of affected persons and the level of damage suffered by \nthem;\n(b) the degree of responsibility of the Union institution, body, office or agency, taking into account technical and \norganisational measures implemented by them;\n(c) any action taken by the Union institution, body, office or agency to mitigate the damage suffered by affected persons;\n(d) the degree of cooperation with the European Data Protection Supervisor in order to remedy the infringement and \nmitigate the possible adverse effects of the infringement, including compliance with any of the measures previously \nordered by the European Data Protection Supervisor against the Union institution, body, office or agency concerned \nwith regard to the same subject matter;\n(e) any similar previous infringements by the Union institution, body, office or agency;\n(f) the manner in which the infringement became known to the European Data Protection Supervisor, in particular \nwhether, and if so to what extent, the Union institution, body, office or agency notified the infringement;\n(g) the annual budget of the Union institution, body, office or agency.\n2. Non-compliance with the prohibition of the AI practices referred to in Article 5 shall be subject to administrative \nfines of up to EUR 1 500 000.\n3. The non-compliance of the AI system with any requirements or obligations under this Regulation, other than those \nlaid down in Article 5, shall be subject to administrative fines of up to EUR 750 000.\n4. Before taking decisions pursuant to this Article, the European Data Protection Supervisor shall give the Union \ninstitution, body, office or agency which is the subject of the proceedings conducted by the European Data Protection \nSupervisor the opportunity of being heard on the matter regarding the possible infringement. The European Data \nProtection Supervisor shall base his or her decisions only on elements and circumstances on which the parties concerned \nhave been able to comment. Complainants, if any, shall be associated closely with the proceedings.\n5. The rights of defence of the parties concerned shall be fully respected in the proceedings. They shall be entitled to \nhave access to the European Data Protection Supervisor’s file, subject to the legitimate interest of individuals or \nundertakings in the protection of their personal data or business secrets.\n6. Funds collected by imposition of fines in this Article shall contribute to the general budget of the Union. The fines \nshall not affect the effective operation of the Union institution, body, office or agency fined.\n7. The European Data Protection Supervisor shall, on an annual basis, notify the Commission of the administrative fines \nit has imposed pursuant to this Article and of any litigation or judicial proceedings it has initiated.",
+      "char_start": 0,
+      "char_end": 3511,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-100",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 116,
+      "pdf_page_end": 117
+    }
+  ],
+  "language": "en"
+}

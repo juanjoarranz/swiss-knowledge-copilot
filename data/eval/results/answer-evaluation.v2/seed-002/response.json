@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_0dfcdb6feffa7b54016af2e626b4d087d2a6e10fd13b30dd8e",
+    "access_programs": null,
+    "created_at": 1794303526.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_0dfcdb6feffa7b54016af2e627b8e487d2a657e2aefef0783c",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"complete\",\"language\":\"fr\",\"claims\":[{\"text\":\"Le responsable du traitement doit conserver l’analyse d’impact pendant au moins deux ans après la fin du traitement des données.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"pendant au moins deux ans aprè s la fin du traitement des don-\"}]}],\"unsupported_parts\":[],\"caveats\":[],\"abstention_reason\":null,\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794303528.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 6530,
+      "input_tokens_details": {
+        "cache_write_tokens": 6527,
+        "cached_tokens": 0
+      },
+      "output_tokens": 103,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 6633
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "dpo.fr#art-14|a:whole:v2:0000",
+      "source_unit_id": "dpo.fr#art-14",
+      "text": "Art. 14 Conservation de l’analyse d’impact relative à la protection \ndes données personnelles \nLe responsable du traitement conserve l’analyse d’impact relative à la protection des \ndonnées personnelles pendant au moins deux ans aprè s la fin du traitement des don-\nnées.",
+      "char_start": 0,
+      "char_end": 271,
+      "doc_id": "dpo",
+      "language": "fr",
+      "locator": "dpo#art-14",
+      "title": "Ordonnance sur la protection des données (RS 235.11)",
+      "publisher": "Conseil fédéral suisse (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/fr",
+      "authority": "authentic text (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.fr.pdf",
+      "raw_sha256": "6ac970c904d4a3e6284047612980fcdee89386c3b31d46786af7dc6960ca7985",
+      "source_format": "pdf",
+      "pdf_page_start": 7,
+      "pdf_page_end": 7
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "dpo.en#art-14|a:whole:v2:0000",
+      "source_unit_id": "dpo.en#art-14",
+      "text": "Art. 14 Retention of the data protection impact assessment \nThe controller must retain the data protection impact assessment after concluding the \ndata processing for a minimum of two years.",
+      "char_start": 0,
+      "char_end": 190,
+      "doc_id": "dpo",
+      "language": "en",
+      "locator": "dpo#art-14",
+      "title": "Ordinance on Data Protection (SR 235.11)",
+      "publisher": "Swiss Federal Council (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.en.pdf",
+      "raw_sha256": "90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445",
+      "source_format": "pdf",
+      "pdf_page_start": 7,
+      "pdf_page_end": 7
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "fadp.fr#art-23|a:whole:v2:0000",
+      "source_unit_id": "fadp.fr#art-23",
+      "text": "Art. 23 Consultation préalable du PFPDT \n1 Le responsable du traitement consulte le PFPDT préalablement au traitement lorsque \nl’analyse d’impact relative à la protection des données révèle que, malgré les mesures \nprévues par le re sponsable du traitement,  le traitement envisagé présente encore un \nrisque élevé pour la personnalité ou les droits fondamentaux de la personne concernée. \n2 Le PFPDT communique au responsable du traitement ses objections concernant le \ntraitement envisagé dans un délai de deux mois. Ce délai peut être prolongé d’un mois \nlorsqu’il s’agit d’un traitement de données complexe. \n3 Si le PFPDT a des object ions concernant le traitement envisagé, il propose au res-\nponsable du traitement des mesures appropriées. \n4 Le responsable du traitement privé peut renoncer à consulter le PFPDT  s’il a con-\nsulté son conseiller à la protection des données au sens de l’art. 10.",
+      "char_start": 0,
+      "char_end": 903,
+      "doc_id": "fadp",
+      "language": "fr",
+      "locator": "fadp#art-23",
+      "title": "Loi fédérale sur la protection des données (RS 235.1)",
+      "publisher": "Confédération suisse (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/fr",
+      "authority": "authentic text (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.fr.pdf",
+      "raw_sha256": "9250bf0b04a74ce6f6950f8954e1bfdf51b3da92f65d3e475ba24ef2b0335354",
+      "source_format": "pdf",
+      "pdf_page_start": 11,
+      "pdf_page_end": 11
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "fadp.fr#art-22|a:whole:v2:0000",
+      "source_unit_id": "fadp.fr#art-22",
+      "text": "Art. 22 Analyse d’impact relative à la protection des données personnelles \n1 Lorsque le traitement envisagé  est susceptible d’entraîner un risque élevé pour la \npersonnalité ou les droits fondamentaux de la personne concernée, le responsable du \ntraitement procède au préalable à une analyse d’impact relative à la protection des \ndonnées personnelles. S’il envisag e d’effectuer plusieurs opérations de traitement \nsemblables, il peut établir une analyse d’impact commune.  \n2 L’existence d’un risque élevé, en particulier lors du recours à de nouvelles techno-\nlogies, dépend de la nature, de l’étendue, des circonstances e t de la finalité du traite-\nment. Un tel risque existe notamment dans les cas suivants:  \na. traitement de données sensibles à grande échelle; \nb. surveillance systématique de grandes parties du domaine public. \n3 L’analyse d’impact contient une description du traitement envisagé, une évaluation \ndes risques pour la personnalité ou les droits fondamentaux de la personne concernée, \nainsi que les mesures prévues pour protéger sa personnalité et ses droits fondamen-\ntaux. \n4 Le responsable du traitement privé est délié  de son obligation d’établir une analyse \nd’impact s’il est tenu d’effectuer le traitement en vertu d’une obligation légale.  \n5 Le responsable du traitement privé peut renoncer à établir une analyse d’impact \nlorsqu’il recourt à un système, un pro duit ou un  service certifié conformément à \nl’art. 13 pour l’utilisation prévue ou qu’il respecte un code de con duite au sens de \nl’art. 11 remplissant les conditions suivantes: \na. il repose sur une analyse d’impact relative à la protection des données person-\nnelles; \nb. il prévoit des mesures pour protéger la personnalité et les droits fondamentaux \nde la personne concernée; \nc. il a été soumis au PFPDT.",
+      "char_start": 0,
+      "char_end": 1812,
+      "doc_id": "fadp",
+      "language": "fr",
+      "locator": "fadp#art-22",
+      "title": "Loi fédérale sur la protection des données (RS 235.1)",
+      "publisher": "Confédération suisse (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/fr",
+      "authority": "authentic text (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.fr.pdf",
+      "raw_sha256": "9250bf0b04a74ce6f6950f8954e1bfdf51b3da92f65d3e475ba24ef2b0335354",
+      "source_format": "pdf",
+      "pdf_page_start": 11,
+      "pdf_page_end": 11
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "dpo.fr#art-15|a:whole:v2:0000",
+      "source_unit_id": "dpo.fr#art-15",
+      "text": "Art. 15 Annonce des violations de la sécurité des données \n1 L’annonce au PFPDT d’une violation de la sécurité des données comprend les in-\nformations suivantes: \na. la nature de la violation; \nb. dans la mesure du possible, le moment et la durée; \nc. dans la mesure du possible, les catégories et le nombre approximatif de don-\nnées personnelles concernées; \nd. dans la mesure du possible, les catégories et le nombre approximatif de per-\nsonnes concernées; \ne. les conséquences, y compris les risques éventuels, pour les personnes concer-\nnées; \nf. les mesures prises ou prévues pour remédier à cette défaillance et atténuer les \nconséquences, y compris les risques éventuels; \ng. le nom et les coordonnées d’une personne de contact. \n2 Si le responsable du traitement n’est pas en mesure d’annoncer simultanément toutes \nles informations, il fournit les informations manquantes dans les meilleurs délais. \n3 Si le responsable du traitement est tenu d’informer la personne concernée, il lui com-\nmunique, dans un langage simple et compréhensible, au moins les informations visées \nà l’al. 1, let. a et e à g. \n4 Le responsable du traitement documente les violations. La documentation contient \nles faits relatifs aux incidents, à leurs effets et aux mesures pris es. Elle est conservée \npendant au moins deux ans à compter de la date d’annonce au sens de l’al. 1.",
+      "char_start": 0,
+      "char_end": 1365,
+      "doc_id": "dpo",
+      "language": "fr",
+      "locator": "dpo#art-15",
+      "title": "Ordonnance sur la protection des données (RS 235.11)",
+      "publisher": "Conseil fédéral suisse (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/fr",
+      "authority": "authentic text (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.fr.pdf",
+      "raw_sha256": "6ac970c904d4a3e6284047612980fcdee89386c3b31d46786af7dc6960ca7985",
+      "source_format": "pdf",
+      "pdf_page_start": 7,
+      "pdf_page_end": 8
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "dpo.fr#art-18|a:whole:v2:0000",
+      "source_unit_id": "dpo.fr#art-18",
+      "text": "Art. 18 Délais \n1 Les renseignements sont fournis dans les 30 jours suivant la réception de la demande.  \n2 Si les renseignements ne peuvent être donnés dans les 30 jours, le responsable du \ntraitement en informe la personne concernée en lui indiquant le délai dans lequel les \nrenseignements seront fournis. \n3 Si le responsable du traitement refuse, restreint ou diffère le droit d’accès, il le com-\nmunique dans le même délai.",
+      "char_start": 0,
+      "char_end": 429,
+      "doc_id": "dpo",
+      "language": "fr",
+      "locator": "dpo#art-18",
+      "title": "Ordonnance sur la protection des données (RS 235.11)",
+      "publisher": "Conseil fédéral suisse (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/fr",
+      "authority": "authentic text (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.fr.pdf",
+      "raw_sha256": "6ac970c904d4a3e6284047612980fcdee89386c3b31d46786af7dc6960ca7985",
+      "source_format": "pdf",
+      "pdf_page_start": 9,
+      "pdf_page_end": 9
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "dpo.fr#art-4|a:whole:v2:0000",
+      "source_unit_id": "dpo.fr#art-4",
+      "text": "Art. 4 Journalisation \n1 Lors de traitements automatisés de données sensibles à grande échelle ou de profi-\nlage à risque élevé et lorsque les mesures préventives ne suffisent pas à garantir la \nprotection des données, le responsable du traitement privé et son sous -traitant privé \njournalisent au moins l’enregistrement, la modification, la lecture, la communication, \nl’effacement et la destruction des données. La journalisation est notamment nécessaire \nlorsque, sans cette mesure, il n’est pas possible de vérifier a posteriori que les données \nont été traitées conformément aux finalités pour lesquelles elles ont été collectées ou \ncommuniquées. \n2 Lors du traitement automatisé de données personnelles, l’organe fédéral responsable \net son sous-traitant journalisent au moins l’enregistrement, la modification, la lecture, \nla communication, l’effacement et la destruction des données. \n3 Pour les données personnelles généralement accessibles au public, l’enregistrement, \nla modification, l’effacement et la destruction des données doivent au moins être jour-\nnalisés.  \n4 La journalisation doit fournir des informations sur l’identité de la personne qui a \neffectué le traitement, la nature, la date et l’heure du traitement et, cas échéant, l’iden-\ntité du destinataire des données. \n5 Les procès-verbaux de journalisation sont conservés durant au moins un an, séparé-\nment du système dans lequel les données personnelles sont traitées. Ils sont acces-\nsibles uniquement aux organes et aux personnes chargés de vérifier l’application des \ndispositions relatives à la protection des données personnelles ou de préserver ou res-\ntaurer la confidentialité, l’intégrité, la disponibilité et la traçabilité des données, et ne \npeuvent être utilisés qu’à cette fin.",
+      "char_start": 0,
+      "char_end": 1772,
+      "doc_id": "dpo",
+      "language": "fr",
+      "locator": "dpo#art-4",
+      "title": "Ordonnance sur la protection des données (RS 235.11)",
+      "publisher": "Conseil fédéral suisse (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/fr",
+      "authority": "authentic text (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.fr.pdf",
+      "raw_sha256": "6ac970c904d4a3e6284047612980fcdee89386c3b31d46786af7dc6960ca7985",
+      "source_format": "pdf",
+      "pdf_page_start": 3,
+      "pdf_page_end": 3
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "dpo.fr#art-1|a:whole:v2:0000",
+      "source_unit_id": "dpo.fr#art-1",
+      "text": "Art. 1 Principes  \n1 Pour assurer une sécurité adéquate des données, le responsable du traitement et le \nsous-traitant établissent le besoin de protection des données personnelles et détermi-\nnent les mesures techniques et organisationnelles appropriées à prendre par rapport au \nrisque encouru. \n2 Le besoin de protection des données personnelles est évalué en fonction des critères \nsuivants: \na.  le type de données traitées; \nb. la finalité, la nature, l’étendue et les circonstances du traitement. \n3 Le risque pour la personnalité ou les droits fondamentaux de la personne concernée \nest évalué en fonction des critères suivants: \na. les causes du risque; \nb.  les principales menaces; \nc.  les mesures prises ou prévues pour réduire le risque; \nd.  la probabilité et la gravité d’une violation de la sécurité des données, malgré \nles mesures prises ou prévues. \n4 Lors de la détermination des mesures tec hniques et organisationnelles, les critères \nsuivants sont de plus pris en compte: \na.  l’état des connaissances; \nb. les coûts de mise en œuvre. \n  \n RO 2022 568 \n1  RS 235.1 \n235.11  \n5 Le besoin de protection des données personnelles, le risque encouru, ainsi que les \nmesures techniques et organisationnelles sont réévalués pendant toute la durée du trai-\ntement. En cas de besoin, les mesures sont adaptées.",
+      "char_start": 0,
+      "char_end": 1324,
+      "doc_id": "dpo",
+      "language": "fr",
+      "locator": "dpo#art-1",
+      "title": "Ordonnance sur la protection des données (RS 235.11)",
+      "publisher": "Conseil fédéral suisse (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/fr",
+      "authority": "authentic text (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.fr.pdf",
+      "raw_sha256": "6ac970c904d4a3e6284047612980fcdee89386c3b31d46786af7dc6960ca7985",
+      "source_format": "pdf",
+      "pdf_page_start": 1,
+      "pdf_page_end": 2
+    }
+  ],
+  "language": "fr"
+}

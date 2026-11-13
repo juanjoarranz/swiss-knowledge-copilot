@@ -1,0 +1,335 @@
+{
+  "schema_version": "answer-attempt.v1",
+  "plan_fingerprint": "ea86b49de05535d84ba30b97ba60d5883f786ba35bbd873a04e0e28a783a3000",
+  "question_id": "seed-010",
+  "split": "development",
+  "category": "answerable",
+  "expected_behavior": "answer_with_citations",
+  "required_fact_ids": [
+    "f1",
+    "f2",
+    "f3",
+    "f4"
+  ],
+  "status": "completed",
+  "result": {
+    "question": "Selon l’annexe III de l’AI Act, quels systèmes d’IA liés au recrutement et à la gestion des travailleurs sont classés à haut risque ?",
+    "language": "fr",
+    "answer": {
+      "status": "complete",
+      "language": "fr",
+      "claims": [
+        {
+          "text": "L’annexe III classe à haut risque, dans le domaine de l’emploi et de la gestion de la main-d’œuvre, les systèmes d’IA destinés au recrutement ou à la sélection de personnes, notamment pour cibler des offres d’emploi, analyser ou filtrer les candidatures et évaluer les candidats.",
+          "evidence": [
+            {
+              "citation_id": "S1",
+              "quote": "systèmes d'IA destinés à être utilisés pour le recrutement ou la sélection de personnes physiques, en particulier \npour publier des offres d'emploi ciblées, analyser et filtrer les candidatures et évaluer les candidats;"
+            }
+          ]
+        },
+        {
+          "text": "Sont également concernés les systèmes destinés à prendre des décisions influant sur les conditions des relations professionnelles, la promotion ou le licenciement, à attribuer des tâches sur la base du comportement individuel, de traits de personnalité ou de caractéristiques personnelles, ou à suivre et évaluer les performances et le comportement des personnes dans le cadre de ces relations.",
+          "evidence": [
+            {
+              "citation_id": "S1",
+              "quote": "systèmes d'IA destinés à être utilisés pour prendre des décisions influant sur les conditions des relations \nprofessionnelles, la promotion ou le licenciement dans le cadre de relations professionnelles contractuelles, pour \nattribuer des tâches sur la base du comportement individuel, de traits de personnalité ou de caractéristiques \npersonnelles ou pour suivre et évaluer les performances et le comportement de personnes dans le cadre de telles \nrelations."
+            }
+          ]
+        }
+      ],
+      "unsupported_parts": [],
+      "caveats": [],
+      "abstention_reason": null,
+      "needs_legal_disclaimer": false
+    },
+    "quote_alignments": [
+      {
+        "claim_index": 0,
+        "evidence_index": 0,
+        "citation_id": "S1",
+        "original_quote": "systèmes d'IA destinés à être utilisés pour le recrutement ou la sélection de personnes physiques, en particulier pour publier des offres d'emploi ciblées, analyser et filtrer les candidatures et évaluer les candidats;",
+        "aligned_quote": "systèmes d'IA destinés à être utilisés pour le recrutement ou la sélection de personnes physiques, en particulier \npour publier des offres d'emploi ciblées, analyser et filtrer les candidatures et évaluer les candidats;",
+        "method": "whitespace"
+      },
+      {
+        "claim_index": 1,
+        "evidence_index": 0,
+        "citation_id": "S1",
+        "original_quote": "systèmes d'IA destinés à être utilisés pour prendre des décisions influant sur les conditions des relations professionnelles, la promotion ou le licenciement dans le cadre de relations professionnelles contractuelles, pour attribuer des tâches sur la base du comportement individuel, de traits de personnalité ou de caractéristiques personnelles ou pour suivre et évaluer les performances et le comportement de personnes dans le cadre de telles relations.",
+        "aligned_quote": "systèmes d'IA destinés à être utilisés pour prendre des décisions influant sur les conditions des relations \nprofessionnelles, la promotion ou le licenciement dans le cadre de relations professionnelles contractuelles, pour \nattribuer des tâches sur la base du comportement individuel, de traits de personnalité ou de caractéristiques \npersonnelles ou pour suivre et évaluer les performances et le comportement de personnes dans le cadre de telles \nrelations.",
+        "method": "whitespace"
+      }
+    ],
+    "passages": [
+      {
+        "citation_id": "S1",
+        "retrieval_id": "ai-act.fr#annex-iii|a:whole:v1:0000",
+        "source_unit_id": "ai-act.fr#annex-iii",
+        "text": "ANNEXE III\nSystèmes d'IA à haut risque visés à l'article 6, paragraphe 2\nLes systèmes d'IA à haut risque au sens de l'article 6, paragraphe 2, sont les systèmes d'IA répertoriés dans l'un des \ndomaines suivants:\n1. Biométrie, dans la mesure où leur utilisation est autorisée par le droit de l'Union ou le droit national applicable:\na) systèmes d'identification biométrique à distance.\nCela n'inclut pas les systèmes d'IA destinés à être utilisés à des fins de vérification biométrique dont la seule \nfinalité est de confirmer qu'une personne physique spécifique est la personne qu'elle prétend être;\nb) systèmes d'IA destinés à être utilisés à des fins de catégorisation biométrique, en fonction d'attributs ou de \ncaractéristiques sensibles ou protégés, sur la base de la déduction de ces attributs ou de ces caractéristiques;\nc) systèmes d'IA destinés à être utilisés pour la reconnaissance des émotions.\n2. Infrastructures critiques: systèmes d'IA destinés à être utilisés en tant que composants de sécurité dans la gestion et \nl'exploitation d'infrastructures numériques critiques, du trafic routier ou de la fourniture d'eau, de gaz, de chauffage \nou d'électricité.\n3. Éducation et formation professionnelle:\na) systèmes d'IA destinés à être utilisés pour déterminer l'accès, l'admission ou l'affectation de personnes physiques \nà des établissements d'enseignement et de formation professionnelle, à tous les niveaux;\nb) systèmes d'IA destinés à être utilisés pour évaluer les acquis d'apprentissage, y compris lorsque ceux-ci sont \nutilisés pour orienter le processus d'apprentissage de personnes physiques dans les établissements d'enseignement \net de formation professionnelle, à tous les niveaux;\nc) systèmes d'IA destinés à être utilisés pour évaluer le niveau d'enseignement approprié qu'une personne recevra ou \nsera en mesure d'atteindre, dans le contexte ou au sein d'établissements d'enseignement et de formation \nprofessionnelle à tous les niveaux;\nd) systèmes d'IA destinés à être utilisés pour surveiller et détecter des comportements interdits chez les étudiants lors \nd'examens dans le contexte d'établissements d'enseignement et de formation ou en leur sein à tous les niveaux;\n4. Emploi, gestion de la main-d'œuvre et accès à l'emploi indépendant:\na) systèmes d'IA destinés à être utilisés pour le recrutement ou la sélection de personnes physiques, en particulier \npour publier des offres d'emploi ciblées, analyser et filtrer les candidatures et évaluer les candidats;\nb) systèmes d'IA destinés à être utilisés pour prendre des décisions influant sur les conditions des relations \nprofessionnelles, la promotion ou le licenciement dans le cadre de relations professionnelles contractuelles, pour \nattribuer des tâches sur la base du comportement individuel, de traits de personnalité ou de caractéristiques \npersonnelles ou pour suivre et évaluer les performances et le comportement de personnes dans le cadre de telles \nrelations.\n5. Accès et droit aux services privés essentiels et aux services publics et prestations sociales essentiels:\na) systèmes d'IA destinés à être utilisés par les autorités publiques ou en leur nom pour évaluer l'éligibilité des \npersonnes physiques aux prestations et services d'aide sociale essentiels, y compris les services de soins de santé, \nainsi que pour octroyer, réduire, révoquer ou récupérer ces prestations et services;\nb) systèmes d'IA destinés à être utilisés pour évaluer la solvabilité des personnes physiques ou pour établir leur note \nde crédit, à l'exception des systèmes d'IA utilisés à des fins de détection de fraudes financières;\nc) systèmes d'IA destinés à être utilisés pour l'évaluation des risques et la tarification en ce qui concerne les \npersonnes physiques en matière d'assurance-vie et d'assurance maladie;\n\nd) systèmes d'IA destinés à évaluer et hiérarchiser les appels d'urgence émanant de personnes physiques ou à être \nutilisés pour envoyer ou établir des priorités dans l'envoi des services d'intervention d'urgence, y compris par la \npolice, les pompiers et l'assistance médicale, ainsi que pour les systèmes de tri des patients admis dans les services \nde santé d'urgence.\n6. Répression, dans la mesure où leur utilisation est autorisée par le droit de l'Union ou le droit national applicable:\na) systèmes d'IA destinés à être utilisés par les autorités répressives ou par les institutions, organes et organismes de \nl'Union, ou en leur nom, en soutien aux autorités répressives ou en leur nom pour évaluer le risque qu'une \npersonne physique devienne la victime d'infractions pénales;\nb) systèmes d'IA destinés à être utilisés par les autorités répressives ou par les institutions, organes et organismes de \nl'Union, ou en leur nom, en soutien aux autorités répressives, en tant que polygraphes ou outils similaires;\nc) systèmes d'IA destinés à être utilisés par les autorités répressives ou par les institutions, organes et organismes de \nl'Union, ou en leur nom, en soutien aux autorités répressives pour évaluer la fiabilité des preuves au cours \nd'enquêtes ou de poursuites pénales;\nd) systèmes d'IA destinés à être utilisés par les autorités répressives ou par les institutions, organes et organismes de \nl'Union, ou en leur nom, en soutien aux autorités répressives pour évaluer le risque qu'une personne physique \ncommette une infraction ou récidive, sans se fonder uniquement sur le profilage des personnes physiques visé \nà l'article 3, paragraphe 4, de la directive (UE) 2016/680, ou pour évaluer les traits de personnalité, les \ncaractéristiques ou les antécédents judiciaires de personnes physiques ou de groupes;\ne) systèmes d'IA destinés à être utilisés par les autorités répressives ou par les institutions, organes et organismes de \nl'Union, ou en leur nom, en soutien aux autorités répressives pour le profilage de personnes physiques visé \nà l'article 3, paragraphe 4, de la directive (UE) 2016/680 dans le cadre de la détection d'infractions pénales, \nd'enquêtes ou de poursuites en la matière ou de l'exécution de sanctions pénales.\n7. Migration, asile et gestion des contrôles aux frontières, dans la mesure où leur utilisation est autorisée par le droit de \nl'Union ou le droit national applicable:\na) systèmes d'IA destinés à être utilisés par les autorités publiques compétentes ou par les institutions, organes ou \norganismes de l'Union, ou en leur nom, en tant que polygraphes et outils similaires;\nb) systèmes d'IA destinés à être utilisés par les autorités publiques compétentes ou par les institutions, organes ou \norganismes de l'Union, ou en leur nom, pour évaluer un risque, y compris un risque pour la sécurité, un risque de \nmigration irrégulière ou un risque pour la santé, posé par une personne physique qui a l'intention d'entrer ou qui \nest entrée sur le territoire d'un État membre;\nc) systèmes d'IA destinés à être utilisés par les autorités publiques compétentes ou par les institutions, organes ou \norganismes de l'Union, ou en leur nom, pour aider les autorités publiques compétentes à procéder à l'examen des \ndemandes d'asile, de visas et de titres de séjour et des plaintes connexes au regard de l'objectif visant à établir \nl'éligibilité des personnes physiques demandant un statut, y compris les évaluations connexes de la fiabilité des \néléments de preuve;\nd) systèmes d'IA destinés à être utilisés par les autorités publiques compétentes ou par les institutions, organes ou \norganismes de l'Union, ou en leur nom, dans le cadre de la migration, de l'asile et de la gestion des contrôles aux \nfrontières, aux fins de la détection, de la reconnaissance ou de l'identification des personnes physiques, \nà l'exception de la vérification des documents de voyage.\n8. Administration de la justice et processus démocratiques:\na) systèmes d'IA destinés à être utilisés par les autorités judiciaires ou en leur nom, pour les aider à rechercher et \nà interpréter les faits ou la loi, et à appliquer la loi à un ensemble concret de faits, ou à être utilisés de manière \nsimilaire lors du règlement extrajudiciaire d'un litige;\n\nb) systèmes d'IA destinés à être utilisés pour influencer le résultat d'une élection ou d'un référendum ou le \ncomportement électoral de personnes physiques dans l'exercice de leur vote lors d'élections ou de référendums. \nSont exclus les systèmes d'IA aux sorties desquels les personnes physiques ne sont pas directement exposées, tels \nque les outils utilisés pour organiser, optimiser ou structurer les campagnes politiques sous l'angle administratif \nou logistique.",
+        "char_start": 0,
+        "char_end": 8528,
+        "doc_id": "ai-act",
+        "language": "fr",
+        "locator": "ai-act#annex-iii",
+        "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+        "publisher": "Union européenne (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "en vigueur 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.fr.pdf",
+        "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+        "source_format": "pdf",
+        "pdf_page_start": 127,
+        "pdf_page_end": 129
+      },
+      {
+        "citation_id": "S2",
+        "retrieval_id": "ai-act.fr#art-80|a:whole:v1:0000",
+        "source_unit_id": "ai-act.fr#art-80",
+        "text": "Article 80\nProcédure applicable aux systèmes d’IA classés par le fournisseur comme n’étant pas à haut risque en application \nde l’annexe III\n1. Lorsqu’une autorité de surveillance du marché a des raisons suffisantes de considérer qu’un système d’IA classé par le \nfournisseur comme n’étant pas à haut risque en application de l’article 6, paragraphe 3, est en réalité à haut risque, elle \nprocède à une évaluation du système d’IA concerné quant à la question de sa classification en tant que système d’IA à haut \nrisque sur la base des conditions énoncées à l’article 6, paragraphe 3, et dans les lignes directrices de la Commission.\n\n2. Lorsque, au cours de cette évaluation, l’autorité de surveillance du marché constate que le système d’IA concerné est \nà haut risque, elle demande sans retard injustifié au fournisseur concerné de prendre toutes les mesures nécessaires pour \nmettre le système d’IA en conformité avec les exigences et obligations énoncées dans le présent règlement, ainsi que de \nprendre les mesures correctives appropriées dans un délai que l’autorité de surveillance du marché peut prescrire.\n3. Lorsque l’autorité de surveillance du marché considère que l’utilisation du système d’IA concerné n’est pas limitée \nà son territoire national, elle informe la Commission et les autres États membres, sans retard injustifié, des résultats de \nl’évaluation et des mesures qu’elle a exigées du fournisseur.\n4. Le fournisseur veille à ce que toutes les mesures nécessaires soient prises pour mettre le système d’IA en conformité \navec les exigences et obligations énoncées dans le présent règlement. Lorsque le fournisseur d’un système d’IA concerné ne \nmet pas le système d’IA en conformité avec ces exigences et obligations dans le délai visé au paragraphe 2 du présent article, \nil fait l’objet d’amendes conformément à l’article 99.\n5. Le fournisseur s’assure que toutes les mesures correctives appropriées sont prises pour tous les systèmes d’IA \nconcernés qu’il a mis à disposition sur le marché de l’Union.\n6. Lorsque le fournisseur du système d’IA concerné ne prend pas de mesures correctives adéquates dans le délai visé au \nparagraphe 2 du présent article, l’article 79, paragraphe 5 à 9, s’applique.\n7. Lorsque, au cours de l’évaluation prévue au paragraphe 1 du présent article, l’autorité de surveillance du marché \nétablit que le système d’IA a été classé à tort par le fournisseur comme n’étant pas à haut risque afin de contourner \nl’application des exigences figurant au chapitre III, section 2, le fournisseur fait l’objet d’amendes conformément \nà l’article 99.\n8. Dans l’exercice de leur pouvoir de contrôle de l’application du présent article, et conformément à l’article 11 du \nrèglement (UE) 2019/1020, les autorités de surveillance du marché peuvent effectuer des contrôles appropriés, en tenant \ncompte notamment des informations stockées dans la base de données de l’UE visée à l’article 71 du présent règlement.",
+        "char_start": 0,
+        "char_end": 2953,
+        "doc_id": "ai-act",
+        "language": "fr",
+        "locator": "ai-act#art-80",
+        "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+        "publisher": "Union européenne (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "en vigueur 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.fr.pdf",
+        "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+        "source_format": "pdf",
+        "pdf_page_start": 107,
+        "pdf_page_end": 108
+      },
+      {
+        "citation_id": "S3",
+        "retrieval_id": "ai-act.fr#art-6|a:whole:v1:0000",
+        "source_unit_id": "ai-act.fr#art-6",
+        "text": "Article 6\nRègles relatives à la classification de systèmes d’IA comme systèmes à haut risque\n1. Un système d’IA mis sur le marché ou mis en service, qu’il soit ou non indépendant des produits visés aux points a) et \nb), est considéré comme étant à haut risque lorsque les deux conditions suivantes sont remplies:\na) le système d’IA est destiné à être utilisé comme composant de sécurité d’un produit couvert par la législation \nd’harmonisation de l’Union dont la liste figure à l’annexe I, ou le système d’IA constitue lui-même un tel produit;\nb) le produit dont le composant de sécurité visé au point a) est le système d’IA, ou le système d’IA lui-même en tant que \nproduit, est soumis à une évaluation de conformité par un tiers en vue de la mise sur le marché ou de la mise en service \nde ce produit conformément à la législation d’harmonisation de l’Union dont la liste figure à l’annexe I.\n2. Outre les systèmes d’IA à haut risque visés au paragraphe 1, les systèmes d’IA visés à l’annexe III sont considérés \ncomme étant à haut risque.\n\n3. Par dérogation au paragraphe 2, un système d’IA visé à l’annexe III n’est pas considéré comme étant à haut risque \nlorsqu’il ne présente pas de risque important de préjudice pour la santé, la sécurité ou les droits fondamentaux des \npersonnes physiques, y compris en n’ayant pas d’incidence significative sur le résultat de la prise de décision.\nLe premier alinéa s’applique lorsqu’une des conditions suivantes est remplie:\na) le système d’IA est destiné à accomplir un tâche procédurale étroite;\nb) le système d’IA est destiné à améliorer le résultat d’une activité humaine préalablement réalisée;\nc) le système d’IA est destiné à détecter les constantes en matière de prise de décision ou les écarts par rapport aux \nconstantes habituelles antérieures et n’est pas destiné à se substituer à l’évaluation humaine préalablement réalisée, ni \nà influencer celle-ci, sans examen humain approprié; ou\nd) le système d’IA est destiné à exécuter une tâche préparatoire en vue d’une évaluation pertinente aux fins des cas \nd’utilisation visés à l’annexe III.\nNonobstant le premier alinéa, un système d’IA visé à l’annexe III est toujours considéré comme étant à haut risque lorsqu’il \neffectue un profilage de personnes physiques.\n4. Un fournisseur qui considère qu’un système d’IA visé à l’annexe III n’est pas à haut risque documente son évaluation \navant que ce système ne soit mis sur le marché ou mis en service. Ce fournisseur est soumis à l’obligation d’enregistrement \nvisée à l’article 49, paragraphe 2. À la demande des autorités nationales compétentes, le fournisseur fournit la \ndocumentation de l’évaluation.\n5. Après consultation du Comité européen de l’intelligence artificielle (ci-après dénommé «Comité IA»), et au plus tard le \n2 février 2026, la Commission fournit des lignes directrices précisant la mise en œuvre pratique du présent article, \nconformément à l’article 96, assorties d’une liste exhaustive d’exemples pratiques de cas d’utilisation de systèmes d’IA qui \nsont à haut risque et de cas d’utilisation qui ne le sont pas.\n6. La Commission est habilitée à adopter des actes délégués conformément à l’article 97 pour modifier le paragraphe 3, \ndeuxième alinéa, du présent article en ajoutant de nouvelles conditions à celles qui y sont énoncées, ou en les modifiant, \nlorsqu’il existe des preuves concrètes et fiables de l’existence de systèmes d’IA qui relèvent du champ d’application de \nl’annexe III, mais qui ne présentent pas de risque important de préjudice pour la santé, la sécurité ou les droits \nfondamentaux des personnes physiques.\n7. La Commission adopte des actes délégués conformément à l’article 97 afin de modifier le paragraphe 3, deuxième \nalinéa, du présent article en supprimant l’une des conditions qui y est établie, lorsqu’il existe des preuves concrètes et fiables \nattestant que cela est nécessaire pour maintenir le niveau de protection de la santé, de la sécurité et des droits fondamentaux \nprévu par le présent règlement.\n8. Toute modification des conditions établies au paragraphe 3, deuxième alinéa, adoptée conformément aux \nparagraphe 6 et 7 du présent article ne diminue pas le niveau global de protection de la santé, de la sécurité et des droits \nfondamentaux prévu par le présent règlement et veille à la cohérence avec les actes délégués adoptés conformément \nà l’article 7, paragraphe 1, et tient compte des évolutions du marché et des technologies.",
+        "char_start": 0,
+        "char_end": 4457,
+        "doc_id": "ai-act",
+        "language": "fr",
+        "locator": "ai-act#art-6",
+        "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+        "publisher": "Union européenne (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "en vigueur 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.fr.pdf",
+        "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+        "source_format": "pdf",
+        "pdf_page_start": 53,
+        "pdf_page_end": 54
+      },
+      {
+        "citation_id": "S4",
+        "retrieval_id": "ai-act.fr#art-60|a:whole:v1:0000",
+        "source_unit_id": "ai-act.fr#art-60",
+        "text": "Article 60\nEssais de systèmes d’IA à haut risque en conditions réelles en dehors des bacs à sable réglementaires de l’IA\n1. Les essais de systèmes d’IA à haut risque en conditions réelles en dehors des bacs à sable réglementaires de l’IA \npeuvent être effectués par les fournisseurs ou fournisseurs potentiels de systèmes d’IA à haut risque énumérés à l’annexe III, \nconformément au présent article et au plan d’essais en conditions réelles visé au présent article, sans préjudice des \ninterdictions prévues à l’article 5.\nLa Commission précise, par voie d’actes d’exécution, les éléments détaillés du plan d’essais en conditions réelles. Ces actes \nd’exécution sont adoptés en conformité avec la procédure d’examen visée à l’article 98, paragraphe 2.\nLe présent paragraphe est sans préjudice du droit de l’Union ou du droit national relatif aux essais en conditions réelles de \nsystèmes d’IA à haut risque liés aux produits qui relèvent de la législation d’harmonisation de l’Union dont la liste figure \nà l’annexe I.\n2. Les fournisseurs ou fournisseurs potentiels peuvent effectuer, seuls ou en partenariat avec un ou plusieurs déployeurs \nou déployeurs potentiels, des essais des systèmes d’IA à haut risque visés à l’annexe III, en conditions réelles, à tout moment \navant la mise sur le marché ou la mise en service du système d’IA concerné.\n3. Les essais de systèmes d’IA à haut risque en conditions réelles au titre du présent article sont sans préjudice de tout \nexamen éthique exigé par le droit de l’Union ou le droit national.\n4. Les fournisseurs ou fournisseurs potentiels ne peuvent effectuer les essais en conditions réelles que si toutes les \nconditions suivantes sont remplies:\na) le fournisseur ou le fournisseur potentiel a établi un plan d’essais en conditions réelles et l’a soumis à l’autorité de \nsurveillance du marché dans l’État membre où les essais en conditions réelles doivent être réalisés;\nb) l’autorité de surveillance du marché de l’État membre où les essais en conditions réelles doivent être réalisés a approuvé \nles essais en conditions réelles et le plan d’essais en conditions réelles; lorsque l’autorité de surveillance du marché n’a pas \nfourni de réponse dans un délai de 30 jours, les essais en conditions réelles et le plan d’essais en conditions réelles sont \nréputés approuvés; lorsque le droit national ne prévoit pas d’approbation tacite, les essais en conditions réelles restent \nsoumis à autorisation;\nc) le fournisseur ou fournisseur potentiel, à l’exception des fournisseurs ou fournisseurs potentiels de systèmes d’IA à haut \nrisque visés à l’annexe III, points 1, 6 et 7, dans les domaines des activités répressives, de la migration, de l’asile et de la \ngestion des contrôles aux frontières, ainsi que des systèmes d’IA à haut risque visés à l’annexe III, point 2, a enregistré les \nessais en conditions réelles dans la partie non publique de la base de données de l’UE visée à l’article 71, paragraphe 4, \navec un numéro d’identification unique à l’échelle de l’Union et les informations indiquées à l’annexe IX; le fournisseur \nou fournisseur potentiel de systèmes d’IA à haut risque visé à l’annexe III, points 1, 6 et 7, dans les domaines des activités \nrépressives, de la migration, de l’asile et de la gestion des contrôles aux frontières, a enregistré les essais en conditions \nréelles dans la partie non publique de la base de données de l’UE visée à l’article 49, paragraphe 4, point d), avec un \nnuméro d’identification unique à l’échelle de l’Union et les informations y indiquées; le fournisseur ou fournisseur \npotentiel de systèmes d’IA à haut risque visé à l’annexe III, point 2, a enregistré les essais en conditions réelles \nconformément à l’article 49, paragraphe 5.\n\nd) le fournisseur ou fournisseur potentiel effectuant les essais en conditions réelles est établi dans l’Union ou a désigné un \nreprésentant légal établi dans l’Union;\ne) les données collectées et traitées aux fins des essais en conditions réelles ne sont transférées vers des pays tiers qu’à \ncondition que des garanties appropriées et applicables en vertu du droit de l’Union soient en place;\nf) les essais en conditions réelles ne durent pas plus longtemps que nécessaire pour atteindre leurs objectifs et, en tout état \nde cause, pas plus de six mois, qui peuvent être prolongés pour une période supplémentaire de six mois, sous réserve \nd’une notification préalable par le fournisseur ou fournisseur potentiel à l’autorité de surveillance du marché, \naccompagnée d’une explication des raisons qui motivent une telle prolongation;\ng) les participants aux essais en conditions réelles qui sont des personnes appartenant à des groupes vulnérables en raison \nde leur âge ou de leur handicap sont dûment protégées;\nh) lorsqu’un fournisseur ou un fournisseur potentiel organise les essais en conditions réelles en coopération avec un ou \nplusieurs déployeurs ou déployeurs potentiels, ces derniers ont été préalablement informés de tous les aspects des essais \nqui sont pertinents pour leur décision de participer et ont reçu les instructions d’utilisation adéquates pour le système \nd’IA visé à l’article 13; le fournisseur ou fournisseur potentiel et le déployeur ou déployeur potentiel concluent un accord \nprécisant leurs rôles et responsabilités en vue d’assurer le respect des dispositions relatives aux essais en conditions réelles \nprévues par le présent règlement et en vertu d’autres dispositions applicables du droit de l’Union et du droit national;\ni) les participants aux essais en conditions réelles ont donné leur consentement éclairé conformément à l’article 61 ou, \ndans le cas des services répressifs, lorsque la recherche d’un consentement éclairé empêcherait de réaliser les essais du \nsystème d’IA, les essais proprement dits et les résultats des essais en conditions réelles n’ont pas d’effet négatif sur les \nparticipants, et leurs données à caractère personnel sont supprimées une fois les essais réalisés;\nj) le fournisseur ou le fournisseur potentiel ainsi que les déployeurs ou les déployeurs potentiels effectuent un contrôle \neffectif des essais en conditions réelles, par des personnes dûment qualifiées dans le domaine concerné et disposant des \ncapacités, de la formation et de l’autorité nécessaires pour accomplir leurs tâches;\nk) les prévisions, recommandations ou décisions du système d’IA peuvent effectivement être infirmées et ignorées.\n5. Tout participant aux essais en conditions réelles, ou son représentant légal, selon le cas, peut, sans encourir de \npréjudice et sans devoir se justifier, se retirer des essais à tout moment, en révoquant son consentement éclairé et peut \ndemander la suppression immédiate et définitive de ses données à caractère personnel. Le retrait du consentement éclairé \nn’affecte pas les activités déjà menées.\n6. Conformément à l’article 75, les États membres confèrent à leurs autorités de surveillance du marché le pouvoir \nd’exiger des fournisseurs et des fournisseurs potentiels qu’ils fournissent des informations, de procéder à des inspections \ninopinées à distance ou sur place et d’effectuer des vérifications concernant la réalisation des essais en conditions réelles et \ndes systèmes d’IA à haut risque connexes. Les autorités de surveillance du marché utilisent ces pouvoirs pour veiller au \ndéveloppement sûr des essais en conditions réelles.\n7. Tout incident grave constaté au cours des essais en conditions réelles est signalé à l’autorité nationale de surveillance \ndu marché, conformément à l’article 73. Le fournisseur ou fournisseur potentiel adopte des mesures d’atténuation \nimmédiates ou, à défaut, suspend les essais en conditions réelles jusqu’à ce que cette atténuation soit effective ou y met fin \nen l’absence d’atténuation. Le fournisseur ou fournisseur potentiel établit une procédure pour le rappel rapide du système \nd’IA lors de la cessation des essais en conditions réelles.\n8. Les fournisseurs ou fournisseurs potentiels informent l’autorité nationale de surveillance du marché de l’État membre \noù les essais en conditions réelles doivent être réalisés de la suspension ou de la cessation des essais en conditions réelles et \ndes résultats finaux.\n9. Le fournisseur ou le fournisseur potentiel sont responsables, en vertu du droit de l’Union et du droit national \napplicable en matière de responsabilité, de tout préjudice causé durant les essais en conditions réelles.",
+        "char_start": 0,
+        "char_end": 8412,
+        "doc_id": "ai-act",
+        "language": "fr",
+        "locator": "ai-act#art-60",
+        "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+        "publisher": "Union européenne (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "en vigueur 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.fr.pdf",
+        "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+        "source_format": "pdf",
+        "pdf_page_start": 92,
+        "pdf_page_end": 93
+      },
+      {
+        "citation_id": "S5",
+        "retrieval_id": "ai-act.fr#art-51|a:whole:v1:0000",
+        "source_unit_id": "ai-act.fr#art-51",
+        "text": "Article 51\nClassification de modèles d’IA à usage général en tant que modèles d’IA à usage général présentant un risque \nsystémique\n1. Un modèle d’IA à usage général est classé comme modèle d’IA à usage général présentant un risque systémique s’il \nremplit l’une des conditions suivantes:\na) il dispose de capacités à fort impact évaluées sur la base de méthodologies et d’outils techniques appropriés, y compris \ndes indicateurs et des critères de référence;\nb) sur la base d’une décision de la Commission, d’office ou à la suite d’une alerte qualifiée du groupe scientifique, il possède \ndes capacités ou un impact équivalents à ceux énoncés au point a), compte tenu des critères définis à l’annexe XIII.\n2. Un modèle d’IA à usage général est présumé avoir des capacités à fort impact conformément au paragraphe 1, \npoint a), lorsque la quantité cumulée de calcul utilisée pour son entraînement mesurée en opérations en virgule flottante est \nsupérieure à 1025.\n3. La Commission adopte des actes délégués conformément à l’article 97 pour modifier les seuils énumérés aux \nparagraphes 1 et 2 du présent article, ainsi que pour compléter les critères de référence et les indicateurs à la lumière des \névolutions technologiques, telles que les améliorations algorithmiques ou l’efficacité accrue du matériel informatique, si \nnécessaire, afin que ces seuils reflètent l’état de la technique.",
+        "char_start": 0,
+        "char_end": 1390,
+        "doc_id": "ai-act",
+        "language": "fr",
+        "locator": "ai-act#art-51",
+        "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+        "publisher": "Union européenne (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "en vigueur 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.fr.pdf",
+        "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+        "source_format": "pdf",
+        "pdf_page_start": 83,
+        "pdf_page_end": 83
+      }
+    ],
+    "context": {
+      "selected_retrieval_ids": [
+        "ai-act.fr#annex-iii|a:whole:v1:0000",
+        "ai-act.fr#art-80|a:whole:v1:0000",
+        "ai-act.fr#art-6|a:whole:v1:0000",
+        "ai-act.fr#art-60|a:whole:v1:0000",
+        "ai-act.fr#art-51|a:whole:v1:0000"
+      ],
+      "excluded": [
+        {
+          "retrieval_id": "ai-act.fr#art-49|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-43|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-74|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-26|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-7|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-14|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-72|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-2|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-17|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-5|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-9|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-15|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "finma-guidance-08-2024.fr#section-2-2|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "oecd-ai-principles.fr#principle-1-5|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-4|a:whole:v1:0000",
+          "reason": "token_budget"
+        }
+      ],
+      "source_tokens_upper_bound": 5948,
+      "source_token_count_method": "responses.input_tokens.count",
+      "max_passages": 8,
+      "max_source_tokens": 6000
+    },
+    "generation": {
+      "requested_model": "gpt-6-luna",
+      "response_model": "gpt-6-luna",
+      "response_id": "resp_05ac041592cd0886016af1a456955c87d2889bef3e1a8820cb",
+      "reasoning_effort": "none",
+      "max_output_tokens": 2048,
+      "answer_format_name": "auditable_answer_v1"
+    },
+    "retrieval": {
+      "strategy": "a",
+      "path": "reranked",
+      "filters": {
+        "doc_id": null,
+        "source_language": null,
+        "publisher": null
+      },
+      "eligible_count": 579,
+      "input_fingerprint": "70a2da10ee36c16244ae232784150ae1d612e87099b3012d9cf3e275423c2d65",
+      "reranker_config": {
+        "schema_version": "reranker.v1",
+        "model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+        "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+        "max_sequence_tokens": 512,
+        "candidate_limit": 20,
+        "window_overlap_tokens": 64,
+        "batch_size": 8,
+        "device": "cpu"
+      }
+    }
+  },
+  "error": null,
+  "elapsed_ms": 15455.56349994149,
+  "question": "Selon l’annexe III de l’AI Act, quels systèmes d’IA liés au recrutement et à la gestion des travailleurs sont classés à haut risque ?",
+  "language": "fr",
+  "usage": {
+    "records": [
+      {
+        "schema_version": "api-usage.v1",
+        "operation": "generation",
+        "call_id": "e60c4c34-b4a1-4063-b7c9-89dbedf8fd2a",
+        "model": "gpt-6-luna",
+        "response_model": "gpt-6-luna",
+        "status": "completed",
+        "cost_basis": "provider_tokens",
+        "cost_usd": "0.00190555",
+        "input_tokens": 13897,
+        "output_tokens": 337,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 13894,
+        "counted_input_tokens": 13897,
+        "max_output_tokens": 2048,
+        "reasoning_effort": "none",
+        "service_tier": "default",
+        "answer_format_name": "auditable_answer_v1",
+        "response_id": "resp_05ac041592cd0886016af1a456955c87d2889bef3e1a8820cb",
+        "provider_request_id": "req_46c578a46e38490bbf8bee4e8f382a70",
+        "request_sha256": "ee7c826f4aafdf58f821e22668c0a9c4853ccaffaac356818f080107920fe1ac",
+        "created_at": "2026-11-09T10:45:45.966419+00:00",
+        "generation_latency_ms": 3453.8082000799477,
+        "price_checked_on": "2026-10-17",
+        "price_source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
+    "observed_usd": "0.00190555",
+    "embedding_call_count": 0,
+    "generation_call_count": 1
+  },
+  "retry_count": 0,
+  "capture_dir": "seed-010"
+}

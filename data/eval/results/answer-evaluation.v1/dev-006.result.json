@@ -1,0 +1,58 @@
+{
+  "schema_version": "answer-attempt.v1",
+  "plan_fingerprint": "ea86b49de05535d84ba30b97ba60d5883f786ba35bbd873a04e0e28a783a3000",
+  "question_id": "dev-006",
+  "split": "development",
+  "category": "answerable",
+  "expected_behavior": "answer_with_citations",
+  "required_fact_ids": [
+    "f1",
+    "f2",
+    "f3",
+    "f4"
+  ],
+  "status": "operational_failure",
+  "result": null,
+  "error": {
+    "class": "QuoteAlignmentError",
+    "message": "Quote not found in the passage, not even after whitespace normalization"
+  },
+  "elapsed_ms": 9747.771199909039,
+  "question": "Selon les alinéas 2 et 3 de l’article 21 de la LPD, quels droits une personne concernée peut-elle faire valoir sur demande en cas de décision individuelle automatisée, et quelles deux exceptions sont prévues à l’application des alinéas 1 et 2 ?",
+  "language": "fr",
+  "usage": {
+    "records": [
+      {
+        "schema_version": "api-usage.v1",
+        "operation": "generation",
+        "call_id": "a3721be9-4840-4e66-a23c-ffbcae1b711f",
+        "model": "gpt-6-luna",
+        "response_model": "gpt-6-luna",
+        "status": "completed",
+        "cost_basis": "provider_tokens",
+        "cost_usd": "0.001859675",
+        "input_tokens": 13586,
+        "output_tokens": 323,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 13583,
+        "counted_input_tokens": 13586,
+        "max_output_tokens": 2048,
+        "reasoning_effort": "none",
+        "service_tier": "default",
+        "answer_format_name": "auditable_answer_v1",
+        "response_id": "resp_083336bb108b664a016af1a6902a4087d29cdb9b8eed949e33",
+        "provider_request_id": "req_7f41f5c3542f4676b96420afb86b153d",
+        "request_sha256": "d293883a5fb051dfafbe740e756d5ba76b5c1b80d4d6f3aaf7af7e261e82097b",
+        "created_at": "2026-11-09T10:55:14.989419+00:00",
+        "generation_latency_ms": 2901.0773999616504,
+        "price_checked_on": "2026-10-17",
+        "price_source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
+    "observed_usd": "0.001859675",
+    "embedding_call_count": 0,
+    "generation_call_count": 1
+  },
+  "retry_count": 0,
+  "capture_dir": "dev-006"
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "answer-attempt.v1",
+  "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+  "question_id": "reserved-018",
+  "split": "reserved",
+  "category": "ambiguous",
+  "expected_behavior": "abstain",
+  "required_fact_ids": [],
+  "status": "operational_failure",
+  "result": null,
+  "error": {
+    "class": "QuoteAlignmentError",
+    "message": "Quote not found in the passage after whitespace, apostrophe, and line-wrap normalization"
+  },
+  "elapsed_ms": 18465.605900040828,
+  "question": "Dans notre projet d’IA, devons-nous demander leur accord ?",
+  "language": "fr",
+  "usage": {
+    "records": [
+      {
+        "schema_version": "api-usage.v1",
+        "operation": "generation",
+        "call_id": "e6412453-cec9-4a79-b303-e75e58806d4d",
+        "model": "gpt-6-luna",
+        "response_model": "gpt-6-luna",
+        "status": "completed",
+        "cost_basis": "provider_tokens",
+        "cost_usd": "0.001947425",
+        "input_tokens": 14172,
+        "output_tokens": 352,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 14169,
+        "counted_input_tokens": 14172,
+        "max_output_tokens": 2048,
+        "reasoning_effort": "none",
+        "service_tier": "default",
+        "answer_format_name": "auditable_answer_v1",
+        "response_id": "resp_0859eefc9ef6e276016af2ec21f4f087d29563958a31b2442a",
+        "provider_request_id": "req_19e4ed0e2e954049bdd9ed7511fbed7b",
+        "request_sha256": "880e39842266e1bdf340b015ed61d81bc00038bbde77d7db4538424a53c8ae6d",
+        "created_at": "2026-11-10T10:04:22.061776+00:00",
+        "generation_latency_ms": 4194.52789996285,
+        "price_checked_on": "2026-10-17",
+        "price_source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
+    "observed_usd": "0.001947425",
+    "embedding_call_count": 0,
+    "generation_call_count": 1
+  },
+  "retry_count": 0,
+  "capture_dir": "reserved-018"
+}

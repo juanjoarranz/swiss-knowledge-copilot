@@ -11,7 +11,7 @@ from knowledge_copilot.retrieval.vector_manifest import (
 from knowledge_copilot.utils.validations import validate_int_notboolean_positive
 
 
-def load_answer_resources(root, strategy) -> dict:
+def load_answer_resources(root, strategy, *, corpus_version="v1") -> dict:
     """Load and cross-validate every resource the generation pipeline needs.
 
     Reads the answer-time resources for one retrieval strategy and refuses to
@@ -26,9 +26,9 @@ def load_answer_resources(root, strategy) -> dict:
     Args:
         root: Repository root containing ``configs``, ``data/derived``, and the
             vector bundle directory for the requested strategy.
-        strategy: Retrieval-unit strategy, either "a" or "b". Selects the
-            bundle directory ``data/derived/vector-index.<strategy>.v1`` and
-            the retrieval manifest used to compute the expected fingerprint.
+        strategy: Retrieval-unit strategy, either "a" or "b".
+        corpus_version: ``v1`` for the frozen representation or ``v2`` for
+            the separately fingerprinted Geneva reading-order repair.
 
     Returns:
         A dictionary containing ``sources_by_id`` (SourceUnit objects keyed by
@@ -39,19 +39,32 @@ def load_answer_resources(root, strategy) -> dict:
         expected manifest).
 
     Raises:
-        ValueError: If the strategy is unknown, the vector configuration is
+        ValueError: If the strategy or Corpus version is unknown, the vector configuration is
             invalid or does not match ``EMBEDDING_MODEL``, a source unit ID is
             duplicated, the configuration does not match the recomputed
             manifest, or the bundle fails its integrity or input checks.
         OSError: If a required file cannot be read.
     """
 
-    # Validate the strategy. Must be "a" or "b"
+    # Keep the original v1 bundle available for frozen historical attempts.
     if strategy not in ("a", "b"):
         raise ValueError(f"strategy must be 'a' or 'b', got {strategy!r}")
+    if corpus_version not in ("v1", "v2"):
+        raise ValueError(f"corpus_version must be 'v1' or 'v2', got {corpus_version!r}")
 
-    # validate the provenance.
-    validate_derived_inputs(root)
+    if corpus_version == "v1":
+        validate_derived_inputs(root)
+        source_path = root / "data/derived/source-units.v1.jsonl"
+        expected_manifest = vector_input_manifest
+    else:
+        from knowledge_copilot.retrieval.vector_manifest_v2 import (
+            validate_derived_inputs_v2,
+            vector_input_manifest_v2,
+        )
+
+        validate_derived_inputs_v2(root)
+        source_path = root / "data/derived/source-units.v2.jsonl"
+        expected_manifest = vector_input_manifest_v2
 
     config = json.loads(
         (root / "configs/vector-index.v1.json").read_text(encoding="utf-8")
@@ -92,10 +105,10 @@ def load_answer_resources(root, strategy) -> dict:
             f"got {embedding_encoding_format!r}"
         )
 
-    # Read the sources with `read_source_units` from `root / "data/derived/source-units.v1.jsonl"`.
+    # Both versions retain stable Source Unit IDs and Locators.
     # Build `sources_by_id` using `source.unit_id` as the key and the `SourceUnit` object as the value.
     # Reject duplicate IDs with `ValueError` to avoid silently overwriting a source.
-    sources = read_source_units(root / "data/derived/source-units.v1.jsonl")
+    sources = read_source_units(source_path)
     sources_by_id = {}
     for source in sources:
         unit_id = source.unit_id
@@ -105,7 +118,7 @@ def load_answer_resources(root, strategy) -> dict:
 
     # Compute the expected manifest via `vector_input_manifest(root, strategy, dimensions)`.
     # Check that `config["index"]` matches `manifest["inputs"]["index"]`; raise `ValueError` if they differ.
-    manifest = vector_input_manifest(root, strategy, embedding_dimensions)
+    manifest = expected_manifest(root, strategy, embedding_dimensions)
     if config["index"] != manifest["inputs"]["index"]:
         raise ValueError(
             "config['index'] must match manifest['inputs']['index'], "
@@ -114,7 +127,7 @@ def load_answer_resources(root, strategy) -> dict:
 
     # Load the vector bundle via `load_vector_bundle`
     vector_index, rows = load_vector_bundle(
-        root / f"data/derived/vector-index.{strategy}.v1",
+        root / f"data/derived/vector-index.{strategy}.{corpus_version}",
         expected_input_manifest=manifest,
     )
 

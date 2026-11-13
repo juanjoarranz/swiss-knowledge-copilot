@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_097f04ddd65a591f016af2e97afcdc87d2b37cb911c27ff984",
+    "access_programs": null,
+    "created_at": 1794304379.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_097f04ddd65a591f016af2e97cf49c87d2854b3c0f9c24ee03",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"complete\",\"language\":\"fr\",\"claims\":[{\"text\":\"Une participation aux coûts peut être demandée si la communication des renseignements occasionne des efforts disproportionnés.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"Si la communication des renseignements occasionne des efforts disproportionnés\"}]},{\"text\":\"Cette participation est plafonnée à 300 francs.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"Le montant de la participation s’élève à 300 francs au maximum.\"}]},{\"text\":\"Le responsable du traitement doit annoncer le montant avant de communiquer les renseignements.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"informe la personne concernée du montant avant de lui communiquer les renseignem ents.\"}]},{\"text\":\"Si la personne concernée ne confirme pas sa demande dans les dix jours, celle-ci est considérée comme retirée, sans frais. Le délai de réponse prévu à l’art. 18, al. 1, commence à courir à l’expiration de ce délai de réflexion de dix jours.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"Si la personne concernée ne confirme pas sa de-\\nmande dans les 10 jours, celle -ci est considérée comme retirée sans occasionner de \\nfrais.\"},{\"citation_id\":\"S1\",\"quote\":\"Le délai prévu à l’art.  18, al. 1, commence à courir à l’expiration du délai de \\nréflexion de 10 jours.\"}]}],\"unsupported_parts\":[],\"caveats\":[],\"abstention_reason\":null,\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794304383.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 15036,
+      "input_tokens_details": {
+        "cache_write_tokens": 15033,
+        "cached_tokens": 0
+      },
+      "output_tokens": 341,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 15377
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "dpo.fr#art-19|a:whole:v2:0000",
+      "source_unit_id": "dpo.fr#art-19",
+      "text": "Art. 19 Exception à la gratuité \n1 Si la communication des renseignements occasionne des efforts disproportionnés, le \nresponsable du traitement peut exiger que la personne concernée participe aux coûts \nde manière adéquate.  \n2 Le montant de la participation s’élève à 300 francs au maximum. \n3 Le responsable du traitement informe la personne concernée du montant avant de lui \ncommuniquer les renseignem ents. Si la personne concernée ne confirme pas sa de-\nmande dans les 10 jours, celle -ci est considérée comme retirée sans occasionner de \nfrais. Le délai prévu à l’art.  18, al. 1, commence à courir à l’expiration du délai de \nréflexion de 10 jours.",
+      "char_start": 0,
+      "char_end": 657,
+      "doc_id": "dpo",
+      "language": "fr",
+      "locator": "dpo#art-19",
+      "title": "Ordonnance sur la protection des données (RS 235.11)",
+      "publisher": "Conseil fédéral suisse (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/fr",
+      "authority": "authentic text (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.fr.pdf",
+      "raw_sha256": "6ac970c904d4a3e6284047612980fcdee89386c3b31d46786af7dc6960ca7985",
+      "source_format": "pdf",
+      "pdf_page_start": 9,
+      "pdf_page_end": 9
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "ai-act.fr#art-92|a:whole:v2:0000",
+      "source_unit_id": "ai-act.fr#art-92",
+      "text": "Article 92\nPouvoir de procéder à des évaluations\n1. Le Bureau de l’IA, après consultation du Comité IA, peut procéder à des évaluations du modèle d’IA à usage général \nconcerné:\na) pour évaluer le respect, par le fournisseur, des obligations prévues par le présent règlement, lorsque les informations \nrecueillies en vertu de l’article 91 sont insuffisantes; ou\nb) pour enquêter sur les risques systémiques, au niveau de l’Union, des modèles d’IA à usage général présentant un risque \nsystémique, en particulier à la suite d’une alerte qualifiée du groupe scientifique conformément à l’article 90, \nparagraphe 1, point a).\n2. La Commission peut décider de désigner des experts indépendants chargés de procéder à des évaluations pour son \ncompte, y compris des experts du groupe scientifique établi en vertu de l’article 68. Les experts indépendants désignés pour \ncette tâche satisfont aux critères énoncés à l’article 68, paragraphe 2.\n3. Aux fins du paragraphe 1, la Commission peut demander l’accès au modèle d’IA à usage général concerné par \nl’intermédiaire d’API ou d’autres moyens et outils techniques appropriés, y compris le code source.\n4. La demande d’accès indique la base juridique, l’objet et les motifs de la demande et fixe le délai dans lequel l’accès doit \nêtre accordé, ainsi que les amendes prévues à l’article 101 en cas de non-fourniture de l’accès.\n5. Les fournisseurs du modèle d’IA à usage général concerné ou son représentant fournissent les informations requises. \nDans le cas de personnes morales, d’entreprises ou de sociétés, ou lorsque le fournisseur n’a pas la personnalité juridique, les \npersonnes autorisées à les représenter en vertu de la loi ou de leurs statuts, accordent l’accès demandé pour le compte du \nfournisseur du modèle d’IA à usage général concerné.\n6. La Commission adopte des actes d’exécution établissant les modalités détaillées et les conditions des évaluations, y \ncompris les modalités détaillées d’intervention d’experts indépendants, et la procédure relative à leur sélection. Ces actes \nd’exécution sont adoptés en conformité avec la procédure d’examen visée à l’article 98, paragraphe 2.\n7. Avant de demander l’accès au modèle d’IA à usage général concerné, le Bureau de l’IA peut entamer un dialogue \nstructuré avec le fournisseur du modèle d’IA à usage général afin de recueillir davantage d’informations sur les essais \ninternes du modèle, les garanties internes visant à prévenir les risques systémiques, ainsi que d’autres procédures internes et \nles mesures que le fournisseur a prises pour atténuer ces risques.",
+      "char_start": 0,
+      "char_end": 2578,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-92",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 112,
+      "pdf_page_end": 112
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "dpo.en#art-19|a:whole:v2:0000",
+      "source_unit_id": "dpo.en#art-19",
+      "text": "Art. 19 Exception to the requirement not to charge fees \n1 If providing the information involves a disproportionate cost, the controller may re-\nquire the data subject to contribute to the costs in an appropriate manner. \n2 The contribution may not exceed 300 francs. \n3 The controller must notify the data subject of the amount of the contribution before \nproviding the information. If the data subject does not confirm the request within ten \ndays, the request is deemed to have been withdrawn with no costs incurred. The period \nreferred to in Article 18 paragraph 1 shall begin on expiry of the ten -day reflection \nperiod.",
+      "char_start": 0,
+      "char_end": 627,
+      "doc_id": "dpo",
+      "language": "en",
+      "locator": "dpo#art-19",
+      "title": "Ordinance on Data Protection (SR 235.11)",
+      "publisher": "Swiss Federal Council (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.en.pdf",
+      "raw_sha256": "90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445",
+      "source_format": "pdf",
+      "pdf_page_start": 8,
+      "pdf_page_end": 8
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "ai-act.fr#art-79|a:whole:v2:0000",
+      "source_unit_id": "ai-act.fr#art-79",
+      "text": "Article 79\nProcédure applicable au niveau national aux systèmes d’IA présentant un risque\n1. On entend par systèmes d’IA présentant un risque, un «produit présentant un risque» au sens de l’article 3, point 19), \ndu règlement (UE) 2019/1020, dans la mesure où ils présentent des risques pour la santé ou la sécurité, ou pour les droits \nfondamentaux, des personnes.\n2. Lorsque l’autorité de surveillance du marché d’un État membre a des raisons suffisantes de considérer qu’un système \nd’IA présente un risque au sens du paragraphe 1 du présent article, elle procède à une évaluation de la conformité du \nsystème d’IA concerné avec l’ensemble des exigences et obligations énoncées dans le présent règlement. Une attention \nparticulière est accordée aux systèmes d’IA présentant un risque pour les groupes vulnérables. Lorsque sont identifiés des \nrisques pour les droits fondamentaux, l’autorité de surveillance du marché informe également les autorités ou organismes \npublics nationaux concernés visés à l’article 77, paragraphe 1, et coopère pleinement avec eux. Les opérateurs concernés \ncoopèrent, en tant que de besoin, avec l’autorité de surveillance du marché et avec les autres autorités ou organismes publics \nnationaux visés à l’article 77, paragraphe 1.\n(57) Directive (UE) 2016/943 du Parlement européen et du Conseil du 8 juin 2016 sur la protection des savoir-faire et des informations \ncommerciales non divulgués (secrets d’affaires) contre l’obtention, l’utilisation et la divulgation illicites (JO L 157 du 15.6.2016, p. 1).\nSi, au cours de cette évaluation, l’autorité de surveillance du marché ou, le cas échéant, l’autorité de surveillance du marché \nen coopération avec l’autorité publique nationale visée à l’article 77, paragraphe 1, constate que le système d’IA ne respecte \npas les exigences et obligations énoncées dans le présent règlement, elle invite sans retard injustifié l’opérateur concerné \nà prendre toutes les mesures correctives appropriées pour mettre le système d’IA en conformité, le retirer du marché ou le \nrappeler dans un délai qu’elle peut prescrire, et en tout état de cause au plus tard dans les 15 jours ouvrables, ou dans un \ndélai prévu par la législation d’harmonisation de l’Union concernée, le délai le plus court étant retenu.\nL’autorité de surveillance du marché informe l’organisme notifié concerné en conséquence. L’article 18 du règlement (UE) \n2019/1020 s’applique aux mesures visées au deuxième alinéa du présent paragraphe.\n3. Lorsque l’autorité de surveillance du marché considère que la non-conformité n’est pas limitée à son territoire \nnational, elle informe la Commission et les autres États membres, sans retard injustifié, des résultats de l’évaluation et des \nmesures qu’elle a exigées de l’opérateur.\n4. L’opérateur s’assure que toutes les mesures correctives appropriées sont prises pour tous les systèmes d’IA concernés \nqu’il a mis à disposition sur le marché de l’Union.\n5. Lorsque l’opérateur d’un système d’IA ne prend pas de mesures correctives adéquates dans le délai visé au \nparagraphe 2, l’autorité de surveillance du marché prend toutes les mesures provisoires appropriées pour interdire ou \nrestreindre la mise à disposition du système d’IA sur son marché national ou sa mise en service, pour retirer le produit ou le \nsystème d’IA autonome de ce marché ou pour le rappeler. L’autorité notifie ces mesures sans retard injustifié à la \nCommission et aux autres États membres.\n6. La notification visée au paragraphe 5 contient toutes les précisions disponibles, notamment les informations \nnécessaires pour identifier le système d’IA non conforme, son origine et la chaîne d’approvisionnement, la nature de la \nnon-conformité alléguée et du risque encouru, ainsi que la nature et la durée des mesures nationales prises et les arguments \navancés par l’opérateur concerné. En particulier, l’autorité de surveillance du marché indique si la non-conformité découle \nd’une ou plusieurs des causes suivantes:\na) le non-respect de l’interdiction des pratiques en matière d’IA visées à l’article 5;\nb) le non-respect, par le système d’IA à haut risque, des exigences énoncées au chapitre III, section 2;\nc) des lacunes dans les normes harmonisées ou les spécifications communes visées aux articles 40 et 41 qui confèrent une \nprésomption de conformité;\nd) le non-respect de l’article 50.\n7. Les autorités de surveillance du marché autres que l’autorité de surveillance du marché de l’État membre qui a entamé \nla procédure informent sans retard injustifié la Commission et les autres États membres de toute mesure adoptée et de toute \ninformation supplémentaire dont elles disposent à propos de la non-conformité du système d’IA concerné et, en cas de \ndésaccord avec la mesure nationale notifiée, de leurs objections.\n8. Lorsque, dans les trois mois suivant la réception de la notification visée au paragraphe 5, aucune objection n’a été \némise par une autorité de surveillance du marché d’un État membre ou par la Commission à l’encontre d’une mesure \nprovisoire prise par une autorité de surveillance du marché d’un autre État membre, cette mesure est réputée justifiée. Cette \ndisposition est sans préjudice des droits procéduraux de l’opérateur concerné conformément à l’article 18 du règlement (UE) \n2019/1020. Le délai de trois mois visé au présent paragraphe est ramené à 30 jours en cas de non-respect de l’interdiction \ndes pratiques en matière d’IA visées à l’article 5 du présent règlement.\n9. Les autorités de surveillance du marché veillent à ce que les mesures restrictives appropriées soient prises sans retard \ninjustifié à l’égard du produit ou du système d’IA concerné, par exemple son retrait de leur marché.",
+      "char_start": 0,
+      "char_end": 5701,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-79",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 106,
+      "pdf_page_end": 107
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "ai-act.fr#art-52|a:whole:v2:0000",
+      "source_unit_id": "ai-act.fr#art-52",
+      "text": "Article 52\nProcédure\n1. Lorsqu’un modèle d’IA à usage général remplit la condition visée à l’article 51, paragraphe 1, point a), le fournisseur \nconcerné en informe la Commission sans tarder et, en tout état de cause, dans un délai de deux semaines après la date \nà laquelle ce critère est rempli ou après qu’il a été établi qu’il le sera. Cette notification comprend les informations \nnécessaires pour démontrer que le critère pertinent a été rempli. Si la Commission apprend l’existence d’un modèle d’IA \nà usage général présentant un risque systémique dont elle n’a pas été informée, elle peut décider de le désigner comme \nmodèle présentant un risque systémique.\n2. Le fournisseur d’un modèle d’IA à usage général qui remplit la condition visée à l’article 51, paragraphe 1, point a), \npeut présenter, avec sa notification, des arguments suffisamment étayés pour démontrer que, exceptionnellement, bien qu’il \nremplisse ce critère, le modèle d’IA à usage général ne présente pas, en raison de ses caractéristiques spécifiques, de risque \nsystémique et ne devrait donc pas être classé comme modèle d’IA à usage général présentant un risque systémique.\n\n3. Lorsque la Commission conclut que les arguments présentés conformément au paragraphe 2 ne sont pas \nsuffisamment étayés et que le fournisseur concerné n’a pas été en mesure de démontrer que le modèle d’IA à usage général \nne présente pas, en raison de ses caractéristiques spécifiques, de risque systémique, elle rejette ces arguments, et le modèle \nd’IA à usage général est considéré comme un modèle d’IA à usage général présentant un risque systémique.\n4. La Commission peut désigner un modèle d’IA à usage général comme présentant un risque systémique, d’office ou à la \nsuite d’une alerte qualifiée du groupe scientifique conformément à l’article 90, paragraphe 1, point a), sur la base des critères \nénoncés à l’annexe XIII.\nLa Commission est habilitée à adopter des actes délégués conformément à l’article 97 pour modifier l’annexe XIII en \nprécisant et mettant à jour les critères énoncés à ladite annexe.\n5. Sur demande motivée d’un fournisseur dont le modèle a été désigné comme modèle d’IA à usage général présentant \nun risque systémique en vertu du paragraphe 4, la Commission tient compte de la demande et peut décider de réévaluer si le \nmodèle d’IA à usage général peut encore être considéré comme présentant un risque systémique sur la base des critères \nénoncés à l’annexe XIII. Une telle demande contient les éléments objectifs, détaillés et nouveaux qui sont apparus depuis la \ndécision de désignation. Les fournisseurs peuvent demander une réévaluation au plus tôt six mois après la décision de \ndésignation. Lorsque la Commission, à la suite de sa réévaluation, décide de maintenir la désignation en tant que modèle \nd’IA à usage général présentant un risque systémique, les fournisseurs peuvent demander une réévaluation au plus tôt six \nmois après cette décision.\n6. La Commission veille à ce qu’une liste des modèles d’IA à usage général présentant un risque systémique soit publiée \net tient cette liste à jour, sans préjudice de la nécessité de respecter et de protéger les droits de propriété intellectuelle et les \ninformations confidentielles de nature commerciale ou les secrets d’affaires conformément au droit de l’Union et au droit \nnational.\nSECTION 2\nObligations incombant aux fournisseurs de modèles d’IA à usage général",
+      "char_start": 0,
+      "char_end": 3415,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-52",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 83,
+      "pdf_page_end": 84
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "ai-act.fr#art-46|a:whole:v2:0000",
+      "source_unit_id": "ai-act.fr#art-46",
+      "text": "Article 46\nDérogation à la procédure d’évaluation de la conformité\n1. Par dérogation à l’article 43 et sur demande dûment justifiée, toute autorité de surveillance du marché peut, pour des \nraisons exceptionnelles de sécurité publique ou pour assurer la protection de la vie et de la santé humaines, la protection de \nl’environnement ou la protection d’actifs industriels et d’infrastructures d’importance majeure, autoriser la mise sur le \nmarché ou la mise en service de systèmes d’IA à haut risque spécifiques sur le territoire de l’État membre concerné. Cette \nautorisation est accordée pour une période limitée pendant la durée des procédures d’évaluation de la conformité \nnécessaires, en tenant compte des raisons exceptionnelles justifiant la dérogation. Ces procédures sont menées à bien sans \nretard injustifié.\n2. Dans une situation d’urgence dûment justifiée pour des raisons exceptionnelles de sécurité publique ou en cas de \nmenace spécifique, substantielle et imminente pour la vie ou la sécurité physique des personnes physiques, les autorités \nrépressives ou les autorités de protection civile peuvent mettre en service un service d’IA à haut risque spécifique sans avoir \nobtenu l’autorisation visée au paragraphe 1, à condition que cette autorisation soit demandée sans retard injustifié pendant \nou après l’utilisation. Si l’autorisation visée au paragraphe 1 est refusée, l’utilisation du système d’IA à haut risque cesse \nimmédiatement et tous les résultats et sorties de cette utilisation sont immédiatement mis au rebut.\n3. L’autorisation visée au paragraphe 1 n’est délivrée que si l’autorité de surveillance du marché conclut que le système \nd’IA à haut risque satisfait aux exigences de la section 2. L’autorité de surveillance du marché informe la Commission et les \nautres États membres de toute autorisation délivrée conformément aux paragraphes 1 et 2. Cette obligation ne couvre pas \nles données opérationnelles sensibles relatives aux activités des autorités répressives.\n4. Si aucune objection n’est émise, dans un délai de quinze jours civils suivant la réception des informations visées au \nparagraphe 3, par un État membre ou par la Commission à l’encontre d’une autorisation délivrée par une autorité de \nsurveillance du marché d’un État membre conformément au paragraphe 1, cette autorisation est réputée justifiée.\n5. Si, dans un délai de quinze jours civils suivant la réception de la notification visée au paragraphe 3, un État membre \nsoulève des objections à l’encontre d’une autorisation délivrée par une autorité de surveillance du marché d’un autre État \nmembre, ou si la Commission estime que l’autorisation est contraire au droit de l’Union ou que la conclusion des États \nmembres quant à la conformité du système visée au paragraphe 3 n’est pas fondée, la Commission entame sans retard des \nconsultations avec l’État membre concerné. Les opérateurs concernés sont consultés et ont la possibilité de présenter leur \npoint de vue. Sur cette base, la Commission décide si l’autorisation est justifiée ou non. La Commission communique sa \ndécision à l’État membre concerné ainsi qu’aux opérateurs concernés.\n6. Si la Commission estime que l’autorisation est injustifiée, elle est retirée par l’autorité de surveillance du marché de \nl’État membre concerné.\n7. Pour les systèmes d’IA à haut risque liés à des produits couverts par la législation d’harmonisation de l’Union dont la \nliste figure à l’annexe I, section A, seules les dérogations à l’évaluation de la conformité établies dans ladite législation \nd’harmonisation de l’Union s’appliquent.",
+      "char_start": 0,
+      "char_end": 3594,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-46",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 80,
+      "pdf_page_end": 80
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "ai-act.fr#art-36|a:whole:v2:0000",
+      "source_unit_id": "ai-act.fr#art-36",
+      "text": "Article 36\nModifications apportées aux notifications\n1. L’autorité notifiante notifie à la Commission et aux autres États membres toute modification pertinente apportée à la \nnotification d’un organisme notifié au moyen de l’outil de notification électronique visé à l’article 30, paragraphe 2.\n2. Les procédures établies aux articles 29 et 30 s’appliquent en cas d’extension de la portée de la notification.\nEn cas de modification de la notification autre qu’une extension de sa portée, les procédures prévues aux paragraphes 3 à 9 \ns’appliquent.\n\n3. Lorsqu’un organisme notifié décide de cesser ses activités d’évaluation de la conformité, il informe l’autorité notifiante \net les fournisseurs concernés dès que possible et, dans le cas d’un arrêt prévu de ses activités, au moins un an avant de \nmettre un terme à ses activités. Les certificats de l’organisme notifié peuvent rester valables pendant une période de neuf \nmois après l’arrêt des activités de l’organisme notifié, à condition qu’un autre organisme notifié confirme par écrit qu’il \nassumera la responsabilité des systèmes d’IA à haut risque concernés par ces certificats. Cet autre organisme notifié procède \nà une évaluation complète des systèmes d’IA à haut risque concernés avant la fin de cette période de neuf mois, avant de \ndélivrer de nouveaux certificats pour les systèmes en question. Lorsque l’organisme notifié a mis un terme à ses activités, \nl’autorité notifiante retire la désignation.\n4. Lorsqu’une autorité notifiante a des raisons suffisantes de considérer qu’un organisme notifié ne répond plus aux \nexigences définies à l’article 31, ou qu’il ne s’acquitte pas de ses obligations, l’autorité notifiante procède sans retard à une \nenquête avec la plus grande diligence. Dans ce contexte, elle informe l’organisme notifié concerné des objections soulevées \net lui donne la possibilité de faire connaître son point de vue. Si l’autorité notifiante conclut que l’organisme notifié ne \nrépond plus aux exigences définies à l’article 31, ou qu’il ne s’acquitte pas de ses obligations, elle soumet la désignation à des \nrestrictions, la suspend ou la retire, selon le cas, en fonction de la gravité du manquement. Elle en informe immédiatement \nla Commission et les autres États membres.\n5. Lorsque sa désignation a été suspendue, restreinte ou révoquée en tout ou en partie, l’organisme notifié en informe les \nfournisseurs concernés dans un délai de dix jours.\n6. En cas de restriction, de suspension ou de retrait d’une désignation, l’autorité notifiante prend les mesures nécessaires \npour que les dossiers de l’organisme notifié en question soient conservés et pour qu’ils soient mis à la disposition des \nautorités notifiantes d’autres États membres et des autorités de surveillance du marché, à leur demande.\n7. En cas de restriction, de suspension ou de retrait d’une désignation, l’autorité notifiante:\na) évalue l’incidence sur les certificats délivrés par l’organisme notifié;\nb) transmet un rapport sur ses conclusions à la Commission et aux autres États membres dans un délai de trois mois après \navoir signalé les modifications apportées à la désignation;\nc) exige de l’organisme notifié qu’il suspende ou retire, dans un délai raisonnable qu’elle détermine, tous les certificats \ndélivrés à tort afin d’assurer la conformité constante des systèmes d’IA à haut risque sur le marché;\nd) informe la Commission et les États membres des certificats dont elle a demandé la suspension ou le retrait;\ne) fournit aux autorités nationales compétentes de l’État membre dans lequel le fournisseur a son siège social toutes les \ninformations pertinentes sur les certificats dont elle a demandé la suspension ou le retrait; cette autorité prend les \nmesures appropriées si cela est nécessaire pour éviter un risque potentiel pour la santé, la sécurité ou les droits \nfondamentaux.\n8. À l’exception des certificats délivrés à tort, et lorsqu’une désignation a été suspendue ou restreinte, les certificats \nrestent valables dans l’un des cas suivants:\na) l’autorité notifiante a confirmé, dans un délai d’un mois suivant la suspension ou la restriction, qu’il n’y a pas de risque \npour la santé, la sécurité ou les droits fondamentaux en lien avec les certificats concernés par la suspension ou la \nrestriction, et l’autorité notifiante a défini un calendrier de mesures pour remédier à la suspension ou à la restriction; ou\nb) l’autorité notifiante a confirmé qu’aucun certificat ayant trait à la suspension ne sera délivré, modifié ou délivré \nà nouveau pendant la période de suspension ou de restriction et elle indique si l’organisme notifié est en mesure de \ncontinuer à contrôler les certificats existants délivrés et à en être responsable pour la durée de la suspension ou de la \nrestriction. Si l’autorité notifiante considère que l’organisme notifié n’est pas en mesure de se charger des certificats \nexistants délivrés, le fournisseur du système faisant l’objet du certificat confirme par écrit aux autorités nationales \ncompétentes de l’État membre dans lequel il a son siège social, dans un délai de trois mois suivant la suspension ou la \nrestriction, qu’un autre organisme notifié qualifié assume temporairement les fonctions de surveillance de l’organisme \nnotifié et continue d’assumer la responsabilité des certificats pour la durée de la suspension ou de la restriction.\n\n9. À l’exception des certificats délivrés à tort, et lorsqu’une désignation a été retirée, les certificats restent valables \npendant une durée de neuf mois dans les cas suivants:\na) l’autorité nationale compétente de l’État membre dans lequel le fournisseur du système d’IA à haut risque faisant l’objet \ndu certificat a son siège social a confirmé que les systèmes d’IA à haut risque en question ne présentent pas de risque \npour la santé, la sécurité ou les droits fondamentaux; et\nb) un autre organisme notifié a confirmé par écrit qu’il assumera la responsabilité immédiate de ces systèmes d’IA et \nachèvera son évaluation dans un délai de douze mois à compter du retrait de la désignation.\nDans le cas visé au premier alinéa, l’autorité nationale compétente de l’État membre dans lequel le fournisseur du système \nfaisant l’objet du certificat a son siège peut prolonger à plusieurs reprises la durée de validité provisoire des certificats de \ntrois mois supplémentaires, pour une durée totale maximale de douze mois.\nL’autorité nationale compétente ou l’organisme notifié assumant les fonctions de l’organisme notifié concerné par la \nmodification de la désignation en informe immédiatement la Commission, les autres États membres et les autres organismes \nnotifiés.",
+      "char_start": 0,
+      "char_end": 6641,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-36",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 73,
+      "pdf_page_end": 75
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "ai-act.fr#art-75|a:whole:v2:0000",
+      "source_unit_id": "ai-act.fr#art-75",
+      "text": "Article 75\nAssistance mutuelle, surveillance du marché et contrôle des systèmes d’IA à usage général\n1. Lorsqu’un système d’IA repose sur un modèle d’IA à usage général, et que le modèle et le système sont mis au point \npar le même fournisseur, le Bureau de l’IA est habilité à contrôler et surveiller la conformité de ce système d’IA avec les \nobligations prévues par le présent règlement. Pour s’acquitter de ses tâches de contrôle et de surveillance, le Bureau de l’IA \ndispose de tous les pouvoirs d’une autorité de surveillance du marché prévus dans la présente section et dans le règlement \n(UE) 2019/1020.\n2. Lorsqu’elles ont des raisons suffisantes de considérer que des systèmes d’IA à usage général qui peuvent être utilisés \ndirectement par les déployeurs pour au moins un usage classé comme étant à haut risque en vertu du présent règlement ne \nsont pas conformes aux exigences énoncées dans le présent règlement, les autorités de surveillance du marché concernées \ncoopèrent avec le Bureau de l’IA pour procéder à des évaluations de la conformité, et en informent le Comité IA et les autres \nautorités de surveillance du marché.\n3. Lorsqu’une autorité de surveillance du marché n’est pas en mesure de conclure son enquête sur le système d’IA à haut \nrisque en raison de son incapacité à accéder à certaines informations relatives au modèle d’IA à usage général bien qu’elle ait \ndéployé tous les efforts appropriés pour obtenir ces informations, elle peut présenter une demande motivée au Bureau de \nl’IA, par laquelle l’accès à ces informations est mis en œuvre. Dans ce cas, le Bureau de l’IA fournit sans tarder à l’autorité \nrequérante, et en tout état de cause dans un délai de 30 jours, toute information qu’il juge pertinente pour déterminer si un \nsystème d’IA à haut risque est non conforme. Les autorités de surveillance du marché garantissent la confidentialité des \ninformations qu’elles obtiennent conformément à l’article 78 du présent règlement. La procédure prévue au chapitre VI du \nrèglement (UE) 2019/1020 s’applique mutatis mutandis.",
+      "char_start": 0,
+      "char_end": 2066,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-75",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 104,
+      "pdf_page_end": 104
+    }
+  ],
+  "language": "fr"
+}

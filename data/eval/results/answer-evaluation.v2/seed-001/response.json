@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_062f1ba66e6edf32016af2e61b66ec87d2a61dc4ceb19738f2",
+    "access_programs": null,
+    "created_at": 1794303515.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_062f1ba66e6edf32016af2e61c702487d294b2aeb9b31f07e3",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"complete\",\"language\":\"en\",\"claims\":[{\"text\":\"When collecting personal data, the controller must inform the data subject of the information needed to exercise their FADP rights and ensure transparent processing. At minimum, this is the controller’s identity and contact details, the purpose of processing, and—if applicable—the recipients or categories of recipients to whom the data is disclosed.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"It shall provide the data subject on collecting the data with the information required \\nfor the data subject to exercise their rights under this Act and to guarantee transparent \\ndata processing; it shall provide the following information as a minimum:\"},{\"citation_id\":\"S1\",\"quote\":\"a. the controller's identity and contact details; \\nb. the purpose of processing; \\nc. if applicable, the recipients or the categories of recipients to which personal \\ndata is disclosed.\"}]},{\"text\":\"If the data was not collected from the data subject, the controller must also tell them the categories of personal data processed.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"If the data is not collected from the data subject, the controller shall also inform the \\ndata subject of the categories of processed personal data.\"}]},{\"text\":\"If the data is disclosed abroad, the controller must also identify the destination State or international body and, if applicable, the relevant guarantees or exception. The information must be provided in an appropriate manner; the ordinance specifies that it must be precise, transparent, comprehensible, and easily accessible.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"If the personal data are disclosed abroad, the controller shall also inform the \\ndata subject of the State or the international body to which such data are disclosed and if \\napplicable of the guarantees under Article 16 paragraph 2 or the application of an ex-\\nception under Article 17.\"},{\"citation_id\":\"S6\",\"quote\":\"The controller must provide the data subject with information on the collection of \\npersonal data in a precise, transparent, comprehensible and easily accessible form.\"}]}],\"unsupported_parts\":[],\"caveats\":[],\"abstention_reason\":null,\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794303519.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 5401,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 5398
+      },
+      "output_tokens": 460,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 5861
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "fadp.en#art-19|a:whole:v2:0000",
+      "source_unit_id": "fadp.en#art-19",
+      "text": "Art. 19 Duty to provide information when collecting personal data \n1 The controller shall inform the data subject in an appropriate manner when collecting \npersonal data; this duty to provide information also applies if the data is not collected \nfrom the data subject. \n2 It shall provide the data subject on collecting the data with the information required \nfor the data subject to exercise their rights under this Act and to guarantee transparent \ndata processing; it shall provide the following information as a minimum: \na. the controller's identity and contact details; \nb. the purpose of processing; \nc. if applicable, the recipients or the categories of recipients to which personal \ndata is disclosed. \n3 If the data is not collected from the data subject, the controller shall also inform the \ndata subject of the categories of processed personal data. \n4 If the personal data are disclosed abroad, the controller shall also inform the data \nsubject of the State or the international body to which such data are disclosed and if \napplicable of the guarantees under Article 16 paragraph 2 or the application of an ex-\nception under Article 17. \n5 If the data is not collected from the data subject, the controller shall also inform the \ndata subject o f the information specified in paragraphs 2 –4 at the latest one month \nafter receiving the data. If the controller discloses the personal data before the expiry \nof this deadline, it shall inform the data subject at the time of disclosure at the latest.",
+      "char_start": 0,
+      "char_end": 1516,
+      "doc_id": "fadp",
+      "language": "en",
+      "locator": "fadp#art-19",
+      "title": "Federal Act on Data Protection (SR 235.1)",
+      "publisher": "Swiss Confederation (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.en.pdf",
+      "raw_sha256": "e7050abf82f092dc58ffd7f938647e6aecf3b892cf64f60215e96256f268c6c3",
+      "source_format": "pdf",
+      "pdf_page_start": 8,
+      "pdf_page_end": 9
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "dpo.en#art-9|a:whole:v2:0000",
+      "source_unit_id": "dpo.en#art-9",
+      "text": "Art. 9 Data protection clauses and specific guarantees \n1 The data protection clauses in an agreement under Article 16 paragraph 2 letter b \nFADP and the specific guarantees under Article 16 pa ragraph 2 letter c FADP must \ninclude at least the following points: \na. the requirement to apply the principles of legality, good faith, proportionality, \ntransparency, purpose limitation and accuracy; \nb. the categories of personal data disclosed and of data subjects; \nc.  the manner and purpose of the disclosure of personal data; \nd. if applicable, the names of the countries or international organisations, in \nwhich personal data is to be disclosed and the requirements for disclosure; \ne.  the requirements for safeguarding, deleting and destroying personal data; \nf. the recipients or the categories of recipients; \ng. the measures to guarantee data security; \nh. the requirement to report breaches of data security; \ni. if the recipients are controllers: the requirement to inform the data subjects \nabout the processing; \nj. the rights of data subjects, and in particular: \n1. the right to information and the right to the data portability, \n2. the right to object to the disclosure of personal data, \n3. the right to the correction, deletion or destruction of their data, \n4. the right to request an independent authority for judicial protection. \n2 The controller and, in the case of data protection clauses in an agreement, the pro-\ncessor must take appropriate measures to ensure that the recipient complies with these \nclauses or the specific guarantees. \n3 If the FDPIC is informed about the data protection clauses in an agreement or the \nspecific guarantees, the duty to provide information is deemed fulfilled for all further \ndisclosures that: \na. are made in accordance with the same data protection clauses or guarantees, \nprovided the categories of recipients, purpose of processing and data catego-\nries essentially remain unchanged; or \nb. take place within the same legal entity or co mpany or between company that \nbelong to the same group of companies.",
+      "char_start": 0,
+      "char_end": 2075,
+      "doc_id": "dpo",
+      "language": "en",
+      "locator": "dpo#art-9",
+      "title": "Ordinance on Data Protection (SR 235.11)",
+      "publisher": "Swiss Federal Council (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.en.pdf",
+      "raw_sha256": "90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445",
+      "source_format": "pdf",
+      "pdf_page_start": 5,
+      "pdf_page_end": 6
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "dpo.en#art-4|a:whole:v2:0000",
+      "source_unit_id": "dpo.en#art-4",
+      "text": "Art. 4 Logging \n1 If a large volume of sensitive personal data is processed by automated means or if \nhigh-risk profiling is carried out and if preventive measures are unable to guarantee \ndata protection, the private controller and its p rivate processor must as a minimum / \nlog the storage, alteration, reading, disclosure, deletion and destruction of the data. A \nlog file must in particular be kept if otherwise it would not be possible to establish \nwhether the data has been processed for th e purposes for which it was collected or \ndisclosed. \n2 The responsible federal body and its processor shall in the case of automated pro-\ncessing of personal data log as a minimum the storage, alteration, reading, disclosure, \ndeletion and destruction of the data. \n3 In the case of personal data that are generally accessible to the public, logs shall be \nkept as a minimum of the storage, alteration, deletion and destruction of the data. \n4 The log file must provide information about the identity of the person that  carried \nout the processing, the form, date and time of processing, and, if applicable, the iden-\ntity of the recipient of the data. \n5 The log files must be retained for at least one year and kept separate from the system \nin which the personal data are processed. They may only be made accessible to the \nbodies and persons that are required to review the application of the data protection \nregulations or to safeguard or restore the confidentiality, integrity, availability and \ntraceability of the data, and may only be used for this purpose.",
+      "char_start": 0,
+      "char_end": 1568,
+      "doc_id": "dpo",
+      "language": "en",
+      "locator": "dpo#art-4",
+      "title": "Ordinance on Data Protection (SR 235.11)",
+      "publisher": "Swiss Federal Council (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.en.pdf",
+      "raw_sha256": "90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445",
+      "source_format": "pdf",
+      "pdf_page_start": 3,
+      "pdf_page_end": 3
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "fadp.en#art-12|a:whole:v2:0000",
+      "source_unit_id": "fadp.en#art-12",
+      "text": "Art. 12 Record of processing activities \n1 The controller and the processor shall each maintain a record of their processing ac-\ntivities.  \n2 The controller's record shall as a minimum contain:  \na. the identity of the controller; \nb. the purpose of processing; \nc. a description of the categories of data subjects and the categories of processed \npersonal data; \nd. the categories of recipients; \ne.  if possible, the retention period for the personal data or the criteria for deter-\nmining this period; \nf. if possible, a general description of the measures taken to guarantee data secu-\nrity under Article 8; \ng. if the data are disclosed abroad, details of the State concerned and the guaran-\ntees under Article 16 paragraph 2. \n3 The processor's record shall contain information on identity of the processor and of \nthe controller, the categories of processing carried out on behalf of the controller, and \nthe information mentioned in paragraph 2 letters f and g. \n4 The federal bodies shall notify the FDPIC of their records of processing activities. \n5 The Federal Council shall provide exceptions for legal entities that have fewer than \n250 employees and whose data processing poses a negligible risk of harm to the per-\nsonality of the data subjects.",
+      "char_start": 0,
+      "char_end": 1262,
+      "doc_id": "fadp",
+      "language": "en",
+      "locator": "fadp#art-12",
+      "title": "Federal Act on Data Protection (SR 235.1)",
+      "publisher": "Swiss Confederation (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.en.pdf",
+      "raw_sha256": "e7050abf82f092dc58ffd7f938647e6aecf3b892cf64f60215e96256f268c6c3",
+      "source_format": "pdf",
+      "pdf_page_start": 5,
+      "pdf_page_end": 6
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "fadp.en#art-25|a:whole:v2:0000",
+      "source_unit_id": "fadp.en#art-25",
+      "text": "Art. 25 Right to information \n1 Any person may request information from the controller on whether personal data \nrelating to them is being processed. \n2 The data subject shall receive the information required to be able to exercise their \nrights under this Act and to guarantee transparent data processing. In every case, they \nare entitled to the following information: \na. the identity and the contact details of the controller; \nb. the processed personal data as such;  \nc. the purpose of processing; \nd. the retention period for the personal data or, if this is not possible, the criteria \nfor determining this period; \ne. the available information about the source of the personal data, if it has not \nbeen collected from the data subject; \nf. if applicable, whether an automated individual decision has been taken and the \nlogic behind the decision; \ng. if applicable, the recipients or the categories of recipients to which personal \ndata is disclosed, as well as the information specified in Article 19 para-\ngraph 4. \n3 The data subject may consent to having personal data relating to their health com-\nmunicated by a health profession of their choice.  \n4 If the controller arranges for personal data to be processed by a processor, it remains \nunder a duty to provide information. \n5 No one may waive their right to information in advance. \n6 The controller must provide information free of charge. The Federal Council may \nprovide for exceptions, in particular if the effort required is disproportionate. \n7 The information shall in general be provided within 30 days.",
+      "char_start": 0,
+      "char_end": 1580,
+      "doc_id": "fadp",
+      "language": "en",
+      "locator": "fadp#art-25",
+      "title": "Federal Act on Data Protection (SR 235.1)",
+      "publisher": "Swiss Confederation (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.en.pdf",
+      "raw_sha256": "e7050abf82f092dc58ffd7f938647e6aecf3b892cf64f60215e96256f268c6c3",
+      "source_format": "pdf",
+      "pdf_page_start": 11,
+      "pdf_page_end": 12
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "dpo.en#art-13|a:whole:v2:0000",
+      "source_unit_id": "dpo.en#art-13",
+      "text": "Art. 13 Modalities of the duty to provide information \nThe controller must provide the data subject with information on the collection of \npersonal data in a precise, transparent, comprehensible and easily accessible form.",
+      "char_start": 0,
+      "char_end": 222,
+      "doc_id": "dpo",
+      "language": "en",
+      "locator": "dpo#art-13",
+      "title": "Ordinance on Data Protection (SR 235.11)",
+      "publisher": "Swiss Federal Council (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.en.pdf",
+      "raw_sha256": "90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445",
+      "source_format": "pdf",
+      "pdf_page_start": 7,
+      "pdf_page_end": 7
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "dpo.en#art-15|a:whole:v2:0000",
+      "source_unit_id": "dpo.en#art-15",
+      "text": "Art. 15 Report of breaches of data security \n1 The report to the FDPIC of a breach of data security must include the following \ninformation: \na. the form of breach; \nb. the time and duration, if possible; \nc. the categories and approximate amount of personal data concerned, if possi-\nble; \nd. the categories and the approximate number of data subjects, if possible; \ne. the consequences, including any risks, for the data subjects; \nf. the measures that have been taken or are planned in order to remedy the breach \nand mitigate the consequences, including any risks; \ng. the name and the contact details of a contact person. \n2 If the controller is unable to report all the details at one time, it shall supply the \nmissing details as quickly as possible. \n3 If the controller is required to inform the data subject, it shall provide the data subject \nwith the details specified in paragraph 1 letters a and e–g in simple and comprehensi-\nble language. \n4 The controller must document the breaches. The documentation must contain a sum-\nmary of the circumstances of the incidents, their effects and the measures taken. It \nshall be retained from the time of the report under paragraph 1 for a minimum of two \nyears.",
+      "char_start": 0,
+      "char_end": 1217,
+      "doc_id": "dpo",
+      "language": "en",
+      "locator": "dpo#art-15",
+      "title": "Ordinance on Data Protection (SR 235.11)",
+      "publisher": "Swiss Federal Council (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.en.pdf",
+      "raw_sha256": "90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445",
+      "source_format": "pdf",
+      "pdf_page_start": 7,
+      "pdf_page_end": 7
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "dpo.en#art-10|a:whole:v2:0000",
+      "source_unit_id": "dpo.en#art-10",
+      "text": "Art. 10 Standard data protection clauses \n1 If the controller or the processor discloses personal data abroad based on standard \ndata protection clauses in accordance with Article 16 paragr aph 2 letter d FADP, it \nshall take appropriate measures to ensure that the recipient complies therewith. \n2 The FDPIC shall publish a list of standard data protection clauses that it has ap-\nproved, issued or recognised. It shall give notice of the result of its assessment of \nstandard data protection clauses that it has been submitted within 90 days.",
+      "char_start": 0,
+      "char_end": 544,
+      "doc_id": "dpo",
+      "language": "en",
+      "locator": "dpo#art-10",
+      "title": "Ordinance on Data Protection (SR 235.11)",
+      "publisher": "Swiss Federal Council (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.en.pdf",
+      "raw_sha256": "90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445",
+      "source_format": "pdf",
+      "pdf_page_start": 6,
+      "pdf_page_end": 6
+    }
+  ],
+  "language": "en"
+}

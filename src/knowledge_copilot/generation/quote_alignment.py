@@ -7,9 +7,14 @@ from knowledge_copilot.generation.validation import (
 )
 from knowledge_copilot.utils.validations import validate_nonempty_string
 
-# The only alignment method implemented so far: the quote and the passage
-# excerpt differ in whitespace only.
+# Keep whitespace-only adjustments distinguishable from apostrophe equivalence.
 QUOTE_ALIGNMENT_METHOD = "whitespace"
+APOSTROPHE_ALIGNMENT_METHOD = "whitespace+apostrophe"
+LINE_WRAP_ALIGNMENT_METHOD = "whitespace+apostrophe+line-wrap"
+INITIAL_CASE_ALIGNMENT_METHOD = "whitespace+apostrophe+initial-case"
+LINE_WRAP_INITIAL_CASE_ALIGNMENT_METHOD = (
+    "whitespace+apostrophe+line-wrap+initial-case"
+)
 
 
 class QuoteAlignmentError(ValueError):
@@ -18,13 +23,16 @@ class QuoteAlignmentError(ValueError):
 
 def _normalize_whitespace_with_spans(
     text: str,
+    *,
+    join_wrapped_words: bool = False,
 ) -> tuple[str, list[tuple[int, int]]]:
     """Collapse whitespace runs and keep the original span of every character.
 
     Every sequence of characters recognized by ``str.isspace()`` becomes a
     single space, and the leading and trailing whitespace is dropped. The
-    other characters are left untouched, so words, case, punctuation, accents
-    and hyphens keep their original form.
+    Other characters are left untouched. When ``join_wrapped_words`` is true,
+    a hyphen between letters at a physical line break is removed together
+    with the line break. This is only used after stricter matches fail.
 
     Args:
         text: The text to normalize.
@@ -41,6 +49,19 @@ def _normalize_whitespace_with_spans(
     length = len(text)
     while index < length:
         char = text[index]
+        if join_wrapped_words and char == "-" and index and text[index - 1].isalpha():
+            next_index = index + 1
+            while next_index < length and text[next_index] in " \t":
+                next_index += 1
+            if next_index < length and text[next_index] == "\r":
+                next_index += 1
+            if next_index < length and text[next_index] == "\n":
+                next_index += 1
+                while next_index < length and text[next_index] in " \t":
+                    next_index += 1
+                if next_index < length and text[next_index].islower():
+                    index = next_index
+                    continue
         if char.isspace():
             run_start = index
             while index < length and text[index].isspace():
@@ -83,12 +104,25 @@ def _find_all_occurrences(haystack: str, needle: str) -> list[int]:
     return positions
 
 
+def _differs_only_in_initial_letter_case(quote: str, source: str) -> bool:
+    initial_variant = quote[0].upper()
+    return (
+        quote[0].islower()
+        and len(initial_variant) == 1
+        and initial_variant == source[0]
+        and quote[1:] == source[1:]
+    )
+
+
 def align_quote_to_passage(quote, passage_text) -> str:
     """Align a quote to the exact excerpt of the passage that supports it.
 
-    The quote must appear literally in the passage, or differ from it only in
-    whitespace. The returned excerpt is always a slice of the original
-    passage, so it keeps the source formatting.
+    The quote must appear literally in the passage, differ only in whitespace,
+    or use U+2019 where the passage uses U+0027 (or the reverse). A word split
+    by a hyphen at a physical line break can match its joined form. As a last
+    fallback, a lowercase initial letter of the quote may match its uppercase
+    form in the source. The returned excerpt is always a slice of the original
+    passage, preserving its exact characters and formatting.
 
     Args:
         quote: The quoted text to align.
@@ -102,9 +136,9 @@ def align_quote_to_passage(quote, passage_text) -> str:
     Raises:
         ValueError: If the quote or the passage is not a non-empty string
             that contains non-whitespace characters.
-        QuoteAlignmentError: If the quote does not occur in the passage even
-            after normalizing the whitespace, or if it occurs at more than one
-            position, because no single excerpt can be chosen with certainty.
+        QuoteAlignmentError: If the quote does not occur after the permitted
+            normalizations, or if more than one source excerpt matches at the
+            same matching level.
     """
     validate_nonempty_string(
         quote,
@@ -124,9 +158,32 @@ def align_quote_to_passage(quote, passage_text) -> str:
 
     occurrences = _find_all_occurrences(normalized_passage, normalized_quote)
     if not occurrences:
-        raise QuoteAlignmentError(
-            "Quote not found in the passage, not even after whitespace normalization"
-        )
+        # Both apostrophe forms occupy one character, so the source spans above
+        # remain valid after folding them for comparison.
+        folded_quote = normalized_quote.replace("\u2019", "'")
+        folded_passage = normalized_passage.replace("\u2019", "'")
+        occurrences = _find_all_occurrences(folded_passage, folded_quote)
+        if not occurrences:
+            normalized_quote, _ = _normalize_whitespace_with_spans(
+                quote, join_wrapped_words=True
+            )
+            normalized_passage, spans = _normalize_whitespace_with_spans(
+                passage_text, join_wrapped_words=True
+            )
+            folded_passage = normalized_passage.replace("\u2019", "'")
+            folded_quote = normalized_quote.replace("\u2019", "'")
+            occurrences = _find_all_occurrences(folded_passage, folded_quote)
+            if not occurrences:
+                initial_variant = folded_quote[0].upper()
+                if folded_quote[0].islower() and len(initial_variant) == 1:
+                    occurrences = _find_all_occurrences(
+                        folded_passage, initial_variant + folded_quote[1:]
+                    )
+                if not occurrences:
+                    raise QuoteAlignmentError(
+                        "Quote not found in the passage after whitespace, "
+                        "apostrophe, line-wrap, and initial-case normalization"
+                    )
     if len(occurrences) > 1:
         raise QuoteAlignmentError(
             f"Quote found {len(occurrences)} times in the passage, so the "
@@ -245,8 +302,9 @@ def prepare_answer_evidence(answer, passages, *, language) -> dict:
         A dict with the prepared and validated answer under the "answer" key,
         and the list of the applied adjustments under the "quote_alignments"
         key. Every adjustment holds the claim and evidence indexes, the
-        citation ID, the original quote, the aligned quote, and the
-        "whitespace" method. The answer keeps its own seven fields.
+        citation ID, the original quote, the aligned quote, and a method
+        identifying the permitted whitespace, apostrophe, line-wrap, and
+        initial-case adjustments. The answer keeps its own seven fields.
 
     Raises:
         ValueError: If the requested language is unsupported or the passages
@@ -315,6 +373,32 @@ def prepare_answer_evidence(answer, passages, *, language) -> dict:
             # 6) Record only the quotes that the alignment actually changed.
             if aligned_quote != quote:
                 reference["quote"] = aligned_quote
+                normalized_quote, _ = _normalize_whitespace_with_spans(quote)
+                normalized_aligned, _ = _normalize_whitespace_with_spans(aligned_quote)
+                folded_quote = normalized_quote.replace("\u2019", "'")
+                folded_aligned = normalized_aligned.replace("\u2019", "'")
+                if normalized_quote == normalized_aligned:
+                    method = QUOTE_ALIGNMENT_METHOD
+                elif folded_quote == folded_aligned:
+                    method = APOSTROPHE_ALIGNMENT_METHOD
+                elif _differs_only_in_initial_letter_case(
+                    folded_quote, folded_aligned
+                ):
+                    method = INITIAL_CASE_ALIGNMENT_METHOD
+                else:
+                    joined_quote, _ = _normalize_whitespace_with_spans(
+                        quote, join_wrapped_words=True
+                    )
+                    joined_aligned, _ = _normalize_whitespace_with_spans(
+                        aligned_quote, join_wrapped_words=True
+                    )
+                    if _differs_only_in_initial_letter_case(
+                        joined_quote.replace("\u2019", "'"),
+                        joined_aligned.replace("\u2019", "'"),
+                    ):
+                        method = LINE_WRAP_INITIAL_CASE_ALIGNMENT_METHOD
+                    else:
+                        method = LINE_WRAP_ALIGNMENT_METHOD
                 quote_alignments.append(
                     {
                         "claim_index": claim_index,
@@ -322,7 +406,7 @@ def prepare_answer_evidence(answer, passages, *, language) -> dict:
                         "citation_id": citation_id,
                         "original_quote": quote,
                         "aligned_quote": aligned_quote,
-                        "method": QUOTE_ALIGNMENT_METHOD,
+                        "method": method,
                     }
                 )
 

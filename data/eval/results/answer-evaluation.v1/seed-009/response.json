@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_0645919943101c36016af1a444900487d280fb7c8b078bb367",
+    "access_programs": null,
+    "created_at": 1794221124.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_0645919943101c36016af1a448398487d29f9504ee73bb7d71",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"complete\",\"language\":\"en\",\"claims\":[{\"text\":\"A data protection impact assessment (DPIA) is required beforehand when processing is likely to result in a high risk to the data subject’s personality or fundamental rights. Similar planned processing procedures may be covered by a joint assessment.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"If processing is likely to result in a high risk to the data subject's personality or fun-\"},{\"citation_id\":\"S1\",\"quote\":\"If several similar processing procedures are planned, a joint assessment may \\nbe carried out.\"}]},{\"text\":\"Whether there is high risk depends on the processing’s nature, extent, circumstances and purpose, particularly when new technologies are used. The Act specifically identifies large-scale processing of sensitive personal data and systematic large-scale monitoring of public areas as high-risk situations.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"The existence of a high risk, in particular when using new technologies, depends on \\nthe nature, extent, circumstances and purpose of the processing.\"},{\"citation_id\":\"S1\",\"quote\":\"in the case of the large-scale processing of sensitive personal data;\"},{\"citation_id\":\"S1\",\"quote\":\"if public areas are systematically monitored on a large scale.\"}]},{\"text\":\"The DPIA must describe the planned processing, evaluate risks to the data subject’s personality or fundamental rights, and describe measures to protect those interests.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"The data protection impact assessment shall include a description of the planned pro-\"},{\"citation_id\":\"S1\",\"quote\":\"cessing, an evaluation of the risks to the data subject's personality or fundamental\"},{\"citation_id\":\"S1\",\"quote\":\"rights and a description of the measures to protect personality and fundamental rights.\"}]}],\"unsupported_parts\":[],\"caveats\":[],\"abstention_reason\":null,\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794221130.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 8205,
+      "input_tokens_details": {
+        "cache_write_tokens": 8202,
+        "cached_tokens": 0
+      },
+      "output_tokens": 399,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 8604
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "fadp.en#art-22|a:whole:v1:0000",
+      "source_unit_id": "fadp.en#art-22",
+      "text": "Art. 22 Data protection impact assessment \n1 If processing is likely to result in a high risk to the data subject's personality or fun-\ndamental rights, the controller shall carry out a data protection impact assessment be-\nforehand. If several similar processing procedures are planned, a joint assessment may \nbe carried out. \n2 The existence of a high risk, in particular when using new technologies, depends on \nthe nature, extent, circumstances and purpose of the processing. A high risk arises in \nparticular:  \na. in the case of the large-scale processing of sensitive personal data; \nb. if public areas are systematically monitored on a large scale. \n3 The data protection impact assessment shall include a description of the planned pro-\ncessing, an evaluation of the risks to the data subject's personality or fundamental \nrights and a description of the measures to protect personality and fundamental rights.  \n4 Private controllers are exempt from having to carry out a data protection impact as-\nsessment if they are required by law to process the data.  \n5 A private controller may dispense with carrying out a data protection impact assess-\nment if it uses  a system, product or  service that is certified under Article 13 for the \nintended use, or if it complies with a code of conduct under Article 11 that satisfies \nthe following requirements:  \na. The code of conduct is based on a data protection impact assessment. \nb. It provides for measures to protect the personality and the data subject's fun-\ndamental rights. \nc. It has been submitted to the FDPIC.  \n  \n6  SR 172.021",
+      "char_start": 0,
+      "char_end": 1597,
+      "doc_id": "fadp",
+      "language": "en",
+      "locator": "fadp#art-22",
+      "title": "Federal Act on Data Protection (SR 235.1)",
+      "publisher": "Swiss Confederation (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.en.pdf",
+      "raw_sha256": "e7050abf82f092dc58ffd7f938647e6aecf3b892cf64f60215e96256f268c6c3",
+      "source_format": "pdf",
+      "pdf_page_start": 10,
+      "pdf_page_end": 10
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "fadp.fr#art-22|a:whole:v1:0000",
+      "source_unit_id": "fadp.fr#art-22",
+      "text": "Art. 22 Analyse d’impact relative à la protection des données personnelles \n1 Lorsque le traitement envisagé  est susceptible d’entraîner un risque élevé pour la \npersonnalité ou les droits fondamentaux de la personne concernée, le responsable du \ntraitement procède au préalable à une analyse d’impact relative à la protection des \ndonnées personnelles. S’il envisag e d’effectuer plusieurs opérations de traitement \nsemblables, il peut établir une analyse d’impact commune.  \n2 L’existence d’un risque élevé, en particulier lors du recours à de nouvelles techno-\nlogies, dépend de la nature, de l’étendue, des circonstances e t de la finalité du traite-\nment. Un tel risque existe notamment dans les cas suivants:  \na. traitement de données sensibles à grande échelle; \nb. surveillance systématique de grandes parties du domaine public. \n3 L’analyse d’impact contient une description du traitement envisagé, une évaluation \ndes risques pour la personnalité ou les droits fondamentaux de la personne concernée, \nainsi que les mesures prévues pour protéger sa personnalité et ses droits fondamen-\ntaux. \n4 Le responsable du traitement privé est délié  de son obligation d’établir une analyse \nd’impact s’il est tenu d’effectuer le traitement en vertu d’une obligation légale.  \n5 Le responsable du traitement privé peut renoncer à établir une analyse d’impact \nlorsqu’il recourt à un système, un pro duit ou un  service certifié conformément à \nl’art. 13 pour l’utilisation prévue ou qu’il respecte un code de con duite au sens de \nl’art. 11 remplissant les conditions suivantes: \na. il repose sur une analyse d’impact relative à la protection des données person-\nnelles; \nb. il prévoit des mesures pour protéger la personnalité et les droits fondamentaux \nde la personne concernée; \nc. il a été soumis au PFPDT.",
+      "char_start": 0,
+      "char_end": 1812,
+      "doc_id": "fadp",
+      "language": "fr",
+      "locator": "fadp#art-22",
+      "title": "Loi fédérale sur la protection des données (RS 235.1)",
+      "publisher": "Confédération suisse (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/fr",
+      "authority": "authentic text (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.fr.pdf",
+      "raw_sha256": "9250bf0b04a74ce6f6950f8954e1bfdf51b3da92f65d3e475ba24ef2b0335354",
+      "source_format": "pdf",
+      "pdf_page_start": 11,
+      "pdf_page_end": 11
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "fdpic-ai-statement.en#statement|a:whole:v1:0000",
+      "source_unit_id": "fdpic-ai-statement.en#statement",
+      "text": "Published on 9 November 2023\nCurrent data protection legislation is directly applicable to AI\n09.11.2023 – Artificial intelligence (AI) is penetrating economic and social life in Switzerland as elsewhere. The FDPIC therefore wishes to point out that the Federal Data Protection Act, which has been in force since 1 September 2023, is directly applicable to AI-supported data processing.\nThe executive order signed by US President Biden on 30 October marks a significant step towards the regulation of artificial intelligence (AI). Back in June, the European parliament approved the continuation of legislative work on the AI Act, which will regulate AI throughout the EU. A Council of Europe committee on AI is also currently working on a framework treaty on AI, human rights, democracy and the rule of law.\nIn Switzerland, the Federal Administration is evaluating various approaches to the regulation of AI. This work will be completed by the end of 2024, after which the Federal Council will decide whether to call for regulations on the subject. Switzerland currently takes a sectoral approach to technology-specific regulation, which means that legislation relates to a specific sector or topic. It remains to be seen whether this sectoral approach will continue unchanged or whether across-the-board legislation on AI will be introduced.\nIn view of the rapid increase in AI-supported data processing, the FDPIC draws attention to the fact that, regardless of the approach to future regulation, the data protection provisions already in force must be complied with. The Federal Act on Data Protection (FADP) is formulated in such a way as to apply to all types of technology and is therefore also directly applicable to the use of AI-supported data processing. The FDPIC therefore draws the attention of manufacturers, providers and users of such applications that, when developing new technologies and planning their use, they are required by law to ensure that data subjects have the highest possible degree of digital self-determination.\nIn view of these requirements set out in the FADP, manufacturers, providers and users of AI systems must make the purpose, functionality and data sources of AI-based processing transparent. The legal right to transparency is closely linked to the right of data subjects to object to automated data processing or to request that automated individual decisions be reviewed by a human being - as expressly provided for in the FADP. In the case of intelligent language models that communicate directly, users have a legal right to know whether they are speaking or corresponding with a machine and whether the data they have entered is being processed to improve self-learning programs or for other purposes. The use of programs that enable the falsification of faces, images or voice messages of identifiable persons must also always be clearly indicated; this may even be completely unlawful in a specific case due to prohibitions under criminal law.\nAI-supported data processing involving high risks is permitted in principle under the FADP provided appropriate measures to protect the data subjects are taken. For this reason, the law requires a data protection impact assessment to be conducted in high-risk cases. Applications which aim to undermine the privacy and informational self-determination protected by the FADP, however, are prohibited under data protection law. These include in particular AI-based data processing as observed in authoritarian states, such as comprehensive facial recognition in real time or the comprehensive observation and evaluation of lifestyle, known as ‘social scoring’.",
+      "char_start": 0,
+      "char_end": 3652,
+      "doc_id": "fdpic-ai-statement",
+      "language": "en",
+      "locator": "fdpic-ai-statement#statement",
+      "title": "FDPIC statement: current data protection legislation is directly applicable to AI",
+      "publisher": "FDPIC/EDÖB",
+      "canonical_url": "https://www.edoeb.admin.ch/en/09112023-current-data-protection-legislation-is-directly-applicable-to-ai",
+      "authority": "unofficial page language",
+      "fetch_date": "2026-09-04",
+      "source_version": "statement of 2023-11-09",
+      "source_date_kind": "statement",
+      "source_date_value": "2023-11-09",
+      "source_date_precision": "day",
+      "raw_file": "fdpic-ai-statement.en.html",
+      "raw_sha256": "49cb158f34a10e3b7e8cbd7b29f92fbf6b223d16c895a073a8e5c692daa3edc9",
+      "source_format": "html",
+      "pdf_page_start": null,
+      "pdf_page_end": null
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "ai-act.en#art-26|a:whole:v1:0000",
+      "source_unit_id": "ai-act.en#art-26",
+      "text": "Article 26\nObligations of deployers of high-risk AI systems\n1. Deployers of high-risk AI systems shall take appropriate technical and organisational measures to ensure they use \nsuch systems in accordance with the instructions for use accompanying the systems, pursuant to paragraphs 3 and 6.\n\n2. Deployers shall assign human oversight to natural persons who have the necessary competence, training and \nauthority, as well as the necessary support.\n3. The obligations set out in paragraphs 1 and 2, are without prejudice to other deployer obligations under Union or \nnational law and to the deployer’s freedom to organise its own resources and activities for the purpose of implementing the \nhuman oversight measures indicated by the provider.\n4. Without prejudice to paragraphs 1 and 2, to the extent the deployer exercises control over the input data, that \ndeployer shall ensure that input data is relevant and sufficiently representative in view of the intended purpose of the \nhigh-risk AI system.\n5. Deployers shall monitor the operation of the high-risk AI system on the basis of the instructions for use and, where \nrelevant, inform providers in accordance with Article 72. Where deployers have reason to consider that the use of the \nhigh-risk AI system in accordance with the instructions may result in that AI system presenting a risk within the meaning of \nArticle 79(1), they shall, without undue delay, inform the provider or distributor and the relevant market surveillance \nauthority, and shall suspend the use of that system. Where deployers have identified a serious incident, they shall also \nimmediately inform first the provider, and then the importer or distributor and the relevant market surveillance authorities \nof that incident. If the deployer is not able to reach the provider, Article 73 shall apply mutatis mutandis. This obligation \nshall not cover sensitive operational data of deployers of AI systems which are law enforcement authorities.\nFor deployers that are financial institutions subject to requirements regarding their internal governance, arrangements or \nprocesses under Union financial services law, the monitoring obligation set out in the first subparagraph shall be deemed to \nbe fulfilled by complying with the rules on internal governance arrangements, processes and mechanisms pursuant to the \nrelevant financial service law.\n6. Deployers of high-risk AI systems shall keep the logs automatically generated by that high-risk AI system to the extent \nsuch logs are under their control, for a period appropriate to the intended purpose of the high-risk AI system, of at least six \nmonths, unless provided otherwise in applicable Union or national law, in particular in Union law on the protection of \npersonal data.\nDeployers that are financial institutions subject to requirements regarding their internal governance, arrangements or \nprocesses under Union financial services law shall maintain the logs as part of the documentation kept pursuant to the \nrelevant Union financial service law.\n7. Before putting into service or using a high-risk AI system at the workplace, deployers who are employers shall inform \nworkers’ representatives and the affected workers that they will be subject to the use of the high-risk AI system. This \ninformation shall be provided, where applicable, in accordance with the rules and procedures laid down in Union and \nnational law and practice on information of workers and their representatives.\n8. Deployers of high-risk AI systems that are public authorities, or Union institutions, bodies, offices or agencies shall \ncomply with the registration obligations referred to in Article 49. When such deployers find that the high-risk AI system \nthat they envisage using has not been registered in the EU database referred to in Article 71, they shall not use that system \nand shall inform the provider or the distributor.\n9. Where applicable, deployers of high-risk AI systems shall use the information provided under Article 13 of this \nRegulation to comply with their obligation to carry out a data protection impact assessment under Article 35 of Regulation \n(EU) 2016/679 or Article 27 of Directive (EU) 2016/680.\n10. Without prejudice to Directive (EU) 2016/680, in the framework of an investigation for the targeted search of \na person suspected or convicted of having committed a criminal offence, the deployer of a high-risk AI system for \npost-remote biometric identification shall request an authorisation, ex ante, or without undue delay and no later than 48 \nhours, by a judicial authority or an administrative authority whose decision is binding and subject to judicial review, for the \nuse of that system, except when it is used for the initial identification of a potential suspect based on objective and verifiable \nfacts directly linked to the offence. Each use shall be limited to what is strictly necessary for the investigation of a specific \ncriminal offence.\nIf the authorisation requested pursuant to the first subparagraph is rejected, the use of the post-remote biometric \nidentification system linked to that requested authorisation shall be stopped with immediate effect and the personal data \nlinked to the use of the high-risk AI system for which the authorisation was requested shall be deleted.\n\nIn no case shall such high-risk AI system for post-remote biometric identification be used for law enforcement purposes in \nan untargeted way, without any link to a criminal offence, a criminal proceeding, a genuine and present or genuine and \nforeseeable threat of a criminal offence, or the search for a specific missing person. It shall be ensured that no decision that \nproduces an adverse legal effect on a person may be taken by the law enforcement authorities based solely on the output of \nsuch post-remote biometric identification systems.\nThis paragraph is without prejudice to Article 9 of Regulation (EU) 2016/679 and Article 10 of Directive (EU) 2016/680 \nfor the processing of biometric data.\nRegardless of the purpose or deployer, each use of such high-risk AI systems shall be documented in the relevant police file \nand shall be made available to the relevant market surveillance authority and the national data protection authority upon \nrequest, excluding the disclosure of sensitive operational data related to law enforcement. This subparagraph shall be \nwithout prejudice to the powers conferred by Directive (EU) 2016/680 on supervisory authorities.\nDeployers shall submit annual reports to the relevant market surveillance and national data protection authorities on their \nuse of post-remote biometric identification systems, excluding the disclosure of sensitive operational data related to law \nenforcement. The reports may be aggregated to cover more than one deployment.\nMember States may introduce, in accordance with Union law, more restrictive laws on the use of post-remote biometric \nidentification systems.\n11. Without prejudice to Article 50 of this Regulation, deployers of high-risk AI systems referred to in Annex III that \nmake decisions or assist in making decisions related to natural persons shall inform the natural persons that they are subject \nto the use of the high-risk AI system. For high-risk AI systems used for law enforcement purposes Article 13 of Directive \n(EU) 2016/680 shall apply.\n12. Deployers shall cooperate with the relevant competent authorities in any action those authorities take in relation to \nthe high-risk AI system in order to implement this Regulation.",
+      "char_start": 0,
+      "char_end": 7536,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-26",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 67,
+      "pdf_page_end": 69
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "fadp.en#art-23|a:whole:v1:0000",
+      "source_unit_id": "fadp.en#art-23",
+      "text": "Art. 23 Consultation of the FDPIC \n1 If the data protection impact assessment indicates that the planned processing despite \nthe measures planned by the controller will still pose a high risk to the personality or \nthe data subject's fundamental rights, the controller shall seek the FDPIC's opinion \nbeforehand. \n2 The FDPIC shall inform the controller within two months of any object ions to the \nplanned processing. This deadline may be extended by one month if the data pro-\ncessing is complex.  \n3 If the FDPIC objects to the planned processing, he or she shall propose suitable \nmeasures to the controller.  \n4 A private controller may dispense with consulting the FDPIC if it has consulted the \ndata protection officer under Article 10.",
+      "char_start": 0,
+      "char_end": 743,
+      "doc_id": "fadp",
+      "language": "en",
+      "locator": "fadp#art-23",
+      "title": "Federal Act on Data Protection (SR 235.1)",
+      "publisher": "Swiss Confederation (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.en.pdf",
+      "raw_sha256": "e7050abf82f092dc58ffd7f938647e6aecf3b892cf64f60215e96256f268c6c3",
+      "source_format": "pdf",
+      "pdf_page_start": 11,
+      "pdf_page_end": 11
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "ai-act.en#art-27|a:whole:v1:0000",
+      "source_unit_id": "ai-act.en#art-27",
+      "text": "Article 27\nFundamental rights impact assessment for high-risk AI systems\n1. Prior to deploying a high-risk AI system referred to in Article 6(2), with the exception of high-risk AI systems \nintended to be used in the area listed in point 2 of Annex III, deployers that are bodies governed by public law, or are private \nentities providing public services, and deployers of high-risk AI systems referred to in points 5 (b) and (c) of Annex III, shall \nperform an assessment of the impact on fundamental rights that the use of such system may produce. For that purpose, \ndeployers shall perform an assessment consisting of:\n(a) a description of the deployer’s processes in which the high-risk AI system will be used in line with its intended purpose;\n(b) a description of the period of time within which, and the frequency with which, each high-risk AI system is intended to \nbe used;\n(c) the categories of natural persons and groups likely to be affected by its use in the specific context;\n(d) the specific risks of harm likely to have an impact on the categories of natural persons or groups of persons identified \npursuant to point (c) of this paragraph, taking into account the information given by the provider pursuant to \nArticle 13;\n(e) a description of the implementation of human oversight measures, according to the instructions for use;\n(f) the measures to be taken in the case of the materialisation of those risks, including the arrangements for internal \ngovernance and complaint mechanisms.\n\n2. The obligation laid down in paragraph 1 applies to the first use of the high-risk AI system. The deployer may, in \nsimilar cases, rely on previously conducted fundamental rights impact assessments or existing impact assessments carried \nout by provider. If, during the use of the high-risk AI system, the deployer considers that any of the elements listed in \nparagraph 1 has changed or is no longer up to date, the deployer shall take the necessary steps to update the information.\n3. Once the assessment referred to in paragraph 1 of this Article has been performed, the deployer shall notify the \nmarket surveillance authority of its results, submitting the filled-out template referred to in paragraph 5 of this Article as \npart of the notification. In the case referred to in Article 46(1), deployers may be exempt from that obligation to notify.\n4. If any of the obligations laid down in this Article is already met through the data protection impact assessment \nconducted pursuant to Article 35 of Regulation (EU) 2016/679 or Article 27 of Directive (EU) 2016/680, the fundamental \nrights impact assessment referred to in paragraph 1 of this Article shall complement that data protection impact \nassessment.\n5. The AI Office shall develop a template for a questionnaire, including through an automated tool, to facilitate deployers \nin complying with their obligations under this Article in a simplified manner.\nSECTION 4\nNotifying authorities and notified bodies",
+      "char_start": 0,
+      "char_end": 2980,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-27",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 69,
+      "pdf_page_end": 70
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "dpo.en#art-8|a:whole:v1:0000",
+      "source_unit_id": "dpo.en#art-8",
+      "text": "Art. 8 Assessing the adequacy of the data protection offered by a State, \nterritory, specified sector in a State, or international body \n1 The States, territories, specified sectors in a State and international bodies that guar-\nantee an adequate level of data protection are listed in Annex 1. \n2 When assessing whether a State, a territory, a specified sector in a State or an inter-\nnational body guarantees an adequate level of data protection, the following criteria \nin particular shall be considered: \na. the international obligations of the State or international body, in particular in \nrelation to data protection; \nb. whether it respects the rule of law and human rights; \nc. the legislation applicable, in particular to data protection, its implementation \nand the relevant case law; \nd. that data subjects’ rights and redress are effectively guaranteed; \ne. the effective functioning of one or more independent authorities in the State \nconcerned that are responsible for data protection or to which an international \nbody is accountable and that have sufficient powers and responsibilities. \n3 The Federal Data Protection and Information Commissioner (FDPIC) shall be con-\nsulted in the course of each assessment. The assessments of international bodies or \nforeign authorities responsible for data protection may be taken into account. \n4 The adequacy of the data protection shall be reassessed periodically. \n5 The assessments shall be made public. \n6 If the assessment under paragraph 4 or other information show that an adequate level \nof data protection is no longer guaranteed, Annex 1 shall be amended; this shall have \nno effect on disclosures of data already carried out.",
+      "char_start": 0,
+      "char_end": 1694,
+      "doc_id": "dpo",
+      "language": "en",
+      "locator": "dpo#art-8",
+      "title": "Ordinance on Data Protection (SR 235.11)",
+      "publisher": "Swiss Federal Council (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.en.pdf",
+      "raw_sha256": "90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445",
+      "source_format": "pdf",
+      "pdf_page_start": 4,
+      "pdf_page_end": 5
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "dpo.en#art-9|a:whole:v1:0000",
+      "source_unit_id": "dpo.en#art-9",
+      "text": "Art. 9 Data protection clauses and specific guarantees \n1 The data protection clauses in an agreement under Article 16 paragraph 2 letter b \nFADP and the specific guarantees under Article 16 pa ragraph 2 letter c FADP must \ninclude at least the following points: \na. the requirement to apply the principles of legality, good faith, proportionality, \ntransparency, purpose limitation and accuracy; \nb. the categories of personal data disclosed and of data subjects; \nc.  the manner and purpose of the disclosure of personal data; \nd. if applicable, the names of the countries or international organisations, in \nwhich personal data is to be disclosed and the requirements for disclosure; \ne.  the requirements for safeguarding, deleting and destroying personal data; \nf. the recipients or the categories of recipients; \ng. the measures to guarantee data security; \nh. the requirement to report breaches of data security; \ni. if the recipients are controllers: the requirement to inform the data subjects \nabout the processing; \nj. the rights of data subjects, and in particular: \n1. the right to information and the right to the data portability, \n2. the right to object to the disclosure of personal data, \n3. the right to the correction, deletion or destruction of their data, \n4. the right to request an independent authority for judicial protection. \n2 The controller and, in the case of data protection clauses in an agreement, the pro-\ncessor must take appropriate measures to ensure that the recipient complies with these \nclauses or the specific guarantees. \n3 If the FDPIC is informed about the data protection clauses in an agreement or the \nspecific guarantees, the duty to provide information is deemed fulfilled for all further \ndisclosures that: \na. are made in accordance with the same data protection clauses or guarantees, \nprovided the categories of recipients, purpose of processing and data catego-\nries essentially remain unchanged; or \nb. take place within the same legal entity or co mpany or between company that \nbelong to the same group of companies.",
+      "char_start": 0,
+      "char_end": 2075,
+      "doc_id": "dpo",
+      "language": "en",
+      "locator": "dpo#art-9",
+      "title": "Ordinance on Data Protection (SR 235.11)",
+      "publisher": "Swiss Federal Council (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.en.pdf",
+      "raw_sha256": "90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445",
+      "source_format": "pdf",
+      "pdf_page_start": 5,
+      "pdf_page_end": 6
+    }
+  ],
+  "language": "en"
+}

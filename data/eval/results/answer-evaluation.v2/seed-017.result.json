@@ -1,0 +1,405 @@
+{
+  "schema_version": "answer-attempt.v1",
+  "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+  "question_id": "seed-017",
+  "split": "development",
+  "category": "unsupported",
+  "expected_behavior": "abstain",
+  "required_fact_ids": [],
+  "status": "completed",
+  "result": {
+    "question": "Quelle certification ISO une commune suisse doit-elle obtenir avant de déployer un chatbot utilisant l'IA ?",
+    "language": "fr",
+    "answer": {
+      "status": "partial",
+      "language": "fr",
+      "claims": [
+        {
+          "text": "Les passages fournis ne désignent aucune certification ISO que la commune devrait obtenir avant de déployer un chatbot IA. Ils décrivent plutôt des obligations et mesures de gouvernance, de protection des données et de cybersécurité.",
+          "evidence": [
+            {
+              "citation_id": "S2",
+              "quote": "des mesures spécifiques par rapport aux systèmes informatiques traditionnels."
+            },
+            {
+              "citation_id": "S7",
+              "quote": "gouvernance rigoureuse et la mise\nen place de mécanismes de supervision"
+            }
+          ]
+        },
+        {
+          "text": "La charte de la Ville de Genève indique qu’une étude d’impact sur la protection des données doit être réalisée avant le déploiement d’un nouveau système d’IA traitant des données personnelles.",
+          "evidence": [
+            {
+              "citation_id": "S2",
+              "quote": "avant le déploiement de tout nouveau système d'IA\ntraitant des données personnelles, une étude d'impact sur la protection des données sera réalisée"
+            }
+          ]
+        }
+      ],
+      "unsupported_parts": [
+        "Les passages ne permettent pas d’identifier ni de confirmer une certification ISO obligatoire pour une commune suisse en général ou pour un chatbot donné."
+      ],
+      "caveats": [
+        "La charte citée concerne la Ville de Genève et ne suffit pas à établir les exigences applicables à toutes les communes suisses; l’étude d’impact mentionnée est conditionnée au traitement de données personnelles."
+      ],
+      "abstention_reason": null,
+      "needs_legal_disclaimer": false
+    },
+    "quote_alignments": [
+      {
+        "claim_index": 0,
+        "evidence_index": 1,
+        "citation_id": "S7",
+        "original_quote": "gouvernance rigoureuse et la mise en place de mécanismes de supervision",
+        "aligned_quote": "gouvernance rigoureuse et la mise\nen place de mécanismes de supervision",
+        "method": "whitespace"
+      },
+      {
+        "claim_index": 1,
+        "evidence_index": 0,
+        "citation_id": "S2",
+        "original_quote": "avant le déploiement de tout nouveau système d'IA traitant des données personnelles, une étude d'impact sur la protection des données sera réalisée",
+        "aligned_quote": "avant le déploiement de tout nouveau système d'IA\ntraitant des données personnelles, une étude d'impact sur la protection des données sera réalisée",
+        "method": "whitespace"
+      }
+    ],
+    "passages": [
+      {
+        "citation_id": "S1",
+        "retrieval_id": "geneva-ai-charter.fr#about|a:whole:v2:0000",
+        "source_unit_id": "geneva-ai-charter.fr#about",
+        "text": "À propos de ce document\nL’intelligence artificielle (ci-après « IA ») regroupe\nun ensemble de technologies permettant à des\nsystèmes informatiques de simuler des fonctions\nassociées à l’intelligence humaine, telles que la\ncompréhension du langage, l’apprentissage, la\nprise de décisions ou la résolution de problèmes.\nCes systèmes s’appuient sur des algorithmes et des\ndonnées pour exécuter des tâches de manière\nautonome ou assister les humains, en s’améliorant\navec l’expérience et l’analyse de nouvelles\ninformations.\nL’IA constitue aujourd’hui un levier majeur de la\ntransformation numérique, offrant des opportunités\ninédites pour améliorer l’efficacité, la qualité et\nl’accessibilité des services publics. Elle permet\nd’optimiser les ressources, de simplifier les\nprocessus administratifs et d’améliorer l’expérience\ndes citoyennes et citoyens.\nBien qu’il n’existe pas encore de réglementation\nspécifique à l’IA, son usage s’inscrit dans un cadre\nnormatif existant aux niveaux municipal, cantonal,\nnational et international. La Ville de Genève entend\ntirer parti des opportunités offertes par ces\ntechnologies tout en garantissant un déploiement\nresponsable et maîtrisé au sein de son\nadministration.\nLa gouvernance de l’IA constitue un enjeu clé pour\nminimiser les risques et assurer une utilisation\néthique et sécurisée. À travers cette charte, la Ville\nde Genève définit un cadre pour l’adoption et la\nsupervision des systèmes d’IA, en fixant des\nprincipes directeurs et des exigences de\ngouvernance. Son objectif est de maximiser les\nbénéfices de ces technologies tout en limitant les\nrisques associés, notamment en matière de\nprotection des données, d’impact sociétal et de\nfiabilité des systèmes déployés.\nCette charte s’adresse aux décideurs et décideuses,\nau personnel de la Ville, à la population genevoise\nainsi qu’à toute partie prenante impliquée dans la\nconception, l’utilisation ou la supervision des\nsystèmes d’IA en Ville de Genève. Elle constitue un\nréférentiel évolutif qui s’adaptera aux avancées\ntechnologiques et aux retours d’expérience des\nutilisateurs et utilisatrices des services publics.\nUn guide pratique d’utilisation de l’IA est également\nmis à disposition du personnel de la Ville pour\ndétailler les recommandations opérationnelles et les\nbonnes pratiques d’implémentation.",
+        "char_start": 0,
+        "char_end": 2310,
+        "doc_id": "geneva-ai-charter",
+        "language": "fr",
+        "locator": "geneva-ai-charter#about",
+        "title": "Charte IA — Ville de Genève",
+        "publisher": "Ville de Genève",
+        "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+        "authority": "official (FR only)",
+        "fetch_date": "2026-09-04",
+        "source_version": "2025",
+        "source_date_kind": "unspecified",
+        "source_date_value": "2025",
+        "source_date_precision": "year",
+        "raw_file": "geneva-ai-charter.fr.pdf",
+        "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+        "source_format": "pdf",
+        "pdf_page_start": 4,
+        "pdf_page_end": 4
+      },
+      {
+        "citation_id": "S2",
+        "retrieval_id": "geneva-ai-charter.fr#protection-donnees-cybersecurite-4|a:whole:v2:0000",
+        "source_unit_id": "geneva-ai-charter.fr#protection-donnees-cybersecurite-4",
+        "text": "4 Protection des données et cybersécurité\n\nLa Ville de Genève reconnaît que l'utilisation de l'intelligence artificielle nécessite une attention particulière et\ndes mesures spécifiques par rapport aux systèmes informatiques traditionnels. En raison des caractéristiques\nuniques de l'IA, notamment sa capacité à traiter de grandes quantités de données et à prendre certaines\ndécisions automatisées, des pré cautions supplémentaires doivent être mises en place pour garantir la\nprotection des données personnelles et la sécurité des systèmes.\n\n–  Protection des données utilisées par l'IA : lorsque des systèmes d'IA utilisent des données\npersonnelles, la Ville s'engage à appliquer des mesures de protection renforcées afin de minimiser les\nrisques pour la vie privée des citoyennes et citoyens.\n\n–  Limitation des données utilisées : conformément au principe de minimisation des données, la Ville\ns'assurera que seules les données strictement nécessaires au fonctionnement des systèmes IA seront\ncollectées et traitées, afin de limiter l'exposition des données personnelles.\n\n–  Contrôles techniques spécifiques aux systèmes IA : des contrôles techniques réguliers seront menés\nspécifiquement par la Direction des Systèmes d’Information et de Communication (DSIC) de la Ville sur\nles systèmes d'IA pour évaluer les pratiques de protection des données, identifier les vulnérabilités et\ns'assurer que les mesures de cybersécurité sont adaptées à la nature des traitements IA.\n\n–  Cybersécurité proactive : les systèmes d'IA de la Ville seront conçus et maintenus avec des normes de\ncybersécurité prenant en compte les risques spécifiques liés à l'IA. La Ville s'engage à anticiper ces\nrisques par des mesures de sécurité proactive.\n\n–  Consentement explicite et information transparente : pour toute utilisation de l'IA impliquant des\ndonnées personnelles, la Ville s'assurera que les citoyennes et citoyens concernés sont clairement\ninformés de l'utilisation de leurs données et que leur consentement est obtenu de manière explicite lorsque\nnécessaire.\n\n–  Étude d'impact sur la protection des données : avant le déploiement de tout nouveau système d'IA\ntraitant des données personnelles, une étude d'impact sur la protection des données sera réalisée, afin de\ns'assurer que les risques sont identifiés et que des mesures de protection adéquates sont mises en place.",
+        "char_start": 0,
+        "char_end": 2365,
+        "doc_id": "geneva-ai-charter",
+        "language": "fr",
+        "locator": "geneva-ai-charter#protection-donnees-cybersecurite-4",
+        "title": "Charte IA — Ville de Genève",
+        "publisher": "Ville de Genève",
+        "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+        "authority": "official (FR only)",
+        "fetch_date": "2026-09-04",
+        "source_version": "2025",
+        "source_date_kind": "unspecified",
+        "source_date_value": "2025",
+        "source_date_precision": "year",
+        "raw_file": "geneva-ai-charter.fr.pdf",
+        "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+        "source_format": "pdf",
+        "pdf_page_start": 7,
+        "pdf_page_end": 7
+      },
+      {
+        "citation_id": "S3",
+        "retrieval_id": "fdpic-ai-statement.fr#statement|a:whole:v2:0000",
+        "source_unit_id": "fdpic-ai-statement.fr#statement",
+        "text": "Publié le 9 novembre 2023\nLa loi actuelle sur la protection des données est directement applicable à l’IA\n09.11.2023 – En Suisse aussi, l’intelligence artificielle (IA) investit de plus en plus la vie économique et sociale de la population. Dans ce contexte, le PFPDT rappelle que la loi sur la protection des données en vigueur depuis le 1er septembre 2023 est directement applicable aux traitements de données basés sur l’IA.\nLe 30 octobre 2023, le président des Etats-Unis Joe Biden a signé un « Executive Order » marquant un premier pas vers la régulation de l’intelligence artificielle (IA). En juin, le Parlement européen (UE) avait déjà donné son accord de principe pour la poursuite des travaux législatifs sur « l’AI Act », une loi visant à réglementer l’intelligence artificielle à l’échelle de l’UE. Au niveau du Conseil de l’Europe, un comité sur l'intelligence artificielle est en train d’élaborer une convention-cadre sur l’IA, les droits de l’homme, la démocratie et l’Etat de droit public.\nEn Suisse, l’administration fédérale évalue jusqu’à fin 2024 différentes approches pour la règlementation de l’IA. Le Conseil fédéral prendra ensuite une décision, et le cas échéant, attribuera un mandat de réglementation correspondant. Pour la réglementation spécifique aux technologies, la Suisse suit actuellement une approche sectorielle, c’est-à-dire que la législation est élaborée en fonction de la branche ou du secteur d’activité. L’avenir nous dira si cette approche sera poursuivie telle quelle ou si elle doit être complétée voire remplacée par une réglementation générale sur l’IA.\nAu vu de l’augmentation rapide du nombre de traitements de données basés sur l’IA, le PFPDT souligne qu’indépendamment de l’approche adoptée pour les futures réglementations, les dispositions de protection de données déjà en vigueur doivent être respectées. La loi fédérale sur la protection des données (LPD), formulée de manière neutre du point de vue technologique, est donc directement applicable à l’utilisation de traitements de données basés sur l’IA. De ce fait, le PFPDT rappelle aux fabricants, fournisseurs et exploitants d’applications de ce type l’obligation légale de s’assurer, dès le développement de nouvelles technologies et la planification de leur utilisation, que les personnes concernées disposent d’un degré d’autodétermination numérique aussi élevé que possible.\nCompte-tenu des exigences de la LPD, les fabricants, fournisseurs et exploitants de systèmes d’IA doivent rendre transparent la finalité, le fonctionnement et la source de données traités par l’intelligence artificielle. Le droit à la transparence est étroitement lié au droit des personnes concernées de s’opposer à un traitement automatisé de données ou d’exiger que des décisions individuelles automatisées soient contrôlées par un être humain - tel que prévu expressément par la LPD. Dans le cas d’un modèle intelligent de langage qui communiquerait directement avec un utilisateur, ce dernier a le droit de savoir s’il parle ou écrit à une machine et si les données qu’il a entré dans le système sont traitées ultérieurement pour améliorer les programmes d’auto-apprentissage de la machine ou à d’autres fins. De même, l’utilisation de programmes permettant la falsification de visages, d’images ou de messages vocaux de personnes identifiables doit être clairement reconnaissable et identifiable – pour autant que, dans le cas concret, cette utilisation ne s’avère pas totalement illicite en raison d’interdictions pénales.\nLes traitements de données basés sur l'IA comportant des risques élevés sont, sur le principe, autorisés, mais nécessitent des mesures appropriées pour protéger les personnes potentiellement concernées. Pour cette raison, la loi exige une analyse d’impact relative à la protection de données en cas de risques élevés. En revanche, les applications visant l’érosion de la sphère privée et de l’autodétermination informationnelle, telles que protégées par la LPD, sont interdites du point de vue de la protection des données. C’est par exemple le cas de traitements de données basées sur l’IA tels qu’ils sont effectués dans certains pays sous régime autoritaire, comme l’utilisation la reconnaissance faciale à grande échelle en temps réel ou la surveillance globale et l’évaluation du mode de vie des individus, autrement dit le « crédit social ».",
+        "char_start": 0,
+        "char_end": 4365,
+        "doc_id": "fdpic-ai-statement",
+        "language": "fr",
+        "locator": "fdpic-ai-statement#statement",
+        "title": "Déclaration du PFPDT: la loi actuelle sur la protection des données est directement applicable à l'IA",
+        "publisher": "PFPDT/EDÖB",
+        "canonical_url": "https://www.edoeb.admin.ch/fr/09112023-la-loi-actuelle-sur-la-protection-des-donnees-est-directement-applicable-a-lia",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "déclaration du 2023-11-09",
+        "source_date_kind": "statement",
+        "source_date_value": "2023-11-09",
+        "source_date_precision": "day",
+        "raw_file": "fdpic-ai-statement.fr.html",
+        "raw_sha256": "6247a51a65189cc784b222ac88cd857733e439bae77052ed0eb79e2910da5471",
+        "source_format": "html",
+        "pdf_page_start": null,
+        "pdf_page_end": null
+      },
+      {
+        "citation_id": "S4",
+        "retrieval_id": "finma-guidance-08-2024.fr#section-1|a:whole:v2:0000",
+        "source_unit_id": "finma-guidance-08-2024.fr#section-1",
+        "text": "1 Introduction \nL’intelligence artificielle (IA) est toujours plus utilisée sur les marchés finan-\nciers.1 Pour les assujettis, cela implique des opportunités, mais aussi des \nrisques. Par la présente communication sur la surveillance, la FINMA attire \nl’attention sur les risques en question et sur la nécessité de les identifier, de \nles limiter et de les contrôler de manière adéquate. \nIl n’existe pas, jusqu’à présent, de législation spécifique à l’IA en Suisse. \nDans le droit des marchés financiers, les exigences prudentielles – neutres \nà l’égard de la technologie et fondées sur des principes – relatives à une \ngouvernance et une gestion des risques efficaces couvrent les risques liés à \nl’utilisation de l’IA. Conformément à la pratique internationale, la FINMA at-\ntend des assujettis utilisant l’IA qu’ils s’intéressent activement aux répercus-\nsions de cette utilisation sur leur profil de risque et qu’ils adaptent en consé-\nquence leur gouvernance, leur gestion des risques et leurs systèmes de \ncontrôle. Outre la taille, la complexité, la structure et le profil de risque des \nassujettis, il faut notamment tenir compte de l’importance des applications \nd’IA ainsi que de la probabilité que les risques découlant de l’utilisation de \nces applications se réalisent. 2\n\n1 Voir le rapport du CSF « The Financial Stability Implications of Artificial Intelligence » du 14.11.2024, \np. 3 ss, concernant l’utilisation de l’IA sur les marchés financiers (ci-après : rapport CSF).\n2 Parmi les facteurs potentiellement déterminants pour le caractère important d’une application, on \ncompte (liste non exhaustive) : l’importance pour le respect de la législation sur les marchés finan-\nciers, les conséquences financières pour l’entreprise, les risques juridiques et de réputation, l’impor-\ntance du produit pour l’entreprise, le nombre de clients ou d’investisseurs concernés, le type de \nclients ou d’investisseurs (détail/institutionnel), l’importance du produit pour les clients ou les inves-\ntisseurs, les conséquences en cas d’erreur ou de défaillance. Parmi les facteurs potentiellement \ndéterminants pour la probabilité de survenance des événements liés aux risques, on compte (liste \nnon exhaustive) : la complexité (par ex. explicabilité, prévisibilité), le type et la quantité de données \nutilisées (par ex. données non structurées, intégrité, pertinence, données personnelles), le caractère \ninadapté des processus de développement ou de surveillance, le degré d’autonomie et d’intégration \ndes processus, la dynamique (par ex. cycles de calibrage courts), l’interconnexion de plusieurs mo-\ndèles, le potentiel d’attaques ou de défaillances (par ex. accru en raison d’une externalisation).",
+        "char_start": 0,
+        "char_end": 2710,
+        "doc_id": "finma-guidance-08-2024",
+        "language": "fr",
+        "locator": "finma-guidance-08-2024#section-1",
+        "title": "FINMA Circulaire / Communication 08/2024: gouvernance et gestion des risques lors de l'utilisation de l'IA",
+        "publisher": "FINMA",
+        "canonical_url": "https://www.finma.ch/fr/news/2024/12/20241218-mm-finma-am-08-24/",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "publiée le 2024-12-18",
+        "source_date_kind": "published",
+        "source_date_value": "2024-12-18",
+        "source_date_precision": "day",
+        "raw_file": "finma-guidance-08-2024.fr.pdf",
+        "raw_sha256": "0352db880cfc090cbf8dd72766fbe795cb6e5b4c7af3872573f374ca488e2aab",
+        "source_format": "pdf",
+        "pdf_page_start": 3,
+        "pdf_page_end": 3
+      },
+      {
+        "citation_id": "S5",
+        "retrieval_id": "ai-act.fr#art-41|a:whole:v2:0000",
+        "source_unit_id": "ai-act.fr#art-41",
+        "text": "Article 41\nSpécifications communes\n1. La Commission peut adopter des actes d’exécution établissant des spécifications communes pour les exigences \nénoncées à la section 2 du présent chapitre ou, le cas échéant, pour les obligations énoncées au chapitre V, sections 2 et 3, \nlorsque les conditions suivantes sont remplies:\na) la Commission, en vertu de l’article 10, paragraphe 1, du règlement (UE) no 1025/2012, a demandé à une ou plusieurs \norganisations européennes de normalisation d’élaborer une norme harmonisée pour les exigences énoncées à la \nsection 2 du présent chapitre ou, le cas échéant, pour les obligations énoncées au chapitre V, sections 2 et 3, et:\ni) la demande n’a été acceptée par aucune des organisations européennes de normalisation; ou\n\nii) les normes harmonisées faisant l’objet de cette demande n’ont pas été présentées dans le délai fixé conformément \nà l’article 10, paragraphe 1, du règlement (UE) no 1025/2012; ou\niii) les normes harmonisées pertinentes ne répondent pas suffisamment aux préoccupations en matière de droits \nfondamentaux; ou\niv) les normes harmonisées ne sont pas conformes à la demande; et\nb) aucune référence à des normes harmonisées couvrant les exigences visées à la section 2 du chapitre ou, le cas échéant, les \nobligations énoncées au chapitre V, sections 2 et 3, n’a été publiée au Journal officiel de l’Union européenne conformément \nau règlement (UE) no 1025/2012, et aucune référence de ce type ne devrait être publiée dans un délai raisonnable.\nLors de la rédaction des spécifications communes, la Commission consulte le forum consultatif visé à l’article 67.\nLes actes d’exécution visés au premier alinéa du présent paragraphe sont adoptés en conformité avec la procédure d’examen \nvisée à l’article 98, paragraphe 2.\n2. Avant d’élaborer un projet d’acte d’exécution, la Commission informe le comité visé à l’article 22 du règlement (UE) \nno 1025/2012 qu’elle considère que les conditions énoncées au paragraphe 1 du présent article sont remplies.\n3. Les systèmes d’IA à haut risque ou les modèles d’IA à usage général conformes aux spécifications communes visées au \nparagraphe 1, ou à des parties de ces spécifications, sont présumés conformes aux exigences visées à la section 2 du présent \nchapitre ou, le cas échéant pour se conformer aux obligations visées au chapitre V, sections 2 et 3, dans la mesure où ces \nexigences ou obligations sont couvertes par ces spécifications communes.\n4. Lorsqu’une norme harmonisée est adoptée par une organisation européenne de normalisation et proposée à la \nCommission en vue de la publication de sa référence au Journal officiel de l’Union européenne, la Commission procède \nà l’évaluation de cette norme harmonisée conformément au règlement (UE) no 1025/2012. Lorsque la référence à une \nnorme harmonisée est publiée au Journal officiel de l’Union européenne, la Commission abroge les actes d’exécution visés au \nparagraphe 1, ou les parties de ces actes qui couvrent les mêmes exigences que celles énoncées à la section 2 du présent \nchapitre ou, le cas échéant les mêmes obligations que celles énoncées au chapitre V, sections 2 et 3.\n5. Lorsque les fournisseurs de systèmes d’IA à haut risque ou de modèles d’IA à usage général ne respectent pas les \nspécifications communes visées au paragraphe 1, ils justifient dûment avoir adopté des solutions techniques qui satisfont \naux exigences visées à la section 2 du présent chapitre ou, le cas échéant, aux obligations énoncées au chapitre V, sections 2 \net 3, à un niveau au moins équivalent auxdites spécifications.\n6. Lorsqu’un État membre considère qu’une spécification commune ne satisfait pas entièrement aux exigences énoncées \nà la section 2 ou, le cas échéant aux obligations énoncées au chapitre V, sections 2 et 3, il en informe la Commission au \nmoyen d’une explication détaillée. La Commission évalue ces informations et, le cas échéant, modifie l’acte d’exécution \nétablissant la spécification commune concernée.",
+        "char_start": 0,
+        "char_end": 3981,
+        "doc_id": "ai-act",
+        "language": "fr",
+        "locator": "ai-act#art-41",
+        "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+        "publisher": "Union européenne (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "en vigueur 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.fr.pdf",
+        "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+        "source_format": "pdf",
+        "pdf_page_start": 76,
+        "pdf_page_end": 77
+      },
+      {
+        "citation_id": "S6",
+        "retrieval_id": "geneva-ai-charter.fr#documents-reference-7|a:whole:v2:0000",
+        "source_unit_id": "geneva-ai-charter.fr#documents-reference-7",
+        "text": "7 Documents de référence\n\nLa charte d'utilisation de l'IA de la Ville de Genève s’appuie sur des cadres légaux, des principes éthiques et\ndes bonnes pratiques reconnus au niveau local, national et international pour garantir une adoption de l'IA\nconforme, éthique et sécurisée.\n\nEn Suisse :\n\n–  Stratégie en matière de transformation numérique et d'intelligence artificielle de la\nConfédération suisse (2022-2027)\nDirectives stratégiques sur l'utilisation de l'IA dans le secteur public\n\n–  Loi fédérale sur la protection des données (LPD)\nCadre juridique suisse pour la protection des données personnelles\n\n–  Loi sur l'information du public, l'accès aux documents et la protection des données (LIPAD -\nCanton de Genève)\nRéglementation spécifique au Canton de Genève concernant l'accès à l'information et la protection des\ndonnées\n\n–  Politique des données de la Ville de Genève (2023)\nCadre pour la gestion des données dans la Ville de Genève\n\nÀ l’international :\n\n–  Principes directeurs de l'OCDE pour l’IA (2019)\nDirectives internationales sur l'IA responsable\n\n–  Règlement général sur la protection des données (RGPD)\nRéglementation européenne sur la protection des données applicable dans certains contextes\ntransfrontaliers\n\n–  Règlement de l'UE sur l’IA (AI Act)\nCadre législatif pour l'utilisation de l'IA dans l'Union européenne\n\n–  Déclaration de Montréal pour un développement responsable de l’IA (2018)\nCharte éthique pour une IA responsable, utilisée comme cadre de référence pour des pratiques éthiques\ndans l'IA",
+        "char_start": 0,
+        "char_end": 1529,
+        "doc_id": "geneva-ai-charter",
+        "language": "fr",
+        "locator": "geneva-ai-charter#documents-reference-7",
+        "title": "Charte IA — Ville de Genève",
+        "publisher": "Ville de Genève",
+        "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+        "authority": "official (FR only)",
+        "fetch_date": "2026-09-04",
+        "source_version": "2025",
+        "source_date_kind": "unspecified",
+        "source_date_value": "2025",
+        "source_date_precision": "year",
+        "raw_file": "geneva-ai-charter.fr.pdf",
+        "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+        "source_format": "pdf",
+        "pdf_page_start": 9,
+        "pdf_page_end": 9
+      },
+      {
+        "citation_id": "S7",
+        "retrieval_id": "geneva-ai-charter.fr#principes-2|a:whole:v2:0000",
+        "source_unit_id": "geneva-ai-charter.fr#principes-2",
+        "text": "2 Principes directeurs\n\nLa Ville de   Genève s'engage à adopter et utiliser l'IA de manière responsable, éthique et transparente, en se\nbasant sur des principes clairs pour garantir que l'IA bénéficie à tous et toutes, en assurant la sécurité, la\nprotection des données et l'égalité d'accès. Ces principes incluent :\n\n1.  Transparence : Les citoyennes et citoyens doivent être informés de l’utilisation des systèmes IA dans les\nservices publics, des finalités poursuivies, et des données utilisées. Cette transparence est essentielle pour\ninstaurer la confiance et permettre une compréhension des technologies employées.\n\n2.  Responsabilité : L’utilisation de l’IA par la Ville doit reposer sur une gouvernance rigoureuse et la mise\nen place de mécanismes de supervision pour garantir les droits des citoyennes et citoyens. En outre, la\nVille s’assure qu’il y ait toujours une intervention humaine dans les processus de décision impliquant de\nl’IA (principe « Human-in-the-loop »).\n\n3.  Éthique : La Ville fait de l’éthique un principe fondamental dans l'utilisation de l'IA. Cela implique que l'IA\nsoit utilisée de manière à respecter les droits humains et à éviter les biais ou discriminations.\n\n4.  Durabilité : La Ville de Genève intègre la durabilité dans l'utilisation de l'IA, en cohérence avec sa\nstratégie climat et son engagement envers le numérique res ponsable. L'IA devra être utilisée de manière\nà minimiser son impact environnemental, en optimisant l'utilisation des ressources et en respectant les\nvaleurs du développement durable et responsable.\n\n5.  Sécurité : La protection des données et la sécurité des systèmes d'IA sont prioritaires. La Ville s'engage à\nrespecter ses obligations en matière de protection des données et à appliquer les normes de\ncybersécurité pour garantir que les systèmes ne soient pas vulnérables aux cyberattaques.\n\n6.  Conformité légale : La Ville s’assure que tous les systèmes d'IA qu’elle utilise respectent les cadres\njuridiques nationaux et internationaux en vigueur.",
+        "char_start": 0,
+        "char_end": 2017,
+        "doc_id": "geneva-ai-charter",
+        "language": "fr",
+        "locator": "geneva-ai-charter#principes-2",
+        "title": "Charte IA — Ville de Genève",
+        "publisher": "Ville de Genève",
+        "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+        "authority": "official (FR only)",
+        "fetch_date": "2026-09-04",
+        "source_version": "2025",
+        "source_date_kind": "unspecified",
+        "source_date_value": "2025",
+        "source_date_precision": "year",
+        "raw_file": "geneva-ai-charter.fr.pdf",
+        "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+        "source_format": "pdf",
+        "pdf_page_start": 5,
+        "pdf_page_end": 5
+      },
+      {
+        "citation_id": "S8",
+        "retrieval_id": "ai-act.fr#art-75|a:whole:v2:0000",
+        "source_unit_id": "ai-act.fr#art-75",
+        "text": "Article 75\nAssistance mutuelle, surveillance du marché et contrôle des systèmes d’IA à usage général\n1. Lorsqu’un système d’IA repose sur un modèle d’IA à usage général, et que le modèle et le système sont mis au point \npar le même fournisseur, le Bureau de l’IA est habilité à contrôler et surveiller la conformité de ce système d’IA avec les \nobligations prévues par le présent règlement. Pour s’acquitter de ses tâches de contrôle et de surveillance, le Bureau de l’IA \ndispose de tous les pouvoirs d’une autorité de surveillance du marché prévus dans la présente section et dans le règlement \n(UE) 2019/1020.\n2. Lorsqu’elles ont des raisons suffisantes de considérer que des systèmes d’IA à usage général qui peuvent être utilisés \ndirectement par les déployeurs pour au moins un usage classé comme étant à haut risque en vertu du présent règlement ne \nsont pas conformes aux exigences énoncées dans le présent règlement, les autorités de surveillance du marché concernées \ncoopèrent avec le Bureau de l’IA pour procéder à des évaluations de la conformité, et en informent le Comité IA et les autres \nautorités de surveillance du marché.\n3. Lorsqu’une autorité de surveillance du marché n’est pas en mesure de conclure son enquête sur le système d’IA à haut \nrisque en raison de son incapacité à accéder à certaines informations relatives au modèle d’IA à usage général bien qu’elle ait \ndéployé tous les efforts appropriés pour obtenir ces informations, elle peut présenter une demande motivée au Bureau de \nl’IA, par laquelle l’accès à ces informations est mis en œuvre. Dans ce cas, le Bureau de l’IA fournit sans tarder à l’autorité \nrequérante, et en tout état de cause dans un délai de 30 jours, toute information qu’il juge pertinente pour déterminer si un \nsystème d’IA à haut risque est non conforme. Les autorités de surveillance du marché garantissent la confidentialité des \ninformations qu’elles obtiennent conformément à l’article 78 du présent règlement. La procédure prévue au chapitre VI du \nrèglement (UE) 2019/1020 s’applique mutatis mutandis.",
+        "char_start": 0,
+        "char_end": 2066,
+        "doc_id": "ai-act",
+        "language": "fr",
+        "locator": "ai-act#art-75",
+        "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+        "publisher": "Union européenne (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "en vigueur 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.fr.pdf",
+        "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+        "source_format": "pdf",
+        "pdf_page_start": 104,
+        "pdf_page_end": 104
+      }
+    ],
+    "context": {
+      "selected_retrieval_ids": [
+        "geneva-ai-charter.fr#about|a:whole:v2:0000",
+        "geneva-ai-charter.fr#protection-donnees-cybersecurite-4|a:whole:v2:0000",
+        "fdpic-ai-statement.fr#statement|a:whole:v2:0000",
+        "finma-guidance-08-2024.fr#section-1|a:whole:v2:0000",
+        "ai-act.fr#art-41|a:whole:v2:0000",
+        "geneva-ai-charter.fr#documents-reference-7|a:whole:v2:0000",
+        "geneva-ai-charter.fr#principes-2|a:whole:v2:0000",
+        "ai-act.fr#art-75|a:whole:v2:0000"
+      ],
+      "excluded": [
+        {
+          "retrieval_id": "ai-act.fr#art-3|a:whole:v2:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "geneva-ai-charter.fr#domaines-application-3|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-36|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "geneva-ai-charter.fr#cadre-juridique-1|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "geneva-ai-charter.fr#formation-accompagnement-6|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "finma-guidance-08-2024.fr#section-2-4|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-86|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "fadp.fr#art-13|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "dpo.fr#art-12|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "fadp.fr#art-34|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "finma-guidance-08-2024.fr#section-2-7|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "fadp.fr#art-21|a:whole:v2:0000",
+          "reason": "passage_limit"
+        }
+      ],
+      "source_tokens_upper_bound": 4944,
+      "source_token_count_method": "responses.input_tokens.count",
+      "max_passages": 8,
+      "max_source_tokens": 6000
+    },
+    "generation": {
+      "requested_model": "gpt-6-luna",
+      "response_model": "gpt-6-luna",
+      "response_id": "resp_0d66de6ca732610f016af2e830851487d280289fddd12420b3",
+      "reasoning_effort": "none",
+      "max_output_tokens": 2048,
+      "answer_format_name": "auditable_answer_v1"
+    },
+    "retrieval": {
+      "corpus_version": "v2",
+      "strategy": "a",
+      "path": "reranked",
+      "filters": {
+        "doc_id": null,
+        "source_language": null,
+        "publisher": null
+      },
+      "eligible_count": 579,
+      "input_fingerprint": "59143bf1445fa5157a2af77bc5cac939c9cad81a3bd24d196cfbf285eaa6fd05",
+      "reranker_config": {
+        "schema_version": "reranker.v1",
+        "model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+        "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+        "max_sequence_tokens": 512,
+        "candidate_limit": 20,
+        "window_overlap_tokens": 64,
+        "batch_size": 8,
+        "device": "cpu"
+      }
+    }
+  },
+  "error": null,
+  "elapsed_ms": 11620.681200060062,
+  "question": "Quelle certification ISO une commune suisse doit-elle obtenir avant de déployer un chatbot utilisant l'IA ?",
+  "language": "fr",
+  "usage": {
+    "records": [
+      {
+        "schema_version": "api-usage.v1",
+        "operation": "generation",
+        "call_id": "298778b7-30cf-493c-962c-23c1225e0acb",
+        "model": "gpt-6-luna",
+        "response_model": "gpt-6-luna",
+        "status": "completed",
+        "cost_basis": "provider_tokens",
+        "cost_usd": "0.00171655",
+        "input_tokens": 12529,
+        "output_tokens": 301,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 12526,
+        "counted_input_tokens": 12529,
+        "max_output_tokens": 2048,
+        "reasoning_effort": "none",
+        "service_tier": "default",
+        "answer_format_name": "auditable_answer_v1",
+        "response_id": "resp_0d66de6ca732610f016af2e830851487d280289fddd12420b3",
+        "provider_request_id": "req_8573ac9809fb4845a3959084a23be4b3",
+        "request_sha256": "8eb542622d09dfa5ff6564e1230c97871bff11c33619471f4143b3cb9c9775f4",
+        "created_at": "2026-11-10T09:47:31.570807+00:00",
+        "generation_latency_ms": 3131.720499950461,
+        "price_checked_on": "2026-10-17",
+        "price_source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
+    "observed_usd": "0.00171655",
+    "embedding_call_count": 0,
+    "generation_call_count": 1
+  },
+  "retry_count": 0,
+  "capture_dir": "seed-017"
+}

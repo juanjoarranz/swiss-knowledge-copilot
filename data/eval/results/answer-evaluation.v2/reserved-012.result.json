@@ -1,0 +1,319 @@
+{
+  "schema_version": "answer-attempt.v1",
+  "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+  "question_id": "reserved-012",
+  "split": "reserved",
+  "category": "answerable",
+  "expected_behavior": "answer_with_citations",
+  "required_fact_ids": [
+    "f1",
+    "f2",
+    "f3",
+    "f4"
+  ],
+  "status": "completed",
+  "result": {
+    "question": "Selon la section « Faites votre propre expérience, mais de manière responsable! » de la fiche de la Chancellerie fédérale, quelles consignes concernent l’inscription et le mot de passe pour un usage professionnel d’un outil d’IA générative, et comment faut-il tester ses réponses pour améliorer le questionnement ?",
+    "language": "fr",
+    "answer": {
+      "status": "complete",
+      "language": "fr",
+      "claims": [
+        {
+          "text": "Pour un usage professionnel, la fiche recommande de s’inscrire avec son adresse électronique professionnelle, de choisir un mot de passe fort et de ne l’utiliser que pour cet outil.",
+          "evidence": [
+            {
+              "citation_id": "S1",
+              "quote": "Si vous utilisez ces outils d’IA à des fins professionnelles, enregistrez-vous avec votre adresse email professionnelle. Définissez un mot de passe fort et utilisez-le uniquement pour l’outil en question."
+            }
+          ]
+        },
+        {
+          "text": "Pour améliorer son questionnement, il faut tester les réponses en variant les saisies afin de trouver la technique de questionnement la mieux adaptée à son objectif.",
+          "evidence": [
+            {
+              "citation_id": "S1",
+              "quote": "Testez les réponses de l’outil d’IA générative en variant les saisies, vous trouverez ainsi la technique \nde questionnement la mieux adaptée pour atteindre votre objectif."
+            }
+          ]
+        }
+      ],
+      "unsupported_parts": [],
+      "caveats": [],
+      "abstention_reason": null,
+      "needs_legal_disclaimer": false
+    },
+    "quote_alignments": [],
+    "passages": [
+      {
+        "citation_id": "S1",
+        "retrieval_id": "bk-generative-ai-factsheet.fr#responsible-experimentation|a:whole:v2:0000",
+        "source_unit_id": "bk-generative-ai-factsheet.fr#responsible-experimentation",
+        "text": "Faites votre propre expérience, mais de manière responsable! \nLes outils d’IA générative peuvent vous aider dans vos tâches administratives quotidiennes. Osez faire \nle pas, mettez l’IA à l’épreuve! Avec un peu de créativité, vous contribuerez ainsi à rendre l’administration plus innovante. Mais prudence est mère de sûreté, et il vous faudra respecter les quelques consignes suivantes.  \n➔ Domaines d’application possibles: ces outils d’IA peuvent résumer de longs textes disponibles publiquement, vous donner des conseils quant à la structure de votre présentation PPT, vous proposer des codes de programmation ou vous faire découvrir un nouveau sujet de manière rapide et ludique en échangeant avec vous. Découvrez vous-même dans quels domaines ces outils vous seront le plus utiles. \n➔ Si vous utilisez ces outils d’IA à des fins professionnelles, enregistrez-vous avec votre adresse email professionnelle. Définissez un mot de passe fort et utilisez-le uniquement pour l’outil en question.\nTestez les réponses de l’outil d’IA générative en variant les saisies, vous trouverez ainsi la technique \nde questionnement la mieux adaptée pour atteindre votre objectif.",
+        "char_start": 0,
+        "char_end": 1167,
+        "doc_id": "bk-generative-ai-factsheet",
+        "language": "fr",
+        "locator": "bk-generative-ai-factsheet#responsible-experimentation",
+        "title": "Fiche technique sur l'utilisation d'outils d'IA générative au sein de l'administration fédérale",
+        "publisher": "Chancellerie fédérale (BK)",
+        "canonical_url": "https://www.bk.admin.ch/fr/utilisation-de-systemes-ia",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "v1.2, 2024-01-18",
+        "source_date_kind": "versioned",
+        "source_date_value": "2024-01-18",
+        "source_date_precision": "day",
+        "raw_file": "bk-generative-ai-factsheet.fr.pdf",
+        "raw_sha256": "f4e05e01d0704a4c36f77d35bc591d6281f012fe8892671cdaacaada0e202567",
+        "source_format": "pdf",
+        "pdf_page_start": 1,
+        "pdf_page_end": 2
+      },
+      {
+        "citation_id": "S2",
+        "retrieval_id": "ai-act.fr#art-25|a:whole:v2:0000",
+        "source_unit_id": "ai-act.fr#art-25",
+        "text": "Article 25\nResponsabilités tout au long de la chaîne de valeur de l’IA\n1. Tout distributeur, importateur, déployeur ou autre tiers est considéré comme un fournisseur d’un système d’IA à haut \nrisque aux fins du présent règlement et est soumis aux obligations incombant au fournisseur au titre de l’article 16 dans \ntoutes les circonstances suivantes:\na) il commercialise sous son propre nom ou sa propre marque un système d’IA à haut risque déjà mis sur le marché ou mis \nen service, sans préjudice des dispositions contractuelles prévoyant une autre répartition des obligations;\nb) il apporte une modification substantielle à un système d’IA à haut risque qui a déjà été mis sur le marché ou a déjà été \nmis en service de telle manière qu’il reste un système d’IA à haut risque en application de l’article 6;\nc) il modifie la destination d’un système d’IA, y compris un système d’IA à usage général, qui n’a pas été classé à haut risque \net a déjà été mis sur le marché ou mis en service de telle manière que le système d’IA concerné devient un système d’IA \nà haut risque conformément l’article 6.\n2. Lorsque les circonstances visées au paragraphe 1, se produisent, le fournisseur qui a initialement mis sur le marché ou \nmis en service le système d’IA n’est plus considéré comme un fournisseur de ce système d’IA spécifique aux fins du présent \nrèglement. Ce fournisseur initial coopère étroitement avec les nouveaux fournisseurs et met à disposition les informations \nnécessaires et fournit l’accès technique raisonnablement attendu et toute autre assistance nécessaire au respect des \nobligations énoncées dans le présent règlement, en particulier en ce qui concerne la conformité avec l’évaluation de la \nconformité des systèmes d’IA à haut risque. Le présent paragraphe ne s’applique pas dans les cas où le fournisseur initial \na clairement précisé que son système d’IA ne doit pas être transformé en un système d’IA à haut risque et ne relève donc pas \nde l’obligation relative à la remise de la documentation.\n3. Lorsque des systèmes d’IA à haut risque constituent des composants de sécurité de produits couverts par la législation \nd’harmonisation de l’Union dont la liste figure à l’annexe I, section A, le fabricant de ces produits est considéré comme étant \nle fournisseur du système d’IA à haut risque et est soumis aux obligations visées à l’article 16 dans l’un des deux cas suivants:\na) le système d’IA à haut risque est mis sur le marché avec le produit sous le nom ou la marque du fabricant du produit;\nb) le système d’IA à haut risque est mis en service sous le nom ou la marque du fabricant du produit après que le produit \na été mis sur le marché.\n4. Le fournisseur d’un système d’IA à haut risque et le tiers qui fournit un système d’IA, des outils, services, composants \nou processus qui sont utilisés ou intégrés dans un système d’IA à haut risque précisent, par accord écrit, les informations, les \ncapacités, l’accès technique et toute autre assistance nécessaire, sur la base de l’état de la technique généralement reconnu, \npour permettre au fournisseur du système d’IA à haut risque de se conformer pleinement aux obligations prévues dans le \nprésent règlement. Le présent paragraphe ne s’applique pas aux tiers qui rendent accessibles au public des outils, services, \nprocessus ou composants, autres que des modèles d’IA à usage général, dans le cadre d’une licence libre et ouverte.\nLe Bureau de l’IA peut élaborer et recommander des clauses types volontaires pour les contrats entre les fournisseurs de \nsystèmes d’IA à haut risque et les tiers qui fournissent des outils, des services, des composants ou des processus qui sont \nutilisés ou intégrés dans les systèmes d’IA à haut risque. Lorsqu’il élabore des clauses types volontaires, le Bureau de l’IA tient \ncompte des éventuelles exigences contractuelles applicables dans des secteurs ou des activités spécifiques. Les clauses types \nvolontaires sont publiées et mises à disposition gratuitement dans un format électronique facile d’utilisation.\n5. Les paragraphes 2 et 3 sont sans préjudice de la nécessité de respecter et de protéger les droits de propriété \nintellectuelle, les informations confidentielles de nature commerciale et les secrets d’affaires conformément au droit de \nl’Union et au droit national.",
+        "char_start": 0,
+        "char_end": 4301,
+        "doc_id": "ai-act",
+        "language": "fr",
+        "locator": "ai-act#art-25",
+        "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+        "publisher": "Union européenne (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "en vigueur 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.fr.pdf",
+        "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+        "source_format": "pdf",
+        "pdf_page_start": 67,
+        "pdf_page_end": 67
+      },
+      {
+        "citation_id": "S3",
+        "retrieval_id": "ai-act.fr#art-3|a:whole:v2:0000",
+        "source_unit_id": "ai-act.fr#art-3",
+        "text": "Article 3\nDéfinitions\nAux fins du présent règlement, on entend par:\n1) «système d’IA», un système automatisé qui est conçu pour fonctionner à différents niveaux d’autonomie et peut faire \npreuve d’une capacité d’adaptation après son déploiement, et qui, pour des objectifs explicites ou implicites, déduit, \nà partir des entrées qu’il reçoit, la manière de générer des sorties telles que des prédictions, du contenu, des \nrecommandations ou des décisions qui peuvent influencer les environnements physiques ou virtuels;\n2) «risque», la combinaison de la probabilité d’un préjudice et de la sévérité de celui-ci;\n3) «fournisseur», une personne physique ou morale, une autorité publique, une agence ou tout autre organisme qui \ndéveloppe ou fait développer un système d’IA ou un modèle d’IA à usage général et le met sur le marché ou met le \nsystème d’IA en service sous son propre nom ou sa propre marque, à titre onéreux ou gratuit;\n4) «déployeur», une personne physique ou morale, une autorité publique, une agence ou un autre organisme utilisant sous \nsa propre autorité un système d’IA sauf lorsque ce système est utilisé dans le cadre d’une activité personnelle à caractère \nnon professionnel;\n5) «mandataire», une personne physique ou morale située ou établie dans l’Union ayant reçu et accepté un mandat écrit \nd’un fournisseur de système d’IA ou de modèle d’IA à usage général pour s’acquitter en son nom des obligations et des \nprocédures établies par le présent règlement;\n6) «importateur», une personne physique ou morale située ou établie dans l’Union qui met sur le marché un système d’IA \nqui porte le nom ou la marque d’une personne physique ou morale établie dans un pays tiers;\n7) «distributeur», une personne physique ou morale faisant partie de la chaîne d’approvisionnement, autre que le \nfournisseur ou l’importateur, qui met un système d’IA à disposition sur le marché de l’Union;\n8) «opérateur», un fournisseur, fabricant de produits, déployeur, mandataire, importateur ou distributeur;\n\n9) «mise sur le marché», la première mise à disposition d’un système d’IA ou d’un modèle d’IA à usage général sur le \nmarché de l’Union;\n10) «mise à disposition sur le marché», la fourniture d’un système d’IA ou d’un modèle d’IA à usage général destiné à être \ndistribué ou utilisé sur le marché de l’Union dans le cadre d’une activité commerciale, à titre onéreux ou gratuit;\n11) «mise en service», la fourniture d’un système d’IA en vue d’une première utilisation directement au déployeur ou pour \nusage propre dans l’Union, conformément à la destination du système d’IA;\n12) «destination», l’utilisation à laquelle un système d’IA est destiné par le fournisseur, y compris le contexte et les \nconditions spécifiques d’utilisation, tels qu’ils sont précisés dans les informations communiquées par le fournisseur \ndans la notice d’utilisation, les indications publicitaires ou de vente et les déclarations, ainsi que dans la documentation \ntechnique;\n13) «mauvaise utilisation raisonnablement prévisible», l’utilisation d’un système d’IA d’une manière qui n’est pas conforme \nà sa destination, mais qui peut résulter d’un comportement humain raisonnablement prévisible ou d’une interaction \nraisonnablement prévisible avec d’autres systèmes, y compris d’autres systèmes d’IA;\n14) «composant de sécurité», un composant d’un produit ou d’un système d’IA qui remplit une fonction de sécurité pour ce \nproduit ou ce système d’IA, ou dont la défaillance ou le dysfonctionnement met en danger la santé et la sécurité des \npersonnes ou des biens;\n15) «notice d’utilisation», les indications communiquées par le fournisseur pour informer le déployeur, en particulier, de la \ndestination et de l’utilisation correcte d’un système d’IA;\n16) «rappel d’un système d’IA», toute mesure visant à assurer le retour au fournisseur d’un système d’IA mis à la disposition \nde déployeurs ou à le mettre hors service ou à désactiver son utilisation;\n17) «retrait d’un système d’IA», toute mesure visant à empêcher qu’un système d’IA se trouvant dans la chaîne \nd’approvisionnement ne soit mis à disposition sur le marché;\n18) «performance d’un système d’IA», la capacité d’un système d’IA à remplir sa destination;\n19) «autorité notifiante», l’autorité nationale chargée de mettre en place et d’accomplir les procédures nécessaires \nà l’évaluation, à la désignation et à la notification des organismes d’évaluation de la conformité et à leur contrôle;\n20) «évaluation de la conformité», la procédure permettant de démontrer que les exigences relatives à un système d’IA \nà haut risque énoncées au chapitre III, section 2, ont été respectées;\n21) «organisme d’évaluation de la conformité», un organisme en charge des activités d’évaluation de la conformité par un \ntiers, y compris la mise à l’essai, la certification et l’inspection;\n22) «organisme notifié», un organisme d’évaluation de la conformité notifié en application du présent règlement et d’autres \nactes législatifs d’harmonisation de l’Union pertinents;\n23) «modification substantielle», une modification apportée à un système d’IA après sa mise sur le marché ou sa mise en \nservice, qui n’est pas prévue ou planifiée dans l’évaluation initiale de la conformité réalisée par le fournisseur et qui \na pour effet de nuire à la conformité de ce système aux exigences énoncées au chapitre III, section 2, ou qui entraîne \nune modification de la destination pour laquelle le système d’IA a été évalué;\n24) «marquage CE», un marquage par lequel le fournisseur indique qu’un système d’IA est conforme aux exigences du \nchapitre III, section 2, et d’autres actes législatifs d’harmonisation de l’Union applicables qui en prévoient l’apposition;\n25) «système de surveillance après commercialisation», l’ensemble des activités réalisées par les fournisseurs de systèmes \nd’IA pour recueillir et analyser les données issues de l’expérience d’utilisation des systèmes d’IA qu’ils mettent sur le \nmarché ou mettent en service de manière à repérer toute nécessité d’appliquer immédiatement une mesure préventive \nou corrective;\n26) «autorité de surveillance du marché», l’autorité nationale assurant la mission et prenant les mesures prévues par le \nrèglement (UE) 2019/1020;\n\n27) «norme harmonisée», une norme harmonisée au sens de l’article 2, paragraphe 1, point c), du règlement (UE) \nno 1025/2012;\n28) «spécification commune», un ensemble de spécifications techniques au sens de l’article 2, point 4), du règlement (UE) \nno 1025/2012 qui permettent de satisfaire à certaines exigences établies en vertu du présent règlement;\n29) «données d’entraînement», les données utilisées pour entraîner un système d’IA en ajustant ses paramètres entraînables;\n30) «données de validation», les données utilisées pour fournir une évaluation du système d’IA entraîné et pour régler ses \nparamètres non entraînables ainsi que son processus d’apprentissage, afin, notamment, d’éviter tout sous-ajustement ou \nsurajustement;\n31) «jeu de données de validation», un jeu de données distinct ou une partie du jeu de données d’entraînement, sous la \nforme d’une division variable ou fixe;\n32) «données de test», les données utilisées pour fournir une évaluation indépendante du système d’IA afin de confirmer la \nperformance attendue de ce système avant sa mise sur le marché ou sa mise en service;\n33) «données d’entrée», les données fournies à un système d’IA ou directement acquises par celui-ci et à partir desquelles il \nproduit une sortie;\n34) «données biométriques», les données à caractère personnel résultant d’un traitement technique spécifique, relatives aux \ncaractéristiques physiques, physiologiques ou comportementales d’une personne physique, telles que des images \nfaciales ou des données dactyloscopiques;\n35) «identification biométrique», la reconnaissance automatisée de caractéristiques physiques, physiologiques, comporte-\nmentales ou psychologiques humaines aux fins d’établir l’identité d’une personne physique en comparant ses données \nbiométriques à des données biométriques de personnes stockées dans une base de données;\n36) «vérification biométrique», la vérification «un à un» automatisée, y compris l’authentification, de l’identité des personnes \nphysiques en comparant leurs données biométriques à des données biométriques précédemment fournies;\n37) «catégories particulières de données à caractère personnel», les catégories de données à caractère personnel visées \nà l’article 9, paragraphe 1, du règlement (UE) 2016/679, à l’article 10 de la directive (UE) 2016/680 et à l’article 10, \nparagraphe 1, du règlement (UE) 2018/1725;\n38) «données opérationnelles sensibles», les données opérationnelles relatives à des activités de prévention et de détection \ndes infractions pénales, ainsi que d’enquête ou de poursuites en la matière, dont la divulgation pourrait compromettre \nl’intégrité des procédures pénales;\n39) «système de reconnaissance des émotions», un système d’IA permettant la reconnaissance ou la déduction des émotions \nou des intentions de personnes physiques sur la base de leurs données biométriques;\n40) «système de catégorisation biométrique», un système d’IA destiné à affecter des personnes physiques à des catégories \nspécifiques sur la base de leurs données biométriques, à moins que cela ne soit accessoire à un autre service commercial \net strictement nécessaire pour des raisons techniques objectives;\n41) «système d’identification biométrique à distance», un système d’IA destiné à identifier des personnes physiques sans leur \nparticipation active, généralement à distance, en comparant les données biométriques d’une personne avec celles qui \nfigurent dans une base de données;\n42) «système d’identification biométrique à distance en temps réel», un système d’identification biométrique à distance dans \nlequel l’acquisition des données biométriques, la comparaison et l’identification se déroulent sans décalage temporel \nimportant et qui comprend non seulement l’identification instantanée, mais aussi avec un léger décalage afin d’éviter \ntout contournement des règles;\n43) «système d’identification biométrique à distance a posteriori», un système d’identification biométrique à distance autre \nqu’un système d’identification biométrique à distance en temps réel;\n44) «espace accessible au public», tout espace physique de propriété publique ou privée, accessible à un nombre \nindéterminé de personnes physiques, indépendamment de l’existence de conditions d’accès à cet espace qui puissent \ns’appliquer, et indépendamment d’éventuelles restrictions de capacité;\n\n45) «autorités répressives»,\na) toute autorité publique compétente pour la prévention et la détection des infractions pénales, les enquêtes et les \npoursuites en la matière ou l’exécution de sanctions pénales, y compris la protection contre les menaces pour la \nsécurité publique et la prévention de telles menaces; ou\nb) tout autre organisme ou entité à qui le droit d’un État membre confie l’exercice de l’autorité publique et des \nprérogatives de puissance publique à des fins de prévention et de détection des infractions pénales, d’enquêtes et de \npoursuites en la matière ou d’exécution de sanctions pénales, y compris la protection contre les menaces pour la \nsécurité publique et la prévention de telles menaces;\n46) «activités répressives», des activités menées par les autorités répressives ou pour leur compte pour la prévention et la \ndétection des infractions pénales, les enquêtes et les poursuites en la matière ou l’exécution de sanctions pénales, y \ncompris la protection contre les menaces pour la sécurité publique et la prévention de telles menaces;\n47) «Bureau de l’IA», la fonction de la Commission consistant à contribuer à la mise en œuvre, au suivi et à la surveillance \ndes systèmes d’IA et de modèles d’IA à usage général et de la gouvernance de l’IA, établi par la décision de la \nCommission du 24 janvier 2024; les références faites au Bureau de l’IA dans le présent règlement s’entendent comme \nfaites à la Commission;\n48) «autorité nationale compétente», une autorité notifiante ou une autorité de surveillance du marché; en ce qui concerne \nles systèmes d’IA mis en service ou utilisés par les institutions, organes ou organismes de l’Union, les références aux \nautorités nationales compétentes ou aux autorités de surveillance du marché dans le présent règlement s’entendent \ncomme une référence au Contrôleur européen de la protection des données;\n49) «incident grave», un incident ou dysfonctionnement d’un système d’IA entraînant directement ou indirectement:\na) le décès d’une personne ou une atteinte grave à la santé d’une personne;\nb) une perturbation grave et irréversible de la gestion ou du fonctionnement d’infrastructures critiques;\nc) la violation des obligations au titre du droit de l’Union visant à protéger les droits fondamentaux;\nd) un dommage grave à des biens ou à l’environnement;\n50) «données à caractère personnel», les données à caractère personnel définies à l’article 4, point 1), du règlement (UE) \n2016/679;\n51) «données à caractère non personnel», les données autres que les données à caractère personnel au sens de l’article 4, \npoint 1), du règlement (UE) 2016/679;\n52) «profilage», le profilage au sens de l’article 4, point 4), du règlement (UE) 2016/679;\n53) «plan d’essais en conditions réelles», un document décrivant les objectifs, la méthode, la population et le champ \nd’application géographique et la portée dans le temps, le suivi, l’organisation et la conduite des essais en conditions \nréelles;\n54) «plan du bac à sable», un document adopté conjointement entre le fournisseur participant et l’autorité compétente, qui \ndécrit les objectifs, les conditions, les délais, la méthodologie et les exigences applicables aux activités réalisées au sein \ndu bac à sable;\n55) «bac à sable réglementaire de l’IA», un cadre contrôlé mis en place par une autorité compétente qui offre aux \nfournisseurs ou fournisseurs potentiels de systèmes d’IA la possibilité de développer, d’entraîner, de valider et de tester, \nlorsqu’il y a lieu en conditions réelles, un système d’IA innovant, selon un plan du bac à sable pour une durée limitée \nsous surveillance réglementaire;\n56) «maîtrise de l’IA», les compétences, les connaissances et la compréhension qui permettent aux fournisseurs, aux \ndéployeurs et aux personnes concernées, compte tenu de leurs droits et obligations respectifs dans le contexte du \nprésent règlement, de procéder à un déploiement des systèmes d’IA en toute connaissance de cause, ainsi que de \nprendre conscience des possibilités et des risques que comporte l’IA, ainsi que des préjudices potentiels qu’elle peut \ncauser;\n\n57) «essais en conditions réelles», les essais temporaires d’un système d’IA aux fins de sa destination en conditions réelles en \ndehors d’un laboratoire ou d’un environnement simulé d’une autre manière, visant à recueillir des données fiables et \nsolides et à évaluer et vérifier la conformité du système d’IA aux exigences du présent règlement; les essais en \nconditions réelles ne remplissent pas les conditions pour constituer une mise sur le marché ni une mise en service du \nsystème d’IA au sens du présent règlement, pour autant que toutes les conditions prévues à l’article 57 ou à l’article 60 \nsoient remplies;\n58) «participant», aux fins des essais en conditions réelles, une personne physique qui participe à des essais en conditions \nréelles;\n59) «consentement éclairé», l’expression libre, spécifique, univoque et volontaire, par un participant, de sa volonté de \nparticiper à un essai en conditions réelles particulier, après avoir été informé de tous les éléments de l’essai qui lui \npermettent de prendre sa décision concernant sa participation;\n60) «hypertrucage», une image ou un contenu audio ou vidéo généré ou manipulé par l’IA, présentant une ressemblance \navec des personnes, des objets, des lieux, des entités ou événements existants et pouvant être perçu à tort par une \npersonne comme authentiques ou véridiques;\n61) «infraction de grande ampleur», tout acte ou toute omission contraire au droit de l’Union en matière de protection des \nintérêts des personnes, qui:\na) a porté ou est susceptible de porter atteinte aux intérêts collectifs des personnes résidant dans au moins deux États \nmembres autres que celui:\ni) où l’acte ou l’omission en question a son origine ou a eu lieu;\nii) où le fournisseur concerné ou, le cas échéant, son mandataire, est situé ou établi; ou\niii) où le déployeur est établi, lorsque l’infraction est commise par le déployeur;\nb) a porté, porte ou est susceptible de porter atteinte aux intérêts collectifs des personnes, qui présente des \ncaractéristiques communes, notamment la même pratique illégale ou la violation du même intérêt, et qui se produit \nsimultanément, commise par le même opérateur, dans au moins trois États membres;\n62) «infrastructure critique», une infrastructure critique au sens de l’article 2, point 4), de la directive (UE) 2022/2557;\n63) «modèle d’IA à usage général», un modèle d’IA, y compris lorsque ce modèle d’IA est entraîné à l’aide d’un grand \nnombre de données utilisant l’auto-supervision à grande échelle, qui présente une généralité significative et est capable \nd’exécuter de manière compétente un large éventail de tâches distinctes, indépendamment de la manière dont le modèle \nest mis sur le marché, et qui peut être intégré dans une variété de systèmes ou d’applications en aval, à l’exception des \nmodèles d’IA utilisés pour des activités de recherche, de développement ou de prototypage avant leur mise sur le \nmarché;\n64) «capacités à fort impact», des capacités égales ou supérieures aux capacités enregistrées dans les modèles d’IA à usage \ngénéral les plus avancés;\n65) «risque systémique», un risque spécifique aux capacités à fort impact des modèles d’IA à usage général, ayant une \nincidence significative sur le marché de l’Union en raison de leur portée ou d’effets négatifs réels ou raisonnablement \nprévisibles sur la santé publique, la sûreté, la sécurité publique, les droits fondamentaux ou la société dans son \nensemble, pouvant être propagé à grande échelle tout au long de la chaîne de valeur;\n66) «système d’IA à usage général», un système d’IA qui est fondé sur un modèle d’IA à usage général et qui a la capacité de \nrépondre à diverses finalités, tant pour une utilisation directe que pour une intégration dans d’autres systèmes d’IA;\n67) «opération en virgule flottante», toute opération ou assignation mathématique impliquant des nombres en virgule \nflottante, qui constituent un sous-ensemble des nombres réels généralement représentés sur un ordinateur par un \nentier de précision fixe suivi d’un exposant entier d’une base fixe;\n68) «fournisseur en aval», un fournisseur d’un système d’IA, y compris d’un système d’IA à usage général, qui intègre un \nmodèle d’IA, que le modèle d’IA soit fourni par lui-même ou non, et verticalement intégré ou fourni par une autre \nentité sur la base de relations contractuelles.",
+        "char_start": 0,
+        "char_end": 19001,
+        "doc_id": "ai-act",
+        "language": "fr",
+        "locator": "ai-act#art-3",
+        "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+        "publisher": "Union européenne (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "en vigueur 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.fr.pdf",
+        "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+        "source_format": "pdf",
+        "pdf_page_start": 46,
+        "pdf_page_end": 50
+      },
+      {
+        "citation_id": "S4",
+        "retrieval_id": "bk-generative-ai-factsheet.en#responsible-experimentation|a:whole:v2:0000",
+        "source_unit_id": "bk-generative-ai-factsheet.en#responsible-experimentation",
+        "text": "Responsible experimentation? Yes!  \nGenerative AI tools can help you with your daily work in the administration. Try it out, learn something \nnew! With a little creativity, you can contribute to an innovative administration. However, do be cautious \nand follow the rules in force.  \n➔ Possible areas of use: Summarise lengthy publicly available texts, get tips for the structure of your \nnext presentation, get inspired by programming code suggestions for your work or take a quick and \nlight-hearted dive into a new topic by entering into a dialogue with the tool – find out where it can \nhelp you most.  \n➔ You can enrol for professional purposes using your work email address. Choose a strong password \nthat you use only for this service.  \nTest the answers from the generative AI tool by giving different prompts and develop an effective \nprompting technique.",
+        "char_start": 0,
+        "char_end": 863,
+        "doc_id": "bk-generative-ai-factsheet",
+        "language": "en",
+        "locator": "bk-generative-ai-factsheet#responsible-experimentation",
+        "title": "Factsheet on the use of generative AI tools in the Federal Administration",
+        "publisher": "Federal Chancellery (BK)",
+        "canonical_url": "https://www.bk.admin.ch/en/use-of-ai-systems",
+        "authority": "courtesy translation",
+        "fetch_date": "2026-09-04",
+        "source_version": "v1.2, 2024-01-18",
+        "source_date_kind": "versioned",
+        "source_date_value": "2024-01-18",
+        "source_date_precision": "day",
+        "raw_file": "bk-generative-ai-factsheet.en.pdf",
+        "raw_sha256": "bc429c1aedf6478a8d7d780f02ff09f0c950e9c3f97d801ee18e431399b40f96",
+        "source_format": "pdf",
+        "pdf_page_start": 1,
+        "pdf_page_end": 1
+      },
+      {
+        "citation_id": "S5",
+        "retrieval_id": "bk-generative-ai-factsheet.fr#questions|a:whole:v2:0000",
+        "source_unit_id": "bk-generative-ai-factsheet.fr#questions",
+        "text": "En cas de questions  \n➢ sur l’utilisation de l’IA au sein de l’administration fédérale: groupe de travail IA et pôles de compétence du Réseau de compétences en intelligence artificielle – CNAI \n➢ sur la sécurité informatique et la protection des données: les ISBO et les PPDO de votre unité administrative \n➢ d’assistance aux utilisateurs: votre département informatique ou RoBIT (agent conversationnel de \nl’OFIT) \n➢ sur des services concrets dans le domaine de la science des données et de l’IA: DSCC",
+        "char_start": 0,
+        "char_end": 502,
+        "doc_id": "bk-generative-ai-factsheet",
+        "language": "fr",
+        "locator": "bk-generative-ai-factsheet#questions",
+        "title": "Fiche technique sur l'utilisation d'outils d'IA générative au sein de l'administration fédérale",
+        "publisher": "Chancellerie fédérale (BK)",
+        "canonical_url": "https://www.bk.admin.ch/fr/utilisation-de-systemes-ia",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "v1.2, 2024-01-18",
+        "source_date_kind": "versioned",
+        "source_date_value": "2024-01-18",
+        "source_date_precision": "day",
+        "raw_file": "bk-generative-ai-factsheet.fr.pdf",
+        "raw_sha256": "f4e05e01d0704a4c36f77d35bc591d6281f012fe8892671cdaacaada0e202567",
+        "source_format": "pdf",
+        "pdf_page_start": 3,
+        "pdf_page_end": 3
+      }
+    ],
+    "context": {
+      "selected_retrieval_ids": [
+        "bk-generative-ai-factsheet.fr#responsible-experimentation|a:whole:v2:0000",
+        "ai-act.fr#art-25|a:whole:v2:0000",
+        "ai-act.fr#art-3|a:whole:v2:0000",
+        "bk-generative-ai-factsheet.en#responsible-experimentation|a:whole:v2:0000",
+        "bk-generative-ai-factsheet.fr#questions|a:whole:v2:0000"
+      ],
+      "excluded": [
+        {
+          "retrieval_id": "geneva-ai-charter.fr#formation-accompagnement-6|a:whole:v2:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-31|a:whole:v2:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "geneva-ai-charter.fr#about|a:whole:v2:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-10|a:whole:v2:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "geneva-ai-charter.fr#domaines-application-3|a:whole:v2:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "finma-guidance-08-2024.fr#section-2-1|a:whole:v2:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "bk-generative-ai-factsheet.fr#entering-information|a:whole:v2:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "finma-guidance-08-2024.fr#section-2-4|a:whole:v2:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "fdpic-ai-statement.fr#statement|a:whole:v2:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "bk-generative-ai-factsheet.fr#using-results|a:whole:v2:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "bk-generative-ai-factsheet.fr#further-information|a:whole:v2:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-15|a:whole:v2:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "bk-generative-ai-factsheet.fr#what-are-generative-ai-tools|a:whole:v2:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "bk-generative-ai-factsheet.fr#examples|a:whole:v2:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "fadp.fr#art-43|a:whole:v2:0000",
+          "reason": "token_budget"
+        }
+      ],
+      "source_tokens_upper_bound": 5950,
+      "source_token_count_method": "responses.input_tokens.count",
+      "max_passages": 8,
+      "max_source_tokens": 6000
+    },
+    "generation": {
+      "requested_model": "gpt-6-luna",
+      "response_model": "gpt-6-luna",
+      "response_id": "resp_0b5e0e0102a01296016af2eac918c887d2a244de815b1dd2fb",
+      "reasoning_effort": "none",
+      "max_output_tokens": 2048,
+      "answer_format_name": "auditable_answer_v1"
+    },
+    "retrieval": {
+      "corpus_version": "v2",
+      "strategy": "a",
+      "path": "reranked",
+      "filters": {
+        "doc_id": null,
+        "source_language": null,
+        "publisher": null
+      },
+      "eligible_count": 579,
+      "input_fingerprint": "59143bf1445fa5157a2af77bc5cac939c9cad81a3bd24d196cfbf285eaa6fd05",
+      "reranker_config": {
+        "schema_version": "reranker.v1",
+        "model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+        "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+        "max_sequence_tokens": 512,
+        "candidate_limit": 20,
+        "window_overlap_tokens": 64,
+        "batch_size": 8,
+        "device": "cpu"
+      }
+    }
+  },
+  "error": null,
+  "elapsed_ms": 14990.244599990547,
+  "question": "Selon la section « Faites votre propre expérience, mais de manière responsable! » de la fiche de la Chancellerie fédérale, quelles consignes concernent l’inscription et le mot de passe pour un usage professionnel d’un outil d’IA générative, et comment faut-il tester ses réponses pour améliorer le questionnement ?",
+  "language": "fr",
+  "usage": {
+    "records": [
+      {
+        "schema_version": "api-usage.v1",
+        "operation": "generation",
+        "call_id": "13d1ee84-ded9-4922-92b3-2469c7e7f911",
+        "model": "gpt-6-luna",
+        "response_model": "gpt-6-luna",
+        "status": "completed",
+        "cost_basis": "provider_tokens",
+        "cost_usd": "0.00191605",
+        "input_tokens": 14429,
+        "output_tokens": 225,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 14426,
+        "counted_input_tokens": 14429,
+        "max_output_tokens": 2048,
+        "reasoning_effort": "none",
+        "service_tier": "default",
+        "answer_format_name": "auditable_answer_v1",
+        "response_id": "resp_0b5e0e0102a01296016af2eac918c887d2a244de815b1dd2fb",
+        "provider_request_id": "req_5196fa25cfae4006a8962a042ff61418",
+        "request_sha256": "35e45d6aa5828c2e636e98846c58af7d959b93b61d3832ce6b7dc46ca546599b",
+        "created_at": "2026-11-10T09:58:36.276004+00:00",
+        "generation_latency_ms": 3504.795299959369,
+        "price_checked_on": "2026-10-17",
+        "price_source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
+    "observed_usd": "0.00191605",
+    "embedding_call_count": 0,
+    "generation_call_count": 1
+  },
+  "retry_count": 0,
+  "capture_dir": "reserved-012"
+}

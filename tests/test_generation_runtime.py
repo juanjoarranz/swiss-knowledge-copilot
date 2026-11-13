@@ -170,6 +170,34 @@ def test_bm25_answers_without_query_embedding_or_reranker_and_closes_the_client(
     }
 
 
+def test_v2_runtime_loads_versioned_resources_and_records_the_version(app):
+    result = ask(app, corpus_version="v2")
+
+    app.loader.assert_called_once_with(app.root, "a", corpus_version="v2")
+    assert result["retrieval"]["corpus_version"] == "v2"
+    assert result["answer"]["status"] == "complete"
+
+
+@pytest.mark.parametrize("final_evaluation", [False, True])
+def test_runtime_forwards_final_evaluation_budget_scope(
+    app, monkeypatch, final_evaluation
+):
+    original = runtime.answer_from_candidates
+    observed = []
+
+    def observe(*args, **kwargs):
+        observed.append(kwargs.get("final_evaluation"))
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(runtime, "answer_from_candidates", observe)
+
+    result = ask(app, final_evaluation=final_evaluation)
+
+    assert result["answer"]["status"] == "complete"
+    assert observed == [final_evaluation]
+    assert app.client.responses.create.call_count == 1
+
+
 @pytest.mark.parametrize("path", ["bm25", "vector"])
 def test_runtime_returns_data_without_writing_terminal_output(app, capsys, path):
     result = ask(app, retrieval_path=path)

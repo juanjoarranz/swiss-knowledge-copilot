@@ -1,0 +1,57 @@
+{
+  "schema_version": "answer-attempt.v1",
+  "plan_fingerprint": "ea86b49de05535d84ba30b97ba60d5883f786ba35bbd873a04e0e28a783a3000",
+  "question_id": "seed-001",
+  "split": "development",
+  "category": "answerable",
+  "expected_behavior": "answer_with_citations",
+  "required_fact_ids": [
+    "f1",
+    "f2",
+    "f3"
+  ],
+  "status": "operational_failure",
+  "result": null,
+  "error": {
+    "class": "QuoteAlignmentError",
+    "message": "Quote not found in the passage, not even after whitespace normalization"
+  },
+  "elapsed_ms": 17335.46309999656,
+  "question": "What minimum information must a controller provide when collecting personal data under the FADP?",
+  "language": "en",
+  "usage": {
+    "records": [
+      {
+        "schema_version": "api-usage.v1",
+        "operation": "generation",
+        "call_id": "c3f5acc0-927b-4076-86c3-d65968daa90e",
+        "model": "gpt-6-luna",
+        "response_model": "gpt-6-luna",
+        "status": "completed",
+        "cost_basis": "provider_tokens",
+        "cost_usd": "0.00086805",
+        "input_tokens": 5401,
+        "output_tokens": 386,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 5398,
+        "counted_input_tokens": 5401,
+        "max_output_tokens": 2048,
+        "reasoning_effort": "none",
+        "service_tier": "default",
+        "answer_format_name": "auditable_answer_v1",
+        "response_id": "resp_0744e35d3a45eb21016af19f7826fc87d2a8cdbd75d36f761e",
+        "provider_request_id": "req_bc3f6f008b4e424894bdf5d65fdaa801",
+        "request_sha256": "c7baa6fd43682bb1fbd63a535cf1f158bd2ec0b3f78ec92e4196c31577a963db",
+        "created_at": "2026-11-09T10:24:59.847310+00:00",
+        "generation_latency_ms": 3777.9938000021502,
+        "price_checked_on": "2026-10-17",
+        "price_source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
+    "observed_usd": "0.00086805",
+    "embedding_call_count": 0,
+    "generation_call_count": 1
+  },
+  "retry_count": 0,
+  "capture_dir": "seed-001"
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": "development-retrieval-selection.v1",
+  "decided_at_utc": "2026-11-06T13:48:12+00:00",
+  "selection_fingerprint": "133ec3d950fcf1f9f34df2527cdc591b8e9181751314ac897f27ad941104358f",
+  "source_run_set_fingerprint": "e66e393e5396781277e7b3512849e460ffee276f671ec92b194a4d5250338447",
+  "selection_scope": "development-only",
+  "reserved_status": "locked-unseen",
+  "selected_experiment_id": "development.a.reranked",
+  "selected_configuration": {
+    "strategy": "a",
+    "retrieval_path": "reranked",
+    "metric_top_k": 5,
+    "branch_k": 20,
+    "rrf_rank_constant": 60
+  },
+  "selected_evidence": {
+    "experiment_id": "development.a.reranked",
+    "strategy": "a",
+    "retrieval_path": "reranked",
+    "run_fingerprint": "97058d7327c6b8ff6817af1be1f520ce5b07ffac95dd45653373805c4702e1ea",
+    "question_count": 30,
+    "eligible_question_count": 19,
+    "metrics": {
+      "locator_recall": 0.9736842105263158,
+      "fact_recall": 0.9605263157894737,
+      "fact_full_hit_rate": 0.9473684210526315,
+      "locator_mrr": 0.9649122807017543
+    },
+    "timings_ms": {
+      "total": 85833.14619993325
+    },
+    "by_language": {
+      "en": {
+        "question_count": 22,
+        "eligible_question_count": 12,
+        "full_hit_count": 12,
+        "locator_recall": 1.0,
+        "fact_recall": 1.0,
+        "fact_full_hit_rate": 1.0,
+        "locator_mrr": 1.0
+      },
+      "fr": {
+        "question_count": 8,
+        "eligible_question_count": 7,
+        "full_hit_count": 6,
+        "locator_recall": 0.9285714285714286,
+        "fact_recall": 0.8928571428571429,
+        "fact_full_hit_rate": 0.8571428571428571,
+        "locator_mrr": 0.9047619047619048
+      }
+    },
+    "by_category": {
+      "ambiguous": {
+        "question_count": 3,
+        "eligible_question_count": 0,
+        "full_hit_count": 0,
+        "locator_recall": null,
+        "fact_recall": null,
+        "fact_full_hit_rate": null,
+        "locator_mrr": null
+      },
+      "answerable": {
+        "question_count": 15,
+        "eligible_question_count": 15,
+        "full_hit_count": 15,
+        "locator_recall": 1.0,
+        "fact_recall": 1.0,
+        "fact_full_hit_rate": 1.0,
+        "locator_mrr": 1.0
+      },
+      "multi-document": {
+        "question_count": 4,
+        "eligible_question_count": 4,
+        "full_hit_count": 3,
+        "locator_recall": 0.875,
+        "fact_recall": 0.8125,
+        "fact_full_hit_rate": 0.75,
+        "locator_mrr": 0.8333333333333334
+      },
+      "out-of-domain": {
+        "question_count": 3,
+        "eligible_question_count": 0,
+        "full_hit_count": 0,
+        "locator_recall": null,
+        "fact_recall": null,
+        "fact_full_hit_rate": null,
+        "locator_mrr": null
+      },
+      "unsupported": {
+        "question_count": 5,
+        "eligible_question_count": 0,
+        "full_hit_count": 0,
+        "locator_recall": null,
+        "fact_recall": null,
+        "fact_full_hit_rate": null,
+        "locator_mrr": null
+      }
+    }
+  },
+  "supporting_comparisons": [
+    {
+      "comparison_kind": "retrieval_path_vs_matched_bm25",
+      "control_experiment_id": "development.a.bm25",
+      "candidate_experiment_id": "development.a.reranked",
+      "metric_deltas": {
+        "locator_recall": 0.21052631578947367,
+        "fact_recall": 0.20526315789473681,
+        "fact_full_hit_rate": 0.26315789473684204,
+        "locator_mrr": 0.2175438596491227
+      }
+    }
+  ],
+  "selection_policy": {
+    "decision_type": "human-declared",
+    "automatic_ranking": false,
+    "composite_score": null
+  },
+  "rationale": "Selected A/Reranked because it achieved the strongest development result across all four retrieval metrics: Locator Recall@5 0.973684, Fact Recall@5 0.960526, Full-hit rate@5 0.947368, and MRR@5 0.964912. The measured 85.833-second batch time for 30 questions, approximately 2.86 seconds per question, is accepted as a known latency trade-off; end-to-end p95 remains to be measured. The remaining incomplete case is seed-012, a French multi-document question."
+}

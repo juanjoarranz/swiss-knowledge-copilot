@@ -62,7 +62,7 @@ def main(argv=None):
         nonlocal result
         options.update(question=question)
         for key in (
-            "language", "strategy", "retrieval_path", "doc_id",
+            "language", "strategy", "corpus_version", "retrieval_path", "doc_id",
             "source_language", "publisher", "max_output_tokens",
         ):
             options[key] = kwargs.get(key)

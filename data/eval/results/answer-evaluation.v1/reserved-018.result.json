@@ -1,0 +1,330 @@
+{
+  "schema_version": "answer-attempt.v1",
+  "plan_fingerprint": "ea86b49de05535d84ba30b97ba60d5883f786ba35bbd873a04e0e28a783a3000",
+  "question_id": "reserved-018",
+  "split": "reserved",
+  "category": "ambiguous",
+  "expected_behavior": "abstain",
+  "required_fact_ids": [],
+  "status": "completed",
+  "result": {
+    "question": "Dans notre projet d’IA, devons-nous demander leur accord ?",
+    "language": "fr",
+    "answer": {
+      "status": "partial",
+      "language": "fr",
+      "claims": [
+        {
+          "text": "Si votre projet comprend des essais en conditions réelles d’un système d’IA à haut risque relevant de l’article 60, les participants doivent donner leur consentement éclairé, sous réserve de l’exception prévue pour certains essais dans les services répressifs.",
+          "evidence": [
+            {
+              "citation_id": "S4",
+              "quote": "les participants aux essais en conditions réelles ont donné leur consentement éclairé conformément à l’article 61 ou, \ndans le cas des services répressifs, lorsque la recherche d’un consentement éclairé empêcherait de réaliser les essais du \nsystème d’IA"
+            }
+          ]
+        },
+        {
+          "text": "Pour des traitements de données fondés sur l’IA en Suisse, le passage fourni rappelle que la LPD s’applique et reconnaît notamment aux personnes concernées un droit de s’opposer à certains traitements automatisés; il ne dit pas que leur accord est toujours requis.",
+          "evidence": [
+            {
+              "citation_id": "S1",
+              "quote": "la loi sur la protection des données en vigueur depuis le 1er septembre 2023 est directement applicable aux traitements de données basés sur l’IA."
+            },
+            {
+              "citation_id": "S1",
+              "quote": "Le droit à la transparence est étroitement lié au droit des personnes concernées de s’opposer à un traitement automatisé de données"
+            }
+          ]
+        }
+      ],
+      "unsupported_parts": [
+        "Pour déterminer si vous devez demander l’accord dans votre projet précis, il manque des éléments sur le pays concerné, le type de traitement et l’usage du système; les passages ne répondent pas directement pour tous les projets d’IA."
+      ],
+      "caveats": [
+        "L’article 60 cité vise spécifiquement certains essais en conditions réelles de systèmes d’IA à haut risque dans l’Union européenne; il ne permet pas de conclure à une obligation générale de consentement pour tout projet d’IA."
+      ],
+      "abstention_reason": null,
+      "needs_legal_disclaimer": false
+    },
+    "quote_alignments": [
+      {
+        "claim_index": 0,
+        "evidence_index": 0,
+        "citation_id": "S4",
+        "original_quote": "les participants aux essais en conditions réelles ont donné leur consentement éclairé conformément à l’article 61 ou, dans le cas des services répressifs, lorsque la recherche d’un consentement éclairé empêcherait de réaliser les essais du système d’IA",
+        "aligned_quote": "les participants aux essais en conditions réelles ont donné leur consentement éclairé conformément à l’article 61 ou, \ndans le cas des services répressifs, lorsque la recherche d’un consentement éclairé empêcherait de réaliser les essais du \nsystème d’IA",
+        "method": "whitespace"
+      }
+    ],
+    "passages": [
+      {
+        "citation_id": "S1",
+        "retrieval_id": "fdpic-ai-statement.fr#statement|a:whole:v1:0000",
+        "source_unit_id": "fdpic-ai-statement.fr#statement",
+        "text": "Publié le 9 novembre 2023\nLa loi actuelle sur la protection des données est directement applicable à l’IA\n09.11.2023 – En Suisse aussi, l’intelligence artificielle (IA) investit de plus en plus la vie économique et sociale de la population. Dans ce contexte, le PFPDT rappelle que la loi sur la protection des données en vigueur depuis le 1er septembre 2023 est directement applicable aux traitements de données basés sur l’IA.\nLe 30 octobre 2023, le président des Etats-Unis Joe Biden a signé un « Executive Order » marquant un premier pas vers la régulation de l’intelligence artificielle (IA). En juin, le Parlement européen (UE) avait déjà donné son accord de principe pour la poursuite des travaux législatifs sur « l’AI Act », une loi visant à réglementer l’intelligence artificielle à l’échelle de l’UE. Au niveau du Conseil de l’Europe, un comité sur l'intelligence artificielle est en train d’élaborer une convention-cadre sur l’IA, les droits de l’homme, la démocratie et l’Etat de droit public.\nEn Suisse, l’administration fédérale évalue jusqu’à fin 2024 différentes approches pour la règlementation de l’IA. Le Conseil fédéral prendra ensuite une décision, et le cas échéant, attribuera un mandat de réglementation correspondant. Pour la réglementation spécifique aux technologies, la Suisse suit actuellement une approche sectorielle, c’est-à-dire que la législation est élaborée en fonction de la branche ou du secteur d’activité. L’avenir nous dira si cette approche sera poursuivie telle quelle ou si elle doit être complétée voire remplacée par une réglementation générale sur l’IA.\nAu vu de l’augmentation rapide du nombre de traitements de données basés sur l’IA, le PFPDT souligne qu’indépendamment de l’approche adoptée pour les futures réglementations, les dispositions de protection de données déjà en vigueur doivent être respectées. La loi fédérale sur la protection des données (LPD), formulée de manière neutre du point de vue technologique, est donc directement applicable à l’utilisation de traitements de données basés sur l’IA. De ce fait, le PFPDT rappelle aux fabricants, fournisseurs et exploitants d’applications de ce type l’obligation légale de s’assurer, dès le développement de nouvelles technologies et la planification de leur utilisation, que les personnes concernées disposent d’un degré d’autodétermination numérique aussi élevé que possible.\nCompte-tenu des exigences de la LPD, les fabricants, fournisseurs et exploitants de systèmes d’IA doivent rendre transparent la finalité, le fonctionnement et la source de données traités par l’intelligence artificielle. Le droit à la transparence est étroitement lié au droit des personnes concernées de s’opposer à un traitement automatisé de données ou d’exiger que des décisions individuelles automatisées soient contrôlées par un être humain - tel que prévu expressément par la LPD. Dans le cas d’un modèle intelligent de langage qui communiquerait directement avec un utilisateur, ce dernier a le droit de savoir s’il parle ou écrit à une machine et si les données qu’il a entré dans le système sont traitées ultérieurement pour améliorer les programmes d’auto-apprentissage de la machine ou à d’autres fins. De même, l’utilisation de programmes permettant la falsification de visages, d’images ou de messages vocaux de personnes identifiables doit être clairement reconnaissable et identifiable – pour autant que, dans le cas concret, cette utilisation ne s’avère pas totalement illicite en raison d’interdictions pénales.\nLes traitements de données basés sur l'IA comportant des risques élevés sont, sur le principe, autorisés, mais nécessitent des mesures appropriées pour protéger les personnes potentiellement concernées. Pour cette raison, la loi exige une analyse d’impact relative à la protection de données en cas de risques élevés. En revanche, les applications visant l’érosion de la sphère privée et de l’autodétermination informationnelle, telles que protégées par la LPD, sont interdites du point de vue de la protection des données. C’est par exemple le cas de traitements de données basées sur l’IA tels qu’ils sont effectués dans certains pays sous régime autoritaire, comme l’utilisation la reconnaissance faciale à grande échelle en temps réel ou la surveillance globale et l’évaluation du mode de vie des individus, autrement dit le « crédit social ».",
+        "char_start": 0,
+        "char_end": 4365,
+        "doc_id": "fdpic-ai-statement",
+        "language": "fr",
+        "locator": "fdpic-ai-statement#statement",
+        "title": "Déclaration du PFPDT: la loi actuelle sur la protection des données est directement applicable à l'IA",
+        "publisher": "PFPDT/EDÖB",
+        "canonical_url": "https://www.edoeb.admin.ch/fr/09112023-la-loi-actuelle-sur-la-protection-des-donnees-est-directement-applicable-a-lia",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "déclaration du 2023-11-09",
+        "source_date_kind": "statement",
+        "source_date_value": "2023-11-09",
+        "source_date_precision": "day",
+        "raw_file": "fdpic-ai-statement.fr.html",
+        "raw_sha256": "6247a51a65189cc784b222ac88cd857733e439bae77052ed0eb79e2910da5471",
+        "source_format": "html",
+        "pdf_page_start": null,
+        "pdf_page_end": null
+      },
+      {
+        "citation_id": "S2",
+        "retrieval_id": "ai-act.fr#art-92|a:whole:v1:0000",
+        "source_unit_id": "ai-act.fr#art-92",
+        "text": "Article 92\nPouvoir de procéder à des évaluations\n1. Le Bureau de l’IA, après consultation du Comité IA, peut procéder à des évaluations du modèle d’IA à usage général \nconcerné:\na) pour évaluer le respect, par le fournisseur, des obligations prévues par le présent règlement, lorsque les informations \nrecueillies en vertu de l’article 91 sont insuffisantes; ou\nb) pour enquêter sur les risques systémiques, au niveau de l’Union, des modèles d’IA à usage général présentant un risque \nsystémique, en particulier à la suite d’une alerte qualifiée du groupe scientifique conformément à l’article 90, \nparagraphe 1, point a).\n2. La Commission peut décider de désigner des experts indépendants chargés de procéder à des évaluations pour son \ncompte, y compris des experts du groupe scientifique établi en vertu de l’article 68. Les experts indépendants désignés pour \ncette tâche satisfont aux critères énoncés à l’article 68, paragraphe 2.\n3. Aux fins du paragraphe 1, la Commission peut demander l’accès au modèle d’IA à usage général concerné par \nl’intermédiaire d’API ou d’autres moyens et outils techniques appropriés, y compris le code source.\n4. La demande d’accès indique la base juridique, l’objet et les motifs de la demande et fixe le délai dans lequel l’accès doit \nêtre accordé, ainsi que les amendes prévues à l’article 101 en cas de non-fourniture de l’accès.\n5. Les fournisseurs du modèle d’IA à usage général concerné ou son représentant fournissent les informations requises. \nDans le cas de personnes morales, d’entreprises ou de sociétés, ou lorsque le fournisseur n’a pas la personnalité juridique, les \npersonnes autorisées à les représenter en vertu de la loi ou de leurs statuts, accordent l’accès demandé pour le compte du \nfournisseur du modèle d’IA à usage général concerné.\n6. La Commission adopte des actes d’exécution établissant les modalités détaillées et les conditions des évaluations, y \ncompris les modalités détaillées d’intervention d’experts indépendants, et la procédure relative à leur sélection. Ces actes \nd’exécution sont adoptés en conformité avec la procédure d’examen visée à l’article 98, paragraphe 2.\n7. Avant de demander l’accès au modèle d’IA à usage général concerné, le Bureau de l’IA peut entamer un dialogue \nstructuré avec le fournisseur du modèle d’IA à usage général afin de recueillir davantage d’informations sur les essais \ninternes du modèle, les garanties internes visant à prévenir les risques systémiques, ainsi que d’autres procédures internes et \nles mesures que le fournisseur a prises pour atténuer ces risques.",
+        "char_start": 0,
+        "char_end": 2578,
+        "doc_id": "ai-act",
+        "language": "fr",
+        "locator": "ai-act#art-92",
+        "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+        "publisher": "Union européenne (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "en vigueur 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.fr.pdf",
+        "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+        "source_format": "pdf",
+        "pdf_page_start": 112,
+        "pdf_page_end": 112
+      },
+      {
+        "citation_id": "S3",
+        "retrieval_id": "ai-act.fr#art-57|a:whole:v1:0000",
+        "source_unit_id": "ai-act.fr#art-57",
+        "text": "Article 57\nBacs à sable réglementaires de l’IA\n1. Les États membres veillent à ce que leurs autorités compétentes mettent en place au moins un bac à sable \nréglementaire de l’IA au niveau national, qui est opérationnel au plus tard le 2 août 2026. Ce bac à sable peut également être \nétabli conjointement avec les autorités compétentes d’autres États membres. La Commission peut fournir un soutien \ntechnique, des conseils et des outils pour la mise en place et l’exploitation de bacs à sable réglementaires de l’IA.\nL’obligation visée au premier alinéa peut également être remplie en participant à un bac à sable existant, pour autant que \ncette participation offre un niveau de couverture nationale équivalent pour les États membres participants.\n2. Des bacs à sable réglementaires de l’IA supplémentaires au niveau régional ou au niveau local, ou établis \nconjointement avec les autorités compétentes d’autres États membres peuvent également être mis en place.\n3. Le Contrôleur européen de la protection des données peut également créer un bac à sable réglementaire de l’IA pour \nles institutions, organes et organismes de l’Union, et peut exercer les rôles et les tâches des autorités nationales compétentes \nconformément au présent chapitre.\n4. Les États membres veillent à ce que les autorités compétentes visées aux paragraphes 1 et 2 allouent des ressources \nsuffisantes pour se conformer au présent article de manière efficace et en temps utile. Lorsqu’il y a lieu, les autorités \nnationales compétentes coopèrent avec d’autres autorités concernées et peuvent permettre la participation d’autres acteurs \nde l’écosystème de l’IA. Le présent article n’a pas d’incidence sur d’autres bacs à sable réglementaires établis en vertu du droit \nde l’Union ou du droit national. Les États membres assurent un niveau approprié de coopération entre les autorités chargées \nde la surveillance de ces autres bacs à sable et les autorités nationales compétentes.\n5. Les bacs à sable réglementaires de l’IA établis en vertu du paragraphe 1 offrent un environnement contrôlé qui \nfavorise l’innovation et facilite le développement, l’entraînement, la mise à l’essai et la validation de systèmes d’IA innovants \npendant une durée limitée avant leur mise sur le marché ou leur mise en service conformément à un plan spécifique de bac \nà sable convenu entre les fournisseurs ou fournisseurs potentiels et l’autorité compétente. Ces bacs à sable peuvent \ncomprendre des essais en conditions réelles qui y sont supervisés.\n6. Les autorités compétentes fournissent, s’il y a lieu, des orientations, une surveillance et un soutien dans le cadre du bac \nà sable réglementaire de l’IA en ce qui concerne l’identification des risques, en particulier pour les droits fondamentaux, la \nsanté et la sécurité, les essais, les mesures d’atténuation et leur efficacité par rapport aux obligations et exigences du présent \nrèglement et, le cas échéant, d’autres dispositions du droit de l’Union et du droit national dont le respect est suivi dans le \ncadre du bac à sable.\n7. Les autorités compétentes donnent aux fournisseurs et aux fournisseurs potentiels participant au bac à sable \nréglementaire de l’IA des orientations sur les attentes réglementaires et la manière de satisfaire aux exigences et obligations \nénoncées dans le présent règlement.\nÀ la demande du fournisseur ou du fournisseur potentiel du système d’IA, l’autorité compétente fournit une preuve écrite \ndes activités menées avec succès dans le bac à sable. L’autorité compétente fournit également un rapport de sortie détaillant \nles activités menées dans le bac à sable ainsi que les résultats et acquis d’apprentissage correspondants. Les fournisseurs \npeuvent utiliser ces documents pour démontrer leur conformité avec le présent règlement au moyen de la procédure \nd’évaluation de la conformité ou d’activités pertinentes de surveillance du marché. À cet égard, les rapports de sortie et la \npreuve écrite fournie par l’autorité nationale compétente sont évalués de manière positive par les autorités de surveillance \ndu marché et les organismes notifiés, en vue d’accélérer les procédures d’évaluation de la conformité dans une mesure \nraisonnable.\n8. Sous réserve des dispositions relatives à la confidentialité énoncées à l’article 78 et avec l’accord du fournisseur ou du \nfournisseur potentiel, la Commission et le Comité IA sont autorisés à accéder aux rapports de sortie et en tiennent compte, \nle cas échéant, dans l’exercice des tâches qui leur incombent en vertu du présent règlement. Si le fournisseur ou le \nfournisseur potentiel et l’autorité nationale compétente y consentent explicitement, le rapport de sortie peut être mis à la \ndisposition du public par l’intermédiaire de la plateforme d’information unique visée au présent article.\n9. La mise en place de bacs à sable réglementaires de l’IA vise à contribuer aux objectifs suivants:\na) améliorer la sécurité juridique afin d’assurer le respect réglementaire du présent règlement ou, le cas échéant, d’autres \ndispositions applicables du droit de l’Union et du droit national;\n\nb) soutenir le partage des bonnes pratiques par la coopération avec les autorités participant au bac à sable réglementaire de \nl’IA;\nc) favoriser l’innovation et la compétitivité et faciliter la mise en place d’un écosystème d’IA;\nd) contribuer à l’apprentissage réglementaire fondé sur des données probantes;\ne) faciliter et accélérer l’accès au marché de l’Union pour les systèmes d’IA, en particulier lorsqu’ils sont fournis par des \nPME, y compris des jeunes pousses.\n10. Les autorités nationales compétentes veillent à ce que, dans la mesure où les systèmes d’IA innovants impliquent le \ntraitement de données à caractère personnel ou relèvent à d’autres titres de la surveillance d’autres autorités nationales ou \nautorités compétentes assurant ou encadrant l’accès aux données, les autorités nationales chargées de la protection des \ndonnées et ces autres autorités nationales ou autorités compétentes soient associées à l’exploitation du bac à sable \nréglementaire de l’IA et participent au contrôle des aspects qui relèvent de leurs tâches et pouvoirs respectifs.\n11. Les bacs à sable réglementaires de l’IA n’ont pas d’incidence sur les pouvoirs en matière de contrôle ou de mesures \ncorrectives des autorités compétentes chargées de la surveillance des bacs à sable, y compris au niveau régional ou local. \nTout risque substantiel pour la santé, la sécurité et les droits fondamentaux constaté lors du développement et des tests de \nces systèmes d’IA donne lieu à des mesures d’atténuation appropriées. Les autorités nationales compétentes sont habilitées \nà suspendre temporairement ou définitivement le processus d’essai ou la participation au bac à sable si aucune atténuation \nefficace n’est possible, et elles informent le Bureau de l’IA de cette décision. Les autorités nationales compétentes exercent \nleurs pouvoirs de surveillance, dans les limites de la législation applicable, en faisant usage de leurs pouvoirs discrétionnaires \nlorsqu’elles mettent en œuvre des dispositions juridiques relatives à un projet spécifique de bac à sable réglementaire de l’IA, \ndans le but de soutenir l’innovation dans le domaine de l’IA au sein de l’Union.\n12. Les fournisseurs et les fournisseurs potentiels participant au bac à sable réglementaire de l’IA demeurent \nresponsables, en vertu du droit de l’Union et du droit national applicable en matière de responsabilité, de tout préjudice \ninfligé à des tiers en raison de l’expérimentation menée dans le bac à sable. Toutefois, sous réserve du respect par les \nfournisseurs potentiels du plan spécifique ainsi que des modalités de leur participation et de leur disposition à suivre de \nbonne foi les orientations fournies par l’autorité nationale compétente, aucune amende administrative n’est infligée par les \nautorités en cas de violation du présent règlement. Lorsque d’autres autorités compétentes chargées d’autres dispositions du \ndroit de l’Union et du droit national ont participé activement à la surveillance du système d’IA dans le bac à sable et ont \nfourni des orientations en matière de conformité, aucune amende administrative n’est infligée en ce qui concerne ces \ndispositions.\n13. Les bacs à sable réglementaires de l’IA sont conçus et mis en œuvre de manière à faciliter, le cas échéant, la \ncoopération transfrontière entre les autorités nationales compétentes.\n14. Les autorités nationales compétentes coordonnent leurs activités et coopèrent dans le cadre du Comité IA.\n15. Les autorités nationales compétentes informent le Bureau de l’IA et le Comité IA de la mise en place d’un bac à sable \net peuvent leur demander un soutien et des orientations. Le Bureau de l’IA publie une liste des bacs à sable prévus et \nexistants et la tient à jour afin d’encourager une plus grande interaction dans les bacs à sable réglementaires de l’IA et la \ncoopération transfrontière.\n16. Les autorités nationales compétentes présentent des rapports annuels au Bureau de l’IA et au Comité IA, dont le \npremier est élaboré dans un délai d’un an à compter de la mise en place du bac à sable réglementaire de l’IA, puis tous les \nans jusqu’à son terme, et un rapport final. Ces rapports fournissent des informations sur les progrès et les résultats de la \nmise en œuvre de ces bacs à sable, y compris les bonnes pratiques, les incidents, les enseignements et les recommandations \nconcernant leur mise en place et, le cas échéant, sur l’application et la révision éventuelle du présent règlement, y compris \nses actes délégués et actes d’exécution, et sur l’application d’autres dispositions législatives de l’Union contrôlés par les \nautorités compétentes dans le cadre du bac à sable. Les autorités nationales compétentes publient ces rapports annuels ou \ndes résumés de ceux-ci en ligne. La Commission tient compte, s’il y a lieu, des rapports annuels dans l’exercice de ses tâches \nau titre du présent règlement.\n17. La Commission développe une interface unique et spécifique contenant toutes les informations pertinentes relatives \naux bacs à sable réglementaires de l’IA pour permettre aux parties prenantes d’interagir avec les bacs à sable réglementaires \nde l’IA et de s’informer auprès des autorités compétentes, ainsi que de demander des orientations non contraignantes sur la \nconformité de produits, services et modèles commerciaux innovants intégrant les technologies de l’IA, conformément \nà l’article 62, paragraphe 1, point c). La Commission assure une coordination proactive avec les autorités nationales \ncompétentes, le cas échéant.",
+        "char_start": 0,
+        "char_end": 10610,
+        "doc_id": "ai-act",
+        "language": "fr",
+        "locator": "ai-act#art-57",
+        "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+        "publisher": "Union européenne (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "en vigueur 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.fr.pdf",
+        "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+        "source_format": "pdf",
+        "pdf_page_start": 88,
+        "pdf_page_end": 89
+      },
+      {
+        "citation_id": "S4",
+        "retrieval_id": "ai-act.fr#art-60|a:whole:v1:0000",
+        "source_unit_id": "ai-act.fr#art-60",
+        "text": "Article 60\nEssais de systèmes d’IA à haut risque en conditions réelles en dehors des bacs à sable réglementaires de l’IA\n1. Les essais de systèmes d’IA à haut risque en conditions réelles en dehors des bacs à sable réglementaires de l’IA \npeuvent être effectués par les fournisseurs ou fournisseurs potentiels de systèmes d’IA à haut risque énumérés à l’annexe III, \nconformément au présent article et au plan d’essais en conditions réelles visé au présent article, sans préjudice des \ninterdictions prévues à l’article 5.\nLa Commission précise, par voie d’actes d’exécution, les éléments détaillés du plan d’essais en conditions réelles. Ces actes \nd’exécution sont adoptés en conformité avec la procédure d’examen visée à l’article 98, paragraphe 2.\nLe présent paragraphe est sans préjudice du droit de l’Union ou du droit national relatif aux essais en conditions réelles de \nsystèmes d’IA à haut risque liés aux produits qui relèvent de la législation d’harmonisation de l’Union dont la liste figure \nà l’annexe I.\n2. Les fournisseurs ou fournisseurs potentiels peuvent effectuer, seuls ou en partenariat avec un ou plusieurs déployeurs \nou déployeurs potentiels, des essais des systèmes d’IA à haut risque visés à l’annexe III, en conditions réelles, à tout moment \navant la mise sur le marché ou la mise en service du système d’IA concerné.\n3. Les essais de systèmes d’IA à haut risque en conditions réelles au titre du présent article sont sans préjudice de tout \nexamen éthique exigé par le droit de l’Union ou le droit national.\n4. Les fournisseurs ou fournisseurs potentiels ne peuvent effectuer les essais en conditions réelles que si toutes les \nconditions suivantes sont remplies:\na) le fournisseur ou le fournisseur potentiel a établi un plan d’essais en conditions réelles et l’a soumis à l’autorité de \nsurveillance du marché dans l’État membre où les essais en conditions réelles doivent être réalisés;\nb) l’autorité de surveillance du marché de l’État membre où les essais en conditions réelles doivent être réalisés a approuvé \nles essais en conditions réelles et le plan d’essais en conditions réelles; lorsque l’autorité de surveillance du marché n’a pas \nfourni de réponse dans un délai de 30 jours, les essais en conditions réelles et le plan d’essais en conditions réelles sont \nréputés approuvés; lorsque le droit national ne prévoit pas d’approbation tacite, les essais en conditions réelles restent \nsoumis à autorisation;\nc) le fournisseur ou fournisseur potentiel, à l’exception des fournisseurs ou fournisseurs potentiels de systèmes d’IA à haut \nrisque visés à l’annexe III, points 1, 6 et 7, dans les domaines des activités répressives, de la migration, de l’asile et de la \ngestion des contrôles aux frontières, ainsi que des systèmes d’IA à haut risque visés à l’annexe III, point 2, a enregistré les \nessais en conditions réelles dans la partie non publique de la base de données de l’UE visée à l’article 71, paragraphe 4, \navec un numéro d’identification unique à l’échelle de l’Union et les informations indiquées à l’annexe IX; le fournisseur \nou fournisseur potentiel de systèmes d’IA à haut risque visé à l’annexe III, points 1, 6 et 7, dans les domaines des activités \nrépressives, de la migration, de l’asile et de la gestion des contrôles aux frontières, a enregistré les essais en conditions \nréelles dans la partie non publique de la base de données de l’UE visée à l’article 49, paragraphe 4, point d), avec un \nnuméro d’identification unique à l’échelle de l’Union et les informations y indiquées; le fournisseur ou fournisseur \npotentiel de systèmes d’IA à haut risque visé à l’annexe III, point 2, a enregistré les essais en conditions réelles \nconformément à l’article 49, paragraphe 5.\n\nd) le fournisseur ou fournisseur potentiel effectuant les essais en conditions réelles est établi dans l’Union ou a désigné un \nreprésentant légal établi dans l’Union;\ne) les données collectées et traitées aux fins des essais en conditions réelles ne sont transférées vers des pays tiers qu’à \ncondition que des garanties appropriées et applicables en vertu du droit de l’Union soient en place;\nf) les essais en conditions réelles ne durent pas plus longtemps que nécessaire pour atteindre leurs objectifs et, en tout état \nde cause, pas plus de six mois, qui peuvent être prolongés pour une période supplémentaire de six mois, sous réserve \nd’une notification préalable par le fournisseur ou fournisseur potentiel à l’autorité de surveillance du marché, \naccompagnée d’une explication des raisons qui motivent une telle prolongation;\ng) les participants aux essais en conditions réelles qui sont des personnes appartenant à des groupes vulnérables en raison \nde leur âge ou de leur handicap sont dûment protégées;\nh) lorsqu’un fournisseur ou un fournisseur potentiel organise les essais en conditions réelles en coopération avec un ou \nplusieurs déployeurs ou déployeurs potentiels, ces derniers ont été préalablement informés de tous les aspects des essais \nqui sont pertinents pour leur décision de participer et ont reçu les instructions d’utilisation adéquates pour le système \nd’IA visé à l’article 13; le fournisseur ou fournisseur potentiel et le déployeur ou déployeur potentiel concluent un accord \nprécisant leurs rôles et responsabilités en vue d’assurer le respect des dispositions relatives aux essais en conditions réelles \nprévues par le présent règlement et en vertu d’autres dispositions applicables du droit de l’Union et du droit national;\ni) les participants aux essais en conditions réelles ont donné leur consentement éclairé conformément à l’article 61 ou, \ndans le cas des services répressifs, lorsque la recherche d’un consentement éclairé empêcherait de réaliser les essais du \nsystème d’IA, les essais proprement dits et les résultats des essais en conditions réelles n’ont pas d’effet négatif sur les \nparticipants, et leurs données à caractère personnel sont supprimées une fois les essais réalisés;\nj) le fournisseur ou le fournisseur potentiel ainsi que les déployeurs ou les déployeurs potentiels effectuent un contrôle \neffectif des essais en conditions réelles, par des personnes dûment qualifiées dans le domaine concerné et disposant des \ncapacités, de la formation et de l’autorité nécessaires pour accomplir leurs tâches;\nk) les prévisions, recommandations ou décisions du système d’IA peuvent effectivement être infirmées et ignorées.\n5. Tout participant aux essais en conditions réelles, ou son représentant légal, selon le cas, peut, sans encourir de \npréjudice et sans devoir se justifier, se retirer des essais à tout moment, en révoquant son consentement éclairé et peut \ndemander la suppression immédiate et définitive de ses données à caractère personnel. Le retrait du consentement éclairé \nn’affecte pas les activités déjà menées.\n6. Conformément à l’article 75, les États membres confèrent à leurs autorités de surveillance du marché le pouvoir \nd’exiger des fournisseurs et des fournisseurs potentiels qu’ils fournissent des informations, de procéder à des inspections \ninopinées à distance ou sur place et d’effectuer des vérifications concernant la réalisation des essais en conditions réelles et \ndes systèmes d’IA à haut risque connexes. Les autorités de surveillance du marché utilisent ces pouvoirs pour veiller au \ndéveloppement sûr des essais en conditions réelles.\n7. Tout incident grave constaté au cours des essais en conditions réelles est signalé à l’autorité nationale de surveillance \ndu marché, conformément à l’article 73. Le fournisseur ou fournisseur potentiel adopte des mesures d’atténuation \nimmédiates ou, à défaut, suspend les essais en conditions réelles jusqu’à ce que cette atténuation soit effective ou y met fin \nen l’absence d’atténuation. Le fournisseur ou fournisseur potentiel établit une procédure pour le rappel rapide du système \nd’IA lors de la cessation des essais en conditions réelles.\n8. Les fournisseurs ou fournisseurs potentiels informent l’autorité nationale de surveillance du marché de l’État membre \noù les essais en conditions réelles doivent être réalisés de la suspension ou de la cessation des essais en conditions réelles et \ndes résultats finaux.\n9. Le fournisseur ou le fournisseur potentiel sont responsables, en vertu du droit de l’Union et du droit national \napplicable en matière de responsabilité, de tout préjudice causé durant les essais en conditions réelles.",
+        "char_start": 0,
+        "char_end": 8412,
+        "doc_id": "ai-act",
+        "language": "fr",
+        "locator": "ai-act#art-60",
+        "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+        "publisher": "Union européenne (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "en vigueur 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.fr.pdf",
+        "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+        "source_format": "pdf",
+        "pdf_page_start": 92,
+        "pdf_page_end": 93
+      },
+      {
+        "citation_id": "S5",
+        "retrieval_id": "ai-act.fr#art-21|a:whole:v1:0000",
+        "source_unit_id": "ai-act.fr#art-21",
+        "text": "Article 21\nCoopération avec les autorités compétentes\n1. À la demande motivée d’une autorité compétente, les fournisseurs de systèmes d’IA à haut risque fournissent à ladite \nautorité toutes les informations et tous les documents nécessaires pour démontrer la conformité du système d’IA à haut \nrisque avec les exigences énoncées à la section 2, dans une langue aisément compréhensible par l’autorité dans l’une des \nlangues officielles des institutions de l’Union, telle qu’indiquée par l’État membre concerné.\n2. À la demande motivée d’une autorité compétente, les fournisseurs accordent également à l’autorité compétente \nà l’origine de la demande, le cas échéant, l’accès aux journaux générés automatiquement par le système d’IA à haut risque \nvisés à l’article 12, paragraphe 1, dans la mesure où ces journaux sont sous leur contrôle.\n3. Les informations obtenues par une autorité compétente en application du présent article sont traitées conformément \naux obligations de confidentialité énoncées à l’article 78.",
+        "char_start": 0,
+        "char_end": 1018,
+        "doc_id": "ai-act",
+        "language": "fr",
+        "locator": "ai-act#art-21",
+        "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+        "publisher": "Union européenne (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "en vigueur 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.fr.pdf",
+        "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+        "source_format": "pdf",
+        "pdf_page_start": 64,
+        "pdf_page_end": 64
+      }
+    ],
+    "context": {
+      "selected_retrieval_ids": [
+        "fdpic-ai-statement.fr#statement|a:whole:v1:0000",
+        "ai-act.fr#art-92|a:whole:v1:0000",
+        "ai-act.fr#art-57|a:whole:v1:0000",
+        "ai-act.fr#art-60|a:whole:v1:0000",
+        "ai-act.fr#art-21|a:whole:v1:0000"
+      ],
+      "excluded": [
+        {
+          "retrieval_id": "ai-act.fr#art-77|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-91|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-68|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "geneva-ai-charter.fr#formation-accompagnement-6|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-61|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "oecd-ai-principles.fr#policy-2-3|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-88|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "oecd-ai-principles.fr#principle-1-2|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "oecd-ai-principles.fr#principle-1-5|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "oecd-ai-principles.fr#principle-1-3|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "oecd-ai-principles.fr#provision-iii|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "oecd-ai-principles.fr#principle-1-4|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "oecd-ai-principles.fr#provision-ii|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "bk-generative-ai-factsheet.fr#using-results|a:whole:v1:0000",
+          "reason": "token_budget"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-4|a:whole:v1:0000",
+          "reason": "token_budget"
+        }
+      ],
+      "source_tokens_upper_bound": 5995,
+      "source_token_count_method": "responses.input_tokens.count",
+      "max_passages": 8,
+      "max_source_tokens": 6000
+    },
+    "generation": {
+      "requested_model": "gpt-6-luna",
+      "response_model": "gpt-6-luna",
+      "response_id": "resp_03e3d53d3be39bd6016af1a924437087d2b49a515572406aaa",
+      "reasoning_effort": "none",
+      "max_output_tokens": 2048,
+      "answer_format_name": "auditable_answer_v1"
+    },
+    "retrieval": {
+      "strategy": "a",
+      "path": "reranked",
+      "filters": {
+        "doc_id": null,
+        "source_language": null,
+        "publisher": null
+      },
+      "eligible_count": 579,
+      "input_fingerprint": "70a2da10ee36c16244ae232784150ae1d612e87099b3012d9cf3e275423c2d65",
+      "reranker_config": {
+        "schema_version": "reranker.v1",
+        "model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+        "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+        "max_sequence_tokens": 512,
+        "candidate_limit": 20,
+        "window_overlap_tokens": 64,
+        "batch_size": 8,
+        "device": "cpu"
+      }
+    }
+  },
+  "error": null,
+  "elapsed_ms": 12954.264899948612,
+  "question": "Dans notre projet d’IA, devons-nous demander leur accord ?",
+  "language": "fr",
+  "usage": {
+    "records": [
+      {
+        "schema_version": "api-usage.v1",
+        "operation": "generation",
+        "call_id": "bae1968f-04f6-48d6-92bc-a51aea458261",
+        "model": "gpt-6-luna",
+        "response_model": "gpt-6-luna",
+        "status": "completed",
+        "cost_basis": "provider_tokens",
+        "cost_usd": "0.001974925",
+        "input_tokens": 14172,
+        "output_tokens": 407,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 14169,
+        "counted_input_tokens": 14172,
+        "max_output_tokens": 2048,
+        "reasoning_effort": "none",
+        "service_tier": "default",
+        "answer_format_name": "auditable_answer_v1",
+        "response_id": "resp_03e3d53d3be39bd6016af1a924437087d2b49a515572406aaa",
+        "provider_request_id": "req_976d6eb876fa4ce58094e29ae56df868",
+        "request_sha256": "7c5def19358dc9084260f955304b3e0d15ad6f25437250e952f3a23b08e76f16",
+        "created_at": "2026-11-09T11:06:16.399210+00:00",
+        "generation_latency_ms": 4210.142299998552,
+        "price_checked_on": "2026-10-17",
+        "price_source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
+    "observed_usd": "0.001974925",
+    "embedding_call_count": 0,
+    "generation_call_count": 1
+  },
+  "retry_count": 0,
+  "capture_dir": "reserved-018"
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "reserved-retrieval-plan.v1",
+  "source_selection_fingerprint": "133ec3d950fcf1f9f34df2527cdc591b8e9181751314ac897f27ad941104358f",
+  "split": "reserved",
+  "question_count": 20,
+  "plan_status": "declared-before-reserved",
+  "role_bindings": {
+    "selected": "reserved.a.reranked",
+    "matched_keyword_comparator": "reserved.a.bm25"
+  },
+  "unique_runs": [
+    {
+      "run_id": "reserved.a.reranked",
+      "strategy": "a",
+      "retrieval_path": "reranked",
+      "settings": {
+        "metric_top_k": 5,
+        "branch_k": 20,
+        "rrf_rank_constant": 60
+      },
+      "roles": [
+        "selected"
+      ]
+    },
+    {
+      "run_id": "reserved.a.bm25",
+      "strategy": "a",
+      "retrieval_path": "bm25",
+      "settings": {
+        "metric_top_k": 5,
+        "branch_k": 20,
+        "rrf_rank_constant": 60
+      },
+      "roles": [
+        "matched_keyword_comparator"
+      ]
+    }
+  ],
+  "unique_run_count": 2,
+  "planned_question_result_count": 40,
+  "guardrails": {
+    "reserved_opened": false,
+    "run_limit_per_unique_configuration": 1,
+    "selection_must_remain_unchanged": true,
+    "post_result_changes_are_exploratory": true
+  },
+  "plan_fingerprint": "1df1b4e80d78204e3a40e2ec849c333c66085333f18e3dceca1d95ffabee88cb"
+}

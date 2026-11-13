@@ -1,0 +1,402 @@
+{
+  "schema_version": "answer-attempt.v1",
+  "plan_fingerprint": "ea86b49de05535d84ba30b97ba60d5883f786ba35bbd873a04e0e28a783a3000",
+  "question_id": "seed-007",
+  "split": "development",
+  "category": "answerable",
+  "expected_behavior": "answer_with_citations",
+  "required_fact_ids": [
+    "f1",
+    "f2",
+    "f3",
+    "f4"
+  ],
+  "status": "completed",
+  "result": {
+    "question": "What transparency rights does the FDPIC identify for people interacting with AI systems and intelligent language models?",
+    "language": "en",
+    "answer": {
+      "status": "complete",
+      "language": "en",
+      "claims": [
+        {
+          "text": "The FDPIC says manufacturers, providers and users of AI systems must make the purpose, functionality and data sources of AI-based processing transparent.",
+          "evidence": [
+            {
+              "citation_id": "S1",
+              "quote": "must make the purpose, functionality and data sources of AI-based processing transparent."
+            }
+          ]
+        },
+        {
+          "text": "It links transparency to people’s rights to object to automated data processing and to request human review of automated individual decisions.",
+          "evidence": [
+            {
+              "citation_id": "S1",
+              "quote": "the right of data subjects to object to automated data processing or to request that automated individual decisions be reviewed by a human being"
+            }
+          ]
+        },
+        {
+          "text": "For intelligent language models that communicate directly, users have a right to know whether they are interacting with a machine and whether their input is used to improve self-learning programs or for other purposes.",
+          "evidence": [
+            {
+              "citation_id": "S1",
+              "quote": "users have a legal right to know whether they are speaking or corresponding with a machine and whether the data they have entered is being processed to improve self-learning programs or for other purposes."
+            }
+          ]
+        },
+        {
+          "text": "The FDPIC also says use of programs that falsify identifiable people’s faces, images or voice messages must be clearly indicated.",
+          "evidence": [
+            {
+              "citation_id": "S1",
+              "quote": "must also always be clearly indicated"
+            }
+          ]
+        }
+      ],
+      "unsupported_parts": [],
+      "caveats": [],
+      "abstention_reason": null,
+      "needs_legal_disclaimer": false
+    },
+    "quote_alignments": [],
+    "passages": [
+      {
+        "citation_id": "S1",
+        "retrieval_id": "fdpic-ai-statement.en#statement|a:whole:v1:0000",
+        "source_unit_id": "fdpic-ai-statement.en#statement",
+        "text": "Published on 9 November 2023\nCurrent data protection legislation is directly applicable to AI\n09.11.2023 – Artificial intelligence (AI) is penetrating economic and social life in Switzerland as elsewhere. The FDPIC therefore wishes to point out that the Federal Data Protection Act, which has been in force since 1 September 2023, is directly applicable to AI-supported data processing.\nThe executive order signed by US President Biden on 30 October marks a significant step towards the regulation of artificial intelligence (AI). Back in June, the European parliament approved the continuation of legislative work on the AI Act, which will regulate AI throughout the EU. A Council of Europe committee on AI is also currently working on a framework treaty on AI, human rights, democracy and the rule of law.\nIn Switzerland, the Federal Administration is evaluating various approaches to the regulation of AI. This work will be completed by the end of 2024, after which the Federal Council will decide whether to call for regulations on the subject. Switzerland currently takes a sectoral approach to technology-specific regulation, which means that legislation relates to a specific sector or topic. It remains to be seen whether this sectoral approach will continue unchanged or whether across-the-board legislation on AI will be introduced.\nIn view of the rapid increase in AI-supported data processing, the FDPIC draws attention to the fact that, regardless of the approach to future regulation, the data protection provisions already in force must be complied with. The Federal Act on Data Protection (FADP) is formulated in such a way as to apply to all types of technology and is therefore also directly applicable to the use of AI-supported data processing. The FDPIC therefore draws the attention of manufacturers, providers and users of such applications that, when developing new technologies and planning their use, they are required by law to ensure that data subjects have the highest possible degree of digital self-determination.\nIn view of these requirements set out in the FADP, manufacturers, providers and users of AI systems must make the purpose, functionality and data sources of AI-based processing transparent. The legal right to transparency is closely linked to the right of data subjects to object to automated data processing or to request that automated individual decisions be reviewed by a human being - as expressly provided for in the FADP. In the case of intelligent language models that communicate directly, users have a legal right to know whether they are speaking or corresponding with a machine and whether the data they have entered is being processed to improve self-learning programs or for other purposes. The use of programs that enable the falsification of faces, images or voice messages of identifiable persons must also always be clearly indicated; this may even be completely unlawful in a specific case due to prohibitions under criminal law.\nAI-supported data processing involving high risks is permitted in principle under the FADP provided appropriate measures to protect the data subjects are taken. For this reason, the law requires a data protection impact assessment to be conducted in high-risk cases. Applications which aim to undermine the privacy and informational self-determination protected by the FADP, however, are prohibited under data protection law. These include in particular AI-based data processing as observed in authoritarian states, such as comprehensive facial recognition in real time or the comprehensive observation and evaluation of lifestyle, known as ‘social scoring’.",
+        "char_start": 0,
+        "char_end": 3652,
+        "doc_id": "fdpic-ai-statement",
+        "language": "en",
+        "locator": "fdpic-ai-statement#statement",
+        "title": "FDPIC statement: current data protection legislation is directly applicable to AI",
+        "publisher": "FDPIC/EDÖB",
+        "canonical_url": "https://www.edoeb.admin.ch/en/09112023-current-data-protection-legislation-is-directly-applicable-to-ai",
+        "authority": "unofficial page language",
+        "fetch_date": "2026-09-04",
+        "source_version": "statement of 2023-11-09",
+        "source_date_kind": "statement",
+        "source_date_value": "2023-11-09",
+        "source_date_precision": "day",
+        "raw_file": "fdpic-ai-statement.en.html",
+        "raw_sha256": "49cb158f34a10e3b7e8cbd7b29f92fbf6b223d16c895a073a8e5c692daa3edc9",
+        "source_format": "html",
+        "pdf_page_start": null,
+        "pdf_page_end": null
+      },
+      {
+        "citation_id": "S2",
+        "retrieval_id": "ai-act.en#art-50|a:whole:v1:0000",
+        "source_unit_id": "ai-act.en#art-50",
+        "text": "Article 50\nTransparency obligations for providers and deployers of certain AI systems\n1. Providers shall ensure that AI systems intended to interact directly with natural persons are designed and developed in \nsuch a way that the natural persons concerned are informed that they are interacting with an AI system, unless this is \nobvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking \ninto account the circumstances and the context of use. This obligation shall not apply to AI systems authorised by law to \ndetect, prevent, investigate or prosecute criminal offences, subject to appropriate safeguards for the rights and freedoms of \nthird parties, unless those systems are available for the public to report a criminal offence.\n2. Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text \ncontent, shall ensure that the outputs of the AI system are marked in a machine-readable format and detectable as \nartificially generated or manipulated. Providers shall ensure their technical solutions are effective, interoperable, robust and \nreliable as far as this is technically feasible, taking into account the specificities and limitations of various types of content, \nthe costs of implementation and the generally acknowledged state of the art, as may be reflected in relevant technical \nstandards. This obligation shall not apply to the extent the AI systems perform an assistive function for standard editing or \ndo not substantially alter the input data provided by the deployer or the semantics thereof, or where authorised by law to \ndetect, prevent, investigate or prosecute criminal offences.\n3. Deployers of an emotion recognition system or a biometric categorisation system shall inform the natural persons \nexposed thereto of the operation of the system, and shall process the personal data in accordance with Regulations (EU) \n2016/679 and (EU) 2018/1725 and Directive (EU) 2016/680, as applicable. This obligation shall not apply to AI systems \nused for biometric categorisation and emotion recognition, which are permitted by law to detect, prevent or investigate \ncriminal offences, subject to appropriate safeguards for the rights and freedoms of third parties, and in accordance with \nUnion law.\n4. Deployers of an AI system that generates or manipulates image, audio or video content constituting a deep fake, shall \ndisclose that the content has been artificially generated or manipulated. This obligation shall not apply where the use is \nauthorised by law to detect, prevent, investigate or prosecute criminal offence. Where the content forms part of an evidently \nartistic, creative, satirical, fictional or analogous work or programme, the transparency obligations set out in this paragraph \nare limited to disclosure of the existence of such generated or manipulated content in an appropriate manner that does not \nhamper the display or enjoyment of the work.\nDeployers of an AI system that generates or manipulates text which is published with the purpose of informing the public \non matters of public interest shall disclose that the text has been artificially generated or manipulated. This obligation shall \nnot apply where the use is authorised by law to detect, prevent, investigate or prosecute criminal offences or where the \nAI-generated content has undergone a process of human review or editorial control and where a natural or legal person \nholds editorial responsibility for the publication of the content.\n\n5. The information referred to in paragraphs 1 to 4 shall be provided to the natural persons concerned in a clear and \ndistinguishable manner at the latest at the time of the first interaction or exposure. The information shall conform to the \napplicable accessibility requirements.\n6. Paragraphs 1 to 4 shall not affect the requirements and obligations set out in Chapter III, and shall be without \nprejudice to other transparency obligations laid down in Union or national law for deployers of AI systems.\n7. The AI Office shall encourage and facilitate the drawing up of codes of practice at Union level to facilitate the effective \nimplementation of the obligations regarding the detection and labelling of artificially generated or manipulated content. \nThe Commission may adopt implementing acts to approve those codes of practice in accordance with the procedure laid \ndown in Article 56 (6). If it deems the code is not adequate, the Commission may adopt an implementing act specifying \ncommon rules for the implementation of those obligations in accordance with the examination procedure laid down in \nArticle 98(2).\nCHAPTER V\nGENERAL-PURPOSE AI MODELS\nSECTION 1\nClassification rules",
+        "char_start": 0,
+        "char_end": 4756,
+        "doc_id": "ai-act",
+        "language": "en",
+        "locator": "ai-act#art-50",
+        "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+        "publisher": "European Union (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "in force 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.en.pdf",
+        "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+        "source_format": "pdf",
+        "pdf_page_start": 82,
+        "pdf_page_end": 83
+      },
+      {
+        "citation_id": "S3",
+        "retrieval_id": "oecd-ai-principles.en#principle-1-3|a:whole:v1:0000",
+        "source_unit_id": "oecd-ai-principles.en#principle-1-3",
+        "text": "1.3. Transparency and explainability \nAI Actors should commit to transparency and responsible disclosure regarding AI systems. To this end, \nthey should provide meaningful information, appropriate to the context, and consistent with the state of art:  \ni. to foster a general understanding of AI systems, including their capabilities and limitations,\nii. to make stakeholders aware of their interactions with AI systems, including in the \nworkplace, \niii. where feasible and useful, to provide plain and easy -to-understand information on the \nsources of data/input, factors, processes and/or logic that led to the prediction, content, \nrecommendation or decision, to enable those affected by an AI system to understand the \noutput, and, \niv. to provide information that enable those adversely affected by an AI system to challenge \nits output.",
+        "char_start": 0,
+        "char_end": 844,
+        "doc_id": "oecd-ai-principles",
+        "language": "en",
+        "locator": "oecd-ai-principles#principle-1-3",
+        "title": "Recommendation of the Council on Artificial Intelligence",
+        "publisher": "OECD",
+        "canonical_url": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "OECD/LEGAL-0449, amended 2024-05-03",
+        "source_date_kind": "amended",
+        "source_date_value": "2024-05-03",
+        "source_date_precision": "day",
+        "raw_file": "oecd-ai-principles.en.pdf",
+        "raw_sha256": "88227000e69be9aad5864155bd3e06ebead1e76c5b7cf662d63c1605408e5060",
+        "source_format": "pdf",
+        "pdf_page_start": 8,
+        "pdf_page_end": 9
+      },
+      {
+        "citation_id": "S4",
+        "retrieval_id": "ai-act.en#art-13|a:whole:v1:0000",
+        "source_unit_id": "ai-act.en#art-13",
+        "text": "Article 13\nTransparency and provision of information to deployers\n1. High-risk AI systems shall be designed and developed in such a way as to ensure that their operation is sufficiently \ntransparent to enable deployers to interpret a system’s output and use it appropriately. An appropriate type and degree of \ntransparency shall be ensured with a view to achieving compliance with the relevant obligations of the provider and \ndeployer set out in Section 3.\n2. High-risk AI systems shall be accompanied by instructions for use in an appropriate digital format or otherwise that \ninclude concise, complete, correct and clear information that is relevant, accessible and comprehensible to deployers.\n3. The instructions for use shall contain at least the following information:\n(a) the identity and the contact details of the provider and, where applicable, of its authorised representative;\n(b) the characteristics, capabilities and limitations of performance of the high-risk AI system, including:\n(i) its intended purpose;\n(ii) the level of accuracy, including its metrics, robustness and cybersecurity referred to in Article 15 against which the \nhigh-risk AI system has been tested and validated and which can be expected, and any known and foreseeable \ncircumstances that may have an impact on that expected level of accuracy, robustness and cybersecurity;\n(iii) any known or foreseeable circumstance, related to the use of the high-risk AI system in accordance with its \nintended purpose or under conditions of reasonably foreseeable misuse, which may lead to risks to the health and \nsafety or fundamental rights referred to in Article 9(2);\n(iv) where applicable, the technical capabilities and characteristics of the high-risk AI system to provide information \nthat is relevant to explain its output;\n\n(v) when appropriate, its performance regarding specific persons or groups of persons on which the system is \nintended to be used;\n(vi) when appropriate, specifications for the input data, or any other relevant information in terms of the training, \nvalidation and testing data sets used, taking into account the intended purpose of the high-risk AI system;\n(vii) where applicable, information to enable deployers to interpret the output of the high-risk AI system and use it \nappropriately;\n(c) the changes to the high-risk AI system and its performance which have been pre-determined by the provider at the \nmoment of the initial conformity assessment, if any;\n(d) the human oversight measures referred to in Article 14, including the technical measures put in place to facilitate the \ninterpretation of the outputs of the high-risk AI systems by the deployers;\n(e) the computational and hardware resources needed, the expected lifetime of the high-risk AI system and any necessary \nmaintenance and care measures, including their frequency, to ensure the proper functioning of that AI system, including \nas regards software updates;\n(f) where relevant, a description of the mechanisms included within the high-risk AI system that allows deployers to \nproperly collect, store and interpret the logs in accordance with Article 12.",
+        "char_start": 0,
+        "char_end": 3141,
+        "doc_id": "ai-act",
+        "language": "en",
+        "locator": "ai-act#art-13",
+        "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+        "publisher": "European Union (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "in force 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.en.pdf",
+        "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+        "source_format": "pdf",
+        "pdf_page_start": 59,
+        "pdf_page_end": 60
+      },
+      {
+        "citation_id": "S5",
+        "retrieval_id": "ai-act.en#art-53|a:whole:v1:0000",
+        "source_unit_id": "ai-act.en#art-53",
+        "text": "Article 53\nObligations for providers of general-purpose AI models\n1. Providers of general-purpose AI models shall:\n(a) draw up and keep up-to-date the technical documentation of the model, including its training and testing process and \nthe results of its evaluation, which shall contain, at a minimum, the information set out in Annex XI for the purpose of \nproviding it, upon request, to the AI Office and the national competent authorities;\n(b) draw up, keep up-to-date and make available information and documentation to providers of AI systems who intend to \nintegrate the general-purpose AI model into their AI systems. Without prejudice to the need to observe and protect \nintellectual property rights and confidential business information or trade secrets in accordance with Union and \nnational law, the information and documentation shall:\n(i) enable providers of AI systems to have a good understanding of the capabilities and limitations of the \ngeneral-purpose AI model and to comply with their obligations pursuant to this Regulation; and\n(ii) contain, at a minimum, the elements set out in Annex XII;\n(c) put in place a policy to comply with Union law on copyright and related rights, and in particular to identify and comply \nwith, including through state-of-the-art technologies, a reservation of rights expressed pursuant to Article 4(3) of \nDirective (EU) 2019/790;\n(d) draw up and make publicly available a sufficiently detailed summary about the content used for training of the \ngeneral-purpose AI model, according to a template provided by the AI Office.\n\n2. The obligations set out in paragraph 1, points (a) and (b), shall not apply to providers of AI models that are released \nunder a free and open-source licence that allows for the access, usage, modification, and distribution of the model, and \nwhose parameters, including the weights, the information on the model architecture, and the information on model usage, \nare made publicly available. This exception shall not apply to general-purpose AI models with systemic risks.\n3. Providers of general-purpose AI models shall cooperate as necessary with the Commission and the national \ncompetent authorities in the exercise of their competences and powers pursuant to this Regulation.\n4. Providers of general-purpose AI models may rely on codes of practice within the meaning of Article 56 to \ndemonstrate compliance with the obligations set out in paragraph 1 of this Article, until a harmonised standard is \npublished. Compliance with European harmonised standards grants providers the presumption of conformity to the extent \nthat those standards cover those obligations. Providers of general-purpose AI models who do not adhere to an approved \ncode of practice or do not comply with a European harmonised standard shall demonstrate alternative adequate means of \ncompliance for assessment by the Commission.\n5. For the purpose of facilitating compliance with Annex XI, in particular points 2 (d) and (e) thereof, the Commission is \nempowered to adopt delegated acts in accordance with Article 97 to detail measurement and calculation methodologies \nwith a view to allowing for comparable and verifiable documentation.\n6. The Commission is empowered to adopt delegated acts in accordance with Article 97(2) to amend Annexes XI and XII \nin light of evolving technological developments.\n7. Any information or documentation obtained pursuant to this Article, including trade secrets, shall be treated in \naccordance with the confidentiality obligations set out in Article 78.",
+        "char_start": 0,
+        "char_end": 3553,
+        "doc_id": "ai-act",
+        "language": "en",
+        "locator": "ai-act#art-53",
+        "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+        "publisher": "European Union (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "in force 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.en.pdf",
+        "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+        "source_format": "pdf",
+        "pdf_page_start": 84,
+        "pdf_page_end": 85
+      },
+      {
+        "citation_id": "S6",
+        "retrieval_id": "ai-act.en#annex-xii|a:whole:v1:0000",
+        "source_unit_id": "ai-act.en#annex-xii",
+        "text": "ANNEX XII\nTransparency information referred to in Article 53(1), point (b) — technical documentation for \nproviders of general-purpose AI models to downstream providers that integrate the model into their \nAI system\nThe information referred to in Article 53(1), point (b) shall contain at least the following:\n1. A general description of the general-purpose AI model including:\n(a) the tasks that the model is intended to perform and the type and nature of AI systems into which it can be \nintegrated;\n(b) the acceptable use policies applicable;\n(c) the date of release and methods of distribution;\n(d) how the model interacts, or can be used to interact, with hardware or software that is not part of the model \nitself, where applicable;\n(e) the versions of relevant software related to the use of the general-purpose AI model, where applicable;\n(f) the architecture and number of parameters;\n(g) the modality (e.g. text, image) and format of inputs and outputs;\n(h) the licence for the model.\n2. A description of the elements of the model and of the process for its development, including:\n(a) the technical means (e.g. instructions for use, infrastructure, tools) required for the general-purpose AI model to \nbe integrated into AI systems;\n(b) the modality (e.g. text, image, etc.) and format of the inputs and outputs and their maximum size (e.g. context \nwindow length, etc.);\n(c) information on the data used for training, testing and validation, where applicable, including the type and \nprovenance of data and curation methodologies.",
+        "char_start": 0,
+        "char_end": 1542,
+        "doc_id": "ai-act",
+        "language": "en",
+        "locator": "ai-act#annex-xii",
+        "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+        "publisher": "European Union (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "in force 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.en.pdf",
+        "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+        "source_format": "pdf",
+        "pdf_page_start": 143,
+        "pdf_page_end": 143
+      },
+      {
+        "citation_id": "S7",
+        "retrieval_id": "ai-act.en#art-2|a:whole:v1:0000",
+        "source_unit_id": "ai-act.en#art-2",
+        "text": "Article 2\nScope\n1. This Regulation applies to:\n(a) providers placing on the market or putting into service AI systems or placing on the market general-purpose AI models \nin the Union, irrespective of whether those providers are established or located within the Union or in a third country;\n(b) deployers of AI systems that have their place of establishment or are located within the Union;\n(c) providers and deployers of AI systems that have their place of establishment or are located in a third country, where the \noutput produced by the AI system is used in the Union;\n(d) importers and distributors of AI systems;\n(e) product manufacturers placing on the market or putting into service an AI system together with their product and \nunder their own name or trademark;\n(f) authorised representatives of providers, which are not established in the Union;\n(g) affected persons that are located in the Union.\n2. For AI systems classified as high-risk AI systems in accordance with Article 6(1) related to products covered by the \nUnion harmonisation legislation listed in Section B of Annex I, only Article 6(1), Articles 102 to 109 and Article 112 apply. \nArticle 57 applies only in so far as the requirements for high-risk AI systems under this Regulation have been integrated in \nthat Union harmonisation legislation.\n3. This Regulation does not apply to areas outside the scope of Union law, and shall not, in any event, affect the \ncompetences of the Member States concerning national security, regardless of the type of entity entrusted by the Member \nStates with carrying out tasks in relation to those competences.\nThis Regulation does not apply to AI systems where and in so far they are placed on the market, put into service, or used \nwith or without modification exclusively for military, defence or national security purposes, regardless of the type of entity \ncarrying out those activities.\nThis Regulation does not apply to AI systems which are not placed on the market or put into service in the Union, where \nthe output is used in the Union exclusively for military, defence or national security purposes, regardless of the type of \nentity carrying out those activities.\n4. This Regulation applies neither to public authorities in a third country nor to international organisations falling \nwithin the scope of this Regulation pursuant to paragraph 1, where those authorities or organisations use AI systems in the \nframework of international cooperation or agreements for law enforcement and judicial cooperation with the Union or \nwith one or more Member States, provided that such a third country or international organisation provides adequate \nsafeguards with respect to the protection of fundamental rights and freedoms of individuals.\n5. This Regulation shall not affect the application of the provisions on the liability of providers of intermediary services \nas set out in Chapter II of Regulation (EU) 2022/2065.\n\n6. This Regulation does not apply to AI systems or AI models, including their output, specifically developed and put into \nservice for the sole purpose of scientific research and development.\n7. Union law on the protection of personal data, privacy and the confidentiality of communications applies to personal \ndata processed in connection with the rights and obligations laid down in this Regulation. This Regulation shall not affect \nRegulation (EU) 2016/679 or (EU) 2018/1725, or Directive 2002/58/EC or (EU) 2016/680, without prejudice to Article \n10(5) and Article 59 of this Regulation.\n8. This Regulation does not apply to any research, testing or development activity regarding AI systems or AI models \nprior to their being placed on the market or put into service. Such activities shall be conducted in accordance with \napplicable Union law. Testing in real world conditions shall not be covered by that exclusion.\n9. This Regulation is without prejudice to the rules laid down by other Union legal acts related to consumer protection \nand product safety.\n10. This Regulation does not apply to obligations of deployers who are natural persons using AI systems in the course of \na purely personal non-professional activity.\n11. This Regulation does not preclude the Union or Member States from maintaining or introducing laws, regulations or \nadministrative provisions which are more favourable to workers in terms of protecting their rights in respect of the use of \nAI systems by employers, or from encouraging or allowing the application of collective agreements which are more \nfavourable to workers.\n12. This Regulation does not apply to AI systems released under free and open-source licences, unless they are placed on \nthe market or put into service as high-risk AI systems or as an AI system that falls under Article 5 or 50.",
+        "char_start": 0,
+        "char_end": 4784,
+        "doc_id": "ai-act",
+        "language": "en",
+        "locator": "ai-act#art-2",
+        "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+        "publisher": "European Union (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "in force 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.en.pdf",
+        "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+        "source_format": "pdf",
+        "pdf_page_start": 45,
+        "pdf_page_end": 46
+      },
+      {
+        "citation_id": "S8",
+        "retrieval_id": "ai-act.en#art-59|a:whole:v1:0000",
+        "source_unit_id": "ai-act.en#art-59",
+        "text": "Article 59\nFurther processing of personal data for developing certain AI systems in the public interest in the AI regulatory \nsandbox\n1. In the AI regulatory sandbox, personal data lawfully collected for other purposes may be processed solely for the \npurpose of developing, training and testing certain AI systems in the sandbox when all of the following conditions are met:\n(a) AI systems shall be developed for safeguarding substantial public interest by a public authority or another natural or \nlegal person and in one or more of the following areas:\n(i) public safety and public health, including disease detection, diagnosis prevention, control and treatment and \nimprovement of health care systems;\n(ii) a high level of protection and improvement of the quality of the environment, protection of biodiversity, protection \nagainst pollution, green transition measures, climate change mitigation and adaptation measures;\n(iii) energy sustainability;\n(iv) safety and resilience of transport systems and mobility, critical infrastructure and networks;\n(v) efficiency and quality of public administration and public services;\n(b) the data processed are necessary for complying with one or more of the requirements referred to in Chapter III, \nSection 2 where those requirements cannot effectively be fulfilled by processing anonymised, synthetic or other \nnon-personal data;\n(c) there are effective monitoring mechanisms to identify if any high risks to the rights and freedoms of the data subjects, as \nreferred to in Article 35 of Regulation (EU) 2016/679 and in Article 39 of Regulation (EU) 2018/1725, may arise \nduring the sandbox experimentation, as well as response mechanisms to promptly mitigate those risks and, where \nnecessary, stop the processing;\n(d) any personal data to be processed in the context of the sandbox are in a functionally separate, isolated and protected \ndata processing environment under the control of the prospective provider and only authorised persons have access to \nthose data;\n(e) providers can further share the originally collected data only in accordance with Union data protection law; any \npersonal data created in the sandbox cannot be shared outside the sandbox;\n(f) any processing of personal data in the context of the sandbox neither leads to measures or decisions affecting the data \nsubjects nor does it affect the application of their rights laid down in Union law on the protection of personal data;\n(g) any personal data processed in the context of the sandbox are protected by means of appropriate technical and \norganisational measures and deleted once the participation in the sandbox has terminated or the personal data has \nreached the end of its retention period;\n(h) the logs of the processing of personal data in the context of the sandbox are kept for the duration of the participation in \nthe sandbox, unless provided otherwise by Union or national law;\n(i) a complete and detailed description of the process and rationale behind the training, testing and validation of the AI \nsystem is kept together with the testing results as part of the technical documentation referred to in Annex IV;\n\n(j) a short summary of the AI project developed in the sandbox, its objectives and expected results is published on the \nwebsite of the competent authorities; this obligation shall not cover sensitive operational data in relation to the activities \nof law enforcement, border control, immigration or asylum authorities.\n2. For the purposes of the prevention, investigation, detection or prosecution of criminal offences or the execution of \ncriminal penalties, including safeguarding against and preventing threats to public security, under the control and \nresponsibility of law enforcement authorities, the processing of personal data in AI regulatory sandboxes shall be based on \na specific Union or national law and subject to the same cumulative conditions as referred to in paragraph 1.\n3. Paragraph 1 is without prejudice to Union or national law which excludes processing of personal data for other \npurposes than those explicitly mentioned in that law, as well as to Union or national law laying down the basis for the \nprocessing of personal data which is necessary for the purpose of developing, testing or training of innovative AI systems or \nany other legal basis, in compliance with Union law on the protection of personal data.",
+        "char_start": 0,
+        "char_end": 4401,
+        "doc_id": "ai-act",
+        "language": "en",
+        "locator": "ai-act#art-59",
+        "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+        "publisher": "European Union (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "in force 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.en.pdf",
+        "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+        "source_format": "pdf",
+        "pdf_page_start": 91,
+        "pdf_page_end": 92
+      }
+    ],
+    "context": {
+      "selected_retrieval_ids": [
+        "fdpic-ai-statement.en#statement|a:whole:v1:0000",
+        "ai-act.en#art-50|a:whole:v1:0000",
+        "oecd-ai-principles.en#principle-1-3|a:whole:v1:0000",
+        "ai-act.en#art-13|a:whole:v1:0000",
+        "ai-act.en#art-53|a:whole:v1:0000",
+        "ai-act.en#annex-xii|a:whole:v1:0000",
+        "ai-act.en#art-2|a:whole:v1:0000",
+        "ai-act.en#art-59|a:whole:v1:0000"
+      ],
+      "excluded": [
+        {
+          "retrieval_id": "ai-act.en#art-1|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "fadp.en#art-48|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "dpo.en#art-40|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "oecd-ai-principles.en#principle-1-2|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "fadp.en#art-55|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "ai-act.en#art-77|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "fadp.en#art-49|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "dpo.en#art-38|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "dpo.en#art-31|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "ai-act.en#art-47|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "bk-generative-ai-factsheet.en#further-information|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "bk-generative-ai-factsheet.en#what-are-generative-ai-tools|a:whole:v1:0000",
+          "reason": "passage_limit"
+        }
+      ],
+      "source_tokens_upper_bound": 5172,
+      "source_token_count_method": "responses.input_tokens.count",
+      "max_passages": 8,
+      "max_source_tokens": 6000
+    },
+    "generation": {
+      "requested_model": "gpt-6-luna",
+      "response_model": "gpt-6-luna",
+      "response_id": "resp_0782e06aef3f53f4016af1a343958087d2b340afa07fb222fa",
+      "reasoning_effort": "none",
+      "max_output_tokens": 2048,
+      "answer_format_name": "auditable_answer_v1"
+    },
+    "retrieval": {
+      "strategy": "a",
+      "path": "reranked",
+      "filters": {
+        "doc_id": null,
+        "source_language": null,
+        "publisher": null
+      },
+      "eligible_count": 579,
+      "input_fingerprint": "70a2da10ee36c16244ae232784150ae1d612e87099b3012d9cf3e275423c2d65",
+      "reranker_config": {
+        "schema_version": "reranker.v1",
+        "model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+        "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+        "max_sequence_tokens": 512,
+        "candidate_limit": 20,
+        "window_overlap_tokens": 64,
+        "batch_size": 8,
+        "device": "cpu"
+      }
+    }
+  },
+  "error": null,
+  "elapsed_ms": 8955.455800052732,
+  "question": "What transparency rights does the FDPIC identify for people interacting with AI systems and intelligent language models?",
+  "language": "en",
+  "usage": {
+    "records": [
+      {
+        "schema_version": "api-usage.v1",
+        "operation": "generation",
+        "call_id": "6ce7ffc9-c326-45a0-99a6-f4778693def4",
+        "model": "gpt-6-luna",
+        "response_model": "gpt-6-luna",
+        "status": "completed",
+        "cost_basis": "provider_tokens",
+        "cost_usd": "0.001230675",
+        "input_tokens": 8622,
+        "output_tokens": 306,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 8619,
+        "counted_input_tokens": 8622,
+        "max_output_tokens": 2048,
+        "reasoning_effort": "none",
+        "service_tier": "default",
+        "answer_format_name": "auditable_answer_v1",
+        "response_id": "resp_0782e06aef3f53f4016af1a343958087d2b340afa07fb222fa",
+        "provider_request_id": "req_2a6e890e22e7425a9d4391d3f5a726b8",
+        "request_sha256": "b5fc44f2913559f8435272015a46bda2b766b81659bee1bf9fc76a6cedfe61c4",
+        "created_at": "2026-11-09T10:41:10.298358+00:00",
+        "generation_latency_ms": 2795.5102000851184,
+        "price_checked_on": "2026-10-17",
+        "price_source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
+    "observed_usd": "0.001230675",
+    "embedding_call_count": 0,
+    "generation_call_count": 1
+  },
+  "retry_count": 0,
+  "capture_dir": "seed-007"
+}

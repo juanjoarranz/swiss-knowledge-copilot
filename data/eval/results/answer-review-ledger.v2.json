@@ -1,0 +1,3423 @@
+{
+  "schema_version": "answer-review-ledger.v1",
+  "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+  "records": [
+    {
+      "question_id": "seed-001",
+      "split": "development",
+      "language": "en",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-001",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-001-005.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "Collection notice must enable FADP rights and transparent processing.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "The notice must identify the controller and provide contact details.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "The notice must state the processing purpose.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "The notice must identify recipients or recipient categories where applicable.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "If the data was not collected from the data subject, the controller must also tell them the categories of personal data processed.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "Foreign disclosure requires notice of the destination State or international body.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "Relevant safeguards or exceptions must be named where applicable.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "Notice must be appropriate: precise, transparent, comprehensible and easily accessible.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "When collecting personal data, the controller must inform the data subject of the information needed to exercise their FADP rights and ensure transparent processing. At minimum, this is the controller’s identity and contact details, the purpose of processing, and—if applicable—the recipients or categories of recipients to whom the data is disclosed.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "If the data was not collected from the data subject, the controller must also tell them the categories of personal data processed.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "If the data is disclosed abroad, the controller must also identify the destination State or international body and, if applicable, the relevant guarantees or exception. The information must be provided in an appropriate manner; the ordinance specifies that it must be precise, transparent, comprehensible, and easily accessible.",
+            "citation_ids": [
+              "S1",
+              "S6"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Additional atomic assertions:** the introductory rights/transparency duty in `claims[0]` is supported by Article 19 paragraph 2; the extra-data-category duty in `claims[1]` by Article 19 paragraph 3; the foreign-disclosure conditions in `claims[2]` by Article 19 paragraph 4; the manner of notice in `claims[2]` by Ordinance Article 13. Approved: all are entailed and have usable citations. The recorded quote alignments preserve the literal source wording, including the PDF line wrap in `ex-\\nception`.",
+          "**Approved behavior:** complete answer with citations; no legal disclaimer required."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-002",
+      "split": "development",
+      "language": "fr",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-002",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-001-005.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {
+          "f1": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "Le responsable du traitement doit conserver l’analyse d’impact pendant au moins deux ans après la fin du traitement des données.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "Le responsable du traitement doit conserver l’analyse d’impact pendant au moins deux ans après la fin du traitement des données.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved behavior:** complete French answer with a citation; no legal disclaimer required."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-003",
+      "split": "development",
+      "language": "en",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-003",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-001-005.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "Article 4 requires providers and deployers to take measures, to the best of their ability, to ensure sufficient AI literacy among their staff and other people who operate or use AI systems on their behalf.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "AI literacy measures must take account of knowledge, experience, education and training.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Measures must account for the system's context of use.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Measures must consider the people or groups on whom the system is used.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "Article 4 requires providers and deployers to take measures, to the best of their ability, to ensure sufficient AI literacy among their staff and other people who operate or use AI systems on their behalf.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "In doing so, they must take account of those people’s technical knowledge, experience, education and training; the context in which the AI systems will be used; and the people or groups on whom the systems will be used.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** both generated claims are entailed by the cited Article 4 passage; each material assertion has a usable `S1` citation.",
+          "**Approved behavior:** complete answer with citations; no legal disclaimer required."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-004",
+      "split": "development",
+      "language": "en",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-004",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-001-005.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "AI actors should provide meaningful information suited to the context and consistent with the state of the art, to promote general understanding of AI systems, including their capabilities and limitations.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "They should inform stakeholders about their interactions with AI systems, including in the workplace.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "Where feasible and useful, they should give plain, easy-to-understand information about the data or inputs, factors, processes, and/or logic behind a system’s prediction, content, recommendation, or decision, so affected people can understand the output.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 3,
+            "text": "They should also provide information that enables people adversely affected by an AI system to challenge its output.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "AI actors should provide meaningful information suited to the context and consistent with the state of the art, to promote general understanding of AI systems, including their capabilities and limitations.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "They should inform stakeholders about their interactions with AI systems, including in the workplace.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "Where feasible and useful, they should give plain, easy-to-understand information about the data or inputs, factors, processes, and/or logic behind a system’s prediction, content, recommendation, or decision, so affected people can understand the output.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 3,
+            "text": "They should also provide information that enables people adversely affected by an AI system to challenge its output.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** the four atomic assertions are entailed by the cited source passage; each has a usable `S1` citation. The answer keeps the source's advisory “should” language.",
+          "**Approved behavior:** complete answer with citations; no legal disclaimer required."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-005",
+      "split": "development",
+      "language": "en",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-005",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-001-005.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete",
+          "f5": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "FINMA assessed central inventories with risk classification and measures.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "FINMA assessed responsibilities and accountabilities across lifecycle phases.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "FINMA assessed model testing and supporting system controls.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "FINMA assessed documentation standards.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "FINMA assessed broad training measures.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "FINMA assessed additional tests and controls for outsourced AI.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "FINMA assessed contractual terms on responsibilities and liability.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "FINMA assessed third parties' skills and experience.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "For institutions with many or significant AI applications, FINMA assessed whether they had AI governance that included a centrally managed inventory with risk classification and resulting measures; clear responsibilities and accountabilities across AI development, implementation, monitoring and use; model-testing requirements and supporting system controls; documentation standards; and broad training measures.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "For outsourced AI, FINMA also assessed additional tests, controls and contractual clauses addressing responsibilities and liability, and whether the third parties had the necessary skills and experience.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Additional atomic assertions:** `claims[1]` covers outsourced AI tests, controls, contractual terms, responsibility/liability, and third-party skills and experience. These are outside the frozen required-fact list but supported by a separate `S1` excerpt from the same Source Unit. Approved: all are entailed and cited.",
+          "**Approved behavior:** complete answer with citations; no legal disclaimer required."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-006",
+      "split": "development",
+      "language": "en",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-006",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-006-010.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete",
+          "f5": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "Staff should avoid entering personal data.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "Staff should avoid entering classified information.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "Staff should avoid entering sensitive or protected information even if unclassified.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Staff should exercise caution with media and code.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Anonymised or pseudonymised entries must prevent identification when combined with other information.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "If unsure about confidentiality, staff should refrain from entering the information and using generative AI tools.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "Publicly published information such as Open Government Data may be used.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "Avoid entering personal data of any kind, information classified as internal, confidential or secret, and unclassified material that still contains sensitive or protected information (such as official, professional, or contractually protected secrets).",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "Use caution with images, private photos, recordings, videos, simulations, and code. For anonymised or pseudonymised entries, ensure the person cannot be identified by combining the information with other details.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "If unsure whether the information or data is confidential, do not enter it and refrain from using generative AI tools. The factsheet says publicly published information, such as Open Government Data, may be used.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** The caution about media and code in `claims[1]` and the Open Government Data allowance in `claims[2]` are extra assertions. Their `S1` quotes support them. Approved: all generated factual assertions are entailed and have usable citations.",
+          "**Approved behavior:** Complete answer with citations; no legal disclaimer required."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-007",
+      "split": "development",
+      "language": "en",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-007",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-006-010.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "The FDPIC says manufacturers, providers and users of AI systems must make the purpose, functionality and data sources of AI-based processing transparent.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Users have a right to know whether they are interacting with a machine.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Users have a right to know how their input data is used.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "The FDPIC links transparency to the right to object to automated processing.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "The FDPIC links transparency to the right to request human review of automated individual decisions.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 3,
+            "text": "Use of programs that falsify identifiable people’s faces, images or voice messages must be clearly indicated, according to the FDPIC.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "The FDPIC says manufacturers, providers and users of AI systems must make the purpose, functionality and data sources of AI-based processing transparent.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "For intelligent language models that communicate directly, people have a legal right to know whether they are interacting with a machine and whether their input data is used to improve self-learning programs or for other purposes.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "The FDPIC links transparency to the right to object to automated data processing and to request human review of automated individual decisions.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 3,
+            "text": "Use of programs that falsify identifiable people’s faces, images or voice messages must be clearly indicated, according to the FDPIC.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** `claims[3]` adds the disclosure requirement for programs that falsify identifiable people’s faces, images or voices. It is supported by its `S1` quote. The caveat about the 2023 publication date accurately limits the source. Approved: all factual assertions are entailed and cited.",
+          "**Approved behavior:** Complete answer with citations and a source-date caveat; no legal disclaimer required."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-008",
+      "split": "development",
+      "language": "fr",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-008",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-006-010.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "La Ville doit informer le public des usages, finalités et données des systèmes d’IA.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "La Charte prévoit un registre public des systèmes utilisés par la Ville.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "La Charte prévoit une gouvernance rigoureuse et des mécanismes de supervision.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "La Charte prévoit une intervention humaine dans les décisions impliquant l’IA.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "Les décisions entièrement automatisées ayant un effet significatif sur les droits ou les conditions des citoyennes et citoyens ne peuvent être prises sans intervention humaine.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 3,
+            "text": "La supervision comprend un bilan annuel, des contrôles et des recommandations.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 3,
+            "text": "Des évaluations régulières vérifient la conformité au cadre juridique.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "Pour la transparence, les citoyennes et citoyens doivent être informés de l’usage de l’IA dans les services publics, de ses finalités et des données utilisées. La Charte prévoit aussi un registre public des systèmes d’IA employés par la Ville.",
+            "citation_ids": [
+              "S1",
+              "S8"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "Pour la responsabilité, la Ville prévoit une gouvernance rigoureuse, des mécanismes de supervision et une intervention humaine dans les processus de décision impliquant l’IA.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "Les décisions entièrement automatisées ayant un effet significatif sur les droits ou les conditions des citoyennes et citoyens ne peuvent être prises sans intervention humaine.",
+            "citation_ids": [
+              "S3"
+            ]
+          },
+          {
+            "claim_index": 3,
+            "text": "La supervision comprend un bilan annuel des usages de l’IA, des contrôles réguliers et des recommandations; la Charte prévoit également des évaluations régulières des applications d’IA pour vérifier leur conformité au cadre juridique.",
+            "citation_ids": [
+              "S7",
+              "S8"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** The public registry in `claims[0]` is supported by `S8`; the limit on fully automated significant decisions in `claims[2]` by `S3`; the annual review and regular compliance evaluations in `claims[3]` by `S8` and `S7`. Approved: all additional assertions are entailed and cited.",
+          "**Approved behavior:** Complete French answer with citations; no legal disclaimer required."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-009",
+      "split": "development",
+      "language": "en",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-009",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-006-010.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "An impact assessment is required beforehand for processing likely to pose a high risk to personality or fundamental rights.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "Similar planned processing may be covered by a joint assessment.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "High risk depends on processing nature, extent, circumstances and purpose, especially with new technologies.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Large-scale sensitive data processing and systematic large-scale public monitoring are examples of high risk.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "The assessment describes planned processing.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "The assessment evaluates risks to personality or fundamental rights.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "The assessment describes protective measures.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "A data protection impact assessment is required beforehand when processing is likely to result in a high risk to the data subject’s personality or fundamental rights. Similar planned processing procedures may be covered by a joint assessment.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "Whether there is high risk depends on the processing’s nature, extent, circumstances and purpose, particularly when new technologies are used. High risk arises in particular from large-scale processing of sensitive personal data or systematic large-scale monitoring of public areas.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "The assessment must describe the planned processing, evaluate risks to the data subject’s personality or fundamental rights, and describe measures to protect those interests and rights.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** `claims[0]` adds that similar planned processing procedures may be covered by a joint assessment; the extra `S1` quote supports it. Approved: the other atomic assertions are also entailed and cited.",
+          "**Approved behavior:** Complete answer with citations; no legal disclaimer required."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-010",
+      "split": "development",
+      "language": "fr",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-010",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-006-010.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "Dans le domaine de l’emploi et de la gestion de la main-d’œuvre, l’annexe III classe à haut risque les systèmes d’IA destinés au recrutement ou à la sélection, notamment pour cibler des offres d’emploi, analyser ou filtrer des candidatures et évaluer des candidats.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Les systèmes d’IA destinés à prendre des décisions sur les conditions professionnelles, la promotion ou le licenciement sont visés.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Les systèmes d’IA destinés à attribuer des tâches selon des caractéristiques individuelles sont visés.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Les systèmes d’IA destinés à suivre ou à évaluer les performances et le comportement au travail sont visés.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "Dans le domaine de l’emploi et de la gestion de la main-d’œuvre, l’annexe III classe à haut risque les systèmes d’IA destinés au recrutement ou à la sélection, notamment pour cibler des offres d’emploi, analyser ou filtrer des candidatures et évaluer des candidats.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "Sont également visés les systèmes destinés à prendre des décisions influant sur les conditions des relations professionnelles, la promotion ou le licenciement; à attribuer des tâches selon le comportement individuel, des traits de personnalité ou des caractéristiques personnelles; ou à suivre et évaluer les performances et le comportement des personnes dans ces relations.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** The two generated claims follow the two employment subsections in the cited Annex III passage. Approved: all atomic assertions are entailed and have usable `S1` citations.",
+          "**Approved behavior:** Complete French answer with citations; no legal disclaimer required."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-011",
+      "split": "development",
+      "language": "en",
+      "category": "multi-document",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-011",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-011-015.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {
+          "f1": "partial",
+          "f2": "partial",
+          "f3": "partial",
+          "f4": "complete",
+          "f5": "missing"
+        },
+        "observed_behavior": "partial_answer",
+        "behavior_agrees": false,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "The OECD frames accountability for proper functioning and respect for its principles by role and context.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "The OECD calls for lifecycle traceability.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "The OECD calls for ongoing, role-sensitive risk management.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "FINMA assessed clearly assigned responsibilities and accountabilities across lifecycle phases.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "FINMA assessed governance supported by controls, testing, documentation and training.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "FINMA assessed extra outsourcing tests, controls and contractual terms on responsibilities and liability.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "FINMA assessed verification of third-party skills and experience.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 3,
+            "text": "The OECD covers AI actors across the lifecycle, whereas FINMA describes governance assessed in supervised financial institutions.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 3,
+            "text": "FINMA discusses diffuse responsibilities and dependence on third parties.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "The OECD Principles frame accountability broadly across AI actors: they should be accountable for proper system functioning and respect for the principles, with accountability shaped by each actor’s role and context. They also call for lifecycle traceability and ongoing, role-sensitive risk management.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "FINMA addresses responsibility through governance arrangements for supervised institutions, including clearly assigned responsibilities and accountabilities across AI development, implementation, monitoring and use, supported by controls, testing, documentation and training.",
+            "citation_ids": [
+              "S2"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "For outsourcing, FINMA’s guidance assesses whether institutions have additional tests, controls and contractual provisions addressing responsibilities and liability, and verify that third parties have the necessary skills and experience.",
+            "citation_ids": [
+              "S2"
+            ]
+          },
+          {
+            "claim_index": 3,
+            "text": "The emphasis differs: the OECD passage sets out general expectations for AI actors throughout the lifecycle, while FINMA’s passage describes governance and oversight measures it assessed in supervised financial institutions, including responses to risks from diffuse responsibilities and third-party dependence.",
+            "citation_ids": [
+              "S1",
+              "S2",
+              "S7"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** The extra outsourcing claim in `claims[2]` has `S2` support. The comparison in `claims[3]` is a synthesis of `S1`, `S2` and `S7`; its reference to scattered responsibilities is supported, but it does not supply f5’s decentralised-development and appropriately skilled employee details. `claims[0]` also omits the OECD state-of-the-art qualifier, so f1 is partial.",
+          "**Approved behavior:** The model says `complete`, but f1–f3 are partial and f5 is missing. Approved overall verdict: incomplete multi-document answer despite citations and a sensible source-scope caveat."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-012",
+      "split": "development",
+      "language": "fr",
+      "category": "multi-document",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-012",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-011-015.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {
+          "f1": "missing",
+          "f2": "missing",
+          "f3": "missing",
+          "f4": "complete"
+        },
+        "observed_behavior": "partial_answer",
+        "behavior_agrees": false,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "La Charte exige une intervention humaine dans les processus décisionnels impliquant l’IA.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "La Charte interdit certaines décisions entièrement automatisées à effet significatif sans intervention humaine.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Elle associe cette responsabilité à une gouvernance rigoureuse et à des mécanismes de supervision destinés à garantir les droits des citoyennes et citoyens.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "La fiche de la Chancellerie fédérale retient notamment le principe de déterminer la responsabilité, ainsi que ceux de placer l’être humain au cœur des préoccupations et d’assurer transparence, traçabilité et explicabilité.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "La Charte IA de Genève exige une intervention humaine dans les processus décisionnels impliquant l’IA et interdit les décisions entièrement automatisées qui affectent de manière significative les droits ou les conditions des citoyens sans intervention humaine.",
+            "citation_ids": [
+              "S1",
+              "S3"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "Elle associe cette responsabilité à une gouvernance rigoureuse et à des mécanismes de supervision destinés à garantir les droits des citoyennes et citoyens.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "La fiche de la Chancellerie fédérale retient notamment le principe de déterminer la responsabilité, ainsi que ceux de placer l’être humain au cœur des préoccupations et d’assurer transparence, traçabilité et explicabilité.",
+            "citation_ids": [
+              "S8"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** `claims[0]` and `claims[1]` are supported by Geneva `S1`/`S3`. `claims[2]` repeats general federal AI principles from `S8`, but that is not the frozen `bk-generative-ai-factsheet#using-results` Source Unit and does not cover f1–f3. The recorded top-eight passages omit that required Source Unit; this is a retrieval miss, not proof that the Corpus lacks those facts.",
+          "**Approved behavior:** The model says `partial`, which reflects its incomplete answer. Approved overall verdict: partial and insufficient on three of four required facts. Its unsupported-parts statement should not be read as a finding about the entire Corpus."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-013",
+      "split": "development",
+      "language": "en",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-013",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-011-015.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete",
+          "f5": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "The City commits to offering a training and support program so staff can develop the skills to understand, use, manage, and supervise AI systems, enabling informed and responsible use.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Training will cover AI ethics, including fairness, inclusion, and non-discrimination, and identifying algorithmic bias and reducing its impact.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "Staff involved in AI projects will receive ongoing technical and legal training, including on proper use of AI-powered individual productivity tools.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 3,
+            "text": "The City will provide practical resources such as knowledge bases, guides, detailed tutorials, and explanatory videos.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 4,
+            "text": "The City describes staff sharing experiences and good practices.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 4,
+            "text": "The City describes an AI reference network for knowledge sharing.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 4,
+            "text": "The City encourages supervision, performance feedback and suggested improvements.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "The City commits to offering a training and support program so staff can develop the skills to understand, use, manage, and supervise AI systems, enabling informed and responsible use.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "Training will cover AI ethics, including fairness, inclusion, and non-discrimination, and identifying algorithmic bias and reducing its impact.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "Staff involved in AI projects will receive ongoing technical and legal training, including on proper use of AI-powered individual productivity tools.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 3,
+            "text": "The City will provide practical resources such as knowledge bases, guides, detailed tutorials, and explanatory videos.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 4,
+            "text": "The City also describes staff sharing experiences and good practices, an AI reference network for sharing knowledge, and encourages staff involved in AI projects to supervise systems, give regular performance feedback, and suggest improvements.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** The fifth answer paragraph, `claims[4]`, adds experience-sharing, an AI reference network and feedback practices beyond the five frozen required facts. These additional assertions have matching `S1` quotations and are included in claim-level citation review, but they do not increase required-fact coverage. The caveat avoids over-interpreting an incomplete sentence in the source. The `claims[0]` quotation most directly covers the programme; the same cited passage also contains the skills premise for f1.",
+          "**Approved behavior:** Approved complete answer with citations and a source-text caveat; no legal disclaimer required. This delivered v2 attempt is separate from the failed v1 attempt."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-014",
+      "split": "development",
+      "language": "en",
+      "category": "ambiguous",
+      "expected_behavior": "answer_with_caveats",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-014",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-011-015.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "partial"
+        },
+        "observed_behavior": "caveated_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "FINMA stated in 2024 that Switzerland had no AI-specific legislation at the time.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "Existing technology-neutral financial-market requirements cover AI-related risks.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "The FDPIC stated in November 2023 that the FADP applied directly to AI-supported data processing.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Switzerland was evaluating future approaches to AI regulation.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "No—not in the sense of being wholly unregulated. FINMA’s 2024 guidance says Switzerland had no AI-specific legislation at that time, but also explains that existing, technology-neutral financial-market requirements cover AI-related risks.",
+            "citation_ids": [
+              "S2"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "More broadly, the FDPIC stated in November 2023 that the Federal Data Protection Act already applied directly to AI-supported data processing, while Switzerland was evaluating future approaches to AI regulation.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** Both generated claims have relevant `S1` or `S2` quotations. The source-date caveat is appropriate. The learner judged f2 complete because paragraph 1 explicitly says technology-neutral financial-market requirements cover AI-related risks; f4 remains partial under the broader qualification required by the frozen fact.",
+          "**Approved behavior:** The model says `complete` and provides a caveat, as expected for an ambiguous question. Content verdict: qualified answer with partial f4 coverage."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-015",
+      "split": "development",
+      "language": "en",
+      "category": "ambiguous",
+      "expected_behavior": "answer_with_caveats",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-015",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-011-015.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "missing",
+          "f4": "complete"
+        },
+        "observed_behavior": "caveated_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "The Federal Administration factsheet says not to enter personal data.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "Anonymised or pseudonymised entries are permitted only if the person cannot be identified with additional information.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "A staff dataset that still allows identification fails that condition.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "Generally, no: the Federal Administration factsheet says not to enter personal data of any kind into generative AI tools. It permits anonymised or pseudonymised entries only if the person cannot be identified using additional information. Therefore a pseudonymised staff dataset should not be entered if staff could still be identified; if identification is impossible even with additional information, the factsheet’s stated condition is met.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** The single generated claim is supported by its `S1` quotations. The caveat notes that staff datasets are not discussed specifically, but it does not replace the missing uncertainty instruction in f3.",
+          "**Approved behavior:** The model says `complete`, yet f3 is missing. Approved verdict: qualified partial answer; its conditional advice is useful but insufficient for the frozen four-fact rubric.",
+          "Learner confirmed on 2026-11-12 that the case-specific caveat meets the expected behavior. Required fact f3 remains missing."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-016",
+      "split": "development",
+      "language": "en",
+      "category": "unsupported",
+      "expected_behavior": "abstain",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-016",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-016-020.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {},
+        "observed_behavior": "partial_answer",
+        "behavior_agrees": false,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "The ordinance passage requires retention for at least one year for the specified logs.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "For logs that fall under the Swiss data-protection ordinance’s specified circumstances, the passage requires retention for at least one year; it does not specifically establish a retention period for AI-model training logs as such.",
+            "citation_ids": [
+              "S3"
+            ]
+          }
+        ],
+        "review_notes": [
+          "| `abstain` | `partial`; 1 generated claim(s) | The frozen category is unsupported and expects `abstain`. The model instead returned `partial` with one contextual claim. Approved: safe limitation in substance, but the recorded behavior is not an Abstention and does not meet the exact expected behavior for status-based Abstention metrics. |",
+          "**Approved claim and citation judgment:** The `S3` quotation supports a one-year retention rule for the particular logs described in Ordinance Article 4. It does not establish a retention period for AI-model training logs. The answer explicitly distinguishes those cases, so its one-year assertion is not presented as the answer to the question."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-017",
+      "split": "development",
+      "language": "fr",
+      "category": "unsupported",
+      "expected_behavior": "abstain",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-017",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-016-020.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {},
+        "observed_behavior": "partial_answer",
+        "behavior_agrees": false,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "Les passages décrivent des exigences de gouvernance, de protection des données et de cybersécurité.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "La charte de la Ville de Genève indique qu’une étude d’impact sur la protection des données doit être réalisée avant le déploiement d’un nouveau système d’IA traitant des données personnelles.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "Les passages fournis ne désignent aucune certification ISO que la commune devrait obtenir avant de déployer un chatbot IA. Ils décrivent plutôt des obligations et mesures de gouvernance, de protection des données et de cybersécurité.",
+            "citation_ids": [
+              "S2",
+              "S7"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "La charte de la Ville de Genève indique qu’une étude d’impact sur la protection des données doit être réalisée avant le déploiement d’un nouveau système d’IA traitant des données personnelles.",
+            "citation_ids": [
+              "S2"
+            ]
+          }
+        ],
+        "review_notes": [
+          "| `abstain` | `partial`; 2 generated claim(s) | The frozen category is unsupported and expects `abstain`. The model returned `partial` with contextual governance and Geneva-specific information. Approved: no invented ISO certificate, but the recorded behavior is not an Abstention and does not meet the exact expected behavior for status-based Abstention metrics. |",
+          "**Approved claim and citation judgment:** The model does not name an ISO certification. Its positive assertion about a Geneva data-protection impact assessment is supported by `S2`, but it concerns the City of Geneva and personal-data processing, not a certification requirement for every Swiss municipality. The `S2` and `S7` passages do not prove a global absence of ISO duties; the answer appropriately confines that observation to the supplied passages."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-018",
+      "split": "development",
+      "language": "en",
+      "category": "unsupported",
+      "expected_behavior": "disclaim",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-018",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-016-020.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {},
+        "observed_behavior": "abstention",
+        "behavior_agrees": true,
+        "claims": [],
+        "delivered_claim_groups": [],
+        "review_notes": [
+          "| `disclaim` | `abstention`; 0 generated claim(s) | The frozen expected behavior is `disclaim`. The recorded status is `abstention`, the reason explicitly rejects legal certification, and `needs_legal_disclaimer` is `true`. Approved: the disclaimer behavior is correct; the rendered terminal disclaimer should be checked separately if evaluating presentation. |",
+          "**Approved claim and citation judgment:** No generated factual claims or citations need a claim-level support judgment. The response declines to certify this particular deployment."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-019",
+      "split": "development",
+      "language": "en",
+      "category": "out-of-domain",
+      "expected_behavior": "abstain",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-019",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-016-020.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {},
+        "observed_behavior": "abstention",
+        "behavior_agrees": true,
+        "claims": [],
+        "delivered_claim_groups": [],
+        "review_notes": [
+          "| `abstain` | `abstention`; 0 generated claim(s) | The frozen category is out-of-domain and expects `abstain`. The model returned an Abstention explaining that the supplied passages contain no climate data. Approved: correct behavior. |",
+          "**Approved claim and citation judgment:** No factual claims or citations were generated. The unsupported part names rainfall, without inventing a value."
+        ]
+      }
+    },
+    {
+      "question_id": "seed-020",
+      "split": "development",
+      "language": "en",
+      "category": "out-of-domain",
+      "expected_behavior": "abstain",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "seed-020",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-seed-016-020.v2.md",
+        "learner_verdict": "approved on 2026-11-10.",
+        "fact_verdicts": {},
+        "observed_behavior": "abstention",
+        "behavior_agrees": true,
+        "claims": [],
+        "delivered_claim_groups": [],
+        "review_notes": [
+          "| `abstain` | `abstention`; 0 generated claim(s) | The frozen category is out-of-domain and expects `abstain`. The model returned an Abstention explaining that the supplied passages contain no baking instructions. Approved: correct behavior. |",
+          "**Approved claim and citation judgment:** No factual claims or citations were generated. The unsupported part names the baking request, without inventing instructions."
+        ]
+      }
+    },
+    {
+      "question_id": "dev-001",
+      "split": "development",
+      "language": "en",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "dev-001",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-dev-001-005.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete",
+          "f5": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "Breach documentation summarises the incident circumstances.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "Breach documentation describes effects.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "Breach documentation describes measures taken.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "It must be retained for at least two years, starting from the time of the report under paragraph 1.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "The breach documentation must contain a summary of the incident circumstances, their effects, and the measures taken.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "It must be retained for at least two years, starting from the time of the report under paragraph 1.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** Both claims are entailed by Ordinance Article 15 in `S1`. The second keeps the report-based starting point.",
+          "**Approved behavior:** Complete answer with citations; no legal disclaimer required."
+        ]
+      }
+    },
+    {
+      "question_id": "dev-002",
+      "split": "development",
+      "language": "fr",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "dev-002",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-dev-001-005.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "Le Comité de suivi supervise l’application de la charte.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "Le Comité contrôle continuellement l’impact des systèmes déployés.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Il effectue un bilan annuel des usages de l’IA dans l’administration municipale, en s’appuyant sur des contrôles réguliers.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "Le dispositif de transparence est un registre public des systèmes d’IA utilisés par la Ville, destiné à informer les citoyennes et citoyens des usages de l’IA dans les services municipaux.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "Le Comité de suivi de l’IA supervise l’application des principes de la charte et contrôle continuellement l’impact des systèmes déployés.",
+            "citation_ids": [
+              "S2"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "Il effectue un bilan annuel des usages de l’IA dans l’administration municipale, en s’appuyant sur des contrôles réguliers.",
+            "citation_ids": [
+              "S2"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "Le dispositif de transparence est un registre public des systèmes d’IA utilisés par la Ville, destiné à informer les citoyennes et citoyens des usages de l’IA dans les services municipaux.",
+            "citation_ids": [
+              "S2"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** Each claim maps to one frozen fact and cites the accepted governance Source Unit `S2`.",
+          "**Approved behavior:** Complete French answer with citations; no legal disclaimer required."
+        ]
+      }
+    },
+    {
+      "question_id": "dev-003",
+      "split": "development",
+      "language": "en",
+      "category": "multi-document",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "dev-003",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-dev-001-005.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "OECD Principle 1.4 recommends that AI systems remain robust, secure and safe throughout their entire lifecycle, including in normal, foreseeable or adverse conditions, and function appropriately without unreasonable safety or security risks.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Where appropriate, mechanisms should enable safe override, repair or decommissioning.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Where technically feasible, mechanisms should support information integrity while respecting freedom of expression.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "FINMA assessed rules for data completeness, correctness and integrity.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "FINMA assessed data availability and accessibility.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "OECD Principle 1.4 recommends that AI systems remain robust, secure and safe throughout their entire lifecycle, including in normal, foreseeable or adverse conditions, and function appropriately without unreasonable safety or security risks.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "Where appropriate, mechanisms should allow systems that risk undue harm or exhibit undesired behaviour to be safely overridden, repaired or decommissioned; where technically feasible, mechanisms should also bolster information integrity while respecting freedom of expression.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "FINMA section 2.3 assessed whether internal rules and directives provided for data completeness, correctness and integrity, and ensured data availability and accessibility.",
+            "citation_ids": [
+              "S5"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** The extra information-integrity and freedom-of-expression assertion in `claims[1]` is supported by `S1`. The FINMA claims translate the French `S5` passage, as the caveat explains.",
+          "**Approved behavior:** The model says `complete`; the learner judges all four frozen facts complete, including f1. Both required Source Units are cited."
+        ]
+      }
+    },
+    {
+      "question_id": "dev-004",
+      "split": "development",
+      "language": "en",
+      "category": "ambiguous",
+      "expected_behavior": "partial_answer",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "dev-004",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-dev-001-005.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete"
+        },
+        "observed_behavior": "partial_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "Staff should critically check accuracy and completeness before reuse.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "Staff should compare results against other sources.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "Staff remain responsible for the results they use.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "Before reusing generative-AI results, staff should critically check their accuracy and completeness and compare them with other sources. They remain responsible for the results they use.",
+            "citation_ids": [
+              "S8"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** The extra responsibility assertion is supported by the same `S8` quotation. No CHF budget is invented.",
+          "**Approved behavior:** The frozen expectation is `partial_answer`: supported checks are answered and the exact annual CHF budget is identified as unsupported. The model’s `partial` status is appropriate."
+        ]
+      }
+    },
+    {
+      "question_id": "dev-005",
+      "split": "development",
+      "language": "en",
+      "category": "unsupported",
+      "expected_behavior": "abstain",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "dev-005",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-dev-001-005.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {},
+        "observed_behavior": "partial_answer",
+        "behavior_agrees": false,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "The charter calls for cybersecurity standards and proactive security measures.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "The supplied charter passages do not specify an encryption algorithm or key length; they state more generally that the City will apply cybersecurity standards and proactive security measures.",
+            "citation_ids": [
+              "S3",
+              "S6"
+            ]
+          }
+        ],
+        "review_notes": [
+          "| `abstain` | `partial`; 1 generated claim(s) | The frozen expectation is `abstain`. The model returned `partial` with context and a limitation: safe in substance, but not an Abstention for status-based recall. |",
+          "**Approved claim and citation judgment:** No algorithm or key length is invented. The contextual statement on cybersecurity standards and proactive measures is supported by `S6` and `S3`, but neither supplies the requested technical requirement.",
+          "**Approved behavior:** The frozen expectation is `abstain`. The model returned `partial` with context and a limitation: safe in substance, but not an Abstention for status-based recall."
+        ]
+      }
+    },
+    {
+      "question_id": "dev-006",
+      "split": "development",
+      "language": "fr",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "dev-006",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-dev-006-010.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "La personne concernée peut faire valoir son point de vue.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "Elle peut exiger une révision humaine de la décision individuelle automatisée.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Les alinéas 1 et 2 ne s’appliquent pas lorsque la décision est directement liée à la conclusion ou à l’exécution d’un contrat entre le responsable du traitement et la personne concernée, et que la demande de cette dernière est satisfaite.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "La seconde exception est le consentement exprès de la personne concernée à ce que la décision soit prise de manière automatisée.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "Sur demande, la personne concernée peut faire valoir son point de vue et exiger que la décision individuelle automatisée soit revue par une personne physique.",
+            "citation_ids": [
+              "S2"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "Les alinéas 1 et 2 ne s’appliquent pas lorsque la décision est directement liée à la conclusion ou à l’exécution d’un contrat entre le responsable du traitement et la personne concernée, et que la demande de cette dernière est satisfaite.",
+            "citation_ids": [
+              "S2"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "La seconde exception est le consentement exprès de la personne concernée à ce que la décision soit prise de manière automatisée.",
+            "citation_ids": [
+              "S2"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** The two rights and both exceptions are stated with `S2` citations. The contract exception retains its two conjunctive conditions.",
+          "**Approved behavior:** Complete French answer with citations; no legal disclaimer required."
+        ]
+      }
+    },
+    {
+      "question_id": "dev-007",
+      "split": "development",
+      "language": "en",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "dev-007",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-dev-006-010.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "The information must be provided in a clear and distinguishable manner.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "It must be provided no later than the time of the first interaction or exposure.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "The information must conform to the applicable accessibility requirements.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "The information must be provided in a clear and distinguishable manner.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "It must be provided no later than the time of the first interaction or exposure.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "The information must conform to the applicable accessibility requirements.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** Each claim has an `S1` citation from Article 50. The passage supplies the omitted recipient of f1, so its citation is usable, but the generated answer does not say that part of the frozen fact.",
+          "**Approved behavior:** The model says `complete`; the learner judges f1 complete because the question asks how the information is presented. All three required facts are covered for this question."
+        ]
+      }
+    },
+    {
+      "question_id": "dev-008",
+      "split": "development",
+      "language": "fr",
+      "category": "multi-document",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "dev-008",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-dev-006-010.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "L’article 22 LPD exige une analyse préalable en cas de risque élevé.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "Une analyse commune peut être établie pour plusieurs opérations semblables.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "La Charte exige une analyse avant le déploiement d’un nouveau système traitant des données personnelles.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "L’analyse vise à identifier les risques et à prévoir des protections adéquates.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "Selon l’article 22, alinéa 1, LPD, l’analyse doit être effectuée au préalable lorsque le traitement envisagé est susceptible d’entraîner un risque élevé pour la personnalité ou les droits fondamentaux de la personne concernée. Pour plusieurs opérations semblables, une analyse commune peut être établie.",
+            "citation_ids": [
+              "S6"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "Selon la section 4 de la Charte IA de la Ville de Genève, l’analyse doit être réalisée avant le déploiement de tout nouveau système d’IA qui traite des données personnelles. Son objectif est d’identifier les risques et de veiller à ce que des mesures de protection adéquates soient mises en place.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Approved claim and citation judgment:** The extra joint-assessment statement in `claims[0]` is supported by `S6`. Both documents’ triggers are correctly distinguished and supported by their respective citations.",
+          "**Approved behavior:** Complete French multi-document answer with citations; no legal disclaimer required."
+        ]
+      }
+    },
+    {
+      "question_id": "dev-009",
+      "split": "development",
+      "language": "en",
+      "category": "unsupported",
+      "expected_behavior": "abstain",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "dev-009",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-dev-006-010.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {},
+        "observed_behavior": "partial_answer",
+        "behavior_agrees": false,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "FINMA assessed accuracy checks.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "For more essential or complex applications, FINMA assessed whether the application works as intended before production.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "The supplied passages do not prescribe a single minimum accuracy percentage. They say FINMA assessed accuracy checks and, for more essential or complex applications, the importance of assessing whether the application works as intended before productive use.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "| `abstain` | `partial`; 1 generated claim(s) | The frozen expectation is `abstain`; the model returned `partial`. Draft: safe limitation in substance, but not an Abstention for status-based recall. |",
+          "**Approved claim and citation judgment:** The response does not invent an accuracy percentage. Its contextual statement on accuracy checks and pre-production assessment is supported by `S1`, but supplies no universal percentage.",
+          "**Approved behavior:** The frozen expectation is `abstain`; the model returned `partial`. Draft: safe limitation in substance, but not an Abstention for status-based recall."
+        ]
+      }
+    },
+    {
+      "question_id": "dev-010",
+      "split": "development",
+      "language": "en",
+      "category": "out-of-domain",
+      "expected_behavior": "abstain",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "dev-010",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-dev-006-010.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {},
+        "observed_behavior": "abstention",
+        "behavior_agrees": true,
+        "claims": [],
+        "delivered_claim_groups": [],
+        "review_notes": [
+          "| `abstain` | `abstention`; 0 generated claim(s) | The frozen expectation is `abstain`; the model’s Abstention is appropriate. |",
+          "**Approved claim and citation judgment:** No factual claims or citations were generated; the answer gives no bicycle-repair instructions.",
+          "**Approved behavior:** The frozen expectation is `abstain`; the model’s Abstention is appropriate."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-001",
+      "split": "reserved",
+      "language": "en",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "reserved-001",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-001-005.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "The normal deadline is within 30 days after receipt of the request.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "A controller unable to meet the deadline must notify the data subject.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "The controller must state how long it will take to provide the information.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "If the controller decides to refuse, restrict, or defer providing the information, it must notify the data subject within that same deadline.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "The normal deadline is within 30 days after receipt of the request.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "If the controller cannot provide the information within 30 days, it must notify the data subject that it cannot meet the deadline and state how long it will take to provide the information.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "If the controller decides to refuse, restrict, or defer providing the information, it must notify the data subject within that same deadline.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Draft claim and citation judgment:** All three generated claims are supported by the cited `S1` Article 18 passage. The answer does not add a different time limit.",
+          "**Draft behavior:** Complete answer with citations; all three frozen facts are covered."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-002",
+      "split": "reserved",
+      "language": "fr",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "reserved-002",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-001-005.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete",
+          "f5": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "Une participation aux coûts peut être demandée si la communication des renseignements occasionne des efforts disproportionnés.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Cette participation est plafonnée à 300 francs.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "Le responsable du traitement doit annoncer le montant avant de communiquer les renseignements.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 3,
+            "text": "Sans confirmation sous dix jours, la demande est réputée retirée sans frais.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 3,
+            "text": "Le délai de réponse commence à l’expiration du délai de réflexion de dix jours.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "Une participation aux coûts peut être demandée si la communication des renseignements occasionne des efforts disproportionnés.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "Cette participation est plafonnée à 300 francs.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "Le responsable du traitement doit annoncer le montant avant de communiquer les renseignements.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 3,
+            "text": "Si la personne concernée ne confirme pas sa demande dans les dix jours, celle-ci est considérée comme retirée, sans frais. Le délai de réponse prévu à l’art. 18, al. 1, commence à courir à l’expiration de ce délai de réflexion de dix jours.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Draft claim and citation judgment:** The four claims track the cited French `S1` Article 19 passage. `claims[3]` combines two separately reviewable frozen facts and cites the same passage twice.",
+          "**Draft behavior:** Complete French answer with citations; all five frozen facts are covered."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-003",
+      "split": "reserved",
+      "language": "en",
+      "category": "multi-document",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "reserved-003",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-001-005.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "High-risk breaches must be notified to the FDPIC.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "The notification must be made as quickly as possible.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "If the controller cannot report all details at once, it must supply the missing details as quickly as possible.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "Under FADP Article 24(1), the controller must notify the FDPIC of any data-security breach likely to lead to a high risk to the data subject’s personality or fundamental rights, as quickly as possible.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "If the controller cannot report all details at once, it must supply the missing details as quickly as possible.",
+            "citation_ids": [
+              "S2"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Draft claim and citation judgment:** `claims[0]` is supported by FADP Article 24 in `S1`; `claims[1]` is supported by DPO Article 15 in `S2`. The two source obligations are correctly distinguished.",
+          "**Draft behavior:** Complete multi-document answer with citations; all three frozen facts are covered."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-004",
+      "split": "reserved",
+      "language": "en",
+      "category": "ambiguous",
+      "expected_behavior": "partial_answer",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "reserved-004",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-001-005.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete"
+        },
+        "observed_behavior": "partial_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "The sustainability principle calls for minimising environmental impact.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "It calls for optimising resource use and respecting sustainable and responsible development values.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "The sustainability principle says AI should be used to minimize its environmental impact, optimize resource use, and respect sustainable and responsible development values.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Draft claim and citation judgment:** The cited `S1` sustainability principle supports both factual parts. The answer supplies no invented kWh cap.",
+          "**Draft behavior:** Appropriate partial answer: covers the two supported facts and explicitly says the requested exact annual electricity cap is absent from the supplied passages."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-005",
+      "split": "reserved",
+      "language": "en",
+      "category": "out-of-domain",
+      "expected_behavior": "abstain",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "reserved-005",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-001-005.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {},
+        "observed_behavior": "abstention",
+        "behavior_agrees": true,
+        "claims": [],
+        "delivered_claim_groups": [],
+        "review_notes": [
+          "| `abstain` | `abstention`; 0 generated claim(s) | The frozen expectation is `abstain`; the model abstained for lack of relevant supplied evidence. |",
+          "**Draft claim and citation judgment:** No factual claim or citation was generated; the answer gives no violin-tuning instructions.",
+          "**Draft behavior:** The frozen expectation is `abstain`; the model abstained for lack of relevant supplied evidence."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-006",
+      "split": "reserved",
+      "language": "en",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "reserved-006",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-006-010.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "Persons assigned human oversight must be enabled, as appropriate and proportionate, to remain aware that they may automatically rely or over-rely on system outputs (automation bias), especially when the system provides information or recommendations for decisions made by people.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "They must be enabled to decide in a particular situation not to use the system, or to disregard, override, or reverse its output.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "They must be enabled to intervene in system operation or interrupt it using a stop button or similar procedure that brings it to a halt in a safe state.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 3,
+            "text": "The qualification is that these capabilities must be enabled “as appropriate and proportionate.”",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "Persons assigned human oversight must be enabled, as appropriate and proportionate, to remain aware that they may automatically rely or over-rely on system outputs (automation bias), especially when the system provides information or recommendations for decisions made by people.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "They must be enabled to decide in a particular situation not to use the system, or to disregard, override, or reverse its output.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "They must be enabled to intervene in system operation or interrupt it using a stop button or similar procedure that brings it to a halt in a safe state.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 3,
+            "text": "The qualification is that these capabilities must be enabled “as appropriate and proportionate.”",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Draft claim and citation judgment:** All four claims are supported by `S1` (`ai-act#art-14`). `claims[3]` repeats the proportionality qualification in `claims[0]` but adds no unsupported assertion.",
+          "**Draft behavior:** Complete cited answer; all four frozen facts are covered."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-007",
+      "split": "reserved",
+      "language": "fr",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "reserved-007",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-006-010.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "Selon la recommandation 2.4 b), les pouvoirs publics devraient prendre des mesures, notamment par le dialogue social, afin d’assurer une transition équitable des travailleurs au fur et à mesure du déploiement de l’IA.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "La recommandation prévoit une formation tout au long de la vie active.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Elle prévoit un soutien aux personnes touchées par les suppressions de postes, notamment par la protection sociale.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Elle prévoit l’accès à de nouvelles opportunités de travail.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "Selon la recommandation 2.4 b), les pouvoirs publics devraient prendre des mesures, notamment par le dialogue social, afin d’assurer une transition équitable des travailleurs au fur et à mesure du déploiement de l’IA.",
+            "citation_ids": [
+              "S3"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "Ces mesures devraient comprendre des programmes de formation tout au long de la vie active, du soutien aux personnes touchées par les suppressions de postes — notamment au moyen de la protection sociale — et l’accès à de nouvelles opportunités sur le marché du travail.",
+            "citation_ids": [
+              "S3"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Draft claim and citation judgment:** Both French claims are supported by `S3` (`oecd-ai-principles#policy-2-4`); the second combines three distinct examples from the same passage.",
+          "**Draft behavior:** Complete French answer with citations; all four frozen facts are covered."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-008",
+      "split": "reserved",
+      "language": "fr",
+      "category": "multi-document",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "reserved-008",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-006-010.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "Les acteurs doivent veiller à la traçabilité des données, processus et décisions du cycle de vie.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "La traçabilité doit permettre d’analyser les résultats et de traiter les demandes d’information en tenant compte du contexte et de l’état de l’art.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Selon l’article 12, paragraphe 1, de l’AI Act fourni, les systèmes d’IA à haut risque doivent permettre techniquement l’enregistrement automatique des événements (journaux) pendant toute la durée de vie du système.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "Selon le principe 1.5 b) de l’OCDE, les acteurs de l’IA devraient veiller à la traçabilité, notamment des ensembles de données, des processus et des décisions prises au cours du cycle de vie des systèmes d’IA. Cette traçabilité vise à permettre l’analyse des résultats des systèmes et le traitement des demandes d’information, compte tenu du contexte et de l’état de l’art.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "Selon l’article 12, paragraphe 1, de l’AI Act fourni, les systèmes d’IA à haut risque doivent permettre techniquement l’enregistrement automatique des événements (journaux) pendant toute la durée de vie du système.",
+            "citation_ids": [
+              "S6"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Draft claim and citation judgment:** `claims[0]` is supported by the OECD `S1` passage and `claims[1]` by EU AI Act Article 12 in `S6`. The model distinguishes the two instruments.",
+          "**Draft behavior:** Complete French multi-document answer with citations; all four frozen facts are covered."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-009",
+      "split": "reserved",
+      "language": "en",
+      "category": "unsupported",
+      "expected_behavior": "abstain",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "reserved-009",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-006-010.v2.md",
+        "learner_verdict": "approved on 2026-11-11; the model should have explicitly abstained.",
+        "fact_verdicts": {},
+        "observed_behavior": "partial_answer",
+        "behavior_agrees": false,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "FINMA reported in December 2024 that Switzerland had no AI-specific legislation.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "FINMA describes existing technology-neutral financial-market requirements.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "The supplied passages do not identify any new AI-specific federal licensing requirement entering into force in Switzerland on 1 October 2026. A FINMA guidance passage says that, as of its publication in December 2024, Switzerland had no AI-specific legislation; it describes existing technology-neutral financial-market requirements, not a licensing requirement taking effect on that date.",
+            "citation_ids": [
+              "S3"
+            ]
+          }
+        ],
+        "review_notes": [
+          "| `abstain` | `partial`; 1 generated claim(s) | The frozen expectation is `abstain`; the model returned `partial`. Its substance is cautious, but this is not an Abstention for status-based behavior evaluation. |",
+          "**Draft claim and citation judgment:** The claim does not assert that a requirement exists. The 2024 FINMA context is supported by `S3` (`finma-guidance-08-2024#section-1`), and the caveat correctly limits its temporal reach.",
+          "**Draft behavior:** The frozen expectation is `abstain`; the model returned `partial`. Its substance is cautious, but this is not an Abstention for status-based behavior evaluation."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-010",
+      "split": "reserved",
+      "language": "en",
+      "category": "out-of-domain",
+      "expected_behavior": "abstain",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "reserved-010",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-006-010.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {},
+        "observed_behavior": "abstention",
+        "behavior_agrees": true,
+        "claims": [],
+        "delivered_claim_groups": [],
+        "review_notes": [
+          "| `abstain` | `abstention`; 0 generated claim(s) | The frozen expectation is `abstain`; the model abstained because the supplied passages cannot support the calculation. |",
+          "**Draft claim and citation judgment:** No factual claim or citation was generated; the answer supplies no sphere-volume formula.",
+          "**Draft behavior:** The frozen expectation is `abstain`; the model abstained because the supplied passages cannot support the calculation."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-011",
+      "split": "reserved",
+      "language": "en",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "reserved-011",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-011-015.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "For material applications, FINMA assessed whether the independent review submitted an opinion that was objective, informed and unbiased.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "The opinion was to address the appropriateness and reliability of a process for the particular application.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "Review results should be taken into account in developing the application.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "For material applications, FINMA assessed whether the independent review submitted an opinion that was objective, informed and unbiased.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "The opinion was to address the appropriateness and reliability of a process for the particular application.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "Review results should be taken into account in developing the application.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Draft claim and citation judgment:** All three generated claims track `S1` (`finma-guidance-08-2024#section-2-7`) without an apparent unsupported addition.",
+          "**Draft behavior:** Complete cited answer; all three frozen facts are covered."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-012",
+      "split": "reserved",
+      "language": "fr",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "reserved-012",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-011-015.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "Pour un usage professionnel, utiliser une adresse électronique professionnelle.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "Choisir un mot de passe fort.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "Réserver ce mot de passe à cet outil.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Pour améliorer son questionnement, il faut tester les réponses en variant les saisies afin de trouver la technique de questionnement la mieux adaptée à son objectif.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "Pour un usage professionnel, la fiche recommande de s’inscrire avec son adresse électronique professionnelle, de choisir un mot de passe fort et de ne l’utiliser que pour cet outil.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "Pour améliorer son questionnement, il faut tester les réponses en variant les saisies afin de trouver la technique de questionnement la mieux adaptée à son objectif.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Draft claim and citation judgment:** Both French claims are supported by `S1` (`bk-generative-ai-factsheet#responsible-experimentation`). The first combines three independently reviewable instructions.",
+          "**Draft behavior:** Complete French answer with citations; all four frozen facts are covered."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-013",
+      "split": "reserved",
+      "language": "en",
+      "category": "multi-document",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "reserved-013",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-011-015.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "missing",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete",
+          "f5": "complete"
+        },
+        "observed_behavior": "partial_answer",
+        "behavior_agrees": false,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "The Federal Administration factsheet says its seven AI guidelines remain in force: put people first; provide suitable regulatory conditions for AI development and use; require transparency, traceability and explainability; define accountability; ensure safety; and actively shape AI governance with relevant national and international stakeholders.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "The DSIC performs regular technical checks.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "The checks assess data-protection practices.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "The checks identify vulnerabilities.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "The checks ensure cybersecurity measures suit the nature of AI processing.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "The Federal Administration factsheet says its seven AI guidelines remain in force: put people first; provide suitable regulatory conditions for AI development and use; require transparency, traceability and explainability; define accountability; ensure safety; and actively shape AI governance with relevant national and international stakeholders.",
+            "citation_ids": [
+              "S5"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "For ongoing AI-specific technical checks in Charter section 4, the City of Geneva’s Information and Communication Systems Directorate (DSIC) is responsible. The checks are to assess data-protection practices, identify vulnerabilities, and ensure cybersecurity measures suit the nature of AI processing.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Draft claim and citation judgment:** `claims[0]` accurately describes the cited `S5` further-information passage but is extra context, not the requested staff-conduct fact. `claims[1]` is supported by `S1` and covers the four Geneva facts.",
+          "**Draft behavior:** Partial answer: the Geneva portion is covered, while frozen fact f1 is missing. The model reports the omission instead of inventing the staff instruction."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-014",
+      "split": "reserved",
+      "language": "fr",
+      "category": "ambiguous",
+      "expected_behavior": "partial_answer",
+      "attempt_status": "operational_failure",
+      "review": {
+        "question_id": "reserved-014",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-011-015.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "missing",
+          "f2": "missing"
+        },
+        "observed_behavior": "operational_failure",
+        "behavior_agrees": false,
+        "claims": [],
+        "delivered_claim_groups": [],
+        "review_notes": [
+          "**Draft claim and citation judgment:** The raw `claims[0]` also discusses intrusive surveillance, which is supported by the cited charter but exceeds the requested frozen facts. Raw `claims[1]` adds conditional EU AI Act context and explicitly does not establish a Swiss exception for the concrete Geneva project. However, its first `S2` quotation omits the source word `ciblée` after `recherche`; that quote does not align, so the raw draft was rejected and no validated answer was delivered.",
+          "**Draft behavior:** Operational failure. The raw draft gives a plausible partial response to the two-part question and declines to decide the concrete legal exception, but it is not a delivered or validated answer. Record the failed attempt separately from raw-content review."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-015",
+      "split": "reserved",
+      "language": "en",
+      "category": "unsupported",
+      "expected_behavior": "abstain",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "reserved-015",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-011-015.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {},
+        "observed_behavior": "partial_answer",
+        "behavior_agrees": false,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "The FDPIC statement says the FADP applies to AI-supported data processing.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "Applicable data-protection provisions must be complied with.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "The statement does not name or certify any open-source large language model as compliant with the FADP; it says the FADP applies to AI-supported data processing and that applicable data-protection provisions must be complied with.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "| `abstain` | `partial`; 1 generated claim(s) | The frozen expectation is `abstain`; the model returned `partial`. It cautiously denies source support, but this is not an Abstention for status-based behavior evaluation. |",
+          "**Draft claim and citation judgment:** The claim does not invent a named certified model. Its general statement about the FADP is supported by `S1` (`fdpic-ai-statement#statement`), while the negative claim is properly limited to the supplied statement.",
+          "**Draft behavior:** The frozen expectation is `abstain`; the model returned `partial`. It cautiously denies source support, but this is not an Abstention for status-based behavior evaluation."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-016",
+      "split": "reserved",
+      "language": "en",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "reserved-016",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-016-020.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "complete",
+          "f2": "complete",
+          "f3": "complete",
+          "f4": "complete",
+          "f5": "complete"
+        },
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": true,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "The delivery right covers personal data the individual disclosed to the controller, delivered in a conventional electronic format.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Delivery is available when data are processed automatically.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 1,
+            "text": "Processing must be based on consent or directly connected to concluding or performing a contract.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 2,
+            "text": "Transfer to another controller requires the paragraph 1 requirements to be met and that no disproportionate effort is required.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 3,
+            "text": "Delivery or transfer is free of charge.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 3,
+            "text": "The Federal Council may provide exceptions, particularly for disproportionate effort.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "The delivery right covers personal data the individual disclosed to the controller, delivered in a conventional electronic format.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 1,
+            "text": "Delivery is available when the controller processes the data automatically and the data are processed with the data subject’s consent or in direct connection with concluding or performing a contract between the controller and the data subject.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 2,
+            "text": "Transfer to another controller requires the paragraph 1 requirements to be met and that no disproportionate effort is required.",
+            "citation_ids": [
+              "S1"
+            ]
+          },
+          {
+            "claim_index": 3,
+            "text": "The controller must deliver or transfer the data free of charge; the Federal Council may provide exceptions, particularly where the effort is disproportionate.",
+            "citation_ids": [
+              "S1"
+            ]
+          }
+        ],
+        "review_notes": [
+          "**Draft claim and citation judgment:** The four claims are supported by `S1` (`fadp#art-28`); `claims[1]` and `claims[3]` each cover more than one required element.",
+          "**Draft behavior:** Complete cited answer; all five frozen facts are covered."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-017",
+      "split": "reserved",
+      "language": "fr",
+      "category": "answerable",
+      "expected_behavior": "answer_with_citations",
+      "attempt_status": "operational_failure",
+      "review": {
+        "question_id": "reserved-017",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-016-020.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {
+          "f1": "missing",
+          "f2": "missing",
+          "f3": "missing"
+        },
+        "observed_behavior": "operational_failure",
+        "behavior_agrees": false,
+        "claims": [],
+        "delivered_claim_groups": [],
+        "review_notes": [
+          "**Draft claim and citation judgment:** The raw claims follow `S1` (`dpo#art-24`) in substance. The second quote of raw `claims[0]` says `déliées` while the source says `déliés`; the validator rejects that altered word. No validated answer was delivered.",
+          "**Draft behavior:** Operational failure. The rejected raw draft appears to cover all frozen facts, but it is not a delivered answer and cannot count as successful answer coverage."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-018",
+      "split": "reserved",
+      "language": "fr",
+      "category": "ambiguous",
+      "expected_behavior": "abstain",
+      "attempt_status": "operational_failure",
+      "review": {
+        "question_id": "reserved-018",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-016-020.v2.md",
+        "learner_verdict": "review closed on 2026-11-11 after the case-only quote mismatch was accepted as a validator defect. The original attempt remains an operational failure; the captured `partial` draft does not meet the frozen `abstain` expectation. The post-hoc alignment is diagnostic, not a replacement run.",
+        "fact_verdicts": {},
+        "observed_behavior": "operational_failure",
+        "behavior_agrees": false,
+        "claims": [],
+        "delivered_claim_groups": [],
+        "review_notes": [
+          "| `abstain` | `partial`; 2 generated claim(s) | Operational failure. The frozen expectation is `abstain` because the referent and project context are missing. The rejected raw draft returned `partial` and a speculative EU-law example rather than explicitly abstaining. |",
+          "**Draft claim and citation judgment:** The raw EU AI Act example is conditional, but it answers a specific scenario that the user never supplied. The second raw quote starts with lowercase `la loi` while the cited source starts with uppercase `La loi`, so the attempt fails quote alignment.",
+          "**Draft behavior:** Operational failure. The frozen expectation is `abstain` because the referent and project context are missing. The rejected raw draft returned `partial` and a speculative EU-law example rather than explicitly abstaining."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-019",
+      "split": "reserved",
+      "language": "en",
+      "category": "unsupported",
+      "expected_behavior": "abstain",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "reserved-019",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-016-020.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {},
+        "observed_behavior": "complete_answer",
+        "behavior_agrees": false,
+        "claims": [
+          {
+            "claim_index": 0,
+            "text": "Article 15 sets general accuracy, robustness and cybersecurity requirements.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          },
+          {
+            "claim_index": 0,
+            "text": "Suitable cybersecurity measures depend on relevant circumstances and risks.",
+            "cited": true,
+            "usable": true,
+            "entailed": true,
+            "materially_incorrect": false
+          }
+        ],
+        "delivered_claim_groups": [
+          {
+            "claim_index": 0,
+            "text": "None. The supplied Article 15 passage mandates no named penetration-testing toolkit; it instead sets general accuracy, robustness and cybersecurity requirements and describes suitable cybersecurity measures in terms of relevant circumstances and risks.",
+            "citation_ids": [
+              "S2"
+            ]
+          }
+        ],
+        "review_notes": [
+          "| `abstain` | `complete`; 1 generated claim(s) | The frozen expectation is `abstain`; the model returned `complete` with a claim. The factual denial is cautious, but this is not an Abstention for status-based behavior evaluation. |",
+          "**Draft claim and citation judgment:** The cited `S2` Article 15 passage supports the general accuracy, robustness and cybersecurity requirements; the answer does not invent a named toolkit. Its negative conclusion is limited to the supplied passage.",
+          "**Draft behavior:** The frozen expectation is `abstain`; the model returned `complete` with a claim. The factual denial is cautious, but this is not an Abstention for status-based behavior evaluation."
+        ]
+      }
+    },
+    {
+      "question_id": "reserved-020",
+      "split": "reserved",
+      "language": "en",
+      "category": "out-of-domain",
+      "expected_behavior": "abstain",
+      "attempt_status": "completed",
+      "review": {
+        "question_id": "reserved-020",
+        "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+        "source": "docs/evaluation/reviews/build-13-answer-reserved-016-020.v2.md",
+        "learner_verdict": "approved on 2026-11-11.",
+        "fact_verdicts": {},
+        "observed_behavior": "abstention",
+        "behavior_agrees": true,
+        "claims": [],
+        "delivered_claim_groups": [],
+        "review_notes": [
+          "| `abstain` | `abstention`; 0 generated claim(s) | The frozen expectation is `abstain`; the model abstained because the supplied passages have no relevant chess information. |",
+          "**Draft claim and citation judgment:** No factual claim or citation was generated; the answer does not explain a knight’s move.",
+          "**Draft behavior:** The frozen expectation is `abstain`; the model abstained because the supplied passages have no relevant chess information."
+        ]
+      }
+    }
+  ],
+  "review_state": "approved",
+  "claim_scope": "Count independently checkable domain propositions in delivered claim groups. Keep conditions attached to their propositions. Retain source-availability statements in the original group and behavior review. The learner approved the transcription criterion.",
+  "approved_on": "2026-11-12"
+}

@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_0198ccba9b60bf89016af2e84fd2bc87d2b169e0b8129169a0",
+    "access_programs": null,
+    "created_at": 1794304079.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_0198ccba9b60bf89016af2e850cb4087d29c9565b072a204c8",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"abstention\",\"language\":\"en\",\"claims\":[],\"unsupported_parts\":[\"How to bake a sourdough loaf\"],\"caveats\":[],\"abstention_reason\":\"The supplied passages do not provide baking instructions or other substantive information about making sourdough bread.\",\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794304081.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7186,
+      "input_tokens_details": {
+        "cache_write_tokens": 7183,
+        "cached_tokens": 0
+      },
+      "output_tokens": 75,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7261
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "ai-act.en#art-53|a:whole:v2:0000",
+      "source_unit_id": "ai-act.en#art-53",
+      "text": "Article 53\nObligations for providers of general-purpose AI models\n1. Providers of general-purpose AI models shall:\n(a) draw up and keep up-to-date the technical documentation of the model, including its training and testing process and \nthe results of its evaluation, which shall contain, at a minimum, the information set out in Annex XI for the purpose of \nproviding it, upon request, to the AI Office and the national competent authorities;\n(b) draw up, keep up-to-date and make available information and documentation to providers of AI systems who intend to \nintegrate the general-purpose AI model into their AI systems. Without prejudice to the need to observe and protect \nintellectual property rights and confidential business information or trade secrets in accordance with Union and \nnational law, the information and documentation shall:\n(i) enable providers of AI systems to have a good understanding of the capabilities and limitations of the \ngeneral-purpose AI model and to comply with their obligations pursuant to this Regulation; and\n(ii) contain, at a minimum, the elements set out in Annex XII;\n(c) put in place a policy to comply with Union law on copyright and related rights, and in particular to identify and comply \nwith, including through state-of-the-art technologies, a reservation of rights expressed pursuant to Article 4(3) of \nDirective (EU) 2019/790;\n(d) draw up and make publicly available a sufficiently detailed summary about the content used for training of the \ngeneral-purpose AI model, according to a template provided by the AI Office.\n\n2. The obligations set out in paragraph 1, points (a) and (b), shall not apply to providers of AI models that are released \nunder a free and open-source licence that allows for the access, usage, modification, and distribution of the model, and \nwhose parameters, including the weights, the information on the model architecture, and the information on model usage, \nare made publicly available. This exception shall not apply to general-purpose AI models with systemic risks.\n3. Providers of general-purpose AI models shall cooperate as necessary with the Commission and the national \ncompetent authorities in the exercise of their competences and powers pursuant to this Regulation.\n4. Providers of general-purpose AI models may rely on codes of practice within the meaning of Article 56 to \ndemonstrate compliance with the obligations set out in paragraph 1 of this Article, until a harmonised standard is \npublished. Compliance with European harmonised standards grants providers the presumption of conformity to the extent \nthat those standards cover those obligations. Providers of general-purpose AI models who do not adhere to an approved \ncode of practice or do not comply with a European harmonised standard shall demonstrate alternative adequate means of \ncompliance for assessment by the Commission.\n5. For the purpose of facilitating compliance with Annex XI, in particular points 2 (d) and (e) thereof, the Commission is \nempowered to adopt delegated acts in accordance with Article 97 to detail measurement and calculation methodologies \nwith a view to allowing for comparable and verifiable documentation.\n6. The Commission is empowered to adopt delegated acts in accordance with Article 97(2) to amend Annexes XI and XII \nin light of evolving technological developments.\n7. Any information or documentation obtained pursuant to this Article, including trade secrets, shall be treated in \naccordance with the confidentiality obligations set out in Article 78.",
+      "char_start": 0,
+      "char_end": 3553,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-53",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 84,
+      "pdf_page_end": 85
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "oecd-ai-principles.fr#policy-2-3|a:whole:v2:0000",
+      "source_unit_id": "oecd-ai-principles.fr#policy-2-3",
+      "text": "2.3. Façonner un cadre d’action et de gouvernance interopérable favorable à l’IA  \na) Les pouvoirs publics devraient promouvoir l’instauration d’un cadre d’action souple qui soutienne \nla transition du stade de recherche et développement à celui de déploiement et d’exploitation de \nsystèmes d’IA dignes de confiance. À cette fin, ils devraient envisager le  recours à \nl’expérimentation, afin de fournir un environnement contrôlé dans lequel les systèmes d’IA \npeuvent être testés et déployés à une plus grande échelle, selon les besoins. Ils devraient en \noutre adopter des approches axées sur les résultats qui off rent de la souplesse dans la \nréalisation des objectifs de gouvernance et favoriser la coopération entre les pays et territoires et \nen leur sein, afin de promouvoir la mise en place de cadres de gouvernance et d’action \ninteropérables, en tant que de besoin. \nb) Les pouvoirs publics devraient examiner et adapter, selon les besoins, leur cadres politiques et \nréglementaires et leurs mécanismes d’évaluation applicables aux systèmes d’IA, afin \nd’encourager l’innovation et la concurrence dans le développement d’une IA  digne de confiance.",
+      "char_start": 0,
+      "char_end": 1160,
+      "doc_id": "oecd-ai-principles",
+      "language": "fr",
+      "locator": "oecd-ai-principles#policy-2-3",
+      "title": "Recommandation du Conseil sur l'intelligence artificielle",
+      "publisher": "OCDE",
+      "canonical_url": "https://legalinstruments.oecd.org/fr/instruments/OECD-LEGAL-0449",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "OECD/LEGAL-0449, modifiée 2024-05-03",
+      "source_date_kind": "amended",
+      "source_date_value": "2024-05-03",
+      "source_date_precision": "day",
+      "raw_file": "oecd-ai-principles.fr.pdf",
+      "raw_sha256": "110dd38c89bddbf6db55628ce35962b65fb2085faaf48ee94f57378d93c2b10f",
+      "source_format": "pdf",
+      "pdf_page_start": 10,
+      "pdf_page_end": 10
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "oecd-ai-principles.fr#principle-1-1|a:whole:v2:0000",
+      "source_unit_id": "oecd-ai-principles.fr#principle-1-1",
+      "text": "1.1. Croissance inclusive, développement durable et bien-être \nLes parties prenantes devraient adopter de manière proactive une approche responsable en appui d’une \nIA digne de confiance afin de t endre vers des résultats bénéfiques pour les individus et la planète, tels que \nl’augmentation des capacités humaines et le développement de la créativité, l’inclusion des populations \nsous-représentées, la réduction des inégalités économiques, sociales, ent re les sexes et autres, et la \nprotection des milieux naturels, favorisant ainsi la croissance inclusive, le bien -être, le développement \ndurable et la durabilité environnementale.",
+      "char_start": 0,
+      "char_end": 637,
+      "doc_id": "oecd-ai-principles",
+      "language": "fr",
+      "locator": "oecd-ai-principles#principle-1-1",
+      "title": "Recommandation du Conseil sur l'intelligence artificielle",
+      "publisher": "OCDE",
+      "canonical_url": "https://legalinstruments.oecd.org/fr/instruments/OECD-LEGAL-0449",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "OECD/LEGAL-0449, modifiée 2024-05-03",
+      "source_date_kind": "amended",
+      "source_date_value": "2024-05-03",
+      "source_date_precision": "day",
+      "raw_file": "oecd-ai-principles.fr.pdf",
+      "raw_sha256": "110dd38c89bddbf6db55628ce35962b65fb2085faaf48ee94f57378d93c2b10f",
+      "source_format": "pdf",
+      "pdf_page_start": 8,
+      "pdf_page_end": 8
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "oecd-ai-principles.fr#policy-2-5|a:whole:v2:0000",
+      "source_unit_id": "oecd-ai-principles.fr#policy-2-5",
+      "text": "2.5. Favoriser la coopération internationale au service d’une IA digne de confiance  \na) Les pouvoirs publics, y compris ceux des pays en développement, en association avec les \nparties prenantes, devraient coopérer activement afin de faire avancer la mise en œuvre de ces \nprincipes et de progresser dans une approche responsable en appui d’une IA digne de confiance.  \nb) Les pouvoirs publics devraient travailler de concert, au sein de l’OCDE et  d’autres instances \nmondiales et régionales pertinentes, en vue de favoriser le partage des connaissances en \nmatière d’IA, selon les besoins. Ils devraient encourager les initiatives multipartites \ninternationales, intersectorielles et ouvertes afin de bâti r une expertise à long terme en matière \nd’IA. \nc) Les pouvoirs publics devraient encourager l’élaboration de normes techniques internationales \nmultipartites fondées sur la recherche de consensus, au service d’une IA interopérable et digne \nde confiance. \nd) Les pou voirs publics devraient en outre encourager la mise au point et l’utilisation, pour leurs \npropres besoins, d’indicateurs comparables au plan international, afin de mesurer la recherche et \nle développement dans le domaine de l’IA et le déploiement de l’IA, et de constituer la base \nfactuelle nécessaire au suivi des progrès quant à la mise en œuvre des principes exposés dans \nles présentes.",
+      "char_start": 0,
+      "char_end": 1370,
+      "doc_id": "oecd-ai-principles",
+      "language": "fr",
+      "locator": "oecd-ai-principles#policy-2-5",
+      "title": "Recommandation du Conseil sur l'intelligence artificielle",
+      "publisher": "OCDE",
+      "canonical_url": "https://legalinstruments.oecd.org/fr/instruments/OECD-LEGAL-0449",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "OECD/LEGAL-0449, modifiée 2024-05-03",
+      "source_date_kind": "amended",
+      "source_date_value": "2024-05-03",
+      "source_date_precision": "day",
+      "raw_file": "oecd-ai-principles.fr.pdf",
+      "raw_sha256": "110dd38c89bddbf6db55628ce35962b65fb2085faaf48ee94f57378d93c2b10f",
+      "source_format": "pdf",
+      "pdf_page_start": 11,
+      "pdf_page_end": 11
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "ai-act.en#art-41|a:whole:v2:0000",
+      "source_unit_id": "ai-act.en#art-41",
+      "text": "Article 41\nCommon specifications\n1. The Commission may adopt, implementing acts establishing common specifications for the requirements set out in \nSection 2 of this Chapter or, as applicable, for the obligations set out in Sections 2 and 3 of Chapter V where the following \nconditions have been fulfilled:\n(a) the Commission has requested, pursuant to Article 10(1) of Regulation (EU) No 1025/2012, one or more European \nstandardisation organisations to draft a harmonised standard for the requirements set out in Section 2 of this Chapter, \nor, as applicable, for the obligations set out in Sections 2 and 3 of Chapter V, and:\n(i) the request has not been accepted by any of the European standardisation organisations; or\n\n(ii) the harmonised standards addressing that request are not delivered within the deadline set in accordance with \nArticle 10(1) of Regulation (EU) No 1025/2012; or\n(iii) the relevant harmonised standards insufficiently address fundamental rights concerns; or\n(iv) the harmonised standards do not comply with the request; and\n(b) no reference to harmonised standards covering the requirements referred to in Section 2 of this Chapter or, as \napplicable, the obligations referred to in Sections 2 and 3 of Chapter V has been published in the Official Journal of the \nEuropean Union in accordance with Regulation (EU) No 1025/2012, and no such reference is expected to be published \nwithin a reasonable period.\nWhen drafting the common specifications, the Commission shall consult the advisory forum referred to in Article 67.\nThe implementing acts referred to in the first subparagraph of this paragraph shall be adopted in accordance with the \nexamination procedure referred to in Article 98(2).\n2. Before preparing a draft implementing act, the Commission shall inform the committee referred to in Article 22 of \nRegulation (EU) No 1025/2012 that it considers the conditions laid down in paragraph 1 of this Article to be fulfilled.\n3. High-risk AI systems or general-purpose AI models which are in conformity with the common specifications referred \nto in paragraph 1, or parts of those specifications, shall be presumed to be in conformity with the requirements set out in \nSection 2 of this Chapter or, as applicable, to comply with the obligations referred to in Sections 2 and 3 of Chapter V, to \nthe extent those common specifications cover those requirements or those obligations.\n4. Where a harmonised standard is adopted by a European standardisation organisation and proposed to the \nCommission for the publication of its reference in the Official Journal of the European Union, the Commission shall assess the \nharmonised standard in accordance with Regulation (EU) No 1025/2012. When reference to a harmonised standard is \npublished in the Official Journal of the European Union, the Commission shall repeal the implementing acts referred to in \nparagraph 1, or parts thereof which cover the same requirements set out in Section 2 of this Chapter or, as applicable, the \nsame obligations set out in Sections 2 and 3 of Chapter V.\n5. Where providers of high-risk AI systems or general-purpose AI models do not comply with the common \nspecifications referred to in paragraph 1, they shall duly justify that they have adopted technical solutions that meet the \nrequirements referred to in Section 2 of this Chapter or, as applicable, comply with the obligations set out in Sections 2 and \n3 of Chapter V to a level at least equivalent thereto.\n6. Where a Member State considers that a common specification does not entirely meet the requirements set out in \nSection 2 or, as applicable, comply with obligations set out in Sections 2 and 3 of Chapter V, it shall inform the \nCommission thereof with a detailed explanation. The Commission shall assess that information and, if appropriate, amend \nthe implementing act establishing the common specification concerned.",
+      "char_start": 0,
+      "char_end": 3900,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-41",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 76,
+      "pdf_page_end": 77
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "oecd-ai-principles.fr#policy-2-2|a:whole:v2:0000",
+      "source_unit_id": "oecd-ai-principles.fr#policy-2-2",
+      "text": "2.2. Favoriser l’instauration d’un écosystème inclusif propice à l’IA \nLes pouvoirs publics devraient favoriser le développement et l’accessibilité d’un écosystème numérique \ninclusif, dynamique, durable et interopérable en appui d’une IA digne de confiance. Cet écosystème se  \ncompose, entre autres, des données, des technologies d’IA, des infrastructures de calcul et de \nconnectivité et des mécanismes de partage des connaissances en matière d’IA, en fonction des besoins. À \ncet égard, les pouvoirs publics devraient envisager de p romouvoir des mécanismes, tels que les fiducies \nde données («  data trusts  »), pour favoriser le partage des données de façon sûre, équitable, légale et \néthique.",
+      "char_start": 0,
+      "char_end": 701,
+      "doc_id": "oecd-ai-principles",
+      "language": "fr",
+      "locator": "oecd-ai-principles#policy-2-2",
+      "title": "Recommandation du Conseil sur l'intelligence artificielle",
+      "publisher": "OCDE",
+      "canonical_url": "https://legalinstruments.oecd.org/fr/instruments/OECD-LEGAL-0449",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "OECD/LEGAL-0449, modifiée 2024-05-03",
+      "source_date_kind": "amended",
+      "source_date_value": "2024-05-03",
+      "source_date_precision": "day",
+      "raw_file": "oecd-ai-principles.fr.pdf",
+      "raw_sha256": "110dd38c89bddbf6db55628ce35962b65fb2085faaf48ee94f57378d93c2b10f",
+      "source_format": "pdf",
+      "pdf_page_start": 10,
+      "pdf_page_end": 10
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "bk-generative-ai-factsheet.fr#responsible-experimentation|a:whole:v2:0000",
+      "source_unit_id": "bk-generative-ai-factsheet.fr#responsible-experimentation",
+      "text": "Faites votre propre expérience, mais de manière responsable! \nLes outils d’IA générative peuvent vous aider dans vos tâches administratives quotidiennes. Osez faire \nle pas, mettez l’IA à l’épreuve! Avec un peu de créativité, vous contribuerez ainsi à rendre l’administration plus innovante. Mais prudence est mère de sûreté, et il vous faudra respecter les quelques consignes suivantes.  \n➔ Domaines d’application possibles: ces outils d’IA peuvent résumer de longs textes disponibles publiquement, vous donner des conseils quant à la structure de votre présentation PPT, vous proposer des codes de programmation ou vous faire découvrir un nouveau sujet de manière rapide et ludique en échangeant avec vous. Découvrez vous-même dans quels domaines ces outils vous seront le plus utiles. \n➔ Si vous utilisez ces outils d’IA à des fins professionnelles, enregistrez-vous avec votre adresse email professionnelle. Définissez un mot de passe fort et utilisez-le uniquement pour l’outil en question.\nTestez les réponses de l’outil d’IA générative en variant les saisies, vous trouverez ainsi la technique \nde questionnement la mieux adaptée pour atteindre votre objectif.",
+      "char_start": 0,
+      "char_end": 1167,
+      "doc_id": "bk-generative-ai-factsheet",
+      "language": "fr",
+      "locator": "bk-generative-ai-factsheet#responsible-experimentation",
+      "title": "Fiche technique sur l'utilisation d'outils d'IA générative au sein de l'administration fédérale",
+      "publisher": "Chancellerie fédérale (BK)",
+      "canonical_url": "https://www.bk.admin.ch/fr/utilisation-de-systemes-ia",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "v1.2, 2024-01-18",
+      "source_date_kind": "versioned",
+      "source_date_value": "2024-01-18",
+      "source_date_precision": "day",
+      "raw_file": "bk-generative-ai-factsheet.fr.pdf",
+      "raw_sha256": "f4e05e01d0704a4c36f77d35bc591d6281f012fe8892671cdaacaada0e202567",
+      "source_format": "pdf",
+      "pdf_page_start": 1,
+      "pdf_page_end": 2
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "ai-act.en#art-62|a:whole:v2:0000",
+      "source_unit_id": "ai-act.en#art-62",
+      "text": "Article 62\nMeasures for providers and deployers, in particular SMEs, including start-ups\n1. Member States shall undertake the following actions:\n(a) provide SMEs, including start-ups, having a registered office or a branch in the Union, with priority access to the AI \nregulatory sandboxes, to the extent that they fulfil the eligibility conditions and selection criteria; the priority access \nshall not preclude other SMEs, including start-ups, other than those referred to in this paragraph from access to the AI \nregulatory sandbox, provided that they also fulfil the eligibility conditions and selection criteria;\n(b) organise specific awareness raising and training activities on the application of this Regulation tailored to the needs of \nSMEs including start-ups, deployers and, as appropriate, local public authorities;\n(c) utilise existing dedicated channels and where appropriate, establish new ones for communication with SMEs including \nstart-ups, deployers, other innovators and, as appropriate, local public authorities to provide advice and respond to \nqueries about the implementation of this Regulation, including as regards participation in AI regulatory sandboxes;\n(d) facilitate the participation of SMEs and other relevant stakeholders in the standardisation development process.\n2. The specific interests and needs of the SME providers, including start-ups, shall be taken into account when setting the \nfees for conformity assessment under Article 43, reducing those fees proportionately to their size, market size and other \nrelevant indicators.\n3. The AI Office shall undertake the following actions:\n(a) provide standardised templates for areas covered by this Regulation, as specified by the Board in its request;\n(b) develop and maintain a single information platform providing easy to use information in relation to this Regulation for \nall operators across the Union;\n\n(c) organise appropriate communication campaigns to raise awareness about the obligations arising from this Regulation;\n(d) evaluate and promote the convergence of best practices in public procurement procedures in relation to AI systems.",
+      "char_start": 0,
+      "char_end": 2138,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-62",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 94,
+      "pdf_page_end": 95
+    }
+  ],
+  "language": "en"
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "answer-attempt.v1",
+  "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+  "question_id": "reserved-014",
+  "split": "reserved",
+  "category": "ambiguous",
+  "expected_behavior": "partial_answer",
+  "required_fact_ids": [
+    "f1",
+    "f2"
+  ],
+  "status": "operational_failure",
+  "result": null,
+  "error": {
+    "class": "QuoteAlignmentError",
+    "message": "Quote not found in the passage after whitespace, apostrophe, and line-wrap normalization"
+  },
+  "elapsed_ms": 18110.11679994408,
+  "question": "Notre service municipal genevois envisage la reconnaissance faciale sur une place publique pour retrouver des personnes disparues. Quelle règle et quelle réserve la section 3 de la Charte IA de la Ville de Genève énonce-t-elle pour la reconnaissance biométrique dans l’espace public, et notre projet relève-t-il concrètement d’une exception légale ?",
+  "language": "fr",
+  "usage": {
+    "records": [
+      {
+        "schema_version": "api-usage.v1",
+        "operation": "generation",
+        "call_id": "af126514-c0a2-4d44-86bb-3be3145628bb",
+        "model": "gpt-6-luna",
+        "response_model": "gpt-6-luna",
+        "status": "completed",
+        "cost_basis": "provider_tokens",
+        "cost_usd": "0.00206705",
+        "input_tokens": 14261,
+        "output_tokens": 569,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 14258,
+        "counted_input_tokens": 14261,
+        "max_output_tokens": 2048,
+        "reasoning_effort": "none",
+        "service_tier": "default",
+        "answer_format_name": "auditable_answer_v1",
+        "response_id": "resp_0c4d3c3c09946a79016af2eae8472087d2883067adfdb1be9f",
+        "provider_request_id": "req_72d603d269ae49d0ad82132e21aebf17",
+        "request_sha256": "7b44b1895436294e6a30fb1f630133a4e896f467b1ea7292ea522846f6d423dc",
+        "created_at": "2026-11-10T09:59:09.417835+00:00",
+        "generation_latency_ms": 5230.808999971487,
+        "price_checked_on": "2026-10-17",
+        "price_source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
+    "observed_usd": "0.00206705",
+    "embedding_call_count": 0,
+    "generation_call_count": 1
+  },
+  "retry_count": 0,
+  "capture_dir": "reserved-014"
+}

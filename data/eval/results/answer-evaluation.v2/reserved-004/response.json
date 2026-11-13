@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_064657d85f0e2608016af2e99153d487d28ddcf44a7f8beb66",
+    "access_programs": null,
+    "created_at": 1794304401.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_064657d85f0e2608016af2e992cd4487d29e7f8bf9ad50182c",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"partial\",\"language\":\"en\",\"claims\":[{\"text\":\"The sustainability principle says AI should be used to minimize its environmental impact, optimize resource use, and respect sustainable and responsible development values.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"L'IA devra être utilisée de manière à minimiser son impact environnemental, en optimisant l'utilisation des ressources et en respectant les valeurs du développement durable et responsable.\"}]}],\"unsupported_parts\":[\"The supplied passages do not state an annual electricity cap in kWh for each municipal AI system.\"],\"caveats\":[],\"abstention_reason\":null,\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794304403.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 9322,
+      "input_tokens_details": {
+        "cache_write_tokens": 9319,
+        "cached_tokens": 0
+      },
+      "output_tokens": 144,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 9466
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "geneva-ai-charter.fr#principes-2|a:whole:v2:0000",
+      "source_unit_id": "geneva-ai-charter.fr#principes-2",
+      "text": "2 Principes directeurs\n\nLa Ville de   Genève s'engage à adopter et utiliser l'IA de manière responsable, éthique et transparente, en se\nbasant sur des principes clairs pour garantir que l'IA bénéficie à tous et toutes, en assurant la sécurité, la\nprotection des données et l'égalité d'accès. Ces principes incluent :\n\n1.  Transparence : Les citoyennes et citoyens doivent être informés de l’utilisation des systèmes IA dans les\nservices publics, des finalités poursuivies, et des données utilisées. Cette transparence est essentielle pour\ninstaurer la confiance et permettre une compréhension des technologies employées.\n\n2.  Responsabilité : L’utilisation de l’IA par la Ville doit reposer sur une gouvernance rigoureuse et la mise\nen place de mécanismes de supervision pour garantir les droits des citoyennes et citoyens. En outre, la\nVille s’assure qu’il y ait toujours une intervention humaine dans les processus de décision impliquant de\nl’IA (principe « Human-in-the-loop »).\n\n3.  Éthique : La Ville fait de l’éthique un principe fondamental dans l'utilisation de l'IA. Cela implique que l'IA\nsoit utilisée de manière à respecter les droits humains et à éviter les biais ou discriminations.\n\n4.  Durabilité : La Ville de Genève intègre la durabilité dans l'utilisation de l'IA, en cohérence avec sa\nstratégie climat et son engagement envers le numérique res ponsable. L'IA devra être utilisée de manière\nà minimiser son impact environnemental, en optimisant l'utilisation des ressources et en respectant les\nvaleurs du développement durable et responsable.\n\n5.  Sécurité : La protection des données et la sécurité des systèmes d'IA sont prioritaires. La Ville s'engage à\nrespecter ses obligations en matière de protection des données et à appliquer les normes de\ncybersécurité pour garantir que les systèmes ne soient pas vulnérables aux cyberattaques.\n\n6.  Conformité légale : La Ville s’assure que tous les systèmes d'IA qu’elle utilise respectent les cadres\njuridiques nationaux et internationaux en vigueur.",
+      "char_start": 0,
+      "char_end": 2017,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#principes-2",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 5,
+      "pdf_page_end": 5
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "geneva-ai-charter.fr#protection-donnees-cybersecurite-4|a:whole:v2:0000",
+      "source_unit_id": "geneva-ai-charter.fr#protection-donnees-cybersecurite-4",
+      "text": "4 Protection des données et cybersécurité\n\nLa Ville de Genève reconnaît que l'utilisation de l'intelligence artificielle nécessite une attention particulière et\ndes mesures spécifiques par rapport aux systèmes informatiques traditionnels. En raison des caractéristiques\nuniques de l'IA, notamment sa capacité à traiter de grandes quantités de données et à prendre certaines\ndécisions automatisées, des pré cautions supplémentaires doivent être mises en place pour garantir la\nprotection des données personnelles et la sécurité des systèmes.\n\n–  Protection des données utilisées par l'IA : lorsque des systèmes d'IA utilisent des données\npersonnelles, la Ville s'engage à appliquer des mesures de protection renforcées afin de minimiser les\nrisques pour la vie privée des citoyennes et citoyens.\n\n–  Limitation des données utilisées : conformément au principe de minimisation des données, la Ville\ns'assurera que seules les données strictement nécessaires au fonctionnement des systèmes IA seront\ncollectées et traitées, afin de limiter l'exposition des données personnelles.\n\n–  Contrôles techniques spécifiques aux systèmes IA : des contrôles techniques réguliers seront menés\nspécifiquement par la Direction des Systèmes d’Information et de Communication (DSIC) de la Ville sur\nles systèmes d'IA pour évaluer les pratiques de protection des données, identifier les vulnérabilités et\ns'assurer que les mesures de cybersécurité sont adaptées à la nature des traitements IA.\n\n–  Cybersécurité proactive : les systèmes d'IA de la Ville seront conçus et maintenus avec des normes de\ncybersécurité prenant en compte les risques spécifiques liés à l'IA. La Ville s'engage à anticiper ces\nrisques par des mesures de sécurité proactive.\n\n–  Consentement explicite et information transparente : pour toute utilisation de l'IA impliquant des\ndonnées personnelles, la Ville s'assurera que les citoyennes et citoyens concernés sont clairement\ninformés de l'utilisation de leurs données et que leur consentement est obtenu de manière explicite lorsque\nnécessaire.\n\n–  Étude d'impact sur la protection des données : avant le déploiement de tout nouveau système d'IA\ntraitant des données personnelles, une étude d'impact sur la protection des données sera réalisée, afin de\ns'assurer que les risques sont identifiés et que des mesures de protection adéquates sont mises en place.",
+      "char_start": 0,
+      "char_end": 2365,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#protection-donnees-cybersecurite-4",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 7,
+      "pdf_page_end": 7
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "geneva-ai-charter.fr#documents-reference-7|a:whole:v2:0000",
+      "source_unit_id": "geneva-ai-charter.fr#documents-reference-7",
+      "text": "7 Documents de référence\n\nLa charte d'utilisation de l'IA de la Ville de Genève s’appuie sur des cadres légaux, des principes éthiques et\ndes bonnes pratiques reconnus au niveau local, national et international pour garantir une adoption de l'IA\nconforme, éthique et sécurisée.\n\nEn Suisse :\n\n–  Stratégie en matière de transformation numérique et d'intelligence artificielle de la\nConfédération suisse (2022-2027)\nDirectives stratégiques sur l'utilisation de l'IA dans le secteur public\n\n–  Loi fédérale sur la protection des données (LPD)\nCadre juridique suisse pour la protection des données personnelles\n\n–  Loi sur l'information du public, l'accès aux documents et la protection des données (LIPAD -\nCanton de Genève)\nRéglementation spécifique au Canton de Genève concernant l'accès à l'information et la protection des\ndonnées\n\n–  Politique des données de la Ville de Genève (2023)\nCadre pour la gestion des données dans la Ville de Genève\n\nÀ l’international :\n\n–  Principes directeurs de l'OCDE pour l’IA (2019)\nDirectives internationales sur l'IA responsable\n\n–  Règlement général sur la protection des données (RGPD)\nRéglementation européenne sur la protection des données applicable dans certains contextes\ntransfrontaliers\n\n–  Règlement de l'UE sur l’IA (AI Act)\nCadre législatif pour l'utilisation de l'IA dans l'Union européenne\n\n–  Déclaration de Montréal pour un développement responsable de l’IA (2018)\nCharte éthique pour une IA responsable, utilisée comme cadre de référence pour des pratiques éthiques\ndans l'IA",
+      "char_start": 0,
+      "char_end": 1529,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#documents-reference-7",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 9,
+      "pdf_page_end": 9
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "geneva-ai-charter.fr#about|a:whole:v2:0000",
+      "source_unit_id": "geneva-ai-charter.fr#about",
+      "text": "À propos de ce document\nL’intelligence artificielle (ci-après « IA ») regroupe\nun ensemble de technologies permettant à des\nsystèmes informatiques de simuler des fonctions\nassociées à l’intelligence humaine, telles que la\ncompréhension du langage, l’apprentissage, la\nprise de décisions ou la résolution de problèmes.\nCes systèmes s’appuient sur des algorithmes et des\ndonnées pour exécuter des tâches de manière\nautonome ou assister les humains, en s’améliorant\navec l’expérience et l’analyse de nouvelles\ninformations.\nL’IA constitue aujourd’hui un levier majeur de la\ntransformation numérique, offrant des opportunités\ninédites pour améliorer l’efficacité, la qualité et\nl’accessibilité des services publics. Elle permet\nd’optimiser les ressources, de simplifier les\nprocessus administratifs et d’améliorer l’expérience\ndes citoyennes et citoyens.\nBien qu’il n’existe pas encore de réglementation\nspécifique à l’IA, son usage s’inscrit dans un cadre\nnormatif existant aux niveaux municipal, cantonal,\nnational et international. La Ville de Genève entend\ntirer parti des opportunités offertes par ces\ntechnologies tout en garantissant un déploiement\nresponsable et maîtrisé au sein de son\nadministration.\nLa gouvernance de l’IA constitue un enjeu clé pour\nminimiser les risques et assurer une utilisation\néthique et sécurisée. À travers cette charte, la Ville\nde Genève définit un cadre pour l’adoption et la\nsupervision des systèmes d’IA, en fixant des\nprincipes directeurs et des exigences de\ngouvernance. Son objectif est de maximiser les\nbénéfices de ces technologies tout en limitant les\nrisques associés, notamment en matière de\nprotection des données, d’impact sociétal et de\nfiabilité des systèmes déployés.\nCette charte s’adresse aux décideurs et décideuses,\nau personnel de la Ville, à la population genevoise\nainsi qu’à toute partie prenante impliquée dans la\nconception, l’utilisation ou la supervision des\nsystèmes d’IA en Ville de Genève. Elle constitue un\nréférentiel évolutif qui s’adaptera aux avancées\ntechnologiques et aux retours d’expérience des\nutilisateurs et utilisatrices des services publics.\nUn guide pratique d’utilisation de l’IA est également\nmis à disposition du personnel de la Ville pour\ndétailler les recommandations opérationnelles et les\nbonnes pratiques d’implémentation.",
+      "char_start": 0,
+      "char_end": 2310,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#about",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 4,
+      "pdf_page_end": 4
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "ai-act.en#art-95|a:whole:v2:0000",
+      "source_unit_id": "ai-act.en#art-95",
+      "text": "Article 95\nCodes of conduct for voluntary application of specific requirements\n1. The AI Office and the Member States shall encourage and facilitate the drawing up of codes of conduct, including \nrelated governance mechanisms, intended to foster the voluntary application to AI systems, other than high-risk AI systems, \nof some or all of the requirements set out in Chapter III, Section 2 taking into account the available technical solutions and \nindustry best practices allowing for the application of such requirements.\n2. The AI Office and the Member States shall facilitate the drawing up of codes of conduct concerning the voluntary \napplication, including by deployers, of specific requirements to all AI systems, on the basis of clear objectives and key \nperformance indicators to measure the achievement of those objectives, including elements such as, but not limited to:\n(a) applicable elements provided for in Union ethical guidelines for trustworthy AI;\n(b) assessing and minimising the impact of AI systems on environmental sustainability, including as regards energy-efficient \nprogramming and techniques for the efficient design, training and use of AI;\n(c) promoting AI literacy, in particular that of persons dealing with the development, operation and use of AI;\n(d) facilitating an inclusive and diverse design of AI systems, including through the establishment of inclusive and diverse \ndevelopment teams and the promotion of stakeholders’ participation in that process;\n(e) assessing and preventing the negative impact of AI systems on vulnerable persons or groups of vulnerable persons, \nincluding as regards accessibility for persons with a disability, as well as on gender equality.\n3. Codes of conduct may be drawn up by individual providers or deployers of AI systems or by organisations \nrepresenting them or by both, including with the involvement of any interested stakeholders and their representative \norganisations, including civil society organisations and academia. Codes of conduct may cover one or more AI systems \ntaking into account the similarity of the intended purpose of the relevant systems.\n4. The AI Office and the Member States shall take into account the specific interests and needs of SMEs, including \nstart-ups, when encouraging and facilitating the drawing up of codes of conduct.",
+      "char_start": 0,
+      "char_end": 2333,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-95",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 113,
+      "pdf_page_end": 113
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "geneva-ai-charter.fr#cadre-juridique-1|a:whole:v2:0000",
+      "source_unit_id": "geneva-ai-charter.fr#cadre-juridique-1",
+      "text": "1 Cadre juridique applicable\n\nL’utilisation de l’intelligence artificielle par la Ville de Genève est encadrée par les règlements et directives\ninternes, les lois suisses et internationales qui garantissent la protection des droits des citoyen nes et citoyens.\n\nParmi les textes de référence, on retrouve :\n\n–     Statut du personnel de la Ville de Genève, notamment l’article 86 relatif au secret de fonction.\n\n–     Directive générale relative à l'utilisation des systèmes d'information et de communication.\n\n–     Directive générale relative à la Classification et la protection de l’information numérique.\n\n–     Charte des valeurs du personnel de la Ville de Genève.\n\n–     Loi sur l'information du public, l'accès aux documents et la protection des données (LIPAD).\n\n–     Loi fédérale sur la protection des données (LPD).\n\n–     Règlement général sur la protection des données (RGPD).\n\n–     Règlement de l'Union européenne sur l’intelligence artificielle (AI Act).\n\nToutes les applications d’IA mises en œuvre par la Ville devront respecter ce cadre juridique et feront l’objet\nd’évaluations régulières pour s’assurer de leur conformité.",
+      "char_start": 0,
+      "char_end": 1145,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#cadre-juridique-1",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 5,
+      "pdf_page_end": 5
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "geneva-ai-charter.fr#domaines-application-3|a:whole:v2:0000",
+      "source_unit_id": "geneva-ai-charter.fr#domaines-application-3",
+      "text": "3 Domaines d'application de l'intelligence artificielle\n\nLa Ville de Genève reconnaît le potentiel de l'IA pour améliorer les services publics, optimiser les processus\ninternes et encourager l'innovation. L’IA sera utilisée dans des domaines spécifiques où elle apporte une réelle\nvaleur ajoutée, tout en respectant les principes d'éthique et de sécurité définis dans cette charte.\n\nLes domaines identifiés incluent, de manière non exhaustive :\n\n–  Automatisation des tâches administratives : l’IA peut automatiser des tâches répétitives et de faible\nvaleur ajoutée pour libérer du temps aux collaborateurs et collaboratrices, améliorant ainsi l'efficacité des\nprocessus internes.\n\n–  Aide à la prise de décision : en analysant des données complexes, l’IA peut offrir des outils d’aide à la\ndécision dans des domaines comme la gestion des infrastructures ou la planification urbaine, tout en\nrestant sous supervision humaine.\n\n–  Création de contenus numériques : l’IA permet de générer des contenus comme des résumés, des\nrapports ou des informations multilingues pour améliorer la communication avec les citoyennes et\ncitoyens.\n\n–  Analyse prédictive et la gestion des infrastructures : en analysant les données en temps réel, l'IA\naide à anticiper les besoins, optimiser les ressources et maintenir les infrastructures publiques.\n\n–  Sécurité publique et la cybersécurité : l'IA contribue à sécuriser les systèmes informatiques municipaux\nen détectant rapidement les menaces potentielles.\n\n–  Interactions avec les citoyennes et citoyens : l'IA facilite l’accès aux services publics grâce à des\nchatbots et assistants virtuels pour répondre aux demandes fréquentes ou guider les démarches.\n\nLa Ville impose des limitations strictes à l’utilisation de l’IA dans les domaines suivants :\n\n–  Surveillance individuelle : toute forme de surveillance intrusive ou de suivi individuel est interdite, sauf\ndans des cas exceptionnels prévus par la législation.\n\n–  Utilisation des données biométriques : l’utilisation de l’IA pour des technologies de reconnaissance\nbiométrique, notamment faciale, dans l’espace public est interdite, sauf dans des cas exceptionnels\nprévus par la législation.\n\n–  Décisions entièrement automatisées : les systèmes IA ne peuvent pas prendre de décisions\nautomatisées affectant de manière significative les droits ou conditions des citoyennes et citoyens sans\nintervention humaine (principe « Human-in-the-loop »).\n\n–  Scoring social : la mise en place de systèmes de notation ou de classement social est strictement\nprohibée, car elle va à l'encontre du principe directeur sur l’éthique.",
+      "char_start": 0,
+      "char_end": 2613,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#domaines-application-3",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 6,
+      "pdf_page_end": 6
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "geneva-ai-charter.fr#formation-accompagnement-6|a:whole:v2:0000",
+      "source_unit_id": "geneva-ai-charter.fr#formation-accompagnement-6",
+      "text": "6 Formation et accompagnement des collaborateurs et collaboratrices\n\nL’adoption de l’IA par la Ville de Genève nécessite que les collaborateurs et collaboratrices disposent des\ncompétences requises pour comprendre, utiliser, gérer et superviser les systèmes IA. La Ville s’engage à\nproposer un programme de formation et d’accompagnement pour assurer une utilisation éclairée et\nresponsable de ces technologies.\n\nLa sensibilisation à l’éthique de l’IA est un axe essentiel. Les collaborateurs et collaboratrices seront\nformées aux principes d'équité, d'inclusion et de non-discrimination, et apprendront à identifier les biais\nalgorithmiques et à en minimiser l'impact. Cette sensibilisation garantit que l’IA est utilisée en respectant les\nvaleurs de la Ville.\n\nLa formation continue sur les aspects techniques et juridiques de l'IA sera assurée pour les collaborateurs et\ncollaboratrices impliquées dans ces projets. Ce programme couvrira notamment la bonne utilisation des outils\nde productivité individuelle utilisant l’IA.\n\nLa Ville mettra également à leur disposition un ensemble de ressources adaptées pour les aider à intégrer\nl'IA de manière efficace et responsable dans leurs pratiques professionnelles. Ces ressources incluront des\nbases de connaissances, des guides pratiques, des tu  toriels détaillés, des vidéos explicatives, etc.\n\nLa Ville encourage une        afin de renforcer les synergies autour de l’IA. Les équipes partagent leurs expériences\net bonnes pratiques pour optimiser l’usage de l’IA, et un réseau de référentes et référents IA est instauré pour\npartager les expériences et les connaissances, et ainsi assurer une cohérence dans l'adoption de cette\ntechnologie dans toute l’administration municipale.\n\nEnfin, la responsabilisation et participation des collaborateurs et collaboratrices est encouragée. Chaque\nmembre impliqué dans un projet IA est invité à superviser les systèmes, à fournir des retours réguliers sur leurs\nperformances et à proposer des améliorations pour s'assurer que les objectifs éthiques et opérationnels sont\natteints.",
+      "char_start": 0,
+      "char_end": 2072,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#formation-accompagnement-6",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 8,
+      "pdf_page_end": 9
+    }
+  ],
+  "language": "en"
+}

@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_0c02f2e6abe9c904016af1a930634c87d2bce0c5a9c3a1caf3",
+    "access_programs": null,
+    "created_at": 1794222384.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_0c02f2e6abe9c904016af1a931378487d2bb1e840e28958b8d",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"partial\",\"language\":\"en\",\"claims\":[{\"text\":\"Article 15 does not name or mandate any single penetration-testing toolkit. It requires appropriate cybersecurity solutions and resilience against unauthorised attempts to exploit system vulnerabilities.\",\"evidence\":[{\"citation_id\":\"S2\",\"quote\":\"The technical solutions aiming to ensure the cybersecurity of high-risk AI systems shall be appropriate to the relevant circumstances and the risks.\"},{\"citation_id\":\"S2\",\"quote\":\"High-risk AI systems shall be resilient against attempts by unauthorised third parties to alter their use, outputs or performance by exploiting system vulnerabilities.\"}]}],\"unsupported_parts\":[\"Identifying a single named toolkit that Article 15 mandates; the supplied Article 15 text names no toolkit.\"],\"caveats\":[],\"abstention_reason\":null,\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794222386.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 9323,
+      "input_tokens_details": {
+        "cache_write_tokens": 9320,
+        "cached_tokens": 0
+      },
+      "output_tokens": 178,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 9501
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "ai-act.en#art-60|a:whole:v1:0000",
+      "source_unit_id": "ai-act.en#art-60",
+      "text": "Article 60\nTesting of high-risk AI systems in real world conditions outside AI regulatory sandboxes\n1. Testing of high-risk AI systems in real world conditions outside AI regulatory sandboxes may be conducted by \nproviders or prospective providers of high-risk AI systems listed in Annex III, in accordance with this Article and the \nreal-world testing plan referred to in this Article, without prejudice to the prohibitions under Article 5.\nThe Commission shall, by means of implementing acts, specify the detailed elements of the real-world testing plan. Those \nimplementing acts shall be adopted in accordance with the examination procedure referred to in Article 98(2).\nThis paragraph shall be without prejudice to Union or national law on the testing in real world conditions of high-risk AI \nsystems related to products covered by Union harmonisation legislation listed in Annex I.\n2. Providers or prospective providers may conduct testing of high-risk AI systems referred to in Annex III in real world \nconditions at any time before the placing on the market or the putting into service of the AI system on their own or in \npartnership with one or more deployers or prospective deployers.\n3. The testing of high-risk AI systems in real world conditions under this Article shall be without prejudice to any ethical \nreview that is required by Union or national law.\n4. Providers or prospective providers may conduct the testing in real world conditions only where all of the following \nconditions are met:\n(a) the provider or prospective provider has drawn up a real-world testing plan and submitted it to the market surveillance \nauthority in the Member State where the testing in real world conditions is to be conducted;\n(b) the market surveillance authority in the Member State where the testing in real world conditions is to be conducted has \napproved the testing in real world conditions and the real-world testing plan; where the market surveillance authority \nhas not provided an answer within 30 days, the testing in real world conditions and the real-world testing plan shall be \nunderstood to have been approved; where national law does not provide for a tacit approval, the testing in real world \nconditions shall remain subject to an authorisation;\n(c) the provider or prospective provider, with the exception of providers or prospective providers of high-risk AI systems \nreferred to in points 1, 6 and 7 of Annex III in the areas of law enforcement, migration, asylum and border control \nmanagement, and high-risk AI systems referred to in point 2 of Annex III has registered the testing in real world \nconditions in accordance with Article 71(4) with a Union-wide unique single identification number and with the \ninformation specified in Annex IX; the provider or prospective provider of high-risk AI systems referred to in points 1, \n6 and 7 of Annex III in the areas of law enforcement, migration, asylum and border control management, has registered \nthe testing in real-world conditions in the secure non-public section of the EU database according to Article 49(4), point \n(d), with a Union-wide unique single identification number and with the information specified therein; the provider or \nprospective provider of high-risk AI systems referred to in point 2 of Annex III has registered the testing in real-world \nconditions in accordance with Article 49(5);\n\n(d) the provider or prospective provider conducting the testing in real world conditions is established in the Union or has \nappointed a legal representative who is established in the Union;\n(e) data collected and processed for the purpose of the testing in real world conditions shall be transferred to third \ncountries only provided that appropriate and applicable safeguards under Union law are implemented;\n(f) the testing in real world conditions does not last longer than necessary to achieve its objectives and in any case not \nlonger than six months, which may be extended for an additional period of six months, subject to prior notification by \nthe provider or prospective provider to the market surveillance authority, accompanied by an explanation of the need \nfor such an extension;\n(g) the subjects of the testing in real world conditions who are persons belonging to vulnerable groups due to their age or \ndisability, are appropriately protected;\n(h) where a provider or prospective provider organises the testing in real world conditions in cooperation with one or more \ndeployers or prospective deployers, the latter have been informed of all aspects of the testing that are relevant to their \ndecision to participate, and given the relevant instructions for use of the AI system referred to in Article 13; the \nprovider or prospective provider and the deployer or prospective deployer shall conclude an agreement specifying their \nroles and responsibilities with a view to ensuring compliance with the provisions for testing in real world conditions \nunder this Regulation and under other applicable Union and national law;\n(i) the subjects of the testing in real world conditions have given informed consent in accordance with Article 61, or in the \ncase of law enforcement, where the seeking of informed consent would prevent the AI system from being tested, the \ntesting itself and the outcome of the testing in the real world conditions shall not have any negative effect on the \nsubjects, and their personal data shall be deleted after the test is performed;\n(j) the testing in real world conditions is effectively overseen by the provider or prospective provider, as well as by \ndeployers or prospective deployers through persons who are suitably qualified in the relevant field and have the \nnecessary capacity, training and authority to perform their tasks;\n(k) the predictions, recommendations or decisions of the AI system can be effectively reversed and disregarded.\n5. Any subjects of the testing in real world conditions, or their legally designated representative, as appropriate, may, \nwithout any resulting detriment and without having to provide any justification, withdraw from the testing at any time by \nrevoking their informed consent and may request the immediate and permanent deletion of their personal data. The \nwithdrawal of the informed consent shall not affect the activities already carried out.\n6. In accordance with Article 75, Member States shall confer on their market surveillance authorities the powers of \nrequiring providers and prospective providers to provide information, of carrying out unannounced remote or on-site \ninspections, and of performing checks on the conduct of the testing in real world conditions and the related high-risk AI \nsystems. Market surveillance authorities shall use those powers to ensure the safe development of testing in real world \nconditions.\n7. Any serious incident identified in the course of the testing in real world conditions shall be reported to the national \nmarket surveillance authority in accordance with Article 73. The provider or prospective provider shall adopt immediate \nmitigation measures or, failing that, shall suspend the testing in real world conditions until such mitigation takes place, or \notherwise terminate it. The provider or prospective provider shall establish a procedure for the prompt recall of the AI \nsystem upon such termination of the testing in real world conditions.\n8. Providers or prospective providers shall notify the national market surveillance authority in the Member State where \nthe testing in real world conditions is to be conducted of the suspension or termination of the testing in real world \nconditions and of the final outcomes.\n9. The provider or prospective provider shall be liable under applicable Union and national liability law for any damage \ncaused in the course of their testing in real world conditions.",
+      "char_start": 0,
+      "char_end": 7853,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-60",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 92,
+      "pdf_page_end": 93
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "ai-act.en#art-15|a:whole:v1:0000",
+      "source_unit_id": "ai-act.en#art-15",
+      "text": "Article 15\nAccuracy, robustness and cybersecurity\n1. High-risk AI systems shall be designed and developed in such a way that they achieve an appropriate level of accuracy, \nrobustness, and cybersecurity, and that they perform consistently in those respects throughout their lifecycle.\n2. To address the technical aspects of how to measure the appropriate levels of accuracy and robustness set out in \nparagraph 1 and any other relevant performance metrics, the Commission shall, in cooperation with relevant stakeholders \nand organisations such as metrology and benchmarking authorities, encourage, as appropriate, the development of \nbenchmarks and measurement methodologies.\n3. The levels of accuracy and the relevant accuracy metrics of high-risk AI systems shall be declared in the accompanying \ninstructions of use.\n4. High-risk AI systems shall be as resilient as possible regarding errors, faults or inconsistencies that may occur within \nthe system or the environment in which the system operates, in particular due to their interaction with natural persons or \nother systems. Technical and organisational measures shall be taken in this regard.\nThe robustness of high-risk AI systems may be achieved through technical redundancy solutions, which may include \nbackup or fail-safe plans.\nHigh-risk AI systems that continue to learn after being placed on the market or put into service shall be developed in such \na way as to eliminate or reduce as far as possible the risk of possibly biased outputs influencing input for future operations \n(feedback loops), and as to ensure that any such feedback loops are duly addressed with appropriate mitigation measures.\n5. High-risk AI systems shall be resilient against attempts by unauthorised third parties to alter their use, outputs or \nperformance by exploiting system vulnerabilities.\nThe technical solutions aiming to ensure the cybersecurity of high-risk AI systems shall be appropriate to the relevant \ncircumstances and the risks.\nThe technical solutions to address AI specific vulnerabilities shall include, where appropriate, measures to prevent, detect, \nrespond to, resolve and control for attacks trying to manipulate the training data set (data poisoning), or pre-trained \ncomponents used in training (model poisoning), inputs designed to cause the AI model to make a mistake (adversarial \nexamples or model evasion), confidentiality attacks or model flaws.\n\nSECTION 3\nObligations of providers and deployers of high-risk AI systems and other parties",
+      "char_start": 0,
+      "char_end": 2515,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-15",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 61,
+      "pdf_page_end": 62
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "ai-act.en#art-13|a:whole:v1:0000",
+      "source_unit_id": "ai-act.en#art-13",
+      "text": "Article 13\nTransparency and provision of information to deployers\n1. High-risk AI systems shall be designed and developed in such a way as to ensure that their operation is sufficiently \ntransparent to enable deployers to interpret a system’s output and use it appropriately. An appropriate type and degree of \ntransparency shall be ensured with a view to achieving compliance with the relevant obligations of the provider and \ndeployer set out in Section 3.\n2. High-risk AI systems shall be accompanied by instructions for use in an appropriate digital format or otherwise that \ninclude concise, complete, correct and clear information that is relevant, accessible and comprehensible to deployers.\n3. The instructions for use shall contain at least the following information:\n(a) the identity and the contact details of the provider and, where applicable, of its authorised representative;\n(b) the characteristics, capabilities and limitations of performance of the high-risk AI system, including:\n(i) its intended purpose;\n(ii) the level of accuracy, including its metrics, robustness and cybersecurity referred to in Article 15 against which the \nhigh-risk AI system has been tested and validated and which can be expected, and any known and foreseeable \ncircumstances that may have an impact on that expected level of accuracy, robustness and cybersecurity;\n(iii) any known or foreseeable circumstance, related to the use of the high-risk AI system in accordance with its \nintended purpose or under conditions of reasonably foreseeable misuse, which may lead to risks to the health and \nsafety or fundamental rights referred to in Article 9(2);\n(iv) where applicable, the technical capabilities and characteristics of the high-risk AI system to provide information \nthat is relevant to explain its output;\n\n(v) when appropriate, its performance regarding specific persons or groups of persons on which the system is \nintended to be used;\n(vi) when appropriate, specifications for the input data, or any other relevant information in terms of the training, \nvalidation and testing data sets used, taking into account the intended purpose of the high-risk AI system;\n(vii) where applicable, information to enable deployers to interpret the output of the high-risk AI system and use it \nappropriately;\n(c) the changes to the high-risk AI system and its performance which have been pre-determined by the provider at the \nmoment of the initial conformity assessment, if any;\n(d) the human oversight measures referred to in Article 14, including the technical measures put in place to facilitate the \ninterpretation of the outputs of the high-risk AI systems by the deployers;\n(e) the computational and hardware resources needed, the expected lifetime of the high-risk AI system and any necessary \nmaintenance and care measures, including their frequency, to ensure the proper functioning of that AI system, including \nas regards software updates;\n(f) where relevant, a description of the mechanisms included within the high-risk AI system that allows deployers to \nproperly collect, store and interpret the logs in accordance with Article 12.",
+      "char_start": 0,
+      "char_end": 3141,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-13",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 59,
+      "pdf_page_end": 60
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "ai-act.en#art-42|a:whole:v1:0000",
+      "source_unit_id": "ai-act.en#art-42",
+      "text": "Article 42\nPresumption of conformity with certain requirements\n1. High-risk AI systems that have been trained and tested on data reflecting the specific geographical, behavioural, \ncontextual or functional setting within which they are intended to be used shall be presumed to comply with the relevant \nrequirements laid down in Article 10(4).\n2. High-risk AI systems that have been certified or for which a statement of conformity has been issued under \na cybersecurity scheme pursuant to Regulation (EU) 2019/881 and the references of which have been published in the \nOfficial Journal of the European Union shall be presumed to comply with the cybersecurity requirements set out in Article 15 \nof this Regulation in so far as the cybersecurity certificate or statement of conformity or parts thereof cover those \nrequirements.",
+      "char_start": 0,
+      "char_end": 829,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-42",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 77,
+      "pdf_page_end": 77
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "ai-act.en#art-49|a:whole:v1:0000",
+      "source_unit_id": "ai-act.en#art-49",
+      "text": "Article 49\nRegistration\n1. Before placing on the market or putting into service a high-risk AI system listed in Annex III, with the exception of \nhigh-risk AI systems referred to in point 2 of Annex III, the provider or, where applicable, the authorised representative \nshall register themselves and their system in the EU database referred to in Article 71.\n2. Before placing on the market or putting into service an AI system for which the provider has concluded that it is not \nhigh-risk according to Article 6(3), that provider or, where applicable, the authorised representative shall register \nthemselves and that system in the EU database referred to in Article 71.\n3. Before putting into service or using a high-risk AI system listed in Annex III, with the exception of high-risk AI \nsystems listed in point 2 of Annex III, deployers that are public authorities, Union institutions, bodies, offices or agencies or \npersons acting on their behalf shall register themselves, select the system and register its use in the EU database referred to \nin Article 71.\n\n4. For high-risk AI systems referred to in points 1, 6 and 7 of Annex III, in the areas of law enforcement, migration, \nasylum and border control management, the registration referred to in paragraphs 1, 2 and 3 of this Article shall be in \na secure non-public section of the EU database referred to in Article 71 and shall include only the following information, as \napplicable, referred to in:\n(a) Section A, points 1 to 10, of Annex VIII, with the exception of points 6, 8 and 9;\n(b) Section B, points 1 to 5, and points 8 and 9 of Annex VIII;\n(c) Section C, points 1 to 3, of Annex VIII;\n(d) points 1, 2, 3 and 5, of Annex IX.\nOnly the Commission and national authorities referred to in Article 74(8) shall have access to the respective restricted \nsections of the EU database listed in the first subparagraph of this paragraph.\n5. High-risk AI systems referred to in point 2 of Annex III shall be registered at national level.\nCHAPTER IV\nTRANSPARENCY OBLIGATIONS FOR PROVIDERS AND DEPLOYERS OF CERTAIN AI SYSTEMS",
+      "char_start": 0,
+      "char_end": 2085,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-49",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 81,
+      "pdf_page_end": 82
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "ai-act.en#art-74|a:whole:v1:0000",
+      "source_unit_id": "ai-act.en#art-74",
+      "text": "Article 74\nMarket surveillance and control of AI systems in the Union market\n1. Regulation (EU) 2019/1020 shall apply to AI systems covered by this Regulation. For the purposes of the effective \nenforcement of this Regulation:\n\n(a) any reference to an economic operator under Regulation (EU) 2019/1020 shall be understood as including all operators \nidentified in Article 2(1) of this Regulation;\n(b) any reference to a product under Regulation (EU) 2019/1020 shall be understood as including all AI systems falling \nwithin the scope of this Regulation.\n2. As part of their reporting obligations under Article 34(4) of Regulation (EU) 2019/1020, the market surveillance \nauthorities shall report annually to the Commission and relevant national competition authorities any information \nidentified in the course of market surveillance activities that may be of potential interest for the application of Union law on \ncompetition rules. They shall also annually report to the Commission about the use of prohibited practices that occurred \nduring that year and about the measures taken.\n3. For high-risk AI systems related to products covered by the Union harmonisation legislation listed in Section A of \nAnnex I, the market surveillance authority for the purposes of this Regulation shall be the authority responsible for market \nsurveillance activities designated under those legal acts.\nBy derogation from the first subparagraph, and in appropriate circumstances, Member States may designate another \nrelevant authority to act as a market surveillance authority, provided they ensure coordination with the relevant sectoral \nmarket surveillance authorities responsible for the enforcement of the Union harmonisation legislation listed in Annex I.\n4. The procedures referred to in Articles 79 to 83 of this Regulation shall not apply to AI systems related to products \ncovered by the Union harmonisation legislation listed in section A of Annex I, where such legal acts already provide for \nprocedures ensuring an equivalent level of protection and having the same objective. In such cases, the relevant sectoral \nprocedures shall apply instead.\n5. Without prejudice to the powers of market surveillance authorities under Article 14 of Regulation (EU) 2019/1020, \nfor the purpose of ensuring the effective enforcement of this Regulation, market surveillance authorities may exercise the \npowers referred to in Article 14(4), points (d) and (j), of that Regulation remotely, as appropriate.\n6. For high-risk AI systems placed on the market, put into service, or used by financial institutions regulated by Union \nfinancial services law, the market surveillance authority for the purposes of this Regulation shall be the relevant national \nauthority responsible for the financial supervision of those institutions under that legislation in so far as the placing on the \nmarket, putting into service, or the use of the AI system is in direct connection with the provision of those financial \nservices.\n7. By way of derogation from paragraph 6, in appropriate circumstances, and provided that coordination is ensured, \nanother relevant authority may be identified by the Member State as market surveillance authority for the purposes of this \nRegulation.\nNational market surveillance authorities supervising regulated credit institutions regulated under Directive 2013/36/EU, \nwhich are participating in the Single Supervisory Mechanism established by Regulation (EU) No 1024/2013, should report, \nwithout delay, to the European Central Bank any information identified in the course of their market surveillance activities \nthat may be of potential interest for the prudential supervisory tasks of the European Central Bank specified in that \nRegulation.\n8. For high-risk AI systems listed in point 1 of Annex III to this Regulation, in so far as the systems are used for law \nenforcement purposes, border management and justice and democracy, and for high-risk AI systems listed in points 6, 7 \nand 8 of Annex III to this Regulation, Member States shall designate as market surveillance authorities for the purposes of \nthis Regulation either the competent data protection supervisory authorities under Regulation (EU) 2016/679 or Directive \n(EU) 2016/680, or any other authority designated pursuant to the same conditions laid down in Articles 41 to 44 of \nDirective (EU) 2016/680. Market surveillance activities shall in no way affect the independence of judicial authorities, or \notherwise interfere with their activities when acting in their judicial capacity.\n9. Where Union institutions, bodies, offices or agencies fall within the scope of this Regulation, the European Data \nProtection Supervisor shall act as their market surveillance authority, except in relation to the Court of Justice of the \nEuropean Union acting in its judicial capacity.\n10. Member States shall facilitate coordination between market surveillance authorities designated under this Regulation \nand other relevant national authorities or bodies which supervise the application of Union harmonisation legislation listed \nin Annex I, or in other Union law, that might be relevant for the high-risk AI systems referred to in Annex III.\n\n11. Market surveillance authorities and the Commission shall be able to propose joint activities, including joint \ninvestigations, to be conducted by either market surveillance authorities or market surveillance authorities jointly with the \nCommission, that have the aim of promoting compliance, identifying non-compliance, raising awareness or providing \nguidance in relation to this Regulation with respect to specific categories of high-risk AI systems that are found to present \na serious risk across two or more Member States in accordance with Article 9 of Regulation (EU) 2019/1020. The AI Office \nshall provide coordination support for joint investigations.\n12. Without prejudice to the powers provided for under Regulation (EU) 2019/1020, and where relevant and limited to \nwhat is necessary to fulfil their tasks, the market surveillance authorities shall be granted full access by providers to the \ndocumentation as well as the training, validation and testing data sets used for the development of high-risk AI systems, \nincluding, where appropriate and subject to security safeguards, through application programming interfaces (API) or other \nrelevant technical means and tools enabling remote access.\n13. Market surveillance authorities shall be granted access to the source code of the high-risk AI system upon a reasoned \nrequest and only when both of the following conditions are fulfilled:\n(a) access to source code is necessary to assess the conformity of a high-risk AI system with the requirements set out in \nChapter III, Section 2; and\n(b) testing or auditing procedures and verifications based on the data and documentation provided by the provider have \nbeen exhausted or proved insufficient.\n14. Any information or documentation obtained by market surveillance authorities shall be treated in accordance with \nthe confidentiality obligations set out in Article 78.",
+      "char_start": 0,
+      "char_end": 7105,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-74",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 102,
+      "pdf_page_end": 104
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "ai-act.en#art-2|a:whole:v1:0000",
+      "source_unit_id": "ai-act.en#art-2",
+      "text": "Article 2\nScope\n1. This Regulation applies to:\n(a) providers placing on the market or putting into service AI systems or placing on the market general-purpose AI models \nin the Union, irrespective of whether those providers are established or located within the Union or in a third country;\n(b) deployers of AI systems that have their place of establishment or are located within the Union;\n(c) providers and deployers of AI systems that have their place of establishment or are located in a third country, where the \noutput produced by the AI system is used in the Union;\n(d) importers and distributors of AI systems;\n(e) product manufacturers placing on the market or putting into service an AI system together with their product and \nunder their own name or trademark;\n(f) authorised representatives of providers, which are not established in the Union;\n(g) affected persons that are located in the Union.\n2. For AI systems classified as high-risk AI systems in accordance with Article 6(1) related to products covered by the \nUnion harmonisation legislation listed in Section B of Annex I, only Article 6(1), Articles 102 to 109 and Article 112 apply. \nArticle 57 applies only in so far as the requirements for high-risk AI systems under this Regulation have been integrated in \nthat Union harmonisation legislation.\n3. This Regulation does not apply to areas outside the scope of Union law, and shall not, in any event, affect the \ncompetences of the Member States concerning national security, regardless of the type of entity entrusted by the Member \nStates with carrying out tasks in relation to those competences.\nThis Regulation does not apply to AI systems where and in so far they are placed on the market, put into service, or used \nwith or without modification exclusively for military, defence or national security purposes, regardless of the type of entity \ncarrying out those activities.\nThis Regulation does not apply to AI systems which are not placed on the market or put into service in the Union, where \nthe output is used in the Union exclusively for military, defence or national security purposes, regardless of the type of \nentity carrying out those activities.\n4. This Regulation applies neither to public authorities in a third country nor to international organisations falling \nwithin the scope of this Regulation pursuant to paragraph 1, where those authorities or organisations use AI systems in the \nframework of international cooperation or agreements for law enforcement and judicial cooperation with the Union or \nwith one or more Member States, provided that such a third country or international organisation provides adequate \nsafeguards with respect to the protection of fundamental rights and freedoms of individuals.\n5. This Regulation shall not affect the application of the provisions on the liability of providers of intermediary services \nas set out in Chapter II of Regulation (EU) 2022/2065.\n\n6. This Regulation does not apply to AI systems or AI models, including their output, specifically developed and put into \nservice for the sole purpose of scientific research and development.\n7. Union law on the protection of personal data, privacy and the confidentiality of communications applies to personal \ndata processed in connection with the rights and obligations laid down in this Regulation. This Regulation shall not affect \nRegulation (EU) 2016/679 or (EU) 2018/1725, or Directive 2002/58/EC or (EU) 2016/680, without prejudice to Article \n10(5) and Article 59 of this Regulation.\n8. This Regulation does not apply to any research, testing or development activity regarding AI systems or AI models \nprior to their being placed on the market or put into service. Such activities shall be conducted in accordance with \napplicable Union law. Testing in real world conditions shall not be covered by that exclusion.\n9. This Regulation is without prejudice to the rules laid down by other Union legal acts related to consumer protection \nand product safety.\n10. This Regulation does not apply to obligations of deployers who are natural persons using AI systems in the course of \na purely personal non-professional activity.\n11. This Regulation does not preclude the Union or Member States from maintaining or introducing laws, regulations or \nadministrative provisions which are more favourable to workers in terms of protecting their rights in respect of the use of \nAI systems by employers, or from encouraging or allowing the application of collective agreements which are more \nfavourable to workers.\n12. This Regulation does not apply to AI systems released under free and open-source licences, unless they are placed on \nthe market or put into service as high-risk AI systems or as an AI system that falls under Article 5 or 50.",
+      "char_start": 0,
+      "char_end": 4784,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-2",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 45,
+      "pdf_page_end": 46
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "ai-act.en#art-82|a:whole:v1:0000",
+      "source_unit_id": "ai-act.en#art-82",
+      "text": "Article 82\nCompliant AI systems which present a risk\n1. Where, having performed an evaluation under Article 79, after consulting the relevant national public authority \nreferred to in Article 77(1), the market surveillance authority of a Member State finds that although a high-risk AI system \ncomplies with this Regulation, it nevertheless presents a risk to the health or safety of persons, to fundamental rights, or to \nother aspects of public interest protection, it shall require the relevant operator to take all appropriate measures to ensure \nthat the AI system concerned, when placed on the market or put into service, no longer presents that risk without undue \ndelay, within a period it may prescribe.\n\n2. The provider or other relevant operator shall ensure that corrective action is taken in respect of all the AI systems \nconcerned that it has made available on the Union market within the timeline prescribed by the market surveillance \nauthority of the Member State referred to in paragraph 1.\n3. The Member States shall immediately inform the Commission and the other Member States of a finding under \nparagraph 1. That information shall include all available details, in particular the data necessary for the identification of the \nAI system concerned, the origin and the supply chain of the AI system, the nature of the risk involved and the nature and \nduration of the national measures taken.\n4. The Commission shall without undue delay enter into consultation with the Member States concerned and the \nrelevant operators, and shall evaluate the national measures taken. On the basis of the results of that evaluation, the \nCommission shall decide whether the measure is justified and, where necessary, propose other appropriate measures.\n5. The Commission shall immediately communicate its decision to the Member States concerned and to the relevant \noperators. It shall also inform the other Member States.",
+      "char_start": 0,
+      "char_end": 1929,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-82",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 108,
+      "pdf_page_end": 109
+    }
+  ],
+  "language": "en"
+}

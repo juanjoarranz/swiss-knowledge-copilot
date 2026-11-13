@@ -52,7 +52,8 @@ def test_calls_the_answer_operation_once_and_prints_the_rendered_result(result, 
     code = terminal_main(arguments(), answer_question=answer_question)
     answer_question.assert_called_once_with(
         QUESTION, language="en", strategy="a", retrieval_path="reranked",
-        doc_id=None, source_language=None, publisher=None, max_output_tokens=2048,
+        corpus_version="v2", doc_id=None, source_language=None,
+        publisher=None, max_output_tokens=2048,
     )
     assert code == 0
     assert result == before
@@ -70,6 +71,7 @@ def test_explicit_filters_and_output_allowance_reach_the_answer_operation(result
     assert terminal_main(argv, answer_question=answer_question) == 0
     answer_question.assert_called_once_with(
         QUESTION, language="en", strategy="b", retrieval_path="vector",
+        corpus_version="v2",
         doc_id="fadp", source_language="fr", publisher="Example Publisher",
         max_output_tokens=512,
     )
@@ -81,6 +83,15 @@ def test_all_existing_retrieval_paths_can_be_requested(result, capsys, path):
     answer_question = Mock(return_value=result)
     assert terminal_main(arguments(retrieval_path=path), answer_question=answer_question) == 0
     assert answer_question.call_args.kwargs["retrieval_path"] == path
+    capsys.readouterr()
+
+
+def test_frozen_v1_remains_an_explicit_terminal_option(result, capsys):
+    answer_question = Mock(return_value=result)
+    assert terminal_main(
+        arguments(corpus_version="v1"), answer_question=answer_question
+    ) == 0
+    assert answer_question.call_args.kwargs["corpus_version"] == "v1"
     capsys.readouterr()
 
 

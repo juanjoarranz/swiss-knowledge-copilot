@@ -208,3 +208,32 @@ def test_preparation_accepts_a_valid_abstention(response, answer):
 def test_preparation_does_not_print_diagnostics(response, passages, capsys):
     prepare_generation_response(response, passages, language="en")
     assert capsys.readouterr() == ("", "")
+
+
+def test_preparation_records_apostrophe_alignment_and_keeps_source_literal(
+    response, passages, answer
+):
+    passages[0]["text"] = "Les personnes sont informées de l'utilisation de leurs données."
+    answer["language"] = "fr"
+    answer["claims"][0]["text"] = "Les personnes sont informées de l'usage des données."
+    answer["claims"][0]["evidence"][0]["quote"] = (
+        "informées de l’utilisation de leurs données"
+    )
+    response.output[0].content[0].text = json.dumps(answer, ensure_ascii=False)
+
+    prepared = prepare_generation_response(response, passages, language="fr")
+
+    assert prepared["answer"]["claims"][0]["evidence"][0]["quote"] == (
+        "informées de l'utilisation de leurs données"
+    )
+    assert prepared["quote_alignments"] == [
+        {
+            "claim_index": 0,
+            "evidence_index": 0,
+            "citation_id": "S1",
+            "original_quote": "informées de l’utilisation de leurs données",
+            "aligned_quote": "informées de l'utilisation de leurs données",
+            "method": "whitespace+apostrophe",
+        }
+    ]
+    assert validate_answer(prepared["answer"], passages, language="fr") is None

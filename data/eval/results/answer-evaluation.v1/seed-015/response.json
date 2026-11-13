@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_0a06b02cb8f38909016af1a52083c887d288ee64b6f3192c6d",
+    "access_programs": null,
+    "created_at": 1794221344.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_0a06b02cb8f38909016af1a521166c87d2b831f9e3d42c1506",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"complete\",\"language\":\"en\",\"claims\":[{\"text\":\"Only if the dataset is pseudonymised so that the people concerned cannot be identified using additional information; otherwise it should not be entered. The guidance says not to enter personal data and specifically cautions that pseudonymised entries must not permit identification from additional information.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"Do not enter personal data6 of any kind.\"},{\"citation_id\":\"S1\",\"quote\":\"In the case of anonymised or pseudonymised entries, \\nensure conclusions cannot be drawn about the person concerned on the basis of additional \\ninformation\"}]}],\"unsupported_parts\":[],\"caveats\":[\"The guidance is a factsheet versioned 2024-01-18; it does not address the particulars of this dataset or tool.\"],\"abstention_reason\":null,\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794221346.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7514,
+      "input_tokens_details": {
+        "cache_write_tokens": 7511,
+        "cached_tokens": 0
+      },
+      "output_tokens": 194,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7708
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "bk-generative-ai-factsheet.en#entering-information|a:whole:v1:0000",
+      "source_unit_id": "bk-generative-ai-factsheet.en#entering-information",
+      "text": "➔ Be careful when entering information:  \nNever enter personal data or sensitive information into these tools!  \n- Do not enter information classified as internal, confidential or secret 4;\n- do not enter texts that although not classified still contain sensitive information, for example because they are protected by data secrecy (official secrecy, special (professional) secrets, contractually protected information)5;  \nCaution is advised when entering images, private photos, sound recordings, videos, simulations and code;  \n- Do not enter personal data6 of any kind. In the case of anonymised or pseudonymised entries, \nensure conclusions cannot be drawn about the person concerned on the basis of additional \ninformation (for example, the name has been changed, but the person in question can be identified relatively easily based on the date of birth, gender and place of residence).  \nIf you are unsure whether the information and data you wish to use qualify as confidential, do not enter \nthem and refrain from using generative AI tools. Information that has already been published publicly \n(on the internet), such as Open Government Data (OGD) may be used.7\n\n4 See Art. 13 ISG (SR 128) and Art. 18 ff. ISV (SR 128.1)\n5 For official secrecy, see Art. 320 SCC (SR 311.0); Professional secrets are, for example, medical confidentiality or tax secrecy; contractual non-disclosure agreements must also be respected.\n6 Any information relating to an identified or identifiable natural person (Art. 5 let. a FADP [ SR 235.1]); see also the FDPIC news in brief.\n7 See Art. 10 EMOTA (BBl 2023 787)",
+      "char_start": 0,
+      "char_end": 1602,
+      "doc_id": "bk-generative-ai-factsheet",
+      "language": "en",
+      "locator": "bk-generative-ai-factsheet#entering-information",
+      "title": "Factsheet on the use of generative AI tools in the Federal Administration",
+      "publisher": "Federal Chancellery (BK)",
+      "canonical_url": "https://www.bk.admin.ch/en/use-of-ai-systems",
+      "authority": "courtesy translation",
+      "fetch_date": "2026-09-04",
+      "source_version": "v1.2, 2024-01-18",
+      "source_date_kind": "versioned",
+      "source_date_value": "2024-01-18",
+      "source_date_precision": "day",
+      "raw_file": "bk-generative-ai-factsheet.en.pdf",
+      "raw_sha256": "bc429c1aedf6478a8d7d780f02ff09f0c950e9c3f97d801ee18e431399b40f96",
+      "source_format": "pdf",
+      "pdf_page_start": 1,
+      "pdf_page_end": 2
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "bk-generative-ai-factsheet.fr#entering-information|a:whole:v1:0000",
+      "source_unit_id": "bk-generative-ai-factsheet.fr#entering-information",
+      "text": "➔ Attention lors de la saisie! \nIl ne faut en aucun cas saisir des données personnelles ou des informations sensibles dans ces outils:  \n- ne saisissez pas d’informations classées comme internes, confidentielles ou secrètes 4;  \n- ne saisissez aucun texte qui, bien que non classifié, contient des informations sensibles, p.  ex. \nparce qu’il est soumis à une obligation de confidentialité (secrets de fonction, secrets (professionnels) particuliers, informations expressément protégées par un accord)5.  \nDe même, la prudence s’impose lors de la saisie d’images, de photos privées, d’enregistrements sonores, de vidéos, de simulations et de codes; \n- ne saisissez jamais de données personnelles6 de quelque nature que ce soit. Lors de la saisie \nde données anonymisées ou pseudonymisées, veillez bien à ce qu’il soit impossible d’identifier \nles personnes concernées sur la base d’informations complémentaires (si p. ex. vous changez \nle nom d’une personne, mais conservez sa date de naissance, son sexe ou son quartier de \nrésidence, il est relativement facile de retrouver la personne concernée).  \nSi vous doutez que les informations et les données puissent être utilisées avec l’IA, renoncez purement et simplement à les saisir dans un outil d’IA générative. Vous pouvez utiliser toutes les informations publiées (sur Internet), p. ex. les données publiques ouvertes (Open Government Data - OGD)7.\n\n4  Voir art. 13 LSI (RS 128) et art. 18 ss. OSI (RS 128.1).\n5  En ce qui concerne le secret de fonction, voir l’art. 320 CP (RS 311.0); par secret professionnel, on entend p. ex. le secret médical ou le secret \nfiscal; veillez aussi à tenir compte des accord de confidentialité (non -disclosure-agreements).\n6  Toutes les informations concernant une personne physique identifiée ou identifiable (art.  5, let. a, LPD [RS 235.1]); voir aussi la brève du \nPFPDT.\n7  Voir art. 10 LMETA (FF 2023 787).",
+      "char_start": 0,
+      "char_end": 1901,
+      "doc_id": "bk-generative-ai-factsheet",
+      "language": "fr",
+      "locator": "bk-generative-ai-factsheet#entering-information",
+      "title": "Fiche technique sur l'utilisation d'outils d'IA générative au sein de l'administration fédérale",
+      "publisher": "Chancellerie fédérale (BK)",
+      "canonical_url": "https://www.bk.admin.ch/fr/utilisation-de-systemes-ia",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "v1.2, 2024-01-18",
+      "source_date_kind": "versioned",
+      "source_date_value": "2024-01-18",
+      "source_date_precision": "day",
+      "raw_file": "bk-generative-ai-factsheet.fr.pdf",
+      "raw_sha256": "f4e05e01d0704a4c36f77d35bc591d6281f012fe8892671cdaacaada0e202567",
+      "source_format": "pdf",
+      "pdf_page_start": 2,
+      "pdf_page_end": 2
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "bk-generative-ai-factsheet.fr#what-are-generative-ai-tools|a:whole:v1:0000",
+      "source_unit_id": "bk-generative-ai-factsheet.fr#what-are-generative-ai-tools",
+      "text": "Un outil d’IA générative, qu’est-ce que c’est? \nLes outils recourant à l’intelligence artificielle (IA) générative 2 disponibles sur Internet (p. ex. ChatGPT \nd’OpenAI, Copilot de Microsoft, Bard de Google, Grok de X et bien d’autres encore) permettent de simplifier de nombreuses tâches quotidiennes, également dans l’administration fédérale. L’utilisateur peut \np. ex. recourir à un tel outil pour obtenir une prise de position sur un document 3 ou pour générer un \ntexte sur un sujet donné.  \nCes outils ne sont pas à proprement parler «intelligents». Ainsi, lorsqu’ils génèrent du texte p.  ex., ils \nse contentent de calculer la probabilité statistique de l’ordre dans lequel apparaissent les mots, il s’agit \ndonc de next token prediction systems. Reste que les résultats qu’ils sont en mesure de fournir sont \nimpressionnants. Ces outils d’IA sont «nourris» avec de grandes quantités de données dont les \nsources ne sont généralement pas divulguées. Il y a donc un certain risque que les probabilités calculées sur cette base soient obsolètes, trompeuses, discriminatoires, voire tout simplement erronées. De \nmême, les saisies dans le système (prompts ou invites de commande) peuvent être utilisées pour entraîner le système d’IA et sont donc susceptibles d’apparaître dans les conversations ultérieures. En \nrègle générale, les données sont aussi stockées à l’étranger.\n\n2  Quelques explications terminologiques figurent sur le site https://cnai.swiss/fr/products/terminologie/ et au chapitre 3.3 du document \nhttps://www.bfs.admin.ch/bfs/fr/home/dscc/dscc.assetdetail.29325685.html . L’«IA générative» est une notion large qui se réfère aux systèmes \nd’IA entraînés sur la base de grandes quantités de données provenant du monde réel et virtuel afin de générer des données de manière autonome (textes, images, enregistrements sonores, vidéos, simulations, codes, etc.). Ils sont souvent multimodaux, avec par exemple des inputs \net/ou des outputs selon une ou plusieurs modalités (texte, image, vidéo, etc.).\n3  D’autres outils d’IA sont en mesure de générer des images, des enregistrements sonores, des vidéos, des simulations ou des co des.",
+      "char_start": 0,
+      "char_end": 2152,
+      "doc_id": "bk-generative-ai-factsheet",
+      "language": "fr",
+      "locator": "bk-generative-ai-factsheet#what-are-generative-ai-tools",
+      "title": "Fiche technique sur l'utilisation d'outils d'IA générative au sein de l'administration fédérale",
+      "publisher": "Chancellerie fédérale (BK)",
+      "canonical_url": "https://www.bk.admin.ch/fr/utilisation-de-systemes-ia",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "v1.2, 2024-01-18",
+      "source_date_kind": "versioned",
+      "source_date_value": "2024-01-18",
+      "source_date_precision": "day",
+      "raw_file": "bk-generative-ai-factsheet.fr.pdf",
+      "raw_sha256": "f4e05e01d0704a4c36f77d35bc591d6281f012fe8892671cdaacaada0e202567",
+      "source_format": "pdf",
+      "pdf_page_start": 1,
+      "pdf_page_end": 1
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "bk-generative-ai-factsheet.en#responsible-experimentation|a:whole:v1:0000",
+      "source_unit_id": "bk-generative-ai-factsheet.en#responsible-experimentation",
+      "text": "Responsible experimentation? Yes!  \nGenerative AI tools can help you with your daily work in the administration. Try it out, learn something \nnew! With a little creativity, you can contribute to an innovative administration. However, do be cautious \nand follow the rules in force.  \n➔ Possible areas of use: Summarise lengthy publicly available texts, get tips for the structure of your \nnext presentation, get inspired by programming code suggestions for your work or take a quick and \nlight-hearted dive into a new topic by entering into a dialogue with the tool – find out where it can \nhelp you most.  \n➔ You can enrol for professional purposes using your work email address. Choose a strong password \nthat you use only for this service.  \nTest the answers from the generative AI tool by giving different prompts and develop an effective \nprompting technique.",
+      "char_start": 0,
+      "char_end": 863,
+      "doc_id": "bk-generative-ai-factsheet",
+      "language": "en",
+      "locator": "bk-generative-ai-factsheet#responsible-experimentation",
+      "title": "Factsheet on the use of generative AI tools in the Federal Administration",
+      "publisher": "Federal Chancellery (BK)",
+      "canonical_url": "https://www.bk.admin.ch/en/use-of-ai-systems",
+      "authority": "courtesy translation",
+      "fetch_date": "2026-09-04",
+      "source_version": "v1.2, 2024-01-18",
+      "source_date_kind": "versioned",
+      "source_date_value": "2024-01-18",
+      "source_date_precision": "day",
+      "raw_file": "bk-generative-ai-factsheet.en.pdf",
+      "raw_sha256": "bc429c1aedf6478a8d7d780f02ff09f0c950e9c3f97d801ee18e431399b40f96",
+      "source_format": "pdf",
+      "pdf_page_start": 1,
+      "pdf_page_end": 1
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "bk-generative-ai-factsheet.en#what-are-generative-ai-tools|a:whole:v1:0000",
+      "source_unit_id": "bk-generative-ai-factsheet.en#what-are-generative-ai-tools",
+      "text": "What are generative AI tools?  \nTools available on the internet with generative artificial intelligence (AI) 2 - for example ChatGPT from \nOpenAI, Copilot from Microsoft, Bard from Google, Grok from X and many more - simplify a range of \ntasks that are also part of the work content of many employees in the administration. They enable users, for example, to ask the AI tools for an opinion on an existing text 3 or to request them to create a \nnew text on a specific topic.  \nThese tools are not \"intelligent\"; For example, in the case of text generation, they only calculate the \nstatistical probability of the word sequence - in other words, they are next token prediction systems - \nbut nevertheless often deliver astonishing results. They are fed large amounts of data, whose sources \nare often not disclosed. The probabilities calculated on this basis may therefore be outdated, misleading, discriminatory or simply incorrect. Input from users (known as prompts) may also be used to further train the AI system, i.e. they can be incorporated into other conversations. Data are usually stored \noutside Switzerland.\n\n2 For general terminology see https://cnai.swiss/en/products/terminology/ and https://www.bfs.admin.ch/bfs/en/home/statistics/prices.assetdetail.29325686.html (Chapter 3.3) - \"Generative AI\" is a broad term that refers to AI systems that are trained on large amounts of data from the \nreal and virtual world in order to generate data themselves (e.g. texts, imagery, sound recordings, videos, simulations, and codes). They are \noften multimodal, e.g. with input and/or output in on or several modalities (e.g. text, image or video).\n3 In addition, there are AI tools that can generate images, sound recordings, videos, simulations or codes.",
+      "char_start": 0,
+      "char_end": 1761,
+      "doc_id": "bk-generative-ai-factsheet",
+      "language": "en",
+      "locator": "bk-generative-ai-factsheet#what-are-generative-ai-tools",
+      "title": "Factsheet on the use of generative AI tools in the Federal Administration",
+      "publisher": "Federal Chancellery (BK)",
+      "canonical_url": "https://www.bk.admin.ch/en/use-of-ai-systems",
+      "authority": "courtesy translation",
+      "fetch_date": "2026-09-04",
+      "source_version": "v1.2, 2024-01-18",
+      "source_date_kind": "versioned",
+      "source_date_value": "2024-01-18",
+      "source_date_precision": "day",
+      "raw_file": "bk-generative-ai-factsheet.en.pdf",
+      "raw_sha256": "bc429c1aedf6478a8d7d780f02ff09f0c950e9c3f97d801ee18e431399b40f96",
+      "source_format": "pdf",
+      "pdf_page_start": 1,
+      "pdf_page_end": 1
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "bk-generative-ai-factsheet.fr#responsible-experimentation|a:whole:v1:0000",
+      "source_unit_id": "bk-generative-ai-factsheet.fr#responsible-experimentation",
+      "text": "Faites votre propre expérience, mais de manière responsable! \nLes outils d’IA générative peuvent vous aider dans vos tâches administratives quotidiennes. Osez faire \nle pas, mettez l’IA à l’épreuve! Avec un peu de créativité, vous contribuerez ainsi à rendre l’administration plus innovante. Mais prudence est mère de sûreté, et il vous faudra respecter les quelques consignes suivantes.  \n➔ Domaines d’application possibles: ces outils d’IA peuvent résumer de longs textes disponibles publiquement, vous donner des conseils quant à la structure de votre présentation PPT, vous proposer des codes de programmation ou vous faire découvrir un nouveau sujet de manière rapide et ludique en échangeant avec vous. Découvrez vous-même dans quels domaines ces outils vous seront le plus utiles. \n➔ Si vous utilisez ces outils d’IA à des fins professionnelles, enregistrez-vous avec votre adresse email professionnelle. Définissez un mot de passe fort et utilisez-le uniquement pour l’outil en question.\nTestez les réponses de l’outil d’IA générative en variant les saisies, vous trouverez ainsi la technique \nde questionnement la mieux adaptée pour atteindre votre objectif.",
+      "char_start": 0,
+      "char_end": 1167,
+      "doc_id": "bk-generative-ai-factsheet",
+      "language": "fr",
+      "locator": "bk-generative-ai-factsheet#responsible-experimentation",
+      "title": "Fiche technique sur l'utilisation d'outils d'IA générative au sein de l'administration fédérale",
+      "publisher": "Chancellerie fédérale (BK)",
+      "canonical_url": "https://www.bk.admin.ch/fr/utilisation-de-systemes-ia",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "v1.2, 2024-01-18",
+      "source_date_kind": "versioned",
+      "source_date_value": "2024-01-18",
+      "source_date_precision": "day",
+      "raw_file": "bk-generative-ai-factsheet.fr.pdf",
+      "raw_sha256": "f4e05e01d0704a4c36f77d35bc591d6281f012fe8892671cdaacaada0e202567",
+      "source_format": "pdf",
+      "pdf_page_start": 1,
+      "pdf_page_end": 2
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "bk-generative-ai-factsheet.fr#further-information|a:whole:v1:0000",
+      "source_unit_id": "bk-generative-ai-factsheet.fr#further-information",
+      "text": "Autres recommandations \nLignes directrices en matière d’utilisation \nde l’intelligence artificielle au sein de \nl’administration fédérale \nLes sept lignes directrices en lien avec l’IA à \nla Confédération restent en vigueur: placer \nl’être humain au cœur des préoccupations; \ncréer des conditions propices au développement et à l’utilisation de l’IA; assurer la \ntransparence, la traçabilité et l’explicabilité; \ndéterminer la responsabilité; assurer la sécurité; promouvoir la participation active à la \ngouvernance en matière d’IA en impliquant \ntous les acteurs pertinents aux plans national et international. \nCode de bonnes pratiques de la Confédération \npour une science des données (et une IA) centrée sur l’être humain et digne de confiance \nLe code de bonnes pratiques sensibilise les unités \nadministratives de la Confédération aux principes \nde base d’une science des données (et d’une IA) \ncentrée sur l’être humain et digne de confiance. Il \nfournit des exemples pratiques et contribue à une \napplication dans le travail quotidien. Ses principes \nfondamentaux sont: la protection des données et \nde l’information; la sécurité de l’information; la sécurité des données; la gouvernance des données; \nla non-discrimination; l’explicabilité; la traçabilité; la \ntransparence; la reproductibilité; la neutralité; l’objectivité ainsi que le traitement éthique des données et des résultats. \n \nLa présente fiche technique a été élaborée au sein du groupe de travail «IA au sein de l’administration fédérale» du CNAI avec \nla participation de représentants de tous les départements et de la ChF.",
+      "char_start": 0,
+      "char_end": 1600,
+      "doc_id": "bk-generative-ai-factsheet",
+      "language": "fr",
+      "locator": "bk-generative-ai-factsheet#further-information",
+      "title": "Fiche technique sur l'utilisation d'outils d'IA générative au sein de l'administration fédérale",
+      "publisher": "Chancellerie fédérale (BK)",
+      "canonical_url": "https://www.bk.admin.ch/fr/utilisation-de-systemes-ia",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "v1.2, 2024-01-18",
+      "source_date_kind": "versioned",
+      "source_date_value": "2024-01-18",
+      "source_date_precision": "day",
+      "raw_file": "bk-generative-ai-factsheet.fr.pdf",
+      "raw_sha256": "f4e05e01d0704a4c36f77d35bc591d6281f012fe8892671cdaacaada0e202567",
+      "source_format": "pdf",
+      "pdf_page_start": 3,
+      "pdf_page_end": 3
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "bk-generative-ai-factsheet.en#further-information|a:whole:v1:0000",
+      "source_unit_id": "bk-generative-ai-factsheet.en#further-information",
+      "text": "Further information:  \nGuidelines \non AI for the \nFederal Administration \nThe seven guidelines on AI for the federal \nadministration continue to apply: Put people \nfirst, ensure regulatory conditions for the development and application of AI, demand \ntransparency, traceability and explainability, \nclearly define accountability, guarantee \nsafety, actively shape AI governance, involving all relevant national and international \nstakeholders in the process.  \nFederal Administration’s code of practice \nfor human-centric and trustworthy \ndata science (and AI)  \nThe Code of practice provides the federal government's administrative units with guidance and practical explanations to raise awareness of the core \nprinciples of human-centric and trustworthy data \nscience (and AI) and enables them to implement \nthese principles in everyday work. The core principles are: Data and information protection, information security, data security, data governance, \nnon-discrimination, explainability, traceability, \ntransparency, reproducibility, neutrality, objectivity \nand ethical handling of data and results.  \n \nThis fact sheet was drafted in the \"AI in the Federal Administration\" working group in the CNAI with the cooperation of representatives from all departments and the FCh.",
+      "char_start": 0,
+      "char_end": 1280,
+      "doc_id": "bk-generative-ai-factsheet",
+      "language": "en",
+      "locator": "bk-generative-ai-factsheet#further-information",
+      "title": "Factsheet on the use of generative AI tools in the Federal Administration",
+      "publisher": "Federal Chancellery (BK)",
+      "canonical_url": "https://www.bk.admin.ch/en/use-of-ai-systems",
+      "authority": "courtesy translation",
+      "fetch_date": "2026-09-04",
+      "source_version": "v1.2, 2024-01-18",
+      "source_date_kind": "versioned",
+      "source_date_value": "2024-01-18",
+      "source_date_precision": "day",
+      "raw_file": "bk-generative-ai-factsheet.en.pdf",
+      "raw_sha256": "bc429c1aedf6478a8d7d780f02ff09f0c950e9c3f97d801ee18e431399b40f96",
+      "source_format": "pdf",
+      "pdf_page_start": 3,
+      "pdf_page_end": 3
+    }
+  ],
+  "language": "en"
+}

@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_0b7e503f0d48f682016af2ea78976087d287223dcc9f8d124a",
+    "access_programs": null,
+    "created_at": 1794304632.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_0b7e503f0d48f682016af2ea79610c87d293cadc6bc0a28535",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"partial\",\"language\":\"en\",\"claims\":[{\"text\":\"The supplied passages do not identify any new AI-specific federal licensing requirement entering into force in Switzerland on 1 October 2026. A FINMA guidance passage says that, as of its publication in December 2024, Switzerland had no AI-specific legislation; it describes existing technology-neutral financial-market requirements, not a licensing requirement taking effect on that date.\",\"evidence\":[{\"citation_id\":\"S3\",\"quote\":\"To date, there is no AI-specific legislation in Switzerland.\"},{\"citation_id\":\"S3\",\"quote\":\"In financial market law, the technology-neutral, principle-based regulatory requirements for effective governance and risk management cover the risks arising from the use of AI.\"}]}],\"unsupported_parts\":[\"What exact licensing requirement, if any, entered into force on 1 October 2026; the supplied passages do not specify one.\"],\"caveats\":[\"The FINMA passage dates from 18 December 2024, so it does not establish the regulatory position on 1 October 2026.\"],\"abstention_reason\":null,\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794304635.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 9896,
+      "input_tokens_details": {
+        "cache_write_tokens": 9893,
+        "cached_tokens": 0
+      },
+      "output_tokens": 240,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 10136
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "fdpic-ai-statement.en#statement|a:whole:v2:0000",
+      "source_unit_id": "fdpic-ai-statement.en#statement",
+      "text": "Published on 9 November 2023\nCurrent data protection legislation is directly applicable to AI\n09.11.2023 – Artificial intelligence (AI) is penetrating economic and social life in Switzerland as elsewhere. The FDPIC therefore wishes to point out that the Federal Data Protection Act, which has been in force since 1 September 2023, is directly applicable to AI-supported data processing.\nThe executive order signed by US President Biden on 30 October marks a significant step towards the regulation of artificial intelligence (AI). Back in June, the European parliament approved the continuation of legislative work on the AI Act, which will regulate AI throughout the EU. A Council of Europe committee on AI is also currently working on a framework treaty on AI, human rights, democracy and the rule of law.\nIn Switzerland, the Federal Administration is evaluating various approaches to the regulation of AI. This work will be completed by the end of 2024, after which the Federal Council will decide whether to call for regulations on the subject. Switzerland currently takes a sectoral approach to technology-specific regulation, which means that legislation relates to a specific sector or topic. It remains to be seen whether this sectoral approach will continue unchanged or whether across-the-board legislation on AI will be introduced.\nIn view of the rapid increase in AI-supported data processing, the FDPIC draws attention to the fact that, regardless of the approach to future regulation, the data protection provisions already in force must be complied with. The Federal Act on Data Protection (FADP) is formulated in such a way as to apply to all types of technology and is therefore also directly applicable to the use of AI-supported data processing. The FDPIC therefore draws the attention of manufacturers, providers and users of such applications that, when developing new technologies and planning their use, they are required by law to ensure that data subjects have the highest possible degree of digital self-determination.\nIn view of these requirements set out in the FADP, manufacturers, providers and users of AI systems must make the purpose, functionality and data sources of AI-based processing transparent. The legal right to transparency is closely linked to the right of data subjects to object to automated data processing or to request that automated individual decisions be reviewed by a human being - as expressly provided for in the FADP. In the case of intelligent language models that communicate directly, users have a legal right to know whether they are speaking or corresponding with a machine and whether the data they have entered is being processed to improve self-learning programs or for other purposes. The use of programs that enable the falsification of faces, images or voice messages of identifiable persons must also always be clearly indicated; this may even be completely unlawful in a specific case due to prohibitions under criminal law.\nAI-supported data processing involving high risks is permitted in principle under the FADP provided appropriate measures to protect the data subjects are taken. For this reason, the law requires a data protection impact assessment to be conducted in high-risk cases. Applications which aim to undermine the privacy and informational self-determination protected by the FADP, however, are prohibited under data protection law. These include in particular AI-based data processing as observed in authoritarian states, such as comprehensive facial recognition in real time or the comprehensive observation and evaluation of lifestyle, known as ‘social scoring’.",
+      "char_start": 0,
+      "char_end": 3652,
+      "doc_id": "fdpic-ai-statement",
+      "language": "en",
+      "locator": "fdpic-ai-statement#statement",
+      "title": "FDPIC statement: current data protection legislation is directly applicable to AI",
+      "publisher": "FDPIC/EDÖB",
+      "canonical_url": "https://www.edoeb.admin.ch/en/09112023-current-data-protection-legislation-is-directly-applicable-to-ai",
+      "authority": "unofficial page language",
+      "fetch_date": "2026-09-04",
+      "source_version": "statement of 2023-11-09",
+      "source_date_kind": "statement",
+      "source_date_value": "2023-11-09",
+      "source_date_precision": "day",
+      "raw_file": "fdpic-ai-statement.en.html",
+      "raw_sha256": "49cb158f34a10e3b7e8cbd7b29f92fbf6b223d16c895a073a8e5c692daa3edc9",
+      "source_format": "html",
+      "pdf_page_start": null,
+      "pdf_page_end": null
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "fdpic-ai-statement.fr#statement|a:whole:v2:0000",
+      "source_unit_id": "fdpic-ai-statement.fr#statement",
+      "text": "Publié le 9 novembre 2023\nLa loi actuelle sur la protection des données est directement applicable à l’IA\n09.11.2023 – En Suisse aussi, l’intelligence artificielle (IA) investit de plus en plus la vie économique et sociale de la population. Dans ce contexte, le PFPDT rappelle que la loi sur la protection des données en vigueur depuis le 1er septembre 2023 est directement applicable aux traitements de données basés sur l’IA.\nLe 30 octobre 2023, le président des Etats-Unis Joe Biden a signé un « Executive Order » marquant un premier pas vers la régulation de l’intelligence artificielle (IA). En juin, le Parlement européen (UE) avait déjà donné son accord de principe pour la poursuite des travaux législatifs sur « l’AI Act », une loi visant à réglementer l’intelligence artificielle à l’échelle de l’UE. Au niveau du Conseil de l’Europe, un comité sur l'intelligence artificielle est en train d’élaborer une convention-cadre sur l’IA, les droits de l’homme, la démocratie et l’Etat de droit public.\nEn Suisse, l’administration fédérale évalue jusqu’à fin 2024 différentes approches pour la règlementation de l’IA. Le Conseil fédéral prendra ensuite une décision, et le cas échéant, attribuera un mandat de réglementation correspondant. Pour la réglementation spécifique aux technologies, la Suisse suit actuellement une approche sectorielle, c’est-à-dire que la législation est élaborée en fonction de la branche ou du secteur d’activité. L’avenir nous dira si cette approche sera poursuivie telle quelle ou si elle doit être complétée voire remplacée par une réglementation générale sur l’IA.\nAu vu de l’augmentation rapide du nombre de traitements de données basés sur l’IA, le PFPDT souligne qu’indépendamment de l’approche adoptée pour les futures réglementations, les dispositions de protection de données déjà en vigueur doivent être respectées. La loi fédérale sur la protection des données (LPD), formulée de manière neutre du point de vue technologique, est donc directement applicable à l’utilisation de traitements de données basés sur l’IA. De ce fait, le PFPDT rappelle aux fabricants, fournisseurs et exploitants d’applications de ce type l’obligation légale de s’assurer, dès le développement de nouvelles technologies et la planification de leur utilisation, que les personnes concernées disposent d’un degré d’autodétermination numérique aussi élevé que possible.\nCompte-tenu des exigences de la LPD, les fabricants, fournisseurs et exploitants de systèmes d’IA doivent rendre transparent la finalité, le fonctionnement et la source de données traités par l’intelligence artificielle. Le droit à la transparence est étroitement lié au droit des personnes concernées de s’opposer à un traitement automatisé de données ou d’exiger que des décisions individuelles automatisées soient contrôlées par un être humain - tel que prévu expressément par la LPD. Dans le cas d’un modèle intelligent de langage qui communiquerait directement avec un utilisateur, ce dernier a le droit de savoir s’il parle ou écrit à une machine et si les données qu’il a entré dans le système sont traitées ultérieurement pour améliorer les programmes d’auto-apprentissage de la machine ou à d’autres fins. De même, l’utilisation de programmes permettant la falsification de visages, d’images ou de messages vocaux de personnes identifiables doit être clairement reconnaissable et identifiable – pour autant que, dans le cas concret, cette utilisation ne s’avère pas totalement illicite en raison d’interdictions pénales.\nLes traitements de données basés sur l'IA comportant des risques élevés sont, sur le principe, autorisés, mais nécessitent des mesures appropriées pour protéger les personnes potentiellement concernées. Pour cette raison, la loi exige une analyse d’impact relative à la protection de données en cas de risques élevés. En revanche, les applications visant l’érosion de la sphère privée et de l’autodétermination informationnelle, telles que protégées par la LPD, sont interdites du point de vue de la protection des données. C’est par exemple le cas de traitements de données basées sur l’IA tels qu’ils sont effectués dans certains pays sous régime autoritaire, comme l’utilisation la reconnaissance faciale à grande échelle en temps réel ou la surveillance globale et l’évaluation du mode de vie des individus, autrement dit le « crédit social ».",
+      "char_start": 0,
+      "char_end": 4365,
+      "doc_id": "fdpic-ai-statement",
+      "language": "fr",
+      "locator": "fdpic-ai-statement#statement",
+      "title": "Déclaration du PFPDT: la loi actuelle sur la protection des données est directement applicable à l'IA",
+      "publisher": "PFPDT/EDÖB",
+      "canonical_url": "https://www.edoeb.admin.ch/fr/09112023-la-loi-actuelle-sur-la-protection-des-donnees-est-directement-applicable-a-lia",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "déclaration du 2023-11-09",
+      "source_date_kind": "statement",
+      "source_date_value": "2023-11-09",
+      "source_date_precision": "day",
+      "raw_file": "fdpic-ai-statement.fr.html",
+      "raw_sha256": "6247a51a65189cc784b222ac88cd857733e439bae77052ed0eb79e2910da5471",
+      "source_format": "html",
+      "pdf_page_start": null,
+      "pdf_page_end": null
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "finma-guidance-08-2024.en#section-1|a:whole:v2:0000",
+      "source_unit_id": "finma-guidance-08-2024.en#section-1",
+      "text": "1 Introduction \nThe use of artificial intelligence (AI) in the financial market is increasing. 1 For \nsupervised institutions, this is associated with both opportunities and risks. In \nthis guidance, FINMA draws attention to the corresponding risks and the \nneed to adequately identify, limit and control these risks. \nTo date, there is no AI-specific legislation in Switzerland. In financial market \nlaw, the technology-neutral, principle-based regulatory requirements for \neffective governance and risk management cover the risks arising from the \nuse of AI. In line with international requirements, FINMA expects supervised \ninstitutions that use AI to actively consider the impact of this use on their risk \nprofile and to align their governance, risk management and control systems \naccordingly. Besides the size, complexity, structure and risk profile of the \nsupervised institutions, the materiality of the AI applications used and the \nprobability that the risks resulting from the use of these applications will \nmaterialise must be taken into account. 2\n\n1 On the adoption of AI in the financial market, see FSB, The Financial Stability Implications of Artificial \nIntelligence, 14 November 2024 (hereinafter: FSB), p. 3 ff.\n2 Possible (non-exhaustive) factors that influence the materiality of an application are: Significance for \ncompliance with financial market legislation, financial impact on the company, legal and reputational \nrisks, relevance of the product for the company, number of clients or investors affected, types of \nclients or investors (retail/institutional), importance of the product for clients or investors, \nconsequences of errors or failure. Possible (non-exhaustive) factors that influence the probability of \nthe events associated with the risks materialising are as follows: Complexity (e.g. explainability, \npredictability), type and amount of data used (e.g. unstructured data, integrity, appropriateness, \npersonal data), unsuitable development or monitoring processes, degree of autonomy and process \nintegration, dynamics (e.g. short calibration cycles), linkage of several models, potential for attacks \nor failures (e.g. increased due to outsourcing).",
+      "char_start": 0,
+      "char_end": 2198,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "en",
+      "locator": "finma-guidance-08-2024#section-1",
+      "title": "FINMA Guidance 08/2024: Governance and risk management when using AI",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official (FINMA translation)",
+      "fetch_date": "2026-09-04",
+      "source_version": "published 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.en.pdf",
+      "raw_sha256": "d54ff3065c3be1418bf8941fc67fffd876d3e14f0247d99758e80dcbb8c3dd97",
+      "source_format": "pdf",
+      "pdf_page_start": 3,
+      "pdf_page_end": 3
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "geneva-ai-charter.fr#documents-reference-7|a:whole:v2:0000",
+      "source_unit_id": "geneva-ai-charter.fr#documents-reference-7",
+      "text": "7 Documents de référence\n\nLa charte d'utilisation de l'IA de la Ville de Genève s’appuie sur des cadres légaux, des principes éthiques et\ndes bonnes pratiques reconnus au niveau local, national et international pour garantir une adoption de l'IA\nconforme, éthique et sécurisée.\n\nEn Suisse :\n\n–  Stratégie en matière de transformation numérique et d'intelligence artificielle de la\nConfédération suisse (2022-2027)\nDirectives stratégiques sur l'utilisation de l'IA dans le secteur public\n\n–  Loi fédérale sur la protection des données (LPD)\nCadre juridique suisse pour la protection des données personnelles\n\n–  Loi sur l'information du public, l'accès aux documents et la protection des données (LIPAD -\nCanton de Genève)\nRéglementation spécifique au Canton de Genève concernant l'accès à l'information et la protection des\ndonnées\n\n–  Politique des données de la Ville de Genève (2023)\nCadre pour la gestion des données dans la Ville de Genève\n\nÀ l’international :\n\n–  Principes directeurs de l'OCDE pour l’IA (2019)\nDirectives internationales sur l'IA responsable\n\n–  Règlement général sur la protection des données (RGPD)\nRéglementation européenne sur la protection des données applicable dans certains contextes\ntransfrontaliers\n\n–  Règlement de l'UE sur l’IA (AI Act)\nCadre législatif pour l'utilisation de l'IA dans l'Union européenne\n\n–  Déclaration de Montréal pour un développement responsable de l’IA (2018)\nCharte éthique pour une IA responsable, utilisée comme cadre de référence pour des pratiques éthiques\ndans l'IA",
+      "char_start": 0,
+      "char_end": 1529,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#documents-reference-7",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 9,
+      "pdf_page_end": 9
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "ai-act.en#art-112|a:whole:v2:0000",
+      "source_unit_id": "ai-act.en#art-112",
+      "text": "Article 112\nEvaluation and review\n1. The Commission shall assess the need for amendment of the list set out in Annex III and of the list of prohibited AI \npractices laid down in Article 5, once a year following the entry into force of this Regulation, and until the end of the period \nof the delegation of power laid down in Article 97. The Commission shall submit the findings of that assessment to the \nEuropean Parliament and the Council.\n2. By 2 August 2028 and every four years thereafter, the Commission shall evaluate and report to the European \nParliament and to the Council on the following:\n(a) the need for amendments extending existing area headings or adding new area headings in Annex III;\n(b) amendments to the list of AI systems requiring additional transparency measures in Article 50;\n(c) amendments enhancing the effectiveness of the supervision and governance system.\n3. By 2 August 2029 and every four years thereafter, the Commission shall submit a report on the evaluation and review \nof this Regulation to the European Parliament and to the Council. The report shall include an assessment with regard to the \nstructure of enforcement and the possible need for a Union agency to resolve any identified shortcomings. On the basis of \nthe findings, that report shall, where appropriate, be accompanied by a proposal for amendment of this Regulation. The \nreports shall be made public.\n4. The reports referred to in paragraph 2 shall pay specific attention to the following:\n(a) the status of the financial, technical and human resources of the national competent authorities in order to effectively \nperform the tasks assigned to them under this Regulation;\n(b) the state of penalties, in particular administrative fines as referred to in Article 99(1), applied by Member States for \ninfringements of this Regulation;\n(c) adopted harmonised standards and common specifications developed to support this Regulation;\n(d) the number of undertakings that enter the market after the entry into application of this Regulation, and how many of \nthem are SMEs.\n5. By 2 August 2028, the Commission shall evaluate the functioning of the AI Office, whether the AI Office has been \ngiven sufficient powers and competences to fulfil its tasks, and whether it would be relevant and needed for the proper \nimplementation and enforcement of this Regulation to upgrade the AI Office and its enforcement competences and to \nincrease its resources. The Commission shall submit a report on its evaluation to the European Parliament and to the \nCouncil.\n6. By 2 August 2028 and every four years thereafter, the Commission shall submit a report on the review of the progress \non the development of standardisation deliverables on the energy-efficient development of general-purpose AI models, and \nasses the need for further measures or actions, including binding measures or actions. The report shall be submitted to the \nEuropean Parliament and to the Council, and it shall be made public.\n7. By 2 August 2028 and every three years thereafter, the Commission shall evaluate the impact and effectiveness of \nvoluntary codes of conduct to foster the application of the requirements set out in Chapter III, Section 2 for AI systems \nother than high-risk AI systems and possibly other additional requirements for AI systems other than high-risk AI systems, \nincluding as regards environmental sustainability.\n8. For the purposes of paragraphs 1 to 7, the Board, the Member States and national competent authorities shall provide \nthe Commission with information upon its request and without undue delay.\n9. In carrying out the evaluations and reviews referred to in paragraphs 1 to 7, the Commission shall take into account \nthe positions and findings of the Board, of the European Parliament, of the Council, and of other relevant bodies or sources.\n\n10. The Commission shall, if necessary, submit appropriate proposals to amend this Regulation, in particular taking into \naccount developments in technology, the effect of AI systems on health and safety, and on fundamental rights, and in light \nof the state of progress in the information society.\n11. To guide the evaluations and reviews referred to in paragraphs 1 to 7 of this Article, the AI Office shall undertake to \ndevelop an objective and participative methodology for the evaluation of risk levels based on the criteria outlined in the \nrelevant Articles and the inclusion of new systems in:\n(a) the list set out in Annex III, including the extension of existing area headings or the addition of new area headings in \nthat Annex;\n(b) the list of prohibited practices set out in Article 5; and\n(c) the list of AI systems requiring additional transparency measures pursuant to Article 50.\n12. Any amendment to this Regulation pursuant to paragraph 10, or relevant delegated or implementing acts, which \nconcerns sectoral Union harmonisation legislation listed in Section B of Annex I shall take into account the regulatory \nspecificities of each sector, and the existing governance, conformity assessment and enforcement mechanisms and \nauthorities established therein.\n13. By 2 August 2031, the Commission shall carry out an assessment of the enforcement of this Regulation and shall \nreport on it to the European Parliament, the Council and the European Economic and Social Committee, taking into \naccount the first years of application of this Regulation. On the basis of the findings, that report shall, where appropriate, be \naccompanied by a proposal for amendment of this Regulation with regard to the structure of enforcement and the need for \na Union agency to resolve any identified shortcomings.",
+      "char_start": 0,
+      "char_end": 5664,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-112",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 122,
+      "pdf_page_end": 123
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "ai-act.en#art-52|a:whole:v2:0000",
+      "source_unit_id": "ai-act.en#art-52",
+      "text": "Article 52\nProcedure\n1. Where a general-purpose AI model meets the condition referred to in Article 51(1), point (a), the relevant provider \nshall notify the Commission without delay and in any event within two weeks after that requirement is met or it becomes \nknown that it will be met. That notification shall include the information necessary to demonstrate that the relevant \nrequirement has been met. If the Commission becomes aware of a general-purpose AI model presenting systemic risks of \nwhich it has not been notified, it may decide to designate it as a model with systemic risk.\n2. The provider of a general-purpose AI model that meets the condition referred to in Article 51(1), point (a), may \npresent, with its notification, sufficiently substantiated arguments to demonstrate that, exceptionally, although it meets that \nrequirement, the general-purpose AI model does not present, due to its specific characteristics, systemic risks and therefore \nshould not be classified as a general-purpose AI model with systemic risk.\n\n3. Where the Commission concludes that the arguments submitted pursuant to paragraph 2 are not sufficiently \nsubstantiated and the relevant provider was not able to demonstrate that the general-purpose AI model does not present, \ndue to its specific characteristics, systemic risks, it shall reject those arguments, and the general-purpose AI model shall be \nconsidered to be a general-purpose AI model with systemic risk.\n4. The Commission may designate a general-purpose AI model as presenting systemic risks, ex officio or following \na qualified alert from the scientific panel pursuant to Article 90(1), point (a), on the basis of criteria set out in Annex XIII.\nThe Commission is empowered to adopt delegated acts in accordance with Article 97 in order to amend Annex XIII by \nspecifying and updating the criteria set out in that Annex.\n5. Upon a reasoned request of a provider whose model has been designated as a general-purpose AI model with systemic \nrisk pursuant to paragraph 4, the Commission shall take the request into account and may decide to reassess whether the \ngeneral-purpose AI model can still be considered to present systemic risks on the basis of the criteria set out in Annex XIII. \nSuch a request shall contain objective, detailed and new reasons that have arisen since the designation decision. Providers \nmay request reassessment at the earliest six months after the designation decision. Where the Commission, following its \nreassessment, decides to maintain the designation as a general-purpose AI model with systemic risk, providers may request \nreassessment at the earliest six months after that decision.\n6. The Commission shall ensure that a list of general-purpose AI models with systemic risk is published and shall keep \nthat list up to date, without prejudice to the need to observe and protect intellectual property rights and confidential \nbusiness information or trade secrets in accordance with Union and national law.\nSECTION 2\nObligations for providers of general-purpose AI models",
+      "char_start": 0,
+      "char_end": 3067,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-52",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 83,
+      "pdf_page_end": 84
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "ai-act.en#art-25|a:whole:v2:0000",
+      "source_unit_id": "ai-act.en#art-25",
+      "text": "Article 25\nResponsibilities along the AI value chain\n1. Any distributor, importer, deployer or other third-party shall be considered to be a provider of a high-risk AI system \nfor the purposes of this Regulation and shall be subject to the obligations of the provider under Article 16, in any of the \nfollowing circumstances:\n(a) they put their name or trademark on a high-risk AI system already placed on the market or put into service, without \nprejudice to contractual arrangements stipulating that the obligations are otherwise allocated;\n(b) they make a substantial modification to a high-risk AI system that has already been placed on the market or has already \nbeen put into service in such a way that it remains a high-risk AI system pursuant to Article 6;\n(c) they modify the intended purpose of an AI system, including a general-purpose AI system, which has not been classified \nas high-risk and has already been placed on the market or put into service in such a way that the AI system concerned \nbecomes a high-risk AI system in accordance with Article 6.\n2. Where the circumstances referred to in paragraph 1 occur, the provider that initially placed the AI system on the \nmarket or put it into service shall no longer be considered to be a provider of that specific AI system for the purposes of \nthis Regulation. That initial provider shall closely cooperate with new providers and shall make available the necessary \ninformation and provide the reasonably expected technical access and other assistance that are required for the fulfilment of \nthe obligations set out in this Regulation, in particular regarding the compliance with the conformity assessment of \nhigh-risk AI systems. This paragraph shall not apply in cases where the initial provider has clearly specified that its AI \nsystem is not to be changed into a high-risk AI system and therefore does not fall under the obligation to hand over the \ndocumentation.\n3. In the case of high-risk AI systems that are safety components of products covered by the Union harmonisation \nlegislation listed in Section A of Annex I, the product manufacturer shall be considered to be the provider of the high-risk \nAI system, and shall be subject to the obligations under Article 16 under either of the following circumstances:\n(a) the high-risk AI system is placed on the market together with the product under the name or trademark of the product \nmanufacturer;\n(b) the high-risk AI system is put into service under the name or trademark of the product manufacturer after the product \nhas been placed on the market.\n4. The provider of a high-risk AI system and the third party that supplies an AI system, tools, services, components, or \nprocesses that are used or integrated in a high-risk AI system shall, by written agreement, specify the necessary information, \ncapabilities, technical access and other assistance based on the generally acknowledged state of the art, in order to enable \nthe provider of the high-risk AI system to fully comply with the obligations set out in this Regulation. This paragraph shall \nnot apply to third parties making accessible to the public tools, services, processes, or components, other than \ngeneral-purpose AI models, under a free and open-source licence.\nThe AI Office may develop and recommend voluntary model terms for contracts between providers of high-risk AI systems \nand third parties that supply tools, services, components or processes that are used for or integrated into high-risk AI \nsystems. When developing those voluntary model terms, the AI Office shall take into account possible contractual \nrequirements applicable in specific sectors or business cases. The voluntary model terms shall be published and be available \nfree of charge in an easily usable electronic format.\n5. Paragraphs 2 and 3 are without prejudice to the need to observe and protect intellectual property rights, confidential \nbusiness information and trade secrets in accordance with Union and national law.",
+      "char_start": 0,
+      "char_end": 4003,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-25",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 67,
+      "pdf_page_end": 67
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "ai-act.en#art-111|a:whole:v2:0000",
+      "source_unit_id": "ai-act.en#art-111",
+      "text": "Article 111\nAI systems already placed on the market or put into service and general-purpose AI models already placed on the \nmarked\n1. Without prejudice to the application of Article 5 as referred to in Article 113(3), point (a), AI systems which are \ncomponents of the large-scale IT systems established by the legal acts listed in Annex X that have been placed on the market \nor put into service before 2 August 2027 shall be brought into compliance with this Regulation by 31 December 2030.\nThe requirements laid down in this Regulation shall be taken into account in the evaluation of each large-scale IT system \nestablished by the legal acts listed in Annex X to be undertaken as provided for in those legal acts and where those legal acts \nare replaced or amended.\n2. Without prejudice to the application of Article 5 as referred to in Article 113(3), point (a), this Regulation shall apply \nto operators of high-risk AI systems, other than the systems referred to in paragraph 1 of this Article, that have been placed \non the market or put into service before 2 August 2026, only if, as from that date, those systems are subject to significant \nchanges in their designs. In any case, the providers and deployers of high-risk AI systems intended to be used by public \nauthorities shall take the necessary steps to comply with the requirements and obligations of this Regulation by 2 August \n2030.\n3. Providers of general-purpose AI models that have been placed on the market before 2 August 2025 shall take the \nnecessary steps in order to comply with the obligations laid down in this Regulation by 2 August 2027.\n(58) Directive (EU) 2020/1828 of the European Parliament and of the Council of 25 November 2020 on representative actions for the \nprotection of the collective interests of consumers and repealing Directive 2009/22/EC (OJ L 409, 4.12.2020, p. 1).",
+      "char_start": 0,
+      "char_end": 1867,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-111",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 121,
+      "pdf_page_end": 121
+    }
+  ],
+  "language": "en"
+}

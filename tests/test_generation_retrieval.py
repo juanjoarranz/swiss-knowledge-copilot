@@ -8,8 +8,8 @@ from copy import deepcopy
 from unittest.mock import Mock
 
 import pytest
-from knowledge_copilot.generation.retrieval import retrieve_answer_candidates
 
+from knowledge_copilot.generation.retrieval import retrieve_answer_candidates
 from knowledge_copilot.retrieval.bm25 import BM25Index
 from knowledge_copilot.retrieval.vector_index import build_vector_index
 
@@ -185,3 +185,59 @@ def test_rrf_preserves_the_complete_union_of_twenty_hits_from_each_branch():
     assert {row["retrieval_id"] for row in result["candidates"]} == {
         row["retrieval_id"] for row in rows
     }
+
+
+def test_branch_k_controls_each_retrieval_branch_instead_of_using_a_hidden_twenty():
+    rows = [
+        make_row(i, "transparency evidence" if i < 3 else "other material")
+        for i in range(6)
+    ]
+    index = build_vector_index([[0, 1]] * 3 + [[1, 0]] * 3)
+
+    result = retrieve_answer_candidates(
+        "transparency",
+        rows,
+        retrieval_path="rrf",
+        keyword_index=BM25Index(
+            {row["retrieval_id"]: row["text"] for row in rows}
+        ),
+        vector_index=index,
+        query_embedding=[1, 0],
+        branch_k=2,
+    )
+
+    assert len(result["candidates"]) == 4
+    assert {row["retrieval_id"] for row in result["candidates"]} == {
+        "r01",
+        "r02",
+        "r04",
+        "r05",
+    }
+
+
+def test_rrf_rank_constant_is_forwarded_to_fusion_and_changes_recorded_scores(bundle):
+    default = retrieve(bundle, "rrf")
+    configured = retrieve(bundle, "rrf", rrf_rank_constant=1)
+
+    assert default["candidates"][0]["retrieval_id"] == "r01"
+    assert configured["candidates"][0]["retrieval_id"] == "r01"
+    assert default["candidates"][0]["score"] != configured["candidates"][0]["score"]
+    assert configured["candidates"][0]["score"] == 1.0
+
+
+@pytest.mark.parametrize(
+    "override",
+    [
+        {"branch_k": True},
+        {"branch_k": 0},
+        {"branch_k": 1.5},
+        {"rrf_rank_constant": True},
+        {"rrf_rank_constant": 0},
+        {"rrf_rank_constant": 1.5},
+    ],
+)
+def test_branch_and_fusion_settings_must_be_positive_integers(bundle, override):
+    with pytest.raises(ValueError):
+        retrieve(bundle, "rrf", **override)
+
+    bundle["rerank"].assert_not_called()

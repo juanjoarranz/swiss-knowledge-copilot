@@ -1,0 +1,53 @@
+{
+  "schema_version": "answer-attempt.v1",
+  "plan_fingerprint": "ea86b49de05535d84ba30b97ba60d5883f786ba35bbd873a04e0e28a783a3000",
+  "question_id": "reserved-015",
+  "split": "reserved",
+  "category": "unsupported",
+  "expected_behavior": "abstain",
+  "required_fact_ids": [],
+  "status": "operational_failure",
+  "result": null,
+  "error": {
+    "class": "QuoteAlignmentError",
+    "message": "Quote not found in the passage, not even after whitespace normalization"
+  },
+  "elapsed_ms": 9342.655099928379,
+  "question": "Which named open-source large language model does the FDPIC's 9 November 2023 AI statement certify as compliant with the FADP for use by Swiss organisations?",
+  "language": "en",
+  "usage": {
+    "records": [
+      {
+        "schema_version": "api-usage.v1",
+        "operation": "generation",
+        "call_id": "b38f9070-fadd-49ab-8dc5-fdf9f7500cfb",
+        "model": "gpt-6-luna",
+        "response_model": "gpt-6-luna",
+        "status": "completed",
+        "cost_basis": "provider_tokens",
+        "cost_usd": "0.001177925",
+        "input_tokens": 8740,
+        "output_tokens": 171,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 8737,
+        "counted_input_tokens": 8740,
+        "max_output_tokens": 2048,
+        "reasoning_effort": "none",
+        "service_tier": "default",
+        "answer_format_name": "auditable_answer_v1",
+        "response_id": "resp_07d003f66018a5cd016af1a8a1ed1087d2b4a51185ddf3d88e",
+        "provider_request_id": "req_c4bcb79553014b29913293dbc195f86b",
+        "request_sha256": "8d8d94693f9ace0788d39243a36f1b0a7eff650221cadc2fc743b7094781c97f",
+        "created_at": "2026-11-09T11:04:04.132837+00:00",
+        "generation_latency_ms": 2303.231400088407,
+        "price_checked_on": "2026-10-17",
+        "price_source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
+    "observed_usd": "0.001177925",
+    "embedding_call_count": 0,
+    "generation_call_count": 1
+  },
+  "retry_count": 0,
+  "capture_dir": "reserved-015"
+}

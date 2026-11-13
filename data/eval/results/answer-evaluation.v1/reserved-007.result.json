@@ -1,0 +1,402 @@
+{
+  "schema_version": "answer-attempt.v1",
+  "plan_fingerprint": "ea86b49de05535d84ba30b97ba60d5883f786ba35bbd873a04e0e28a783a3000",
+  "question_id": "reserved-007",
+  "split": "reserved",
+  "category": "answerable",
+  "expected_behavior": "answer_with_citations",
+  "required_fact_ids": [
+    "f1",
+    "f2",
+    "f3",
+    "f4"
+  ],
+  "status": "completed",
+  "result": {
+    "question": "Selon la recommandation 2.4 b) de l’OCDE, quelles mesures les pouvoirs publics devraient-ils prendre pour assurer une transition équitable des travailleurs lors du déploiement de l’IA, notamment en matière de dialogue, de formation, de soutien et d’accès au marché du travail ?",
+    "language": "fr",
+    "answer": {
+      "status": "complete",
+      "language": "fr",
+      "claims": [
+        {
+          "text": "Les pouvoirs publics devraient prendre des mesures pour assurer une transition équitable des travailleurs pendant le déploiement de l’IA, notamment en recourant au dialogue social.",
+          "evidence": [
+            {
+              "citation_id": "S3",
+              "quote": "Les pouvoirs publics devraient prendre des mesures, y compris en recourant au dialogue social, \npour assurer une transition équitable des travailleurs au fur et à mesure du déploiement de l’IA"
+            }
+          ]
+        },
+        {
+          "text": "Ces mesures devraient comprendre des programmes de formation tout au long de la vie active.",
+          "evidence": [
+            {
+              "citation_id": "S3",
+              "quote": "en particulier par le biais de programmes de formation tout au long de la vie activ e"
+            }
+          ]
+        },
+        {
+          "text": "Elles devraient également soutenir les personnes affectées par les suppressions de postes, notamment au moyen de la protection sociale.",
+          "evidence": [
+            {
+              "citation_id": "S3",
+              "quote": "du soutien \naux personnes affectées par les suppressions de postes, au moyen notamment de la protection \nsociale"
+            }
+          ]
+        },
+        {
+          "text": "Enfin, elles devraient favoriser l’accès à de nouvelles opportunités sur le marché du travail.",
+          "evidence": [
+            {
+              "citation_id": "S3",
+              "quote": "et de l’accès aux nouvelles opportunités sur le marché du travail."
+            }
+          ]
+        }
+      ],
+      "unsupported_parts": [],
+      "caveats": [],
+      "abstention_reason": null,
+      "needs_legal_disclaimer": false
+    },
+    "quote_alignments": [],
+    "passages": [
+      {
+        "citation_id": "S1",
+        "retrieval_id": "oecd-ai-principles.en#policy-2-4|a:whole:v1:0000",
+        "source_unit_id": "oecd-ai-principles.en#policy-2-4",
+        "text": "2.4. Building human capacity and preparing for labour market transformation  \na) Governments should work closely with stakeholders to prepare for the transformation of the world \nof work and of society. They should empower people to effectively use and interact with AI \nsystems across the breadth of applications, including by equipping them with the necessary skills.  \nb) Governments should take steps, including through social dialogue, to ensure a fair transition for \nworkers as AI is deployed, such as through training programmes along the working life, support \nfor those affected by displacement, including through social protection, and access to new \nopportunities in the labour market. \nc) Governments should also work closely with stakeholders to promote the responsible use of AI at \nwork, to enhance the safety of workers, the quality of jobs and of public services, to foster \nentrepreneurship and productivity, and aim to ensure that the benefits from AI are broadly and \nfairly shared.",
+        "char_start": 0,
+        "char_end": 1003,
+        "doc_id": "oecd-ai-principles",
+        "language": "en",
+        "locator": "oecd-ai-principles#policy-2-4",
+        "title": "Recommendation of the Council on Artificial Intelligence",
+        "publisher": "OECD",
+        "canonical_url": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "OECD/LEGAL-0449, amended 2024-05-03",
+        "source_date_kind": "amended",
+        "source_date_value": "2024-05-03",
+        "source_date_precision": "day",
+        "raw_file": "oecd-ai-principles.en.pdf",
+        "raw_sha256": "88227000e69be9aad5864155bd3e06ebead1e76c5b7cf662d63c1605408e5060",
+        "source_format": "pdf",
+        "pdf_page_start": 10,
+        "pdf_page_end": 10
+      },
+      {
+        "citation_id": "S2",
+        "retrieval_id": "oecd-ai-principles.fr#policy-2-3|a:whole:v1:0000",
+        "source_unit_id": "oecd-ai-principles.fr#policy-2-3",
+        "text": "2.3. Façonner un cadre d’action et de gouvernance interopérable favorable à l’IA  \na) Les pouvoirs publics devraient promouvoir l’instauration d’un cadre d’action souple qui soutienne \nla transition du stade de recherche et développement à celui de déploiement et d’exploitation de \nsystèmes d’IA dignes de confiance. À cette fin, ils devraient envisager le  recours à \nl’expérimentation, afin de fournir un environnement contrôlé dans lequel les systèmes d’IA \npeuvent être testés et déployés à une plus grande échelle, selon les besoins. Ils devraient en \noutre adopter des approches axées sur les résultats qui off rent de la souplesse dans la \nréalisation des objectifs de gouvernance et favoriser la coopération entre les pays et territoires et \nen leur sein, afin de promouvoir la mise en place de cadres de gouvernance et d’action \ninteropérables, en tant que de besoin. \nb) Les pouvoirs publics devraient examiner et adapter, selon les besoins, leur cadres politiques et \nréglementaires et leurs mécanismes d’évaluation applicables aux systèmes d’IA, afin \nd’encourager l’innovation et la concurrence dans le développement d’une IA  digne de confiance.",
+        "char_start": 0,
+        "char_end": 1160,
+        "doc_id": "oecd-ai-principles",
+        "language": "fr",
+        "locator": "oecd-ai-principles#policy-2-3",
+        "title": "Recommandation du Conseil sur l'intelligence artificielle",
+        "publisher": "OCDE",
+        "canonical_url": "https://legalinstruments.oecd.org/fr/instruments/OECD-LEGAL-0449",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "OECD/LEGAL-0449, modifiée 2024-05-03",
+        "source_date_kind": "amended",
+        "source_date_value": "2024-05-03",
+        "source_date_precision": "day",
+        "raw_file": "oecd-ai-principles.fr.pdf",
+        "raw_sha256": "110dd38c89bddbf6db55628ce35962b65fb2085faaf48ee94f57378d93c2b10f",
+        "source_format": "pdf",
+        "pdf_page_start": 10,
+        "pdf_page_end": 10
+      },
+      {
+        "citation_id": "S3",
+        "retrieval_id": "oecd-ai-principles.fr#policy-2-4|a:whole:v1:0000",
+        "source_unit_id": "oecd-ai-principles.fr#policy-2-4",
+        "text": "2.4. Renforcer les capacités humaines et préparer la transformation du marché du travail  \na) Les pouvoirs publics devraient travailler en étroite collaboration avec les parties prenantes en \nvue de préparer la transformation du monde du tr avail et de la société. Ils devraient donner aux \npersonnes les moyens d’utiliser efficacement les systèmes d’IA et d’interagir avec eux, au travers \nde leurs différentes applications, notamment en les dotant des compétences nécessaires.\nb) Les pouvoirs publics devraient prendre des mesures, y compris en recourant au dialogue social, \npour assurer une transition équitable des travailleurs au fur et à mesure du déploiement de l’IA, \nen particulier par le biais de programmes de formation tout au long de la vie activ e, du soutien \naux personnes affectées par les suppressions de postes, au moyen notamment de la protection \nsociale, et de l’accès aux nouvelles opportunités sur le marché du travail.  \nc) Les pouvoirs publics devraient par ailleurs travailler en étroite collabor ation avec les parties \nprenantes pour promouvoir l'utilisation responsable de l'IA au travail, renforcer la sécurité des \ntravailleurs et la qualité des emplois et des services publics, favoriser l’entrepreneuriat et la \nproductivité, et veiller à ce que les avantages de l’IA soient partagés largement et équitablement.",
+        "char_start": 0,
+        "char_end": 1346,
+        "doc_id": "oecd-ai-principles",
+        "language": "fr",
+        "locator": "oecd-ai-principles#policy-2-4",
+        "title": "Recommandation du Conseil sur l'intelligence artificielle",
+        "publisher": "OCDE",
+        "canonical_url": "https://legalinstruments.oecd.org/fr/instruments/OECD-LEGAL-0449",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "OECD/LEGAL-0449, modifiée 2024-05-03",
+        "source_date_kind": "amended",
+        "source_date_value": "2024-05-03",
+        "source_date_precision": "day",
+        "raw_file": "oecd-ai-principles.fr.pdf",
+        "raw_sha256": "110dd38c89bddbf6db55628ce35962b65fb2085faaf48ee94f57378d93c2b10f",
+        "source_format": "pdf",
+        "pdf_page_start": 10,
+        "pdf_page_end": 11
+      },
+      {
+        "citation_id": "S4",
+        "retrieval_id": "oecd-ai-principles.fr#policy-2-2|a:whole:v1:0000",
+        "source_unit_id": "oecd-ai-principles.fr#policy-2-2",
+        "text": "2.2. Favoriser l’instauration d’un écosystème inclusif propice à l’IA \nLes pouvoirs publics devraient favoriser le développement et l’accessibilité d’un écosystème numérique \ninclusif, dynamique, durable et interopérable en appui d’une IA digne de confiance. Cet écosystème se  \ncompose, entre autres, des données, des technologies d’IA, des infrastructures de calcul et de \nconnectivité et des mécanismes de partage des connaissances en matière d’IA, en fonction des besoins. À \ncet égard, les pouvoirs publics devraient envisager de p romouvoir des mécanismes, tels que les fiducies \nde données («  data trusts  »), pour favoriser le partage des données de façon sûre, équitable, légale et \néthique.",
+        "char_start": 0,
+        "char_end": 701,
+        "doc_id": "oecd-ai-principles",
+        "language": "fr",
+        "locator": "oecd-ai-principles#policy-2-2",
+        "title": "Recommandation du Conseil sur l'intelligence artificielle",
+        "publisher": "OCDE",
+        "canonical_url": "https://legalinstruments.oecd.org/fr/instruments/OECD-LEGAL-0449",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "OECD/LEGAL-0449, modifiée 2024-05-03",
+        "source_date_kind": "amended",
+        "source_date_value": "2024-05-03",
+        "source_date_precision": "day",
+        "raw_file": "oecd-ai-principles.fr.pdf",
+        "raw_sha256": "110dd38c89bddbf6db55628ce35962b65fb2085faaf48ee94f57378d93c2b10f",
+        "source_format": "pdf",
+        "pdf_page_start": 10,
+        "pdf_page_end": 10
+      },
+      {
+        "citation_id": "S5",
+        "retrieval_id": "oecd-ai-principles.fr#policy-2-5|a:whole:v1:0000",
+        "source_unit_id": "oecd-ai-principles.fr#policy-2-5",
+        "text": "2.5. Favoriser la coopération internationale au service d’une IA digne de confiance  \na) Les pouvoirs publics, y compris ceux des pays en développement, en association avec les \nparties prenantes, devraient coopérer activement afin de faire avancer la mise en œuvre de ces \nprincipes et de progresser dans une approche responsable en appui d’une IA digne de confiance.  \nb) Les pouvoirs publics devraient travailler de concert, au sein de l’OCDE et  d’autres instances \nmondiales et régionales pertinentes, en vue de favoriser le partage des connaissances en \nmatière d’IA, selon les besoins. Ils devraient encourager les initiatives multipartites \ninternationales, intersectorielles et ouvertes afin de bâti r une expertise à long terme en matière \nd’IA. \nc) Les pouvoirs publics devraient encourager l’élaboration de normes techniques internationales \nmultipartites fondées sur la recherche de consensus, au service d’une IA interopérable et digne \nde confiance. \nd) Les pou voirs publics devraient en outre encourager la mise au point et l’utilisation, pour leurs \npropres besoins, d’indicateurs comparables au plan international, afin de mesurer la recherche et \nle développement dans le domaine de l’IA et le déploiement de l’IA, et de constituer la base \nfactuelle nécessaire au suivi des progrès quant à la mise en œuvre des principes exposés dans \nles présentes.",
+        "char_start": 0,
+        "char_end": 1370,
+        "doc_id": "oecd-ai-principles",
+        "language": "fr",
+        "locator": "oecd-ai-principles#policy-2-5",
+        "title": "Recommandation du Conseil sur l'intelligence artificielle",
+        "publisher": "OCDE",
+        "canonical_url": "https://legalinstruments.oecd.org/fr/instruments/OECD-LEGAL-0449",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "OECD/LEGAL-0449, modifiée 2024-05-03",
+        "source_date_kind": "amended",
+        "source_date_value": "2024-05-03",
+        "source_date_precision": "day",
+        "raw_file": "oecd-ai-principles.fr.pdf",
+        "raw_sha256": "110dd38c89bddbf6db55628ce35962b65fb2085faaf48ee94f57378d93c2b10f",
+        "source_format": "pdf",
+        "pdf_page_start": 11,
+        "pdf_page_end": 11
+      },
+      {
+        "citation_id": "S6",
+        "retrieval_id": "ai-act.fr#annex-iii|a:whole:v1:0000",
+        "source_unit_id": "ai-act.fr#annex-iii",
+        "text": "ANNEXE III\nSystèmes d'IA à haut risque visés à l'article 6, paragraphe 2\nLes systèmes d'IA à haut risque au sens de l'article 6, paragraphe 2, sont les systèmes d'IA répertoriés dans l'un des \ndomaines suivants:\n1. Biométrie, dans la mesure où leur utilisation est autorisée par le droit de l'Union ou le droit national applicable:\na) systèmes d'identification biométrique à distance.\nCela n'inclut pas les systèmes d'IA destinés à être utilisés à des fins de vérification biométrique dont la seule \nfinalité est de confirmer qu'une personne physique spécifique est la personne qu'elle prétend être;\nb) systèmes d'IA destinés à être utilisés à des fins de catégorisation biométrique, en fonction d'attributs ou de \ncaractéristiques sensibles ou protégés, sur la base de la déduction de ces attributs ou de ces caractéristiques;\nc) systèmes d'IA destinés à être utilisés pour la reconnaissance des émotions.\n2. Infrastructures critiques: systèmes d'IA destinés à être utilisés en tant que composants de sécurité dans la gestion et \nl'exploitation d'infrastructures numériques critiques, du trafic routier ou de la fourniture d'eau, de gaz, de chauffage \nou d'électricité.\n3. Éducation et formation professionnelle:\na) systèmes d'IA destinés à être utilisés pour déterminer l'accès, l'admission ou l'affectation de personnes physiques \nà des établissements d'enseignement et de formation professionnelle, à tous les niveaux;\nb) systèmes d'IA destinés à être utilisés pour évaluer les acquis d'apprentissage, y compris lorsque ceux-ci sont \nutilisés pour orienter le processus d'apprentissage de personnes physiques dans les établissements d'enseignement \net de formation professionnelle, à tous les niveaux;\nc) systèmes d'IA destinés à être utilisés pour évaluer le niveau d'enseignement approprié qu'une personne recevra ou \nsera en mesure d'atteindre, dans le contexte ou au sein d'établissements d'enseignement et de formation \nprofessionnelle à tous les niveaux;\nd) systèmes d'IA destinés à être utilisés pour surveiller et détecter des comportements interdits chez les étudiants lors \nd'examens dans le contexte d'établissements d'enseignement et de formation ou en leur sein à tous les niveaux;\n4. Emploi, gestion de la main-d'œuvre et accès à l'emploi indépendant:\na) systèmes d'IA destinés à être utilisés pour le recrutement ou la sélection de personnes physiques, en particulier \npour publier des offres d'emploi ciblées, analyser et filtrer les candidatures et évaluer les candidats;\nb) systèmes d'IA destinés à être utilisés pour prendre des décisions influant sur les conditions des relations \nprofessionnelles, la promotion ou le licenciement dans le cadre de relations professionnelles contractuelles, pour \nattribuer des tâches sur la base du comportement individuel, de traits de personnalité ou de caractéristiques \npersonnelles ou pour suivre et évaluer les performances et le comportement de personnes dans le cadre de telles \nrelations.\n5. Accès et droit aux services privés essentiels et aux services publics et prestations sociales essentiels:\na) systèmes d'IA destinés à être utilisés par les autorités publiques ou en leur nom pour évaluer l'éligibilité des \npersonnes physiques aux prestations et services d'aide sociale essentiels, y compris les services de soins de santé, \nainsi que pour octroyer, réduire, révoquer ou récupérer ces prestations et services;\nb) systèmes d'IA destinés à être utilisés pour évaluer la solvabilité des personnes physiques ou pour établir leur note \nde crédit, à l'exception des systèmes d'IA utilisés à des fins de détection de fraudes financières;\nc) systèmes d'IA destinés à être utilisés pour l'évaluation des risques et la tarification en ce qui concerne les \npersonnes physiques en matière d'assurance-vie et d'assurance maladie;\n\nd) systèmes d'IA destinés à évaluer et hiérarchiser les appels d'urgence émanant de personnes physiques ou à être \nutilisés pour envoyer ou établir des priorités dans l'envoi des services d'intervention d'urgence, y compris par la \npolice, les pompiers et l'assistance médicale, ainsi que pour les systèmes de tri des patients admis dans les services \nde santé d'urgence.\n6. Répression, dans la mesure où leur utilisation est autorisée par le droit de l'Union ou le droit national applicable:\na) systèmes d'IA destinés à être utilisés par les autorités répressives ou par les institutions, organes et organismes de \nl'Union, ou en leur nom, en soutien aux autorités répressives ou en leur nom pour évaluer le risque qu'une \npersonne physique devienne la victime d'infractions pénales;\nb) systèmes d'IA destinés à être utilisés par les autorités répressives ou par les institutions, organes et organismes de \nl'Union, ou en leur nom, en soutien aux autorités répressives, en tant que polygraphes ou outils similaires;\nc) systèmes d'IA destinés à être utilisés par les autorités répressives ou par les institutions, organes et organismes de \nl'Union, ou en leur nom, en soutien aux autorités répressives pour évaluer la fiabilité des preuves au cours \nd'enquêtes ou de poursuites pénales;\nd) systèmes d'IA destinés à être utilisés par les autorités répressives ou par les institutions, organes et organismes de \nl'Union, ou en leur nom, en soutien aux autorités répressives pour évaluer le risque qu'une personne physique \ncommette une infraction ou récidive, sans se fonder uniquement sur le profilage des personnes physiques visé \nà l'article 3, paragraphe 4, de la directive (UE) 2016/680, ou pour évaluer les traits de personnalité, les \ncaractéristiques ou les antécédents judiciaires de personnes physiques ou de groupes;\ne) systèmes d'IA destinés à être utilisés par les autorités répressives ou par les institutions, organes et organismes de \nl'Union, ou en leur nom, en soutien aux autorités répressives pour le profilage de personnes physiques visé \nà l'article 3, paragraphe 4, de la directive (UE) 2016/680 dans le cadre de la détection d'infractions pénales, \nd'enquêtes ou de poursuites en la matière ou de l'exécution de sanctions pénales.\n7. Migration, asile et gestion des contrôles aux frontières, dans la mesure où leur utilisation est autorisée par le droit de \nl'Union ou le droit national applicable:\na) systèmes d'IA destinés à être utilisés par les autorités publiques compétentes ou par les institutions, organes ou \norganismes de l'Union, ou en leur nom, en tant que polygraphes et outils similaires;\nb) systèmes d'IA destinés à être utilisés par les autorités publiques compétentes ou par les institutions, organes ou \norganismes de l'Union, ou en leur nom, pour évaluer un risque, y compris un risque pour la sécurité, un risque de \nmigration irrégulière ou un risque pour la santé, posé par une personne physique qui a l'intention d'entrer ou qui \nest entrée sur le territoire d'un État membre;\nc) systèmes d'IA destinés à être utilisés par les autorités publiques compétentes ou par les institutions, organes ou \norganismes de l'Union, ou en leur nom, pour aider les autorités publiques compétentes à procéder à l'examen des \ndemandes d'asile, de visas et de titres de séjour et des plaintes connexes au regard de l'objectif visant à établir \nl'éligibilité des personnes physiques demandant un statut, y compris les évaluations connexes de la fiabilité des \néléments de preuve;\nd) systèmes d'IA destinés à être utilisés par les autorités publiques compétentes ou par les institutions, organes ou \norganismes de l'Union, ou en leur nom, dans le cadre de la migration, de l'asile et de la gestion des contrôles aux \nfrontières, aux fins de la détection, de la reconnaissance ou de l'identification des personnes physiques, \nà l'exception de la vérification des documents de voyage.\n8. Administration de la justice et processus démocratiques:\na) systèmes d'IA destinés à être utilisés par les autorités judiciaires ou en leur nom, pour les aider à rechercher et \nà interpréter les faits ou la loi, et à appliquer la loi à un ensemble concret de faits, ou à être utilisés de manière \nsimilaire lors du règlement extrajudiciaire d'un litige;\n\nb) systèmes d'IA destinés à être utilisés pour influencer le résultat d'une élection ou d'un référendum ou le \ncomportement électoral de personnes physiques dans l'exercice de leur vote lors d'élections ou de référendums. \nSont exclus les systèmes d'IA aux sorties desquels les personnes physiques ne sont pas directement exposées, tels \nque les outils utilisés pour organiser, optimiser ou structurer les campagnes politiques sous l'angle administratif \nou logistique.",
+        "char_start": 0,
+        "char_end": 8528,
+        "doc_id": "ai-act",
+        "language": "fr",
+        "locator": "ai-act#annex-iii",
+        "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+        "publisher": "Union européenne (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "en vigueur 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.fr.pdf",
+        "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+        "source_format": "pdf",
+        "pdf_page_start": 127,
+        "pdf_page_end": 129
+      },
+      {
+        "citation_id": "S7",
+        "retrieval_id": "oecd-ai-principles.fr#policy-2-1|a:whole:v1:0000",
+        "source_unit_id": "oecd-ai-principles.fr#policy-2-1",
+        "text": "2.1. Investir dans la recherche et le développement en matière d’IA \na) Les pouvoirs publics devraient envisager des investissements publics à long terme et encourager \nles investissements privés dans la recherche et le développement e t dans la science ouverte, \nnotamment les efforts interdisciplinaires, afin de stimuler l’innovation dans une IA digne de \nconfiance, axée sur les défis techniques importants, ainsi que sur les implications sociales, \njuridiques et éthiques et les politiques liées à l’IA. \nb) Les pouvoirs publics devraient par ailleurs envisager des investissements publics et encourager \nles investissements privés dans des outils en open source et des ensembles de données en libre \naccès qui soient représentatifs et qui garantissent la protection de la vie privée et des données, \npour soutenir un environnement de recherche et développement en matière d’IA qui soit exempt \nde biais préjudiciables, et renforcer l’interopérabilité et l’utilisation de normes.",
+        "char_start": 0,
+        "char_end": 984,
+        "doc_id": "oecd-ai-principles",
+        "language": "fr",
+        "locator": "oecd-ai-principles#policy-2-1",
+        "title": "Recommandation du Conseil sur l'intelligence artificielle",
+        "publisher": "OCDE",
+        "canonical_url": "https://legalinstruments.oecd.org/fr/instruments/OECD-LEGAL-0449",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "OECD/LEGAL-0449, modifiée 2024-05-03",
+        "source_date_kind": "amended",
+        "source_date_value": "2024-05-03",
+        "source_date_precision": "day",
+        "raw_file": "oecd-ai-principles.fr.pdf",
+        "raw_sha256": "110dd38c89bddbf6db55628ce35962b65fb2085faaf48ee94f57378d93c2b10f",
+        "source_format": "pdf",
+        "pdf_page_start": 10,
+        "pdf_page_end": 10
+      },
+      {
+        "citation_id": "S8",
+        "retrieval_id": "ai-act.fr#art-79|a:whole:v1:0000",
+        "source_unit_id": "ai-act.fr#art-79",
+        "text": "Article 79\nProcédure applicable au niveau national aux systèmes d’IA présentant un risque\n1. On entend par systèmes d’IA présentant un risque, un «produit présentant un risque» au sens de l’article 3, point 19), \ndu règlement (UE) 2019/1020, dans la mesure où ils présentent des risques pour la santé ou la sécurité, ou pour les droits \nfondamentaux, des personnes.\n2. Lorsque l’autorité de surveillance du marché d’un État membre a des raisons suffisantes de considérer qu’un système \nd’IA présente un risque au sens du paragraphe 1 du présent article, elle procède à une évaluation de la conformité du \nsystème d’IA concerné avec l’ensemble des exigences et obligations énoncées dans le présent règlement. Une attention \nparticulière est accordée aux systèmes d’IA présentant un risque pour les groupes vulnérables. Lorsque sont identifiés des \nrisques pour les droits fondamentaux, l’autorité de surveillance du marché informe également les autorités ou organismes \npublics nationaux concernés visés à l’article 77, paragraphe 1, et coopère pleinement avec eux. Les opérateurs concernés \ncoopèrent, en tant que de besoin, avec l’autorité de surveillance du marché et avec les autres autorités ou organismes publics \nnationaux visés à l’article 77, paragraphe 1.\n(57) Directive (UE) 2016/943 du Parlement européen et du Conseil du 8 juin 2016 sur la protection des savoir-faire et des informations \ncommerciales non divulgués (secrets d’affaires) contre l’obtention, l’utilisation et la divulgation illicites (JO L 157 du 15.6.2016, p. 1).\nSi, au cours de cette évaluation, l’autorité de surveillance du marché ou, le cas échéant, l’autorité de surveillance du marché \nen coopération avec l’autorité publique nationale visée à l’article 77, paragraphe 1, constate que le système d’IA ne respecte \npas les exigences et obligations énoncées dans le présent règlement, elle invite sans retard injustifié l’opérateur concerné \nà prendre toutes les mesures correctives appropriées pour mettre le système d’IA en conformité, le retirer du marché ou le \nrappeler dans un délai qu’elle peut prescrire, et en tout état de cause au plus tard dans les 15 jours ouvrables, ou dans un \ndélai prévu par la législation d’harmonisation de l’Union concernée, le délai le plus court étant retenu.\nL’autorité de surveillance du marché informe l’organisme notifié concerné en conséquence. L’article 18 du règlement (UE) \n2019/1020 s’applique aux mesures visées au deuxième alinéa du présent paragraphe.\n3. Lorsque l’autorité de surveillance du marché considère que la non-conformité n’est pas limitée à son territoire \nnational, elle informe la Commission et les autres États membres, sans retard injustifié, des résultats de l’évaluation et des \nmesures qu’elle a exigées de l’opérateur.\n4. L’opérateur s’assure que toutes les mesures correctives appropriées sont prises pour tous les systèmes d’IA concernés \nqu’il a mis à disposition sur le marché de l’Union.\n5. Lorsque l’opérateur d’un système d’IA ne prend pas de mesures correctives adéquates dans le délai visé au \nparagraphe 2, l’autorité de surveillance du marché prend toutes les mesures provisoires appropriées pour interdire ou \nrestreindre la mise à disposition du système d’IA sur son marché national ou sa mise en service, pour retirer le produit ou le \nsystème d’IA autonome de ce marché ou pour le rappeler. L’autorité notifie ces mesures sans retard injustifié à la \nCommission et aux autres États membres.\n6. La notification visée au paragraphe 5 contient toutes les précisions disponibles, notamment les informations \nnécessaires pour identifier le système d’IA non conforme, son origine et la chaîne d’approvisionnement, la nature de la \nnon-conformité alléguée et du risque encouru, ainsi que la nature et la durée des mesures nationales prises et les arguments \navancés par l’opérateur concerné. En particulier, l’autorité de surveillance du marché indique si la non-conformité découle \nd’une ou plusieurs des causes suivantes:\na) le non-respect de l’interdiction des pratiques en matière d’IA visées à l’article 5;\nb) le non-respect, par le système d’IA à haut risque, des exigences énoncées au chapitre III, section 2;\nc) des lacunes dans les normes harmonisées ou les spécifications communes visées aux articles 40 et 41 qui confèrent une \nprésomption de conformité;\nd) le non-respect de l’article 50.\n7. Les autorités de surveillance du marché autres que l’autorité de surveillance du marché de l’État membre qui a entamé \nla procédure informent sans retard injustifié la Commission et les autres États membres de toute mesure adoptée et de toute \ninformation supplémentaire dont elles disposent à propos de la non-conformité du système d’IA concerné et, en cas de \ndésaccord avec la mesure nationale notifiée, de leurs objections.\n8. Lorsque, dans les trois mois suivant la réception de la notification visée au paragraphe 5, aucune objection n’a été \némise par une autorité de surveillance du marché d’un État membre ou par la Commission à l’encontre d’une mesure \nprovisoire prise par une autorité de surveillance du marché d’un autre État membre, cette mesure est réputée justifiée. Cette \ndisposition est sans préjudice des droits procéduraux de l’opérateur concerné conformément à l’article 18 du règlement (UE) \n2019/1020. Le délai de trois mois visé au présent paragraphe est ramené à 30 jours en cas de non-respect de l’interdiction \ndes pratiques en matière d’IA visées à l’article 5 du présent règlement.\n9. Les autorités de surveillance du marché veillent à ce que les mesures restrictives appropriées soient prises sans retard \ninjustifié à l’égard du produit ou du système d’IA concerné, par exemple son retrait de leur marché.",
+        "char_start": 0,
+        "char_end": 5701,
+        "doc_id": "ai-act",
+        "language": "fr",
+        "locator": "ai-act#art-79",
+        "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+        "publisher": "Union européenne (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "en vigueur 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.fr.pdf",
+        "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+        "source_format": "pdf",
+        "pdf_page_start": 106,
+        "pdf_page_end": 107
+      }
+    ],
+    "context": {
+      "selected_retrieval_ids": [
+        "oecd-ai-principles.en#policy-2-4|a:whole:v1:0000",
+        "oecd-ai-principles.fr#policy-2-3|a:whole:v1:0000",
+        "oecd-ai-principles.fr#policy-2-4|a:whole:v1:0000",
+        "oecd-ai-principles.fr#policy-2-2|a:whole:v1:0000",
+        "oecd-ai-principles.fr#policy-2-5|a:whole:v1:0000",
+        "ai-act.fr#annex-iii|a:whole:v1:0000",
+        "oecd-ai-principles.fr#policy-2-1|a:whole:v1:0000",
+        "ai-act.fr#art-79|a:whole:v1:0000"
+      ],
+      "excluded": [
+        {
+          "retrieval_id": "ai-act.fr#art-26|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "oecd-ai-principles.fr#principle-1-2|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-76|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-62|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-68|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "oecd-ai-principles.fr#principle-1-5|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "ai-act.fr#art-95|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "geneva-ai-charter.fr#formation-accompagnement-6|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "oecd-ai-principles.fr#principle-1-3|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "oecd-ai-principles.fr#provision-v|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "oecd-ai-principles.fr#provision-viii|a:whole:v1:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "oecd-ai-principles.fr#provision-iii|a:whole:v1:0000",
+          "reason": "passage_limit"
+        }
+      ],
+      "source_tokens_upper_bound": 4755,
+      "source_token_count_method": "responses.input_tokens.count",
+      "max_passages": 8,
+      "max_source_tokens": 6000
+    },
+    "generation": {
+      "requested_model": "gpt-6-luna",
+      "response_model": "gpt-6-luna",
+      "response_id": "resp_0fb8c2303598f927016af1a803909c87d2a7cfc14c61257199",
+      "reasoning_effort": "none",
+      "max_output_tokens": 2048,
+      "answer_format_name": "auditable_answer_v1"
+    },
+    "retrieval": {
+      "strategy": "a",
+      "path": "reranked",
+      "filters": {
+        "doc_id": null,
+        "source_language": null,
+        "publisher": null
+      },
+      "eligible_count": 579,
+      "input_fingerprint": "70a2da10ee36c16244ae232784150ae1d612e87099b3012d9cf3e275423c2d65",
+      "reranker_config": {
+        "schema_version": "reranker.v1",
+        "model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+        "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+        "max_sequence_tokens": 512,
+        "candidate_limit": 20,
+        "window_overlap_tokens": 64,
+        "batch_size": 8,
+        "device": "cpu"
+      }
+    }
+  },
+  "error": null,
+  "elapsed_ms": 10190.163200022653,
+  "question": "Selon la recommandation 2.4 b) de l’OCDE, quelles mesures les pouvoirs publics devraient-ils prendre pour assurer une transition équitable des travailleurs lors du déploiement de l’IA, notamment en matière de dialogue, de formation, de soutien et d’accès au marché du travail ?",
+  "language": "fr",
+  "usage": {
+    "records": [
+      {
+        "schema_version": "api-usage.v1",
+        "operation": "generation",
+        "call_id": "a243bd5a-215b-4076-a879-fe0a93d462e3",
+        "model": "gpt-6-luna",
+        "response_model": "gpt-6-luna",
+        "status": "completed",
+        "cost_basis": "provider_tokens",
+        "cost_usd": "0.001615425",
+        "input_tokens": 11708,
+        "output_tokens": 304,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 11705,
+        "counted_input_tokens": 11708,
+        "max_output_tokens": 2048,
+        "reasoning_effort": "none",
+        "service_tier": "default",
+        "answer_format_name": "auditable_answer_v1",
+        "response_id": "resp_0fb8c2303598f927016af1a803909c87d2a7cfc14c61257199",
+        "provider_request_id": "req_4807954316e54b1a835e44622f04c34e",
+        "request_sha256": "3af23bef5168217b8d9a439f3120ae27520011c2b06c2993b6ba55cf24637629",
+        "created_at": "2026-11-09T11:01:26.286170+00:00",
+        "generation_latency_ms": 2790.382100036368,
+        "price_checked_on": "2026-10-17",
+        "price_source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
+    "observed_usd": "0.001615425",
+    "embedding_call_count": 0,
+    "generation_call_count": 1
+  },
+  "retry_count": 0,
+  "capture_dir": "reserved-007"
+}

@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_03343d42e4f6ba0a016af2e8a0ce9487d2a381cad2ed6e1745",
+    "access_programs": null,
+    "created_at": 1794304160.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_03343d42e4f6ba0a016af2e8a1d26887d2870eb85a198f60da",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"complete\",\"language\":\"en\",\"claims\":[{\"text\":\"OECD Principle 1.4 recommends that AI systems remain robust, secure and safe throughout their entire lifecycle, including in normal, foreseeable or adverse conditions, and function appropriately without unreasonable safety or security risks.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"AI systems should be robust, secure  and safe throughout their entire lifecycle so that, in \"},{\"citation_id\":\"S1\",\"quote\":\"conditions of normal use, foreseeable use or misuse, or other adverse conditions, they function \"},{\"citation_id\":\"S1\",\"quote\":\"appropriately and do not pose unreasonable safety and/or security risks.\"}]},{\"text\":\"Where appropriate, mechanisms should allow systems that risk undue harm or exhibit undesired behaviour to be safely overridden, repaired or decommissioned; where technically feasible, mechanisms should also bolster information integrity while respecting freedom of expression.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"Mechanisms should be in place, as appropriate, to ensure that if AI systems risk causing undue \"},{\"citation_id\":\"S1\",\"quote\":\"harm or exhibit undesired behaviour, they can be overridden, repaired, and/or decommissioned \"},{\"citation_id\":\"S1\",\"quote\":\"safely as needed.\"},{\"citation_id\":\"S1\",\"quote\":\"Mechanisms should also, where technically feasible, be in place to bolster information integrity \"},{\"citation_id\":\"S1\",\"quote\":\"while ensuring respect for freedom of expression.\"}]},{\"text\":\"FINMA section 2.3 assessed whether internal rules and directives provided for data completeness, correctness and integrity, and ensured data availability and accessibility.\",\"evidence\":[{\"citation_id\":\"S5\",\"quote\":\"des prescriptions visant à garantir l’exhaustivité, la correc-\"},{\"citation_id\":\"S5\",\"quote\":\"tion et l’intégrité des données et à s’assurer que celles-ci sont disponibles et \"},{\"citation_id\":\"S5\",\"quote\":\"accessibles.\"}]}],\"unsupported_parts\":[],\"caveats\":[\"The supplied FINMA section is in French; the data-quality properties above are translated from its wording.\"],\"abstention_reason\":null,\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794304165.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 8816,
+      "input_tokens_details": {
+        "cache_write_tokens": 8813,
+        "cached_tokens": 0
+      },
+      "output_tokens": 457,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 9273
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "oecd-ai-principles.en#principle-1-4|a:whole:v2:0000",
+      "source_unit_id": "oecd-ai-principles.en#principle-1-4",
+      "text": "1.4. Robustness, security and safety \na) AI systems should be robust, secure  and safe throughout their entire lifecycle so that, in \nconditions of normal use, foreseeable use or misuse, or other adverse conditions, they function \nappropriately and do not pose unreasonable safety and/or security risks.  \nb) Mechanisms should be in place, as appropriate, to ensure that if AI systems risk causing undue \nharm or exhibit undesired behaviour, they can be overridden, repaired, and/or decommissioned \nsafely as needed. \nc) Mechanisms should also, where technically feasible, be in place to bolster information integrity \nwhile ensuring respect for freedom of expression.",
+      "char_start": 0,
+      "char_end": 668,
+      "doc_id": "oecd-ai-principles",
+      "language": "en",
+      "locator": "oecd-ai-principles#principle-1-4",
+      "title": "Recommendation of the Council on Artificial Intelligence",
+      "publisher": "OECD",
+      "canonical_url": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "OECD/LEGAL-0449, amended 2024-05-03",
+      "source_date_kind": "amended",
+      "source_date_value": "2024-05-03",
+      "source_date_precision": "day",
+      "raw_file": "oecd-ai-principles.en.pdf",
+      "raw_sha256": "88227000e69be9aad5864155bd3e06ebead1e76c5b7cf662d63c1605408e5060",
+      "source_format": "pdf",
+      "pdf_page_start": 9,
+      "pdf_page_end": 9
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "finma-guidance-08-2024.en#section-2-4|a:whole:v2:0000",
+      "source_unit_id": "finma-guidance-08-2024.en#section-2-4",
+      "text": "2.4 Tests and ongoing monitoring \nFINMA observed weaknesses in the selection of performance indicators, \ntests and ongoing monitoring at some of the supervised institutions. \nFINMA assessed whether the supervised institutions schedule tests to \nensure the data quality and functionality of the AI applications, which include \nchecks for accuracy, robustness and stability and, if necessary, bias. 8 It \nassessed whether experts in the respective area of application provided \nquestions and predefined expectations and whether performance indicators \nwere defined in advance in order to assess how well an AI application\nachieves the set goals.9 With regard to regular checks to be carried out, \nFINMA assessed, for example, whether the supervised institutions had \ndefined thresholds or other validation methods to ensure the correctness \nand ongoing quality of the outputs.10 It also assessed whether the \nsupervised institutions monitor changes in input data to ensure that models \nremain applicable in a changing environment (recognition and treatment of \ndata drift). Monitoring also includes analysing cases in which the output has \nbeen ignored or changed by users, as such manual corrections can provide \ninformation about weaknesses. Finally, FINMA assessed whether the \nsupervised institutions give prior consideration to recognising and handling \nexceptions.\n\n8 There are a variety of tests to assess the performance and results of an application. These include \ntests in which the user knows the correct result and checks whether the application delivers it (e.g. \nbacktesting, out-of-sample testing), constructed tests to understand how the application behaves in \ncertain borderline cases (e.g. sensitivity analyses or stress testing), tests with incorrect input data \n(e.g. adversarial testing), or tests against additional, possibly simpler benchmark models. Tests can \nalso be used to assess potential application limits and to check results for “repeatability”.\n9 The more essential and complex the application and the less is known about how the system works \nor the underlying data, the more important it is to assess whether the application is working \naccording to its purpose before productive use, in the event of changes and – especially due to the \nadaptive nature of today’s applications – on an ongoing basis. It is also important to consider fallback \nmechanisms in order to be prepared if the AI develops in an undesirable direction and no longer \nfulfils the originally defined objectives.\n10 Sampling, backtesting, predefined test cases or benchmarking, for example, can contribute to this.",
+      "char_start": 0,
+      "char_end": 2621,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "en",
+      "locator": "finma-guidance-08-2024#section-2-4",
+      "title": "FINMA Guidance 08/2024: Governance and risk management when using AI",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official (FINMA translation)",
+      "fetch_date": "2026-09-04",
+      "source_version": "published 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.en.pdf",
+      "raw_sha256": "d54ff3065c3be1418bf8941fc67fffd876d3e14f0247d99758e80dcbb8c3dd97",
+      "source_format": "pdf",
+      "pdf_page_start": 5,
+      "pdf_page_end": 6
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "finma-guidance-08-2024.fr#section-2-5|a:whole:v2:0000",
+      "source_unit_id": "finma-guidance-08-2024.fr#section-2-5",
+      "text": "2.5 Documentation \nLa FINMA a constaté que certains assujettis ne disposaient d’aucune pres-\ncription centrale en matière de documentation et que la documentation exis-\ntante n’était pas toujours suffisamment détaillée et orientée vers le destina-\ntaire.  \nPour les applications importantes, la FINMA a évalué si les assujettis abor-\ndaient dans la documentation le but de l’application, la sélection et la prépa-\nration des données, le choix du modèle, les mesures de performance, les \nhypothèses, les limitations, les tests et les contrôles ainsi que les solutions \nde repli. Concernant la sélection des données, la FINMA a examiné si les \nassujettis présentaient des sources de données et des contrôles de la qua-\nlité des données, y compris l’intégrité, l’exactitude, l’adéquation, la perti-\nnence, les biais et la stabilité. Elle a aussi examiné la manière dont les assu-\njettis assurent la robustesse et la fiabilité ainsi que la compréhensibilité de \nl’application et s’ils procèdent à une classification appropriée dans une caté-\ngorie de risque ainsi qu’à la justification et à l’examen correspondants.",
+      "char_start": 0,
+      "char_end": 1111,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "fr",
+      "locator": "finma-guidance-08-2024#section-2-5",
+      "title": "FINMA Circulaire / Communication 08/2024: gouvernance et gestion des risques lors de l'utilisation de l'IA",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/fr/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "publiée le 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.fr.pdf",
+      "raw_sha256": "0352db880cfc090cbf8dd72766fbe795cb6e5b4c7af3872573f374ca488e2aab",
+      "source_format": "pdf",
+      "pdf_page_start": 7,
+      "pdf_page_end": 7
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "finma-guidance-08-2024.fr#section-2-1|a:whole:v2:0000",
+      "source_unit_id": "finma-guidance-08-2024.fr#section-2-1",
+      "text": "2.1 Gouvernance  \nLa FINMA a constaté que les assujettis se focalisent en premier lieu sur les \nrisques liés à la protection des données, mais moins sur les risques liés aux \nmodèles tels que le manque de robustesse et d’exactitude, les biais ou le \nmanque de stabilité et d’explicabilité. Le développement d’applications d’IA \nest par ailleurs souvent décentralisé ; il est de ce fait difficile de mettre en \nœuvre de manière systématique des normes, d’attribuer des responsabilités \nclaires à des collaborateurs disposant des compétences et de l’expérience \nnécessaires et de gérer tous les risques pertinents. En ce qui concerne les \napplications et les services acquis auprès de tiers, il est parfois difficile pour \nles assujettis de déterminer si elles impliquent de l’IA, quelles données et \nméthodes sont utilisées et si une diligence raisonnable suffisante existe. \nLa FINMA a évalué si les assujettis ayant recours à de nombreuses applica-\ntions ou à des applications importantes disposaient d’une gouvernance en \nmatière d’IA comprenant notamment un inventaire centralisé, y compris une \nclassification des risques et les mesures qui en découlent, la détermination \ndes compétences et des responsabilités pour le développement, la mise en \nœuvre, la surveillance et l’utilisation de l’IA, des prescriptions relatives aux \ntests des modèles et aux contrôles auxiliaires du système, des normes de \ndocumentation ainsi que des formations étendues. En cas d’externalisation, \nelle a évalué si les assujettis avaient mis en place des tests, des contrôles et \ndes clauses contractuelles supplémentaires régissant les compétences et \nles questions de responsabilité et s’ils s’étaient assurés que les tiers aux-\nquels ils faisaient appel disposaient des compétences et de l’expérience né-\ncessaires.",
+      "char_start": 0,
+      "char_end": 1803,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "fr",
+      "locator": "finma-guidance-08-2024#section-2-1",
+      "title": "FINMA Circulaire / Communication 08/2024: gouvernance et gestion des risques lors de l'utilisation de l'IA",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/fr/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "publiée le 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.fr.pdf",
+      "raw_sha256": "0352db880cfc090cbf8dd72766fbe795cb6e5b4c7af3872573f374ca488e2aab",
+      "source_format": "pdf",
+      "pdf_page_start": 4,
+      "pdf_page_end": 4
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "finma-guidance-08-2024.fr#section-2-3|a:whole:v2:0000",
+      "source_unit_id": "finma-guidance-08-2024.fr#section-2-3",
+      "text": "2.3 Qualité des données \nLa FINMA a constaté que tous les assujettis n’avaient pas défini des pres-\ncriptions et des contrôles pour garantir la qualité des données dans les ap-\nplications d’IA.  \nLes applications d’IA apprennent souvent de manière automatisée à partir \ndes données, sans intervention humaine. La qualité des données est donc \nsouvent plus importante que le choix du modèle concret. Les données peu-\nvent toutefois être erronées, incohérentes, incomplètes, non représentatives \nou obsolètes et donc de mauvaise qualité. Les données historiques peuvent \ncontenir un biais qui se répercute sur les prévisions futures ou peuvent ne \nplus être représentatives pour les prévisions en raison d’évolutions de l’envi-\nronnement. Dans le cas de solutions acquises auprès de tiers, les assujettis \nn’ont souvent aucune influence sur les données sous-jacentes, voire ne les \nconnaissent pas. Il est donc possible que celles-ci ne soient pas appropriées \npour les assujettis ou l’utilisation concrète et le risque d’utiliser inconsciem-\nment des données sciemment manipulées augmente. L’utilisation accrue de \nl’IA s’accompagne en outre d’une augmentation de l’exploitation de données \nnon structurées, telles que du texte et des images, pour lesquelles la qualité \nest difficile à évaluer.\nLa FINMA a évalué si les assujettis ont défini dans leurs instructions et di-\nrectives internes des prescriptions visant à garantir l’exhaustivité, la correc-\ntion et l’intégrité des données et à s’assurer que celles-ci sont disponibles et \naccessibles.",
+      "char_start": 0,
+      "char_end": 1548,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "fr",
+      "locator": "finma-guidance-08-2024#section-2-3",
+      "title": "FINMA Circulaire / Communication 08/2024: gouvernance et gestion des risques lors de l'utilisation de l'IA",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/fr/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "publiée le 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.fr.pdf",
+      "raw_sha256": "0352db880cfc090cbf8dd72766fbe795cb6e5b4c7af3872573f374ca488e2aab",
+      "source_format": "pdf",
+      "pdf_page_start": 5,
+      "pdf_page_end": 6
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "ai-act.en#art-10|a:whole:v2:0000",
+      "source_unit_id": "ai-act.en#art-10",
+      "text": "Article 10\nData and data governance\n1. High-risk AI systems which make use of techniques involving the training of AI models with data shall be developed \non the basis of training, validation and testing data sets that meet the quality criteria referred to in paragraphs 2 to 5 \nwhenever such data sets are used.\n2. Training, validation and testing data sets shall be subject to data governance and management practices appropriate \nfor the intended purpose of the high-risk AI system. Those practices shall concern in particular:\n(a) the relevant design choices;\n(b) data collection processes and the origin of data, and in the case of personal data, the original purpose of the data \ncollection;\n(c) relevant data-preparation processing operations, such as annotation, labelling, cleaning, updating, enrichment and \naggregation;\n(d) the formulation of assumptions, in particular with respect to the information that the data are supposed to measure and \nrepresent;\n(e) an assessment of the availability, quantity and suitability of the data sets that are needed;\n(f) examination in view of possible biases that are likely to affect the health and safety of persons, have a negative impact \non fundamental rights or lead to discrimination prohibited under Union law, especially where data outputs influence \ninputs for future operations;\n(g) appropriate measures to detect, prevent and mitigate possible biases identified according to point (f);\n(h) the identification of relevant data gaps or shortcomings that prevent compliance with this Regulation, and how those \ngaps and shortcomings can be addressed.\n3. Training, validation and testing data sets shall be relevant, sufficiently representative, and to the best extent possible, \nfree of errors and complete in view of the intended purpose. They shall have the appropriate statistical properties, including, \nwhere applicable, as regards the persons or groups of persons in relation to whom the high-risk AI system is intended to be \nused. Those characteristics of the data sets may be met at the level of individual data sets or at the level of a combination \nthereof.\n4. Data sets shall take into account, to the extent required by the intended purpose, the characteristics or elements that \nare particular to the specific geographical, contextual, behavioural or functional setting within which the high-risk AI \nsystem is intended to be used.\n\n5. To the extent that it is strictly necessary for the purpose of ensuring bias detection and correction in relation to the \nhigh-risk AI systems in accordance with paragraph (2), points (f) and (g) of this Article, the providers of such systems may \nexceptionally process special categories of personal data, subject to appropriate safeguards for the fundamental rights and \nfreedoms of natural persons. In addition to the provisions set out in Regulations (EU) 2016/679 and (EU) 2018/1725 and \nDirective (EU) 2016/680, all the following conditions must be met in order for such processing to occur:\n(a) the bias detection and correction cannot be effectively fulfilled by processing other data, including synthetic or \nanonymised data;\n(b) the special categories of personal data are subject to technical limitations on the re-use of the personal data, and \nstate-of-the-art security and privacy-preserving measures, including pseudonymisation;\n(c) the special categories of personal data are subject to measures to ensure that the personal data processed are secured, \nprotected, subject to suitable safeguards, including strict controls and documentation of the access, to avoid misuse and \nensure that only authorised persons have access to those personal data with appropriate confidentiality obligations;\n(d) the special categories of personal data are not to be transmitted, transferred or otherwise accessed by other parties;\n(e) the special categories of personal data are deleted once the bias has been corrected or the personal data has reached the \nend of its retention period, whichever comes first;\n(f) the records of processing activities pursuant to Regulations (EU) 2016/679 and (EU) 2018/1725 and Directive (EU) \n2016/680 include the reasons why the processing of special categories of personal data was strictly necessary to detect \nand correct biases, and why that objective could not be achieved by processing other data.\n6. For the development of high-risk AI systems not using techniques involving the training of AI models, paragraphs 2 \nto 5 apply only to the testing data sets.",
+      "char_start": 0,
+      "char_end": 4509,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-10",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 57,
+      "pdf_page_end": 58
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "ai-act.en#annex-vii|a:whole:v2:0000",
+      "source_unit_id": "ai-act.en#annex-vii",
+      "text": "ANNEX VII\nConformity based on an assessment of the quality management system and an assessment of the \ntechnical documentation\n1. Introduction\nConformity based on an assessment of the quality management system and an assessment of the technical \ndocumentation is the conformity assessment procedure based on points 2 to 5.\n2. Overview\nThe approved quality management system for the design, development and testing of AI systems pursuant to \nArticle 17 shall be examined in accordance with point 3 and shall be subject to surveillance as specified in point 5. \nThe technical documentation of the AI system shall be examined in accordance with point 4.\n3. Quality management system\n3.1. The application of the provider shall include:\n(a) the name and address of the provider and, if the application is lodged by an authorised representative, also their \nname and address;\n(b) the list of AI systems covered under the same quality management system;\n(c) the technical documentation for each AI system covered under the same quality management system;\n(d) the documentation concerning the quality management system which shall cover all the aspects listed under \nArticle 17;\n(e) a description of the procedures in place to ensure that the quality management system remains adequate and \neffective;\n(f) a written declaration that the same application has not been lodged with any other notified body.\n3.2. The quality management system shall be assessed by the notified body, which shall determine whether it satisfies the \nrequirements referred to in Article 17.\nThe decision shall be notified to the provider or its authorised representative.\nThe notification shall contain the conclusions of the assessment of the quality management system and the reasoned \nassessment decision.\n3.3. The quality management system as approved shall continue to be implemented and maintained by the provider so \nthat it remains adequate and efficient.\n3.4. Any intended change to the approved quality management system or the list of AI systems covered by the latter shall \nbe brought to the attention of the notified body by the provider.\nThe proposed changes shall be examined by the notified body, which shall decide whether the modified quality \nmanagement system continues to satisfy the requirements referred to in point 3.2 or whether a reassessment is \nnecessary.\nThe notified body shall notify the provider of its decision. The notification shall contain the conclusions of the \nexamination of the changes and the reasoned assessment decision.\n4. Control of the technical documentation.\n4.1. In addition to the application referred to in point 3, an application with a notified body of their choice shall be \nlodged by the provider for the assessment of the technical documentation relating to the AI system which the \nprovider intends to place on the market or put into service and which is covered by the quality management system \nreferred to under point 3.\n4.2. The application shall include:\n(a) the name and address of the provider;\n(b) a written declaration that the same application has not been lodged with any other notified body;\n(c) the technical documentation referred to in Annex IV.\n\n4.3. The technical documentation shall be examined by the notified body. Where relevant, and limited to what is \nnecessary to fulfil its tasks, the notified body shall be granted full access to the training, validation, and testing data \nsets used, including, where appropriate and subject to security safeguards, through API or other relevant technical \nmeans and tools enabling remote access.\n4.4. In examining the technical documentation, the notified body may require that the provider supply further evidence \nor carry out further tests so as to enable a proper assessment of the conformity of the AI system with the \nrequirements set out in Chapter III, Section 2. Where the notified body is not satisfied with the tests carried out by \nthe provider, the notified body shall itself directly carry out adequate tests, as appropriate.\n4.5. Where necessary to assess the conformity of the high-risk AI system with the requirements set out in Chapter III, \nSection 2, after all other reasonable means to verify conformity have been exhausted and have proven to be \ninsufficient, and upon a reasoned request, the notified body shall also be granted access to the training and trained \nmodels of the AI system, including its relevant parameters. Such access shall be subject to existing Union law on the \nprotection of intellectual property and trade secrets.\n4.6. The decision of the notified body shall be notified to the provider or its authorised representative. The notification \nshall contain the conclusions of the assessment of the technical documentation and the reasoned assessment \ndecision.\nWhere the AI system is in conformity with the requirements set out in Chapter III, Section 2, the notified body shall \nissue a Union technical documentation assessment certificate. The certificate shall indicate the name and address of \nthe provider, the conclusions of the examination, the conditions (if any) for its validity and the data necessary for the \nidentification of the AI system.\nThe certificate and its annexes shall contain all relevant information to allow the conformity of the AI system to be \nevaluated, and to allow for control of the AI system while in use, where applicable.\nWhere the AI system is not in conformity with the requirements set out in Chapter III, Section 2, the notified body \nshall refuse to issue a Union technical documentation assessment certificate and shall inform the applicant \naccordingly, giving detailed reasons for its refusal.\nWhere the AI system does not meet the requirement relating to the data used to train it, re-training of the AI system \nwill be needed prior to the application for a new conformity assessment. In this case, the reasoned assessment \ndecision of the notified body refusing to issue the Union technical documentation assessment certificate shall \ncontain specific considerations on the quality data used to train the AI system, in particular on the reasons for \nnon-compliance.\n4.7. Any change to the AI system that could affect the compliance of the AI system with the requirements or its intended \npurpose shall be assessed by the notified body which issued the Union technical documentation assessment \ncertificate. The provider shall inform such notified body of its intention to introduce any of the abovementioned \nchanges, or if it otherwise becomes aware of the occurrence of such changes. The intended changes shall be assessed \nby the notified body, which shall decide whether those changes require a new conformity assessment in accordance \nwith Article 43(4) or whether they could be addressed by means of a supplement to the Union technical \ndocumentation assessment certificate. In the latter case, the notified body shall assess the changes, notify the \nprovider of its decision and, where the changes are approved, issue to the provider a supplement to the Union \ntechnical documentation assessment certificate.\n5. Surveillance of the approved quality management system.\n5.1. The purpose of the surveillance carried out by the notified body referred to in Point 3 is to make sure that the \nprovider duly complies with the terms and conditions of the approved quality management system.\n5.2. For assessment purposes, the provider shall allow the notified body to access the premises where the design, \ndevelopment, testing of the AI systems is taking place. The provider shall further share with the notified body all \nnecessary information.\n5.3. The notified body shall carry out periodic audits to make sure that the provider maintains and applies the quality \nmanagement system and shall provide the provider with an audit report. In the context of those audits, the notified \nbody may carry out additional tests of the AI systems for which a Union technical documentation assessment \ncertificate was issued.",
+      "char_start": 0,
+      "char_end": 7990,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#annex-vii",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 134,
+      "pdf_page_end": 135
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "finma-guidance-08-2024.en#section-2-1|a:whole:v2:0000",
+      "source_unit_id": "finma-guidance-08-2024.en#section-2-1",
+      "text": "2.1 Governance  \nFINMA observed that supervised institutions focus primarily on data \nprotection risks, but less on model risks such as lack of robustness and \ncorrectness, bias, lack of stability and explainability. In addition, the \ndevelopment of AI applications is often decentralised, making it challenging \nto implement consistent standards, assign responsibilities clearly to \nemployees with the appropriate skills and experience and address all \nrelevant risks. In the case of externally purchased applications and services, \nthe supervised institutions sometimes had difficulties determining whether AI \nis included, which data and methods are used and whether sufficient due \ndiligence exists. \nFINMA assessed whether supervised institutions with many or significant \napplications have AI governance in place, including a centrally managed \ninventory with a risk classification and resulting measures, the definition of \nresponsibilities and accountabilities for the development, implementation, \nmonitoring and use of AI, requirements for model testing and supporting \nsystem controls, documentation standards and broad training measures. In \nthe case of outsourcing, it assessed whether the supervised institutions had \nimplemented additional tests, controls and contractual clauses governing \nresponsibilities and liability issues and ensured that the third parties \nentrusted with the outsourcing had the necessary skills and experience.",
+      "char_start": 0,
+      "char_end": 1451,
+      "doc_id": "finma-guidance-08-2024",
+      "language": "en",
+      "locator": "finma-guidance-08-2024#section-2-1",
+      "title": "FINMA Guidance 08/2024: Governance and risk management when using AI",
+      "publisher": "FINMA",
+      "canonical_url": "https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/",
+      "authority": "official (FINMA translation)",
+      "fetch_date": "2026-09-04",
+      "source_version": "published 2024-12-18",
+      "source_date_kind": "published",
+      "source_date_value": "2024-12-18",
+      "source_date_precision": "day",
+      "raw_file": "finma-guidance-08-2024.en.pdf",
+      "raw_sha256": "d54ff3065c3be1418bf8941fc67fffd876d3e14f0247d99758e80dcbb8c3dd97",
+      "source_format": "pdf",
+      "pdf_page_start": 4,
+      "pdf_page_end": 4
+    }
+  ],
+  "language": "en"
+}

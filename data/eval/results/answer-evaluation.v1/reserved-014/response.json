@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_0b0ff03ced146d7f016af1a8955ae487d2bfa6dc572ad2f7a7",
+    "access_programs": null,
+    "created_at": 1794222229.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_0b0ff03ced146d7f016af1a895e8b487d2b3d410c9002cfe54",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"partial\",\"language\":\"fr\",\"claims\":[{\"text\":\"La section 3 de la Charte interdit l’utilisation de l’IA pour la reconnaissance biométrique, notamment faciale, dans l’espace public, sauf dans des cas exceptionnels prévus par la législation. Elle interdit aussi la surveillance intrusive ou le suivi individuel, sous la même réserve.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"l’utilisation de l’IA pour des technologies de reconnaissance\\nbiométrique, notamment faciale, dans l’espace public est interdite, sauf dans des cas exceptionnels\\nprévus par la législation.\"},{\"citation_id\":\"S1\",\"quote\":\"toute forme de surveillance intrusive ou de suivi individuel est interdite, sauf\\ndans des cas exceptionnels prévus par la législation.\"}]},{\"text\":\"Le passage fourni de l’article 5 du règlement européen sur l’IA cite la recherche de personnes disparues comme l’un des objectifs susceptibles de relever de l’exception à l’interdiction d’identification biométrique à distance en temps réel dans un espace accessible au public à des fins répressives; cette exception est subordonnée à une nécessité stricte.\",\"evidence\":[{\"citation_id\":\"S2\",\"quote\":\"l’utilisation de systèmes d’identification biométrique à distance en temps réel dans des espaces accessibles au public à des fins répressives, sauf si et dans la mesure où cette utilisation est strictement nécessaire eu égard à l’un des objectifs suivants:\"},{\"citation_id\":\"S2\",\"quote\":\"la recherche ciblée de victimes spécifiques d’enlèvement, de la traite ou de l’exploitation sexuelle d’êtres humains, ainsi que la recherche de personnes disparues;\"}]},{\"text\":\"Le passage prévoit également des conditions, notamment la confirmation de l’identité de la personne spécifiquement ciblée et une autorisation préalable, sous réserve d’une procédure d’urgence dûment justifiée.\",\"evidence\":[{\"citation_id\":\"S2\",\"quote\":\"n’est déployée aux fins énoncées audit point, que pour confirmer l’identité de la personne spécifiquement ciblée\"},{\"citation_id\":\"S2\",\"quote\":\"chaque utilisation à des fins répressives d’un système d’identification biométrique à distance en temps réel dans des espaces accessibles au public est subordonnée à une autorisation préalable\"}]}],\"unsupported_parts\":[\"Déterminer si le projet concret du service municipal genevois relève effectivement d’une exception légale: les passages ne précisent pas les faits du projet ni les règles nationales applicables à une autorisation dans ce contexte. La mention de personnes disparues ne suffit pas à établir que ce projet satisfait les conditions.\"],\"caveats\":[\"La Charte formule une réserve générale renvoyant aux exceptions prévues par la législation; elle ne détermine pas elle-même si un cas concret est couvert. L’extrait de l’article 5 concerne l’identification biométrique à distance en temps réel à des fins répressives, et son application à votre projet ne peut pas être confirmée à partir des seuls passages fournis.\"],\"abstention_reason\":null,\"needs_legal_disclaimer\":true}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794222234.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 14408,
+      "input_tokens_details": {
+        "cache_write_tokens": 14405,
+        "cached_tokens": 0
+      },
+      "output_tokens": 662,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 15070
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "geneva-ai-charter.fr#domaines-application-3|a:whole:v1:0000",
+      "source_unit_id": "geneva-ai-charter.fr#domaines-application-3",
+      "text": "3 Domaines d'application de l'intelligence artificielle\n\nLa Ville de Genève reconnaît le potentiel de l'IA pour améliorer les services publics, optimiser les processus\ninternes et encourager l'innovation. L’IA sera utilisée dans des domaines spécifiques où elle apporte une réelle\nvaleur ajoutée, tout en respectant les principes d'éthique et de sécurité définis dans cette charte.\n\nLes domaines identifiés incluent, de manière non exhaustive :\n\n–  Automatisation des tâches administratives : l’IA peut automatiser des tâches répétitives et de faible\nvaleur ajoutée pour libérer du temps aux collaborateurs et collaboratrices, améliorant ainsi l'efficacité des\nprocessus internes.\n\n–  Aide à la prise de décision : en analysant des données complexes, l’IA peut offrir des outils d’aide à la\ndécision dans des domaines comme la gestion des infrastructures ou la planification urbaine, tout en\nrestant sous supervision humaine.\n\n–  Création de contenus numériques : l’IA permet de générer des contenus comme des résumés, des\nrapports ou des informations multilingues pour améliorer la communication avec les citoyennes et\ncitoyens.\n\n–  Analyse prédictive et la gestion des infrastructures : en analysant les données en temps réel, l'IA\naide à anticiper les besoins, optimiser les ressources et maintenir les infrastructures publiques.\n\n–  Sécurité publique et la cybersécurité : l'IA contribue à sécuriser les systèmes informatiques municipaux\nen détectant rapidement les menaces potentielles.\n\n–  Interactions avec les citoyennes et citoyens : l'IA facilite l’accès aux services publics grâce à des\nchatbots et assistants virtuels pour répondre aux demandes fréquentes ou guider les démarches.\n\nLa Ville impose des limitations strictes à l’utilisation de l’IA dans les domaines suivants :\n\n–  Surveillance individuelle : toute forme de surveillance intrusive ou de suivi individuel est interdite, sauf\ndans des cas exceptionnels prévus par la législation.\n\n–  Utilisation des données biométriques : l’utilisation de l’IA pour des technologies de reconnaissance\nbiométrique, notamment faciale, dans l’espace public est interdite, sauf dans des cas exceptionnels\nprévus par la législation.\n\n–  Décisions entièrement automatisées : les systèmes IA ne peuvent pas prendre de décisions\nautomatisées affectant de manière significative les droits ou conditions des citoyennes et citoyens sans\nintervention humaine (principe « Human-in-the-loop »).\n\n–  Scoring social : la mise en place de systèmes de notation ou de classement social est strictement\nprohibée, car elle va à l'encontre du principe directeur sur l’éthique.",
+      "char_start": 0,
+      "char_end": 2613,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#domaines-application-3",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 6,
+      "pdf_page_end": 6
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "ai-act.fr#art-5|a:whole:v1:0000",
+      "source_unit_id": "ai-act.fr#art-5",
+      "text": "Article 5\nPratiques interdites en matière d’IA\n1. Les pratiques en matière d’IA suivantes sont interdites:\na) la mise sur le marché, la mise en service ou l’utilisation d’un système d’IA qui a recours à des techniques subliminales, \nau-dessous du seuil de conscience d’une personne, ou à des techniques délibérément manipulatrices ou trompeuses, avec \npour objectif ou effet d’altérer substantiellement le comportement d’une personne ou d’un groupe de personnes en \nportant considérablement atteinte à leur capacité à prendre une décision éclairée, amenant ainsi la personne à prendre \nune décision qu’elle n’aurait pas prise autrement, d’une manière qui cause ou est raisonnablement susceptible de causer \nun préjudice important à cette personne, à une autre personne ou à un groupe de personnes;\nb) la mise sur le marché, la mise en service ou l’utilisation d’un système d’IA qui exploite les éventuelles vulnérabilités dues \nà l’âge, au handicap ou à la situation sociale ou économique spécifique d’une personne physique ou d’un groupe de \npersonnes donné avec pour objectif ou effet d’altérer substantiellement le comportement de cette personne ou d’un \nmembre de ce groupe d’une manière qui cause ou est raisonnablement susceptible de causer un préjudice important \nà cette personne ou à un tiers;\nc) la mise sur le marché, la mise en service ou l’utilisation de systèmes d’IA pour l’évaluation ou la classification de \npersonnes physiques ou de groupes de personnes au cours d’une période donnée en fonction de leur comportement \nsocial ou de caractéristiques personnelles ou de personnalité connues, déduites ou prédites, la note sociale conduisant \nà l’une ou l’autre des situations suivantes, ou aux deux:\ni) le traitement préjudiciable ou défavorable de certaines personnes physiques ou de groupes de personnes dans des \ncontextes sociaux dissociés du contexte dans lequel les données ont été générées ou collectées à l’origine;\nii) le traitement préjudiciable ou défavorable de certaines personnes ou de groupes de personnes, qui est injustifié ou \ndisproportionné par rapport à leur comportement social ou à la gravité de celui-ci;\nd) la mise sur le marché, la mise en service à cette fin spécifique ou l’utilisation d’un système d’IA pour mener des \névaluations des risques des personnes physiques visant à évaluer ou à prédire le risque qu’une personne physique \ncommette une infraction pénale, uniquement sur la base du profilage d’une personne physique ou de l’évaluation de ses \ntraits de personnalité ou caractéristiques; cette interdiction ne s’applique pas aux systèmes d’IA utilisés pour étayer \nl’évaluation humaine de l’implication d’une personne dans une activité criminelle, qui est déjà fondée sur des faits \nobjectifs et vérifiables, directement liés à une activité criminelle;\ne) la mise sur le marché, la mise en service à cette fin spécifique ou l’utilisation de systèmes d’IA qui créent ou développent \ndes bases de données de reconnaissance faciale par le moissonnage non ciblé d’images faciales provenant de l’internet ou \nde la vidéosurveillance;\nf) la mise sur le marché, la mise en service à cette fin spécifique ou l’utilisation de systèmes d’IA pour inférer les émotions \nd’une personne physique sur le lieu de travail et dans les établissements d’enseignement, sauf lorsque l’utilisation du \nsystème d’IA est destinée à être mise en place ou mise sur le marché pour des raisons médicales ou de sécurité;\n\ng) la mise sur le marché, la mise en service à cette fin spécifique ou l’utilisation de systèmes de catégorisation biométrique \nqui catégorisent individuellement les personnes physiques sur la base de leurs données biométriques afin d’arriver à des \ndéductions ou des inférences concernant leur race, leurs opinions politiques, leur affiliation à une organisation syndicale, \nleurs convictions religieuses ou philosophiques, leur vie sexuelle ou leur orientation sexuelle; cette interdiction ne couvre \npas l’étiquetage ou le filtrage d’ensembles de données biométriques acquis légalement, tels que des images, fondés sur des \ndonnées biométriques ou la catégorisation de données biométriques dans le domaine répressif;\nh) l’utilisation de systèmes d’identification biométrique à distance en temps réel dans des espaces accessibles au public à des \nfins répressives, sauf si et dans la mesure où cette utilisation est strictement nécessaire eu égard à l’un des objectifs \nsuivants:\ni) la recherche ciblée de victimes spécifiques d’enlèvement, de la traite ou de l’exploitation sexuelle d’êtres humains, \nainsi que la recherche de personnes disparues;\nii) la prévention d’une menace spécifique, substantielle et imminente pour la vie ou la sécurité physique de personnes \nphysiques ou d’une menace réelle et actuelle ou réelle et prévisible d’attaque terroriste;\niii) la localisation ou l’identification d’une personne soupçonnée d’avoir commis une infraction pénale, aux fins de \nmener une enquête pénale, d’engager des poursuites ou d’exécuter une sanction pénale pour des infractions visées \nà l’annexe II et punissables dans l’État membre concerné d’une peine ou d’une mesure de sûreté privatives de liberté \nd’une durée maximale d’au moins quatre ans.\nLe premier alinéa, point h), est sans préjudice de l’article 9 du règlement (UE) 2016/679 pour le traitement des données \nbiométriques à des fins autres que répressives.\n2. L’utilisation de systèmes d’identification biométriques à distance en temps réel dans des espaces accessibles au public \nà des fins répressives en vue de la réalisation de l’un des objectifs énumérés au paragraphe 1, premier alinéa, point h), n’est \ndéployée aux fins énoncées audit point, que pour confirmer l’identité de la personne spécifiquement ciblée et tient compte \ndes éléments suivants:\na) la nature de la situation donnant lieu à un éventuel recours au système, en particulier la gravité, la probabilité et \nl’ampleur du préjudice qui serait causé si le système n’était pas utilisé;\nb) les conséquences de l’utilisation du système sur les droits et libertés de toutes les personnes concernées, notamment la \ngravité, la probabilité et l’ampleur de ces conséquences.\nEn outre, l’utilisation de systèmes d’identification biométriques à distance en temps réel dans des espaces accessibles au \npublic à des fins répressives en vue de la réalisation de l’un des objectifs énumérés au paragraphe 1, premier alinéa, point h), \ndu présent article respecte les garanties et conditions nécessaires et proportionnées en ce qui concerne cette utilisation, \nconformément au droit national qui l’autorise, notamment eu égard aux limitations temporelles, géographiques et relatives \naux personnes. L’utilisation du système d’identification biométrique à distance en temps réel dans des espaces accessibles au \npublic n’est autorisée que si l’autorité répressive a réalisé une analyse d’impact sur les droits fondamentaux conformément \nà l’article 27 et a enregistré le système dans la base de données de l’UE prévue par l’article 49. Toutefois, dans des cas \nd’urgence dûment justifiés, il est possible de commencer à utiliser ces systèmes sans enregistrement dans la base de données \nde l’UE, à condition que cet enregistrement soit effectué sans retard injustifié.\n3. Aux fins du paragraphe 1, premier alinéa, point h), et du paragraphe 2, chaque utilisation à des fins répressives d’un \nsystème d’identification biométrique à distance en temps réel dans des espaces accessibles au public est subordonnée à une \nautorisation préalable octroyée par une autorité judiciaire ou une autorité administrative indépendante dont la décision est \ncontraignante de l’État membre dans lequel cette utilisation doit avoir lieu, délivrée sur demande motivée et conformément \naux règles détaillées du droit national visées au paragraphe 5. Toutefois, dans une situation d’urgence dûment justifiée, il est \npossible de commencer à utiliser ce système sans autorisation à condition que cette autorisation soit demandée sans retard \ninjustifié, au plus tard dans les 24 heures. Si cette autorisation est rejetée, il est mis fin à l’utilisation avec effet immédiat, et \ntoutes les données, ainsi que les résultats et sorties de cette utilisation, sont immédiatement mis au rebut et supprimés.\nL’autorité judiciaire compétente ou une autorité administrative indépendante dont la décision est contraignante n’accorde \nl’autorisation que si elle estime, sur la base d’éléments objectifs ou d’indications claires qui lui sont présentés, que \nl’utilisation du système d’identification biométrique à distance en temps réel concerné est nécessaire et proportionnée à la \nréalisation de l’un des objectifs énumérés au paragraphe 1, premier alinéa, point h), tels qu’indiqués dans la demande et, en \n\nparticulier, que cette utilisation reste limitée au strict nécessaire dans le temps et du point de vue de la portée géographique \net personnelle. Lorsqu’elle statue sur la demande, cette autorité tient compte des éléments visés au paragraphe 2. Aucune \ndécision produisant des effets juridiques défavorables à l’égard d’une personne ne peut être prise sur la seule base de la sortie \ndu système d’identification biométrique à distance «en temps réel».\n4. Sans préjudice du paragraphe 3, toute utilisation d’un système d’identification biométrique à distance en temps réel \ndans des espaces accessibles au public à des fins répressives est notifiée à l’autorité de surveillance du marché concernée et \nà l’autorité nationale chargée de la protection des données, conformément aux règles nationales visées au paragraphe 5. \nCette notification contient, au minimum, les informations visées au paragraphe 6 et n’inclut pas de données opérationnelles \nsensibles.\n5. Un État membre peut décider de prévoir la possibilité d’autoriser totalement ou partiellement l’utilisation de systèmes \nd’identification biométriques à distance en temps réel dans des espaces accessibles au public à des fins répressives, dans les \nlimites et les conditions énumérées au paragraphe 1, premier alinéa, point h), et aux paragraphes 2 et 3. Les États membres \nconcernés établissent dans leur droit national les règles détaillées nécessaires à la demande, à la délivrance et à l’exercice des \nautorisations visées au paragraphe 3, ainsi qu’à la surveillance et à l’établissement de rapports y afférents. Ces règles \nprécisent également pour quels objectifs énumérés au paragraphe 1, premier alinéa, point h), et notamment pour quelles \ninfractions pénales visées au point h), iii), les autorités compétentes peuvent être autorisées à utiliser ces systèmes à des fins \nrépressives. Les États membres notifient ces règles à la Commission au plus tard 30 jours après leur adoption. Les États \nmembres peuvent adopter, conformément au droit de l’Union, des lois plus restrictives sur l’utilisation de systèmes \nd’identification biométrique à distance.\n6. Les autorités nationales de surveillance du marché et les autorités nationales chargées de la protection des données des \nÉtats membres qui ont été notifiées de l’utilisation de systèmes d’identification biométriques à distance en temps réel dans \ndes espaces accessibles au public à des fins répressives, conformément au paragraphe 4, soumettent à la Commission des \nrapports annuels sur cette utilisation. À cette fin, la Commission fournit aux États membres et aux autorités nationales en \nmatière de surveillance du marché et de protection des données un modèle comprenant des informations sur le nombre de \ndécisions prises par les autorités judiciaires compétentes ou par une autorité administrative indépendante dont la décision \nest contraignante en ce qui concerne les demandes d’autorisation conformément au paragraphe 3, ainsi que sur leur \nrésultat.\n7. La Commission publie des rapports annuels sur l’utilisation de systèmes d’identification biométriques à distance en \ntemps réel dans des espaces accessibles au public à des fins répressives, fondés sur des données agrégées dans les États \nmembres sur la base des rapports annuels visés au paragraphe 6. Ces rapports annuels n’incluent pas de données \nopérationnelles sensibles sur les activités répressives connexes.\n8. Le présent article ne porte pas atteinte aux interdictions qui s’appliquent lorsqu’une pratique en matière d’IA enfreint \nd’autres dispositions du droit de l’Union.\nCHAPITRE III\nSYSTÈMES D’IA À HAUT RISQUE\nSECTION 1\nClassification de systèmes d’IA comme systèmes à haut risque",
+      "char_start": 0,
+      "char_end": 12431,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-5",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 51,
+      "pdf_page_end": 53
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "geneva-ai-charter.fr#principes-2|a:whole:v1:0000",
+      "source_unit_id": "geneva-ai-charter.fr#principes-2",
+      "text": "2 Principes directeurs\n\nLa Ville de   Genève s'engage à adopter et utiliser l'IA de manière responsable, éthique et transparente, en se\nbasant sur des principes clairs pour garantir que l'IA bénéficie à tous et toutes, en assurant la sécurité, la\nprotection des données et l'égalité d'accès. Ces principes incluent :\n\n1.  Transparence : Les citoyennes et citoyens doivent être informés de l’utilisation des systèmes IA dans les\nservices publics, des finalités poursuivies, et des données utilisées. Cette transparence est essentielle pour\ninstaurer la confiance et permettre une compréhension des technologies employées.\n\n2.  Responsabilité : L’utilisation de l’IA par la Ville doit reposer sur une gouvernance rigoureuse et la mise\nen place de mécanismes de supervision pour garantir les droits des citoyennes et citoyens. En outre, la\nVille s’assure qu’il y ait toujours une intervention humaine dans les processus de décision impliquant de\nl’IA (principe « Human-in-the-loop »).\n\n3.  Éthique : La Ville fait de l’éthique un principe fondamental dans l'utilisation de l'IA. Cela implique que l'IA\nsoit utilisée de manière à respecter les droits humains et à éviter les biais ou discriminations.\n\n4.  Durabilité : La Ville de Genève intègre la durabilité dans l'utilisation de l'IA, en cohérence avec sa\nstratégie climat et son engagement envers le numérique res ponsable. L'IA devra être utilisée de manière\nà minimiser son impact environnemental, en optimisant l'utilisation des ressources et en respectant les\nvaleurs du développement durable et responsable.\n\n5.  Sécurité : La protection des données et la sécurité des systèmes d'IA sont prioritaires. La Ville s'engage à\nrespecter ses obligations en matière de protection des données et à appliquer les normes de\ncybersécurité pour garantir que les systèmes ne soient pas vulnérables aux cyberattaques.\n\n6.  Conformité légale : La Ville s’assure que tous les systèmes d'IA qu’elle utilise respectent les cadres\njuridiques nationaux et internationaux en vigueur.",
+      "char_start": 0,
+      "char_end": 2017,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#principes-2",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 5,
+      "pdf_page_end": 5
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "geneva-ai-charter.fr#protection-donnees-cybersecurite-4|a:whole:v1:0000",
+      "source_unit_id": "geneva-ai-charter.fr#protection-donnees-cybersecurite-4",
+      "text": "4 Protection des données et cybersécurité\n\nLa Ville de Genève reconnaît que l'utilisation de l'intelligence artificielle nécessite une attention particulière et\ndes mesures spécifiques par rapport aux systèmes informatiques traditionnels. En raison des caractéristiques\nuniques de l'IA, notamment sa capacité à traiter de grandes quantités de données et à prendre certaines\ndécisions automatisées, des pré cautions supplémentaires doivent être mises en place pour garantir la\nprotection des données personnelles et la sécurité des systèmes.\n\n–  Protection des données utilisées par l'IA : lorsque des systèmes d'IA utilisent des données\npersonnelles, la Ville s'engage à appliquer des mesures de protection renforcées afin de minimiser les\nrisques pour la vie privée des citoyennes et citoyens.\n\n–  Limitation des données utilisées : conformément au principe de minimisation des données, la Ville\ns'assurera que seules les données strictement nécessaires au fonctionnement des systèmes IA seront\ncollectées et traitées, afin de limiter l'exposition des données personnelles.\n\n–  Contrôles techniques spécifiques aux systèmes IA : des contrôles techniques réguliers seront menés\nspécifiquement par la Direction des Systèmes d’Information et de Communication (DSIC) de la Ville sur\nles systèmes d'IA pour évaluer les pratiques de protection des données, identifier les vulnérabilités et\ns'assurer que les mesures de cybersécurité sont adaptées à la nature des traitements IA.\n\n–  Cybersécurité proactive : les systèmes d'IA de la Ville seront conçus et maintenus avec des normes de\ncybersécurité prenant en compte les risques spécifiques liés à l'IA. La Ville s'engage à anticiper ces\nrisques par des mesures de sécurité proactive.\n\n–  Consentement explicite et information transparente : pour toute utilisation de l'IA impliquant des\ndonnées personnelles, la Ville s'assurera que les citoyennes et citoyens concernés sont clairement\ninformés de l'utilisation de leurs données et que leur consentement est obtenu de manière explicite lorsque\nnécessaire.\n\n–  Étude d'impact sur la protection des données : avant le déploiement de tout nouveau système d'IA\ntraitant des données personnelles, une étude d'impact sur la protection des données sera réalisée, afin de\ns'assurer que les risques sont identifiés et que des mesures de protection adéquates sont mises en place.",
+      "char_start": 0,
+      "char_end": 2365,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#protection-donnees-cybersecurite-4",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 7,
+      "pdf_page_end": 7
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "geneva-ai-charter.fr#about|a:whole:v1:0000",
+      "source_unit_id": "geneva-ai-charter.fr#about",
+      "text": "À propos de ce document\n\nL’intelligence artificielle (ci-après « IA ») regroupe                  La gouvernance de l’IA constitue un enjeu clé pour\nun ensemble de technologies permettant à des                            minimiser les risques et assurer une utilisation\nsystèmes informatiques de simuler des fonctions                         éthique et sécurisée. À travers cette charte, la Ville\nassociées à l’intelligence humaine, telles que la                       de Genève définit un cadre pour l’adoption et la\ncompréhension du langage, l’apprentissage, la                           supervision des systèmes d’IA, en fixant des\nprise de décisions ou la résolution de problèmes.                       principes directeurs et des exigences de\nCes systèmes s’appuient sur des algorithmes et des                      gouvernance. Son objectif est de maximiser les\ndonnées pour exécuter des tâches de manière                             bénéfices de ces technologies tout en limitant les\nautonome ou assister les humains, en s’améliorant                       risques associés, notamment en matière de\navec l’expérience et l’analyse de nouvelles                             protection des données, d’impact sociétal et de\ninformations.                                                           fiabilité des systèmes déployés.\n\nL’IA constitue aujourd’hui un levier majeur de la                       Cette charte s’adresse aux décideurs et décideuses,\ntransformation numérique, offrant des opportunités                      au personnel de la Ville, à la population genevoise\ninédites pour améliorer l’efficacité, la qualité et                     ainsi qu’à toute partie prenante impliquée dans la\nl’accessibilité des services publics. Elle permet                       conception, l’utilisation ou la supervision des\nd’optimiser les ressources, de simplifier les                           systèmes d’IA en Ville de Genève. Elle constitue un\nprocessus administratifs et d’améliorer l’expérience                    référentiel évolutif qui s’adaptera aux avancées\ndes citoyennes et citoyens.                                             technologiques et aux retours d’expérience des\nutilisateurs et utilisatrices des services publics.\nBien qu’il n’existe pas encore de réglementation\nspécifique à l’IA, son usage s’inscrit dans un cadre                    Un guide pratique d’utilisation de l’IA est également\nnormatif existant aux niveaux municipal, cantonal,                      mis à disposition du personnel de la Ville pour\nnational et international. La Ville de Genève entend                    détailler les recommandations opérationnelles et les\ntirer parti des opportunités offertes par ces                           bonnes pratiques d’implémentation.\ntechnologies tout en garantissant un déploiement\nresponsable et maîtrisé au sein de son\nadministration.",
+      "char_start": 0,
+      "char_end": 2866,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#about",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 4,
+      "pdf_page_end": 4
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "geneva-ai-charter.fr#formation-accompagnement-6|a:whole:v1:0000",
+      "source_unit_id": "geneva-ai-charter.fr#formation-accompagnement-6",
+      "text": "6 Formation et accompagnement des collaborateurs et collaboratrices\n\nL’adoption de l’IA par la Ville de Genève nécessite que les collaborateurs et collaboratrices disposent des\ncompétences requises pour comprendre, utiliser, gérer et superviser les systèmes IA. La Ville s’engage à\nproposer un programme de formation et d’accompagnement pour assurer une utilisation éclairée et\nresponsable de ces technologies.\n\nLa sensibilisation à l’éthique de l’IA est un axe essentiel. Les collaborateurs et collaboratrices seront\nformées aux principes d'équité, d'inclusion et de non-discrimination, et apprendront à identifier les biais\nalgorithmiques et à en minimiser l'impact. Cette sensibilisation garantit que l’IA est utilisée en respectant les\nvaleurs de la Ville.\n\nLa formation continue sur les aspects techniques et juridiques de l'IA sera assurée pour les collaborateurs et\ncollaboratrices impliquées dans ces projets. Ce programme couvrira notamment la bonne utilisation des outils\nde productivité individuelle utilisant l’IA.\n\nLa Ville mettra également à leur disposition un ensemble de ressources adaptées pour les aider à intégrer\nl'IA de manière efficace et responsable dans leurs pratiques professionnelles. Ces ressources incluront des\nbases de connaissances, des guides pratiques, des tu  toriels détaillés, des vidéos explicatives, etc.\n\nLa Ville encourage une        afin de renforcer les synergies autour de l’IA. Les équipes partagent leurs expériences\net bonnes pratiques pour optimiser l’usage de l’IA, et un réseau de référentes et référents IA est instauré pour\npartager les expériences et les connaissances, et ainsi assurer une cohérence dans l'adoption de cette\ntechnologie dans toute l’administration municipale.\n\nEnfin, la responsabilisation et participation des collaborateurs et collaboratrices est encouragée. Chaque\nmembre impliqué dans un projet IA est invité à superviser les systèmes, à fournir des retours réguliers sur leurs\nperformances et à proposer des améliorations pour s'assurer que les objectifs éthiques et opérationnels sont\natteints.",
+      "char_start": 0,
+      "char_end": 2072,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#formation-accompagnement-6",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 8,
+      "pdf_page_end": 9
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "geneva-ai-charter.fr#gouvernance-supervision-5|a:whole:v1:0000",
+      "source_unit_id": "geneva-ai-charter.fr#gouvernance-supervision-5",
+      "text": "5 Gouvernance et supervision de l'intelligence artificielle\n\nL’encadrement de l’IA est intégré aux mécanismes existants de gouvernance des systèmes d’information et de\ncommunication de la Ville, notamment en ce qui concerne les aspects de sécurité et de conformité, qui\nrelèvent déjà des processus institutionnels en place.\n\nUn Comité de suivi de l’IA est institué afin de superviser l’application des principes énoncés dans la présente\ncharte et d’assurer un contrôle continu de l’impact des systèmes IA déployés.\n\nSon rôle se concentre sur les missions suivantes :\n\n–  Suivi et évaluation : effectuer un bilan annuel des usages de l’IA dans l’administration municipale,\nen s’appuyant sur des contrôles réguliers.\n\n–  Émission de recommandations : proposer des ajustements, améliorations ou mises à jour des\npratiques en fonction des retours d’expérience et de l’évolution des cadres réglementaires.\n\n–  Mise à jour de la charte : ajuster périodiquement ce document en fonction des évolutions\ntechnologiques, des retours d’expérience et des changements réglementaires.\n\nLa transparence étant un principe clé de cette gouvernance, un registre public des systèmes IA utilisés par\nla Ville est mis à disposition afin d’assurer l’information des citoyennes et citoyens sur les usages de l’IA dans\nles services municipaux.",
+      "char_start": 0,
+      "char_end": 1318,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#gouvernance-supervision-5",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 8,
+      "pdf_page_end": 8
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "geneva-ai-charter.fr#documents-reference-7|a:whole:v1:0000",
+      "source_unit_id": "geneva-ai-charter.fr#documents-reference-7",
+      "text": "7 Documents de référence\n\nLa charte d'utilisation de l'IA de la Ville de Genève s’appuie sur des cadres légaux, des principes éthiques et\ndes bonnes pratiques reconnus au niveau local, national et international pour garantir une adoption de l'IA\nconforme, éthique et sécurisée.\n\nEn Suisse :\n\n–  Stratégie en matière de transformation numérique et d'intelligence artificielle de la\nConfédération suisse (2022-2027)\nDirectives stratégiques sur l'utilisation de l'IA dans le secteur public\n\n–  Loi fédérale sur la protection des données (LPD)\nCadre juridique suisse pour la protection des données personnelles\n\n–  Loi sur l'information du public, l'accès aux documents et la protection des données (LIPAD -\nCanton de Genève)\nRéglementation spécifique au Canton de Genève concernant l'accès à l'information et la protection des\ndonnées\n\n–  Politique des données de la Ville de Genève (2023)\nCadre pour la gestion des données dans la Ville de Genève\n\nÀ l’international :\n\n–  Principes directeurs de l'OCDE pour l’IA (2019)\nDirectives internationales sur l'IA responsable\n\n–  Règlement général sur la protection des données (RGPD)\nRéglementation européenne sur la protection des données applicable dans certains contextes\ntransfrontaliers\n\n–  Règlement de l'UE sur l’IA (AI Act)\nCadre législatif pour l'utilisation de l'IA dans l'Union européenne\n\n–  Déclaration de Montréal pour un développement responsable de l’IA (2018)\nCharte éthique pour une IA responsable, utilisée comme cadre de référence pour des pratiques éthiques\ndans l'IA",
+      "char_start": 0,
+      "char_end": 1529,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#documents-reference-7",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 9,
+      "pdf_page_end": 9
+    }
+  ],
+  "language": "fr"
+}

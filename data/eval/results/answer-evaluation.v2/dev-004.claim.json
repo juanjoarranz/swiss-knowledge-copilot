@@ -1,0 +1,8 @@
+{
+  "schema_version": "answer-attempt-claim.v1",
+  "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+  "question_id": "dev-004",
+  "split": "development",
+  "question_fingerprint": "5cb6709c3be73fb08adc53608b6ba097280d5ee264f7e5e5e3e795ea3c3ea3cf",
+  "claimed_at_utc": "2026-11-10T09:48:50+00:00"
+}

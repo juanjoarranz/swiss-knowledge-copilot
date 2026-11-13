@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_06cc70b1791c63cc016af1a822215487d2b4ac2f50221f290b",
+    "access_programs": null,
+    "created_at": 1794222114.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_06cc70b1791c63cc016af1a822bf1887d2b84d6caec799c30a",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"abstention\",\"language\":\"en\",\"claims\":[],\"unsupported_parts\":[\"The formula and method for calculating a sphere’s volume from its radius.\"],\"caveats\":[],\"abstention_reason\":\"The supplied passages do not provide the sphere-volume formula or otherwise support calculating it.\",\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794222115.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7127,
+      "input_tokens_details": {
+        "cache_write_tokens": 7124,
+        "cached_tokens": 0
+      },
+      "output_tokens": 77,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7204
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "ai-act.fr#art-92|a:whole:v1:0000",
+      "source_unit_id": "ai-act.fr#art-92",
+      "text": "Article 92\nPouvoir de procéder à des évaluations\n1. Le Bureau de l’IA, après consultation du Comité IA, peut procéder à des évaluations du modèle d’IA à usage général \nconcerné:\na) pour évaluer le respect, par le fournisseur, des obligations prévues par le présent règlement, lorsque les informations \nrecueillies en vertu de l’article 91 sont insuffisantes; ou\nb) pour enquêter sur les risques systémiques, au niveau de l’Union, des modèles d’IA à usage général présentant un risque \nsystémique, en particulier à la suite d’une alerte qualifiée du groupe scientifique conformément à l’article 90, \nparagraphe 1, point a).\n2. La Commission peut décider de désigner des experts indépendants chargés de procéder à des évaluations pour son \ncompte, y compris des experts du groupe scientifique établi en vertu de l’article 68. Les experts indépendants désignés pour \ncette tâche satisfont aux critères énoncés à l’article 68, paragraphe 2.\n3. Aux fins du paragraphe 1, la Commission peut demander l’accès au modèle d’IA à usage général concerné par \nl’intermédiaire d’API ou d’autres moyens et outils techniques appropriés, y compris le code source.\n4. La demande d’accès indique la base juridique, l’objet et les motifs de la demande et fixe le délai dans lequel l’accès doit \nêtre accordé, ainsi que les amendes prévues à l’article 101 en cas de non-fourniture de l’accès.\n5. Les fournisseurs du modèle d’IA à usage général concerné ou son représentant fournissent les informations requises. \nDans le cas de personnes morales, d’entreprises ou de sociétés, ou lorsque le fournisseur n’a pas la personnalité juridique, les \npersonnes autorisées à les représenter en vertu de la loi ou de leurs statuts, accordent l’accès demandé pour le compte du \nfournisseur du modèle d’IA à usage général concerné.\n6. La Commission adopte des actes d’exécution établissant les modalités détaillées et les conditions des évaluations, y \ncompris les modalités détaillées d’intervention d’experts indépendants, et la procédure relative à leur sélection. Ces actes \nd’exécution sont adoptés en conformité avec la procédure d’examen visée à l’article 98, paragraphe 2.\n7. Avant de demander l’accès au modèle d’IA à usage général concerné, le Bureau de l’IA peut entamer un dialogue \nstructuré avec le fournisseur du modèle d’IA à usage général afin de recueillir davantage d’informations sur les essais \ninternes du modèle, les garanties internes visant à prévenir les risques systémiques, ainsi que d’autres procédures internes et \nles mesures que le fournisseur a prises pour atténuer ces risques.",
+      "char_start": 0,
+      "char_end": 2578,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-92",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 112,
+      "pdf_page_end": 112
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "ai-act.fr#art-67|a:whole:v1:0000",
+      "source_unit_id": "ai-act.fr#art-67",
+      "text": "Article 67\nForum consultatif\n1. Un forum consultatif est créé pour fournir une expertise technique et conseiller le Comité IA et la Commission, ainsi \nque pour contribuer à l’accomplissement des tâches qui leur incombent en vertu du présent règlement.\n2. La composition du forum consultatif est équilibrée en ce qui concerne la représentation des parties prenantes, y \ncompris l’industrie, les jeunes pousses, les PME, la société civile et le monde universitaire. La composition du forum \nconsultatif est équilibrée sur le plan des intérêts commerciaux et non commerciaux et, dans la catégorie des intérêts \ncommerciaux, en ce qui concerne les PME et les autres entreprises.\n3. La Commission nomme les membres du forum consultatif, conformément aux critères énoncés au paragraphe 2, \nparmi les parties prenantes possédant une expertise reconnue dans le domaine de l’IA.\n\n4. La durée du mandat des membres du forum consultatif est de deux ans et peut être prolongée au maximum de quatre \nans.\n5. L’Agence des droits fondamentaux, l’ENISA, le Comité européen de normalisation (CEN), le Comité européen de \nnormalisation électrotechnique (CENELEC) et l’Institut européen de normalisation des télécommunications (ETSI) sont \nmembres permanents du forum consultatif.\n6. Le forum consultatif établit son règlement intérieur. Il élit parmi ses membres deux coprésidents, conformément aux \ncritères énoncés au paragraphe 2. Leur mandat est d’une durée de deux ans, renouvelable une fois.\n7. Le forum consultatif tient des réunions régulières au moins deux fois par an. Il peut inviter des experts et d’autres \nparties prenantes à ses réunions.\n8. Le forum consultatif peut préparer des avis, des recommandations et des contributions écrites à la demande du \nComité IA ou de la Commission.\n9. Le forum consultatif peut créer des sous-groupes permanents ou temporaires, s’il y a lieu, afin d’examiner des \nquestions spécifiques liées aux objectifs du présent règlement.\n10. Le forum consultatif prépare un rapport annuel sur ses activités. Ce rapport est rendu public.",
+      "char_start": 0,
+      "char_end": 2058,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-67",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 97,
+      "pdf_page_end": 98
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "dpo.en#art-4|a:whole:v1:0000",
+      "source_unit_id": "dpo.en#art-4",
+      "text": "Art. 4 Logging \n1 If a large volume of sensitive personal data is processed by automated means or if \nhigh-risk profiling is carried out and if preventive measures are unable to guarantee \ndata protection, the private controller and its p rivate processor must as a minimum / \nlog the storage, alteration, reading, disclosure, deletion and destruction of the data. A \nlog file must in particular be kept if otherwise it would not be possible to establish \nwhether the data has been processed for th e purposes for which it was collected or \ndisclosed. \n2 The responsible federal body and its processor shall in the case of automated pro-\ncessing of personal data log as a minimum the storage, alteration, reading, disclosure, \ndeletion and destruction of the data. \n3 In the case of personal data that are generally accessible to the public, logs shall be \nkept as a minimum of the storage, alteration, deletion and destruction of the data. \n4 The log file must provide information about the identity of the person that  carried \nout the processing, the form, date and time of processing, and, if applicable, the iden-\ntity of the recipient of the data. \n5 The log files must be retained for at least one year and kept separate from the system \nin which the personal data are processed. They may only be made accessible to the \nbodies and persons that are required to review the application of the data protection \nregulations or to safeguard or restore the confidentiality, integrity, availability and \ntraceability of the data, and may only be used for this purpose.",
+      "char_start": 0,
+      "char_end": 1568,
+      "doc_id": "dpo",
+      "language": "en",
+      "locator": "dpo#art-4",
+      "title": "Ordinance on Data Protection (SR 235.11)",
+      "publisher": "Swiss Federal Council (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.en.pdf",
+      "raw_sha256": "90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445",
+      "source_format": "pdf",
+      "pdf_page_start": 3,
+      "pdf_page_end": 3
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "fadp.en#art-45|a:whole:v1:0000",
+      "source_unit_id": "fadp.en#art-45",
+      "text": "Art. 45 Budget \nThe FDPIC shall submit the draft of his or her budget each year via the Federal Chan-\ncellery to the Federal Council. The Federal Council shall submit the budget unchanged \nto the Federal Assembly.",
+      "char_start": 0,
+      "char_end": 213,
+      "doc_id": "fadp",
+      "language": "en",
+      "locator": "fadp#art-45",
+      "title": "Federal Act on Data Protection (SR 235.1)",
+      "publisher": "Swiss Confederation (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.en.pdf",
+      "raw_sha256": "e7050abf82f092dc58ffd7f938647e6aecf3b892cf64f60215e96256f268c6c3",
+      "source_format": "pdf",
+      "pdf_page_start": 21,
+      "pdf_page_end": 21
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "ai-act.fr#art-91|a:whole:v1:0000",
+      "source_unit_id": "ai-act.fr#art-91",
+      "text": "Article 91\nPouvoir de demander de la documentation et des informations\n1. La Commission peut demander au fournisseur du modèle d’IA à usage général concerné de fournir la documentation \nétablie par le fournisseur conformément aux articles 53 et 55, ou toute information supplémentaire nécessaire pour évaluer \nla conformité du fournisseur avec le présent règlement.\n2. Avant d’envoyer la demande d’informations, le Bureau de l’IA peut entamer un dialogue structuré avec le fournisseur \ndu modèle d’IA à usage général.\n3. Sur demande dûment motivée du groupe scientifique, la Commission peut adresser une demande d’informations au \nfournisseur d’un modèle d’IA à usage général, lorsque l’accès à ces informations est nécessaire et proportionné pour \nl’accomplissement des tâches du groupe scientifique au titre de l’article 68, paragraphe 2.\n\n4. La demande d’informations mentionne la base juridique et l’objet de la demande, précise quelles informations sont \nrequises, fixe un délai dans lequel les informations doivent être fournies, et indique les amendes prévues à l’article 101 en \ncas de fourniture d’informations inexactes, incomplètes ou trompeuses.\n5. Le fournisseur du modèle d’IA à usage général concerné, ou son représentant, fournit les informations demandées. \nDans le cas de personnes morales, d’entreprises ou de sociétés, ou lorsque le fournisseur n’a pas de personnalité juridique, \nles personnes autorisées à les représenter en vertu de la loi ou de leurs statuts fournissent les informations demandées pour \nle compte du fournisseur du modèle d’IA à usage général concerné. Les avocats dûment habilités à agir peuvent fournir des \ninformations pour le compte de leurs clients. Les clients demeurent néanmoins pleinement responsables si les informations \nfournies sont incomplètes, inexactes ou trompeuses.",
+      "char_start": 0,
+      "char_end": 1825,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-91",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 111,
+      "pdf_page_end": 112
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "ai-act.fr#art-64|a:whole:v1:0000",
+      "source_unit_id": "ai-act.fr#art-64",
+      "text": "Article 64\nBureau de l’IA\n1. La Commission développe l’expertise et les capacités de l’Union dans le domaine de l’IA par l’intermédiaire du Bureau \nde l’IA.\n2. Les États membres facilitent l’accomplissement des tâches confiées au Bureau de l’IA, telles qu’elles sont définies dans \nle présent règlement.",
+      "char_start": 0,
+      "char_end": 303,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-64",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 95,
+      "pdf_page_end": 95
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "dpo.en#art-20|a:whole:v1:0000",
+      "source_unit_id": "dpo.en#art-20",
+      "text": "Art. 20 Scope of the right \n1 Personal data that the data subject has disclosed to the controller are: \na. data that the data subject has knowingly and voluntarily made available; \nb. data that the controller has obtained relating to the data subject and his or her \nbehaviour while the data subject was using a service or device. \n2 Personal data that the controller has itself gener ated from its own evaluation of the \npersonal data provided or observed are not deemed to be personal data that the data \nsubject has disclosed to the controller.",
+      "char_start": 0,
+      "char_end": 547,
+      "doc_id": "dpo",
+      "language": "en",
+      "locator": "dpo#art-20",
+      "title": "Ordinance on Data Protection (SR 235.11)",
+      "publisher": "Swiss Federal Council (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.en.pdf",
+      "raw_sha256": "90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445",
+      "source_format": "pdf",
+      "pdf_page_start": 9,
+      "pdf_page_end": 9
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "oecd-ai-principles.en#definitions|a:whole:v1:0000",
+      "source_unit_id": "oecd-ai-principles.en#definitions",
+      "text": "I. AGREES that for the purpose of this Recommendation the following terms should be understood \nas follows: \n‒ AI system: An AI system is a machine -based system that, for explicit or implicit objectives, infers, \nfrom the input it receives, how to generate outputs such as predictions, content, \nrecommendations, or decisions that can influence physical or virtual environments. Different AI \nsystems vary in their levels of autonomy and adaptiveness after deployment.\n‒ AI system lifecycle : An AI system lifecycle typically involves several phases that include to: plan \nand design; collect and process data; build model(s) and/or adapt existing model(s) to specific \ntasks; test, evaluate, verify and validate; make available for use/deploy; operate and monitor; and \nretire/decommission. These phases often take place in an iterative manner and are not \nnecessarily sequential. The decision to retire an AI system from operation may occur at any point \nduring the operation and monitoring phase. \n‒ AI actors : AI actors are those who play an active role in the AI system lifecycle, including \norganisations and individuals that deploy or operate AI. \n‒ AI knowledge: AI knowledge refers to the skills and resources, such as data, code, algorithms, \nmodels, research, know -how, training programmes, governance, processes, and best practices \nrequired to understand and participate in the AI system lifecycle, including managing risks.  \n‒ Stakeholders: Stakeholders encompass all organisations and individuals involved in, or affected \nby, AI systems, directly or indirectly. AI actors are a subset of stakeholders.",
+      "char_start": 0,
+      "char_end": 1621,
+      "doc_id": "oecd-ai-principles",
+      "language": "en",
+      "locator": "oecd-ai-principles#definitions",
+      "title": "Recommendation of the Council on Artificial Intelligence",
+      "publisher": "OECD",
+      "canonical_url": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "OECD/LEGAL-0449, amended 2024-05-03",
+      "source_date_kind": "amended",
+      "source_date_value": "2024-05-03",
+      "source_date_precision": "day",
+      "raw_file": "oecd-ai-principles.en.pdf",
+      "raw_sha256": "88227000e69be9aad5864155bd3e06ebead1e76c5b7cf662d63c1605408e5060",
+      "source_format": "pdf",
+      "pdf_page_start": 7,
+      "pdf_page_end": 8
+    }
+  ],
+  "language": "en"
+}

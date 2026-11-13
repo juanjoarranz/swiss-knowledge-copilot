@@ -1,0 +1,347 @@
+{
+  "response": {
+    "id": "resp_0a0ac9f56a40f83e016af2ea6dfd4087d29ec0465529f05432",
+    "access_programs": null,
+    "created_at": 1794304622.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_0a0ac9f56a40f83e016af2ea6ead4087d2a4d8689a932dfa18",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"complete\",\"language\":\"fr\",\"claims\":[{\"text\":\"Selon le principe 1.5 b) de l’OCDE, les acteurs de l’IA devraient veiller à la traçabilité, notamment des ensembles de données, des processus et des décisions prises au cours du cycle de vie des systèmes d’IA. Cette traçabilité vise à permettre l’analyse des résultats des systèmes et le traitement des demandes d’information, compte tenu du contexte et de l’état de l’art.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"notamment pour ce qui est des \\nensembles de données, des processus et des décisions prises au cours du cycle de vie des \\nsystèmes d’IA, afin de permettre l’analyse des résultats issus desdits systèmes d’IA et le \\ntraitement des demandes d’information, compte tenu du contexte et de l’état de l’art.\"}]},{\"text\":\"Selon l’article 12, paragraphe 1, de l’AI Act fourni, les systèmes d’IA à haut risque doivent permettre techniquement l’enregistrement automatique des événements (journaux) pendant toute la durée de vie du système.\",\"evidence\":[{\"citation_id\":\"S6\",\"quote\":\"Les systèmes d’IA à haut risque permettent, techniquement, l’enregistrement automatique des événements (journaux) \\ntout au long de la durée de vie du système.\"}]}],\"unsupported_parts\":[],\"caveats\":[],\"abstention_reason\":null,\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794304625.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 14334,
+      "input_tokens_details": {
+        "cache_write_tokens": 14331,
+        "cached_tokens": 0
+      },
+      "output_tokens": 326,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 14660
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "oecd-ai-principles.fr#principle-1-5|a:whole:v2:0000",
+      "source_unit_id": "oecd-ai-principles.fr#principle-1-5",
+      "text": "1.5. Responsabilité \na) Les acteurs de l’IA dev raient être responsables du bon fonctionnement des systèmes d’IA et du \nrespect des principes exposés ci-dessus, selon leurs rôles, le contexte et l’état de l’art. \nb) Pour ce faire, les acteurs de l’IA devraient veiller à la traçabilité, notamment pour ce qui est des \nensembles de données, des processus et des décisions prises au cours du cycle de vie des \nsystèmes d’IA, afin de permettre l’analyse des résultats issus desdits systèmes d’IA et le \ntraitement des demandes d’information, compte tenu du contexte et de l’état de l’art. \nc) Les acteurs de l’IA devraient, selon leurs rôles respectifs, le contexte et leur capacité à agir, \nappliquer de manière continue une approche systématique de la gestion du risque, à chaque \nphase du cycle de vie des systèmes d’IA, et assure r la conduite responsable des entreprises afin \nde gérer les risques y afférents, notamment, en tant que de besoin, par la coopération entre les \ndifférents acteurs de l’IA, les pourvoyeurs de connaissances et de ressources liées à l’IA, les \nutilisateurs de systèmes d’IA et les autres parties prenantes. Ces risques sont ceux liés aux biais\npréjudiciables, au non -respect des droits humains tels que la sûreté, la sécurité et la protection \nde la vie privée, et au non -respect des droits des travailleurs et des dr oits de propriété \nintellectuelle.",
+      "char_start": 0,
+      "char_end": 1384,
+      "doc_id": "oecd-ai-principles",
+      "language": "fr",
+      "locator": "oecd-ai-principles#principle-1-5",
+      "title": "Recommandation du Conseil sur l'intelligence artificielle",
+      "publisher": "OCDE",
+      "canonical_url": "https://legalinstruments.oecd.org/fr/instruments/OECD-LEGAL-0449",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "OECD/LEGAL-0449, modifiée 2024-05-03",
+      "source_date_kind": "amended",
+      "source_date_value": "2024-05-03",
+      "source_date_precision": "day",
+      "raw_file": "oecd-ai-principles.fr.pdf",
+      "raw_sha256": "110dd38c89bddbf6db55628ce35962b65fb2085faaf48ee94f57378d93c2b10f",
+      "source_format": "pdf",
+      "pdf_page_start": 9,
+      "pdf_page_end": 10
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "ai-act.fr#art-5|a:whole:v2:0000",
+      "source_unit_id": "ai-act.fr#art-5",
+      "text": "Article 5\nPratiques interdites en matière d’IA\n1. Les pratiques en matière d’IA suivantes sont interdites:\na) la mise sur le marché, la mise en service ou l’utilisation d’un système d’IA qui a recours à des techniques subliminales, \nau-dessous du seuil de conscience d’une personne, ou à des techniques délibérément manipulatrices ou trompeuses, avec \npour objectif ou effet d’altérer substantiellement le comportement d’une personne ou d’un groupe de personnes en \nportant considérablement atteinte à leur capacité à prendre une décision éclairée, amenant ainsi la personne à prendre \nune décision qu’elle n’aurait pas prise autrement, d’une manière qui cause ou est raisonnablement susceptible de causer \nun préjudice important à cette personne, à une autre personne ou à un groupe de personnes;\nb) la mise sur le marché, la mise en service ou l’utilisation d’un système d’IA qui exploite les éventuelles vulnérabilités dues \nà l’âge, au handicap ou à la situation sociale ou économique spécifique d’une personne physique ou d’un groupe de \npersonnes donné avec pour objectif ou effet d’altérer substantiellement le comportement de cette personne ou d’un \nmembre de ce groupe d’une manière qui cause ou est raisonnablement susceptible de causer un préjudice important \nà cette personne ou à un tiers;\nc) la mise sur le marché, la mise en service ou l’utilisation de systèmes d’IA pour l’évaluation ou la classification de \npersonnes physiques ou de groupes de personnes au cours d’une période donnée en fonction de leur comportement \nsocial ou de caractéristiques personnelles ou de personnalité connues, déduites ou prédites, la note sociale conduisant \nà l’une ou l’autre des situations suivantes, ou aux deux:\ni) le traitement préjudiciable ou défavorable de certaines personnes physiques ou de groupes de personnes dans des \ncontextes sociaux dissociés du contexte dans lequel les données ont été générées ou collectées à l’origine;\nii) le traitement préjudiciable ou défavorable de certaines personnes ou de groupes de personnes, qui est injustifié ou \ndisproportionné par rapport à leur comportement social ou à la gravité de celui-ci;\nd) la mise sur le marché, la mise en service à cette fin spécifique ou l’utilisation d’un système d’IA pour mener des \névaluations des risques des personnes physiques visant à évaluer ou à prédire le risque qu’une personne physique \ncommette une infraction pénale, uniquement sur la base du profilage d’une personne physique ou de l’évaluation de ses \ntraits de personnalité ou caractéristiques; cette interdiction ne s’applique pas aux systèmes d’IA utilisés pour étayer \nl’évaluation humaine de l’implication d’une personne dans une activité criminelle, qui est déjà fondée sur des faits \nobjectifs et vérifiables, directement liés à une activité criminelle;\ne) la mise sur le marché, la mise en service à cette fin spécifique ou l’utilisation de systèmes d’IA qui créent ou développent \ndes bases de données de reconnaissance faciale par le moissonnage non ciblé d’images faciales provenant de l’internet ou \nde la vidéosurveillance;\nf) la mise sur le marché, la mise en service à cette fin spécifique ou l’utilisation de systèmes d’IA pour inférer les émotions \nd’une personne physique sur le lieu de travail et dans les établissements d’enseignement, sauf lorsque l’utilisation du \nsystème d’IA est destinée à être mise en place ou mise sur le marché pour des raisons médicales ou de sécurité;\n\ng) la mise sur le marché, la mise en service à cette fin spécifique ou l’utilisation de systèmes de catégorisation biométrique \nqui catégorisent individuellement les personnes physiques sur la base de leurs données biométriques afin d’arriver à des \ndéductions ou des inférences concernant leur race, leurs opinions politiques, leur affiliation à une organisation syndicale, \nleurs convictions religieuses ou philosophiques, leur vie sexuelle ou leur orientation sexuelle; cette interdiction ne couvre \npas l’étiquetage ou le filtrage d’ensembles de données biométriques acquis légalement, tels que des images, fondés sur des \ndonnées biométriques ou la catégorisation de données biométriques dans le domaine répressif;\nh) l’utilisation de systèmes d’identification biométrique à distance en temps réel dans des espaces accessibles au public à des \nfins répressives, sauf si et dans la mesure où cette utilisation est strictement nécessaire eu égard à l’un des objectifs \nsuivants:\ni) la recherche ciblée de victimes spécifiques d’enlèvement, de la traite ou de l’exploitation sexuelle d’êtres humains, \nainsi que la recherche de personnes disparues;\nii) la prévention d’une menace spécifique, substantielle et imminente pour la vie ou la sécurité physique de personnes \nphysiques ou d’une menace réelle et actuelle ou réelle et prévisible d’attaque terroriste;\niii) la localisation ou l’identification d’une personne soupçonnée d’avoir commis une infraction pénale, aux fins de \nmener une enquête pénale, d’engager des poursuites ou d’exécuter une sanction pénale pour des infractions visées \nà l’annexe II et punissables dans l’État membre concerné d’une peine ou d’une mesure de sûreté privatives de liberté \nd’une durée maximale d’au moins quatre ans.\nLe premier alinéa, point h), est sans préjudice de l’article 9 du règlement (UE) 2016/679 pour le traitement des données \nbiométriques à des fins autres que répressives.\n2. L’utilisation de systèmes d’identification biométriques à distance en temps réel dans des espaces accessibles au public \nà des fins répressives en vue de la réalisation de l’un des objectifs énumérés au paragraphe 1, premier alinéa, point h), n’est \ndéployée aux fins énoncées audit point, que pour confirmer l’identité de la personne spécifiquement ciblée et tient compte \ndes éléments suivants:\na) la nature de la situation donnant lieu à un éventuel recours au système, en particulier la gravité, la probabilité et \nl’ampleur du préjudice qui serait causé si le système n’était pas utilisé;\nb) les conséquences de l’utilisation du système sur les droits et libertés de toutes les personnes concernées, notamment la \ngravité, la probabilité et l’ampleur de ces conséquences.\nEn outre, l’utilisation de systèmes d’identification biométriques à distance en temps réel dans des espaces accessibles au \npublic à des fins répressives en vue de la réalisation de l’un des objectifs énumérés au paragraphe 1, premier alinéa, point h), \ndu présent article respecte les garanties et conditions nécessaires et proportionnées en ce qui concerne cette utilisation, \nconformément au droit national qui l’autorise, notamment eu égard aux limitations temporelles, géographiques et relatives \naux personnes. L’utilisation du système d’identification biométrique à distance en temps réel dans des espaces accessibles au \npublic n’est autorisée que si l’autorité répressive a réalisé une analyse d’impact sur les droits fondamentaux conformément \nà l’article 27 et a enregistré le système dans la base de données de l’UE prévue par l’article 49. Toutefois, dans des cas \nd’urgence dûment justifiés, il est possible de commencer à utiliser ces systèmes sans enregistrement dans la base de données \nde l’UE, à condition que cet enregistrement soit effectué sans retard injustifié.\n3. Aux fins du paragraphe 1, premier alinéa, point h), et du paragraphe 2, chaque utilisation à des fins répressives d’un \nsystème d’identification biométrique à distance en temps réel dans des espaces accessibles au public est subordonnée à une \nautorisation préalable octroyée par une autorité judiciaire ou une autorité administrative indépendante dont la décision est \ncontraignante de l’État membre dans lequel cette utilisation doit avoir lieu, délivrée sur demande motivée et conformément \naux règles détaillées du droit national visées au paragraphe 5. Toutefois, dans une situation d’urgence dûment justifiée, il est \npossible de commencer à utiliser ce système sans autorisation à condition que cette autorisation soit demandée sans retard \ninjustifié, au plus tard dans les 24 heures. Si cette autorisation est rejetée, il est mis fin à l’utilisation avec effet immédiat, et \ntoutes les données, ainsi que les résultats et sorties de cette utilisation, sont immédiatement mis au rebut et supprimés.\nL’autorité judiciaire compétente ou une autorité administrative indépendante dont la décision est contraignante n’accorde \nl’autorisation que si elle estime, sur la base d’éléments objectifs ou d’indications claires qui lui sont présentés, que \nl’utilisation du système d’identification biométrique à distance en temps réel concerné est nécessaire et proportionnée à la \nréalisation de l’un des objectifs énumérés au paragraphe 1, premier alinéa, point h), tels qu’indiqués dans la demande et, en \n\nparticulier, que cette utilisation reste limitée au strict nécessaire dans le temps et du point de vue de la portée géographique \net personnelle. Lorsqu’elle statue sur la demande, cette autorité tient compte des éléments visés au paragraphe 2. Aucune \ndécision produisant des effets juridiques défavorables à l’égard d’une personne ne peut être prise sur la seule base de la sortie \ndu système d’identification biométrique à distance «en temps réel».\n4. Sans préjudice du paragraphe 3, toute utilisation d’un système d’identification biométrique à distance en temps réel \ndans des espaces accessibles au public à des fins répressives est notifiée à l’autorité de surveillance du marché concernée et \nà l’autorité nationale chargée de la protection des données, conformément aux règles nationales visées au paragraphe 5. \nCette notification contient, au minimum, les informations visées au paragraphe 6 et n’inclut pas de données opérationnelles \nsensibles.\n5. Un État membre peut décider de prévoir la possibilité d’autoriser totalement ou partiellement l’utilisation de systèmes \nd’identification biométriques à distance en temps réel dans des espaces accessibles au public à des fins répressives, dans les \nlimites et les conditions énumérées au paragraphe 1, premier alinéa, point h), et aux paragraphes 2 et 3. Les États membres \nconcernés établissent dans leur droit national les règles détaillées nécessaires à la demande, à la délivrance et à l’exercice des \nautorisations visées au paragraphe 3, ainsi qu’à la surveillance et à l’établissement de rapports y afférents. Ces règles \nprécisent également pour quels objectifs énumérés au paragraphe 1, premier alinéa, point h), et notamment pour quelles \ninfractions pénales visées au point h), iii), les autorités compétentes peuvent être autorisées à utiliser ces systèmes à des fins \nrépressives. Les États membres notifient ces règles à la Commission au plus tard 30 jours après leur adoption. Les États \nmembres peuvent adopter, conformément au droit de l’Union, des lois plus restrictives sur l’utilisation de systèmes \nd’identification biométrique à distance.\n6. Les autorités nationales de surveillance du marché et les autorités nationales chargées de la protection des données des \nÉtats membres qui ont été notifiées de l’utilisation de systèmes d’identification biométriques à distance en temps réel dans \ndes espaces accessibles au public à des fins répressives, conformément au paragraphe 4, soumettent à la Commission des \nrapports annuels sur cette utilisation. À cette fin, la Commission fournit aux États membres et aux autorités nationales en \nmatière de surveillance du marché et de protection des données un modèle comprenant des informations sur le nombre de \ndécisions prises par les autorités judiciaires compétentes ou par une autorité administrative indépendante dont la décision \nest contraignante en ce qui concerne les demandes d’autorisation conformément au paragraphe 3, ainsi que sur leur \nrésultat.\n7. La Commission publie des rapports annuels sur l’utilisation de systèmes d’identification biométriques à distance en \ntemps réel dans des espaces accessibles au public à des fins répressives, fondés sur des données agrégées dans les États \nmembres sur la base des rapports annuels visés au paragraphe 6. Ces rapports annuels n’incluent pas de données \nopérationnelles sensibles sur les activités répressives connexes.\n8. Le présent article ne porte pas atteinte aux interdictions qui s’appliquent lorsqu’une pratique en matière d’IA enfreint \nd’autres dispositions du droit de l’Union.\nCHAPITRE III\nSYSTÈMES D’IA À HAUT RISQUE\nSECTION 1\nClassification de systèmes d’IA comme systèmes à haut risque",
+      "char_start": 0,
+      "char_end": 12431,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-5",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 51,
+      "pdf_page_end": 53
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "ai-act.fr#art-9|a:whole:v2:0000",
+      "source_unit_id": "ai-act.fr#art-9",
+      "text": "Article 9\nSystème de gestion des risques\n1. Un système de gestion des risques est établi, mis en œuvre, documenté et tenu à jour en ce qui concerne les systèmes \nd’IA à haut risque.\n2. Ce système de gestion des risques s’entend comme étant un processus itératif continu qui est planifié et se déroule sur \nl’ensemble du cycle de vie d’un système d’IA à haut risque et qui doit périodiquement faire l’objet d’un examen et d’une mise \nà jour méthodiques. Il comprend les étapes suivantes:\na) l’identification et l’analyse des risques connus et raisonnablement prévisibles que le système d’IA à haut risque peut poser \npour la santé, la sécurité ou les droits fondamentaux lorsque le système d’IA à haut risque est utilisé conformément à sa \ndestination;\nb) l’estimation et l’évaluation des risques susceptibles d’apparaître lorsque le système d’IA à haut risque est utilisé \nconformément à sa destination et dans des conditions de mauvaise utilisation raisonnablement prévisible;\nc) l’évaluation d’autres risques susceptibles d’apparaître, sur la base de l’analyse des données recueillies au moyen du \nsystème de surveillance après commercialisation visé à l’article 72;\nd) l’adoption de mesures appropriées et ciblées de gestion des risques, conçues pour répondre aux risques identifiés en \nvertu du point a).\n3. Les risques visés au présent article ne concernent que ceux qui peuvent être raisonnablement atténués ou éliminés \ndans le cadre du développement ou de la conception du système d’IA à haut risque, ou par la fourniture d’informations \ntechniques appropriées.\n4. Les mesures de gestion des risques visées au paragraphe 2, point d), tiennent dûment compte des effets et de \nl’interaction possibles résultant de l’application combinée des exigences énoncées dans la présente section, en vue de \nprévenir les risques plus efficacement tout en parvenant à un bon équilibre dans le cadre de la mise en œuvre des mesures \nvisant à répondre à ces exigences.\n5. Les mesures de gestion des risques visées au paragraphe 2, point d), sont telles que le risque résiduel pertinent associé \nà chaque danger ainsi que le risque résiduel global lié aux systèmes d’IA à haut risque sont jugés acceptables.\nPour déterminer les mesures de gestion des risques les plus adaptées, il convient de veiller à:\na) éliminer ou réduire les risques identifiés et évalués conformément au paragraphe 2 autant que la technologie le permet \ngrâce à une conception et à un développement appropriés du système d’IA à haut risque;\nb) mettre en œuvre, le cas échéant, des mesures adéquates d’atténuation et de contrôle répondant aux risques impossibles \nà éliminer;\nc) fournir aux déployeurs les informations requises conformément à l’article 13 et, éventuellement, une formation.\nEn vue de l’élimination ou de la réduction des risques liés à l’utilisation du système d’IA à haut risque, il est dûment tenu \ncompte des connaissances techniques, de l’expérience, de l’éducation et de la formation pouvant être attendues du \ndéployeur, ainsi que du contexte prévisible dans lequel le système est destiné à être utilisé.\n\n6. Les systèmes d’IA à haut risque sont soumis à des essais afin de déterminer les mesures de gestion des risques les plus \nappropriées et les plus ciblées. Les essais garantissent que les systèmes d’IA à haut risque fonctionnent de manière conforme \nà leur destination et qu’ils sont conformes aux exigences énoncées dans la présente section.\n7. Les procédures d’essai peuvent comprendre des essais en conditions réelles conformément à l’article 60.\n8. Les tests des systèmes d’IA à haut risque sont effectués, selon les besoins, à tout moment pendant le processus de \ndéveloppement et, en tout état de cause, avant leur mise sur le marché ou leur mise en service. Les tests sont effectués sur la \nbase d’indicateurs et de seuils probabilistes préalablement définis, qui sont adaptés à la destination du système d’IA à haut \nrisque.\n9. Lors de la mise en œuvre du système de gestion des risques prévu aux paragraphes 1 à 7, les fournisseurs prennent en \nconsidération la probabilité que, compte tenu de sa destination, le système d’IA à haut risque puisse avoir une incidence \nnégative sur des personnes âgées de moins de 18 ans et, le cas échéant, sur d’autres groupes vulnérables.\n10. En ce qui concerne les fournisseurs de systèmes d’IA à haut risque qui sont soumis à des exigences concernant les \nprocessus internes de gestion des risques en vertu d’autres dispositions pertinentes du droit de l’Union, les aspects présentés \naux paragraphes 1 à 9 peuvent faire partie des procédures de gestion des risques établies conformément à ladite législation, \nou être combinées à celles-ci.",
+      "char_start": 0,
+      "char_end": 4680,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-9",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 56,
+      "pdf_page_end": 57
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "oecd-ai-principles.fr#principle-1-3|a:whole:v2:0000",
+      "source_unit_id": "oecd-ai-principles.fr#principle-1-3",
+      "text": "1.3. Transparence et explicabilité \nLes acteurs de l’IA devraient s’engager à assurer la transparence et une divulgation responsable des \ninformations liées aux systèmes d’IA. À cet effet, ils devraient fournir des informations pertinentes, \nadaptées au contexte et à l’état de l’art, afin : \ni. de favoriser une compréhension générale des systèmes d’IA, y compris de leurs capacités \net de leurs limites, \nii. d’informer les parties prenantes de le urs interactions avec les systèmes d’IA, y compris \ndans la sphère professionnelle, \niii. de donner, lorsque cela est réalisable et utile, des informations claires et facilement \ncompréhensibles sur les sources des données/entrées, les facteurs, les processus et/o u la \nlogique ayant abouti à la prévision, au contenu, à la recommandation ou à la décision, \npour permettre aux personnes concernées par un système d’IA d’en appréhender le \nrésultat, et \niv. de fournir des informations permettant aux personnes qui subissent les effets néfastes \nd’un système d’IA d’en contester les résultats.",
+      "char_start": 0,
+      "char_end": 1043,
+      "doc_id": "oecd-ai-principles",
+      "language": "fr",
+      "locator": "oecd-ai-principles#principle-1-3",
+      "title": "Recommandation du Conseil sur l'intelligence artificielle",
+      "publisher": "OCDE",
+      "canonical_url": "https://legalinstruments.oecd.org/fr/instruments/OECD-LEGAL-0449",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "OECD/LEGAL-0449, modifiée 2024-05-03",
+      "source_date_kind": "amended",
+      "source_date_value": "2024-05-03",
+      "source_date_precision": "day",
+      "raw_file": "oecd-ai-principles.fr.pdf",
+      "raw_sha256": "110dd38c89bddbf6db55628ce35962b65fb2085faaf48ee94f57378d93c2b10f",
+      "source_format": "pdf",
+      "pdf_page_start": 9,
+      "pdf_page_end": 9
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "ai-act.fr#art-10|a:whole:v2:0000",
+      "source_unit_id": "ai-act.fr#art-10",
+      "text": "Article 10\nDonnées et gouvernance des données\n1. Les systèmes d’IA à haut risque faisant appel à des techniques qui impliquent l’entraînement de modèles d’IA au \nmoyen de données sont développés sur la base de jeux de données d’entraînement, de validation et de test qui satisfont aux \ncritères de qualité visés aux paragraphes 2 à 5 chaque fois que ces jeux de données sont utilisés.\n2. Les jeux de données d’entraînement, de validation et de test sont soumis à des pratiques en matière de gouvernance et \nde gestion des données appropriées à la destination du systèmes d’IA à haut risque. Ces pratiques concernent en particulier:\na) les choix de conception pertinents;\nb) les processus de collecte de données et l’origine des données, ainsi que, dans le cas des données à caractère personnel, la \nfinalité initiale de la collecte de données;\nc) les opérations de traitement pertinentes pour la préparation des données, telles que l’annotation, l’étiquetage, le \nnettoyage, la mise à jour, l’enrichissement et l’agrégation;\nd) la formulation d’hypothèses, notamment en ce qui concerne les informations que les données sont censées mesurer et \nreprésenter;\ne) une évaluation de la disponibilité, de la quantité et de l’adéquation des jeux de données nécessaires;\nf) un examen permettant de repérer d’éventuels biais qui sont susceptibles de porter atteinte à la santé et à la sécurité des \npersonnes, d’avoir une incidence négative sur les droits fondamentaux ou de se traduire par une discrimination interdite \npar le droit de l’Union, en particulier lorsque les données de sortie influencent les entrées pour les opérations futures;\ng) les mesures appropriées visant à détecter, prévenir et atténuer les éventuels biais repérés conformément au point f);\nh) la détection de lacunes ou déficiences pertinentes dans les données qui empêchent l’application du présent règlement, et \nla manière dont ces lacunes ou déficiences peuvent être comblées.\n3. Les jeux de données d’entraînement, de validation et de test sont pertinents, suffisamment représentatifs et, dans toute \nla mesure possible, exempts d’erreurs et complets au regard de la destination. Ils possèdent les propriétés statistiques \nappropriées, y compris, le cas échéant, en ce qui concerne les personnes ou groupes de personnes à l’égard desquels le \nsystème d’IA à haut risque est destiné à être utilisé. Ces caractéristiques des jeux de données peuvent être remplies au niveau \ndes jeux de données pris individuellement ou d’une combinaison de ceux-ci.\n4. Les jeux de données tiennent compte, dans la mesure requise par la destination, des caractéristiques ou éléments \npropres au cadre géographique, contextuel, comportemental ou fonctionnel spécifique dans lequel le système d’IA à haut \nrisque est destiné à être utilisé.\n\n5. Dans la mesure où cela est strictement nécessaire aux fins de la détection et de la correction des biais en ce qui \nconcerne les systèmes d’IA à haut risque, conformément au paragraphe 2, points f) et g), du présent article, les fournisseurs \nde ces systèmes peuvent exceptionnellement traiter des catégories particulières de données à caractère personnel, sous \nréserve de garanties appropriées pour les droits et libertés fondamentaux des personnes physiques. Outre les dispositions \ndes règlements (UE) 2016/679 et (UE) 2018/1725 et de la directive (UE) 2016/680, toutes les conditions suivantes doivent \nêtre réunies pour que ce traitement puisse avoir lieu:\na) la détection et la correction des biais ne peuvent être satisfaites de manière efficace en traitant d’autres données, y \ncompris des données synthétiques ou anonymisées;\nb) les catégories particulières de données à caractère personnel sont soumises à des limitations techniques relatives à la \nréutilisation des données à caractère personnel, ainsi qu’aux mesures les plus avancées en matière de sécurité et de \nprotection de la vie privée, y compris la pseudonymisation;\nc) les catégories particulières de données à caractère personnel font l’objet de mesures visant à garantir que les données \nà caractère personnel traitées sont sécurisées, protégées et soumises à des garanties appropriées, y compris des contrôles \nstricts et une documentation de l’accès, afin d’éviter toute mauvaise utilisation et de veiller à ce que seules les personnes \nautorisées ayant des obligations de confidentialité appropriées aient accès à ces données à caractère personnel;\nd) les catégories particulières de données à caractère personnel ne doivent pas être transmises, transférées ou consultées \nd’une autre manière par d’autres parties;\ne) les catégories particulières de données à caractère personnel sont supprimées une fois que le biais a été corrigé ou que la \npériode de conservation des données à caractère personnel a expiré, selon celle de ces deux échéances qui arrive en \npremier;\nf) les registres des activités de traitement visés dans les règlements (UE) 2016/679 et (UE) 2018/1725 et dans la directive \n(UE) 2016/680 comprennent les raisons pour lesquelles le traitement des catégories particulières de données à caractère \npersonnel était strictement nécessaire pour détecter et corriger les biais, ainsi que la raison pour laquelle cet objectif n’a \npas pu être atteint par le traitement d’autres données.\n6. En ce qui concerne le développement de systèmes d’IA à haut risque qui ne font pas appel à des techniques qui \nimpliquent l’entraînement de modèles d’IA, les paragraphes 2 à 5 s’appliquent uniquement aux jeux de données de test.",
+      "char_start": 0,
+      "char_end": 5501,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-10",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 57,
+      "pdf_page_end": 58
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "ai-act.fr#art-12|a:whole:v2:0000",
+      "source_unit_id": "ai-act.fr#art-12",
+      "text": "Article 12\nEnregistrement\n1. Les systèmes d’IA à haut risque permettent, techniquement, l’enregistrement automatique des événements (journaux) \ntout au long de la durée de vie du système.\n2. Afin de garantir un degré de traçabilité du fonctionnement d’un système d’IA qui soit adapté à la destination du \nsystème, les fonctionnalités de journalisation permettent l’enregistrement des événements pertinents pour:\na) repérer les situations susceptibles d’avoir pour effet que le système d’IA à haut risque présente un risque au sens de \nl’article 79, paragraphe 1, ou d’entraîner une modification substantielle;\nb) faciliter la surveillance après commercialisation visée à l’article 72; et\nc) surveiller le fonctionnement du système d’IA à haut risque comme prévu à l’article 26, paragraphe 5.\n3. Pour les systèmes d’IA à haut risque visés à l’annexe III, point 1 a), les fonctionnalités de journalisation fournissent, au \nminimum:\na) l’enregistrement de la période de chaque utilisation du système (date et heure de début et de fin pour chaque utilisation);\nb) la base de données de référence utilisée par le système pour vérifier les données d’entrée;\nc) les données d’entrée pour lesquelles la recherche a abouti à une correspondance;\nd) l’identification des personnes physiques participant à la vérification des résultats, visées à l’article 14, paragraphe 5.",
+      "char_start": 0,
+      "char_end": 1361,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-12",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 59,
+      "pdf_page_end": 59
+    }
+  ],
+  "language": "fr"
+}

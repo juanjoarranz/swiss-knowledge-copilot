@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_08d51965348d59b9016af1a5ee801887d2bab0977e95503547",
+    "access_programs": null,
+    "created_at": 1794221550.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_08d51965348d59b9016af1a5ef960487d28eb9953f51834d65",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"complete\",\"language\":\"en\",\"claims\":[{\"text\":\"The documentation must contain a summary of the incident circumstances, their effects, and the measures taken.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"The documentation must contain a sum-\\nmary of the circumstances of the incidents, their effects and the measures taken.\"}]},{\"text\":\"It must be retained for at least two years, starting from the time the breach is reported under paragraph 1.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"It shall be retained from the time of the report under paragraph 1 for a minimum of two\\nyears.\"}]}],\"unsupported_parts\":[],\"caveats\":[],\"abstention_reason\":null,\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794221552.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 7690,
+      "input_tokens_details": {
+        "cache_write_tokens": 7687,
+        "cached_tokens": 0
+      },
+      "output_tokens": 168,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 7858
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "dpo.en#art-15|a:whole:v1:0000",
+      "source_unit_id": "dpo.en#art-15",
+      "text": "Art. 15 Report of breaches of data security \n1 The report to the FDPIC of a breach of data security must include the following \ninformation: \na. the form of breach; \nb. the time and duration, if possible; \nc. the categories and approximate amount of personal data concerned, if possi-\nble; \nd. the categories and the approximate number of data subjects, if possible; \ne. the consequences, including any risks, for the data subjects; \nf. the measures that have been taken or are planned in order to remedy the breach \nand mitigate the consequences, including any risks; \ng. the name and the contact details of a contact person. \n2 If the controller is unable to report all the details at one time, it shall supply the \nmissing details as quickly as possible. \n3 If the controller is required to inform the data subject, it shall provide the data subject \nwith the details specified in paragraph 1 letters a and e–g in simple and comprehensi-\nble language. \n4 The controller must document the breaches. The documentation must contain a sum-\nmary of the circumstances of the incidents, their effects and the measures taken. It \nshall be retained from the time of the report under paragraph 1 for a minimum of two \nyears.",
+      "char_start": 0,
+      "char_end": 1217,
+      "doc_id": "dpo",
+      "language": "en",
+      "locator": "dpo#art-15",
+      "title": "Ordinance on Data Protection (SR 235.11)",
+      "publisher": "Swiss Federal Council (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.en.pdf",
+      "raw_sha256": "90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445",
+      "source_format": "pdf",
+      "pdf_page_start": 7,
+      "pdf_page_end": 7
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "dpo.fr#art-15|a:whole:v1:0000",
+      "source_unit_id": "dpo.fr#art-15",
+      "text": "Art. 15 Annonce des violations de la sécurité des données \n1 L’annonce au PFPDT d’une violation de la sécurité des données comprend les in-\nformations suivantes: \na. la nature de la violation; \nb. dans la mesure du possible, le moment et la durée; \nc. dans la mesure du possible, les catégories et le nombre approximatif de don-\nnées personnelles concernées; \nd. dans la mesure du possible, les catégories et le nombre approximatif de per-\nsonnes concernées; \ne. les conséquences, y compris les risques éventuels, pour les personnes concer-\nnées; \nf. les mesures prises ou prévues pour remédier à cette défaillance et atténuer les \nconséquences, y compris les risques éventuels; \ng. le nom et les coordonnées d’une personne de contact. \n2 Si le responsable du traitement n’est pas en mesure d’annoncer simultanément toutes \nles informations, il fournit les informations manquantes dans les meilleurs délais. \n3 Si le responsable du traitement est tenu d’informer la personne concernée, il lui com-\nmunique, dans un langage simple et compréhensible, au moins les informations visées \nà l’al. 1, let. a et e à g. \n4 Le responsable du traitement documente les violations. La documentation contient \nles faits relatifs aux incidents, à leurs effets et aux mesures pris es. Elle est conservée \npendant au moins deux ans à compter de la date d’annonce au sens de l’al. 1.",
+      "char_start": 0,
+      "char_end": 1365,
+      "doc_id": "dpo",
+      "language": "fr",
+      "locator": "dpo#art-15",
+      "title": "Ordonnance sur la protection des données (RS 235.11)",
+      "publisher": "Conseil fédéral suisse (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/fr",
+      "authority": "authentic text (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.fr.pdf",
+      "raw_sha256": "6ac970c904d4a3e6284047612980fcdee89386c3b31d46786af7dc6960ca7985",
+      "source_format": "pdf",
+      "pdf_page_start": 7,
+      "pdf_page_end": 8
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "fadp.en#art-24|a:whole:v1:0000",
+      "source_unit_id": "fadp.en#art-24",
+      "text": "Art. 24 Notifications of data security breaches \n1 The controller shall notify the FDPIC of any breach of data security that is likely to \nlead to a high risk to the data subject's personality or fundamental rights as quickly as \npossible.  \n2 In the notification, it shall as a minimum specify the nature of the breach of data \nsecurity, its consequences and the measures taken or planned.  \n3 The processor shall notify the controller of any breach of data security as quickly as \npossible. \n4 The controller shall inform the data subject if this is required for their protection or \nif the FDPIC so requests.  \n5 It may limit, delay or dispense with the provision of information to the data subject \nif: \na. there is a reason for doing so pursuant to A rticle 26 paragraph 1 letter b or \nparagraph 2 letter b or the provision of information is prohibited by a statutory \nduty of confidentiality;  \nb. the provision of information is impossible or requires disproportionate effort; \nor \nc. the provision of information to the data subject is equally guaranteed by mak-\ning a public announcement.  \n6 A notification made pursuant to this Article may only be used against the person \nrequired to notify in criminal proceedings with that person's consent.",
+      "char_start": 0,
+      "char_end": 1254,
+      "doc_id": "fadp",
+      "language": "en",
+      "locator": "fadp#art-24",
+      "title": "Federal Act on Data Protection (SR 235.1)",
+      "publisher": "Swiss Confederation (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.en.pdf",
+      "raw_sha256": "e7050abf82f092dc58ffd7f938647e6aecf3b892cf64f60215e96256f268c6c3",
+      "source_format": "pdf",
+      "pdf_page_start": 11,
+      "pdf_page_end": 11
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "dpo.en#art-14|a:whole:v1:0000",
+      "source_unit_id": "dpo.en#art-14",
+      "text": "Art. 14 Retention of the data protection impact assessment \nThe controller must retain the data protection impact assessment after concluding the \ndata processing for a minimum of two years.",
+      "char_start": 0,
+      "char_end": 190,
+      "doc_id": "dpo",
+      "language": "en",
+      "locator": "dpo#art-14",
+      "title": "Ordinance on Data Protection (SR 235.11)",
+      "publisher": "Swiss Federal Council (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.en.pdf",
+      "raw_sha256": "90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445",
+      "source_format": "pdf",
+      "pdf_page_start": 7,
+      "pdf_page_end": 7
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "ai-act.en#annex-vii|a:whole:v1:0000",
+      "source_unit_id": "ai-act.en#annex-vii",
+      "text": "ANNEX VII\nConformity based on an assessment of the quality management system and an assessment of the \ntechnical documentation\n1. Introduction\nConformity based on an assessment of the quality management system and an assessment of the technical \ndocumentation is the conformity assessment procedure based on points 2 to 5.\n2. Overview\nThe approved quality management system for the design, development and testing of AI systems pursuant to \nArticle 17 shall be examined in accordance with point 3 and shall be subject to surveillance as specified in point 5. \nThe technical documentation of the AI system shall be examined in accordance with point 4.\n3. Quality management system\n3.1. The application of the provider shall include:\n(a) the name and address of the provider and, if the application is lodged by an authorised representative, also their \nname and address;\n(b) the list of AI systems covered under the same quality management system;\n(c) the technical documentation for each AI system covered under the same quality management system;\n(d) the documentation concerning the quality management system which shall cover all the aspects listed under \nArticle 17;\n(e) a description of the procedures in place to ensure that the quality management system remains adequate and \neffective;\n(f) a written declaration that the same application has not been lodged with any other notified body.\n3.2. The quality management system shall be assessed by the notified body, which shall determine whether it satisfies the \nrequirements referred to in Article 17.\nThe decision shall be notified to the provider or its authorised representative.\nThe notification shall contain the conclusions of the assessment of the quality management system and the reasoned \nassessment decision.\n3.3. The quality management system as approved shall continue to be implemented and maintained by the provider so \nthat it remains adequate and efficient.\n3.4. Any intended change to the approved quality management system or the list of AI systems covered by the latter shall \nbe brought to the attention of the notified body by the provider.\nThe proposed changes shall be examined by the notified body, which shall decide whether the modified quality \nmanagement system continues to satisfy the requirements referred to in point 3.2 or whether a reassessment is \nnecessary.\nThe notified body shall notify the provider of its decision. The notification shall contain the conclusions of the \nexamination of the changes and the reasoned assessment decision.\n4. Control of the technical documentation.\n4.1. In addition to the application referred to in point 3, an application with a notified body of their choice shall be \nlodged by the provider for the assessment of the technical documentation relating to the AI system which the \nprovider intends to place on the market or put into service and which is covered by the quality management system \nreferred to under point 3.\n4.2. The application shall include:\n(a) the name and address of the provider;\n(b) a written declaration that the same application has not been lodged with any other notified body;\n(c) the technical documentation referred to in Annex IV.\n\n4.3. The technical documentation shall be examined by the notified body. Where relevant, and limited to what is \nnecessary to fulfil its tasks, the notified body shall be granted full access to the training, validation, and testing data \nsets used, including, where appropriate and subject to security safeguards, through API or other relevant technical \nmeans and tools enabling remote access.\n4.4. In examining the technical documentation, the notified body may require that the provider supply further evidence \nor carry out further tests so as to enable a proper assessment of the conformity of the AI system with the \nrequirements set out in Chapter III, Section 2. Where the notified body is not satisfied with the tests carried out by \nthe provider, the notified body shall itself directly carry out adequate tests, as appropriate.\n4.5. Where necessary to assess the conformity of the high-risk AI system with the requirements set out in Chapter III, \nSection 2, after all other reasonable means to verify conformity have been exhausted and have proven to be \ninsufficient, and upon a reasoned request, the notified body shall also be granted access to the training and trained \nmodels of the AI system, including its relevant parameters. Such access shall be subject to existing Union law on the \nprotection of intellectual property and trade secrets.\n4.6. The decision of the notified body shall be notified to the provider or its authorised representative. The notification \nshall contain the conclusions of the assessment of the technical documentation and the reasoned assessment \ndecision.\nWhere the AI system is in conformity with the requirements set out in Chapter III, Section 2, the notified body shall \nissue a Union technical documentation assessment certificate. The certificate shall indicate the name and address of \nthe provider, the conclusions of the examination, the conditions (if any) for its validity and the data necessary for the \nidentification of the AI system.\nThe certificate and its annexes shall contain all relevant information to allow the conformity of the AI system to be \nevaluated, and to allow for control of the AI system while in use, where applicable.\nWhere the AI system is not in conformity with the requirements set out in Chapter III, Section 2, the notified body \nshall refuse to issue a Union technical documentation assessment certificate and shall inform the applicant \naccordingly, giving detailed reasons for its refusal.\nWhere the AI system does not meet the requirement relating to the data used to train it, re-training of the AI system \nwill be needed prior to the application for a new conformity assessment. In this case, the reasoned assessment \ndecision of the notified body refusing to issue the Union technical documentation assessment certificate shall \ncontain specific considerations on the quality data used to train the AI system, in particular on the reasons for \nnon-compliance.\n4.7. Any change to the AI system that could affect the compliance of the AI system with the requirements or its intended \npurpose shall be assessed by the notified body which issued the Union technical documentation assessment \ncertificate. The provider shall inform such notified body of its intention to introduce any of the abovementioned \nchanges, or if it otherwise becomes aware of the occurrence of such changes. The intended changes shall be assessed \nby the notified body, which shall decide whether those changes require a new conformity assessment in accordance \nwith Article 43(4) or whether they could be addressed by means of a supplement to the Union technical \ndocumentation assessment certificate. In the latter case, the notified body shall assess the changes, notify the \nprovider of its decision and, where the changes are approved, issue to the provider a supplement to the Union \ntechnical documentation assessment certificate.\n5. Surveillance of the approved quality management system.\n5.1. The purpose of the surveillance carried out by the notified body referred to in Point 3 is to make sure that the \nprovider duly complies with the terms and conditions of the approved quality management system.\n5.2. For assessment purposes, the provider shall allow the notified body to access the premises where the design, \ndevelopment, testing of the AI systems is taking place. The provider shall further share with the notified body all \nnecessary information.\n5.3. The notified body shall carry out periodic audits to make sure that the provider maintains and applies the quality \nmanagement system and shall provide the provider with an audit report. In the context of those audits, the notified \nbody may carry out additional tests of the AI systems for which a Union technical documentation assessment \ncertificate was issued.",
+      "char_start": 0,
+      "char_end": 7990,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#annex-vii",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 134,
+      "pdf_page_end": 135
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "ai-act.fr#art-18|a:whole:v1:0000",
+      "source_unit_id": "ai-act.fr#art-18",
+      "text": "Article 18\nConservation des documents\n1. Pendant une période prenant fin 10 ans après la mise sur le marché ou la mise en service du système d’IA à haut \nrisque, le fournisseur tient à la disposition des autorités nationales compétentes:\na) la documentation technique visée à l’article 11;\nb) la documentation concernant le système de gestion de la qualité visé à l’article 17;\nc) la documentation concernant les modifications approuvées par les organismes notifiés, le cas échéant;\nd) les décisions et autres documents émis par les organismes notifiés, le cas échéant;\ne) la déclaration UE de conformité visée à l’article 47.\n\n2. Chaque État membre détermine les conditions dans lesquelles la documentation visée au paragraphe 1 reste à la \ndisposition des autorités nationales compétentes pendant la période indiquée audit paragraphe dans le cas où un fournisseur \nou son mandataire établi sur son territoire fait faillite ou met un terme à ses activités avant la fin de cette période.\n3. Si les fournisseurs sont des établissements financiers soumis à des exigences relatives à leur gouvernance, à leurs \ndispositifs ou à leurs processus internes prévues par la législation de l’Union sur les services financiers, ils tiennent à jour la \ndocumentation technique dans le cadre de la documentation conservée en vertu de la législation pertinente de l’Union sur \nles services financiers.",
+      "char_start": 0,
+      "char_end": 1387,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-18",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 63,
+      "pdf_page_end": 64
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "fadp.en#art-12|a:whole:v1:0000",
+      "source_unit_id": "fadp.en#art-12",
+      "text": "Art. 12 Record of processing activities \n1 The controller and the processor shall each maintain a record of their processing ac-\ntivities.  \n2 The controller's record shall as a minimum contain:  \na. the identity of the controller; \nb. the purpose of processing; \nc. a description of the categories of data subjects and the categories of processed \npersonal data; \nd. the categories of recipients; \ne.  if possible, the retention period for the personal data or the criteria for deter-\nmining this period; \nf. if possible, a general description of the measures taken to guarantee data secu-\nrity under Article 8; \ng. if the data are disclosed abroad, details of the State concerned and the guaran-\ntees under Article 16 paragraph 2. \n3 The processor's record shall contain information on identity of the processor and of \nthe controller, the categories of processing carried out on behalf of the controller, and \nthe information mentioned in paragraph 2 letters f and g. \n4 The federal bodies shall notify the FDPIC of their records of processing activities. \n5 The Federal Council shall provide exceptions for legal entities that have fewer than \n250 employees and whose data processing poses a negligible risk of harm to the per-\nsonality of the data subjects.",
+      "char_start": 0,
+      "char_end": 1262,
+      "doc_id": "fadp",
+      "language": "en",
+      "locator": "fadp#art-12",
+      "title": "Federal Act on Data Protection (SR 235.1)",
+      "publisher": "Swiss Confederation (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.en.pdf",
+      "raw_sha256": "e7050abf82f092dc58ffd7f938647e6aecf3b892cf64f60215e96256f268c6c3",
+      "source_format": "pdf",
+      "pdf_page_start": 5,
+      "pdf_page_end": 6
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "ai-act.en#art-59|a:whole:v1:0000",
+      "source_unit_id": "ai-act.en#art-59",
+      "text": "Article 59\nFurther processing of personal data for developing certain AI systems in the public interest in the AI regulatory \nsandbox\n1. In the AI regulatory sandbox, personal data lawfully collected for other purposes may be processed solely for the \npurpose of developing, training and testing certain AI systems in the sandbox when all of the following conditions are met:\n(a) AI systems shall be developed for safeguarding substantial public interest by a public authority or another natural or \nlegal person and in one or more of the following areas:\n(i) public safety and public health, including disease detection, diagnosis prevention, control and treatment and \nimprovement of health care systems;\n(ii) a high level of protection and improvement of the quality of the environment, protection of biodiversity, protection \nagainst pollution, green transition measures, climate change mitigation and adaptation measures;\n(iii) energy sustainability;\n(iv) safety and resilience of transport systems and mobility, critical infrastructure and networks;\n(v) efficiency and quality of public administration and public services;\n(b) the data processed are necessary for complying with one or more of the requirements referred to in Chapter III, \nSection 2 where those requirements cannot effectively be fulfilled by processing anonymised, synthetic or other \nnon-personal data;\n(c) there are effective monitoring mechanisms to identify if any high risks to the rights and freedoms of the data subjects, as \nreferred to in Article 35 of Regulation (EU) 2016/679 and in Article 39 of Regulation (EU) 2018/1725, may arise \nduring the sandbox experimentation, as well as response mechanisms to promptly mitigate those risks and, where \nnecessary, stop the processing;\n(d) any personal data to be processed in the context of the sandbox are in a functionally separate, isolated and protected \ndata processing environment under the control of the prospective provider and only authorised persons have access to \nthose data;\n(e) providers can further share the originally collected data only in accordance with Union data protection law; any \npersonal data created in the sandbox cannot be shared outside the sandbox;\n(f) any processing of personal data in the context of the sandbox neither leads to measures or decisions affecting the data \nsubjects nor does it affect the application of their rights laid down in Union law on the protection of personal data;\n(g) any personal data processed in the context of the sandbox are protected by means of appropriate technical and \norganisational measures and deleted once the participation in the sandbox has terminated or the personal data has \nreached the end of its retention period;\n(h) the logs of the processing of personal data in the context of the sandbox are kept for the duration of the participation in \nthe sandbox, unless provided otherwise by Union or national law;\n(i) a complete and detailed description of the process and rationale behind the training, testing and validation of the AI \nsystem is kept together with the testing results as part of the technical documentation referred to in Annex IV;\n\n(j) a short summary of the AI project developed in the sandbox, its objectives and expected results is published on the \nwebsite of the competent authorities; this obligation shall not cover sensitive operational data in relation to the activities \nof law enforcement, border control, immigration or asylum authorities.\n2. For the purposes of the prevention, investigation, detection or prosecution of criminal offences or the execution of \ncriminal penalties, including safeguarding against and preventing threats to public security, under the control and \nresponsibility of law enforcement authorities, the processing of personal data in AI regulatory sandboxes shall be based on \na specific Union or national law and subject to the same cumulative conditions as referred to in paragraph 1.\n3. Paragraph 1 is without prejudice to Union or national law which excludes processing of personal data for other \npurposes than those explicitly mentioned in that law, as well as to Union or national law laying down the basis for the \nprocessing of personal data which is necessary for the purpose of developing, testing or training of innovative AI systems or \nany other legal basis, in compliance with Union law on the protection of personal data.",
+      "char_start": 0,
+      "char_end": 4401,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-59",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 91,
+      "pdf_page_end": 92
+    }
+  ],
+  "language": "en"
+}

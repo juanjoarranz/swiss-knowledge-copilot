@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_04e0267be3aac0d5016af1a887e82c87d2b84e783bf41488e8",
+    "access_programs": null,
+    "created_at": 1794222215.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_04e0267be3aac0d5016af1a888b28087d2846a9ba854405834",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"partial\",\"language\":\"en\",\"claims\":[{\"text\":\"The supplied factsheet passage gives the Federal Administration’s seven AI guidelines: put people first; ensure suitable regulatory conditions; demand transparency, traceability and explainability; define accountability; guarantee safety; actively shape AI governance; and involve relevant national and international stakeholders. It does not state ongoing IT or cybersecurity conduct for staff.\",\"evidence\":[{\"citation_id\":\"S4\",\"quote\":\"The seven guidelines on AI for the federal \\nadministration continue to apply: Put people \\nfirst, ensure regulatory conditions for the development and application of AI, demand \\ntransparency, traceability and explainability, \\nclearly define accountability, guarantee \\nsafety, actively shape AI governance, involving all relevant national and international \\nstakeholders in the process.\"}]},{\"text\":\"In charter section 4, the City of Geneva’s Directorate of Information and Communication Systems (DSIC) conducts the regular AI-specific technical checks. Their stated objectives are to assess data-protection practices, identify vulnerabilities, and ensure cybersecurity measures are appropriate to AI processing.\",\"evidence\":[{\"citation_id\":\"S1\",\"quote\":\"des contrôles techniques réguliers seront menés\\nspécifiquement par la Direction des Systèmes d’Information et de Communication (DSIC) de la Ville sur\\nles systèmes d'IA pour évaluer les pratiques de protection des données, identifier les vulnérabilités et\\ns'assurer que les mesures de cybersécurité sont adaptées à la nature des traitements IA.\"}]}],\"unsupported_parts\":[\"The factsheet’s requested ongoing IT and cybersecurity conduct for staff is not provided in the supplied passage; it describes continuing Federal Administration AI guidelines, not staff conduct.\"],\"caveats\":[\"The Federal Administration factsheet passage supplied here is its further-information section, so the staff-conduct details asked for cannot be established from it.\"],\"abstention_reason\":null,\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794222219.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 9658,
+      "input_tokens_details": {
+        "cache_write_tokens": 9655,
+        "cached_tokens": 0
+      },
+      "output_tokens": 407,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 10065
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "geneva-ai-charter.fr#protection-donnees-cybersecurite-4|a:whole:v1:0000",
+      "source_unit_id": "geneva-ai-charter.fr#protection-donnees-cybersecurite-4",
+      "text": "4 Protection des données et cybersécurité\n\nLa Ville de Genève reconnaît que l'utilisation de l'intelligence artificielle nécessite une attention particulière et\ndes mesures spécifiques par rapport aux systèmes informatiques traditionnels. En raison des caractéristiques\nuniques de l'IA, notamment sa capacité à traiter de grandes quantités de données et à prendre certaines\ndécisions automatisées, des pré cautions supplémentaires doivent être mises en place pour garantir la\nprotection des données personnelles et la sécurité des systèmes.\n\n–  Protection des données utilisées par l'IA : lorsque des systèmes d'IA utilisent des données\npersonnelles, la Ville s'engage à appliquer des mesures de protection renforcées afin de minimiser les\nrisques pour la vie privée des citoyennes et citoyens.\n\n–  Limitation des données utilisées : conformément au principe de minimisation des données, la Ville\ns'assurera que seules les données strictement nécessaires au fonctionnement des systèmes IA seront\ncollectées et traitées, afin de limiter l'exposition des données personnelles.\n\n–  Contrôles techniques spécifiques aux systèmes IA : des contrôles techniques réguliers seront menés\nspécifiquement par la Direction des Systèmes d’Information et de Communication (DSIC) de la Ville sur\nles systèmes d'IA pour évaluer les pratiques de protection des données, identifier les vulnérabilités et\ns'assurer que les mesures de cybersécurité sont adaptées à la nature des traitements IA.\n\n–  Cybersécurité proactive : les systèmes d'IA de la Ville seront conçus et maintenus avec des normes de\ncybersécurité prenant en compte les risques spécifiques liés à l'IA. La Ville s'engage à anticiper ces\nrisques par des mesures de sécurité proactive.\n\n–  Consentement explicite et information transparente : pour toute utilisation de l'IA impliquant des\ndonnées personnelles, la Ville s'assurera que les citoyennes et citoyens concernés sont clairement\ninformés de l'utilisation de leurs données et que leur consentement est obtenu de manière explicite lorsque\nnécessaire.\n\n–  Étude d'impact sur la protection des données : avant le déploiement de tout nouveau système d'IA\ntraitant des données personnelles, une étude d'impact sur la protection des données sera réalisée, afin de\ns'assurer que les risques sont identifiés et que des mesures de protection adéquates sont mises en place.",
+      "char_start": 0,
+      "char_end": 2365,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#protection-donnees-cybersecurite-4",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 7,
+      "pdf_page_end": 7
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "bk-generative-ai-factsheet.fr#further-information|a:whole:v1:0000",
+      "source_unit_id": "bk-generative-ai-factsheet.fr#further-information",
+      "text": "Autres recommandations \nLignes directrices en matière d’utilisation \nde l’intelligence artificielle au sein de \nl’administration fédérale \nLes sept lignes directrices en lien avec l’IA à \nla Confédération restent en vigueur: placer \nl’être humain au cœur des préoccupations; \ncréer des conditions propices au développement et à l’utilisation de l’IA; assurer la \ntransparence, la traçabilité et l’explicabilité; \ndéterminer la responsabilité; assurer la sécurité; promouvoir la participation active à la \ngouvernance en matière d’IA en impliquant \ntous les acteurs pertinents aux plans national et international. \nCode de bonnes pratiques de la Confédération \npour une science des données (et une IA) centrée sur l’être humain et digne de confiance \nLe code de bonnes pratiques sensibilise les unités \nadministratives de la Confédération aux principes \nde base d’une science des données (et d’une IA) \ncentrée sur l’être humain et digne de confiance. Il \nfournit des exemples pratiques et contribue à une \napplication dans le travail quotidien. Ses principes \nfondamentaux sont: la protection des données et \nde l’information; la sécurité de l’information; la sécurité des données; la gouvernance des données; \nla non-discrimination; l’explicabilité; la traçabilité; la \ntransparence; la reproductibilité; la neutralité; l’objectivité ainsi que le traitement éthique des données et des résultats. \n \nLa présente fiche technique a été élaborée au sein du groupe de travail «IA au sein de l’administration fédérale» du CNAI avec \nla participation de représentants de tous les départements et de la ChF.",
+      "char_start": 0,
+      "char_end": 1600,
+      "doc_id": "bk-generative-ai-factsheet",
+      "language": "fr",
+      "locator": "bk-generative-ai-factsheet#further-information",
+      "title": "Fiche technique sur l'utilisation d'outils d'IA générative au sein de l'administration fédérale",
+      "publisher": "Chancellerie fédérale (BK)",
+      "canonical_url": "https://www.bk.admin.ch/fr/utilisation-de-systemes-ia",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "v1.2, 2024-01-18",
+      "source_date_kind": "versioned",
+      "source_date_value": "2024-01-18",
+      "source_date_precision": "day",
+      "raw_file": "bk-generative-ai-factsheet.fr.pdf",
+      "raw_sha256": "f4e05e01d0704a4c36f77d35bc591d6281f012fe8892671cdaacaada0e202567",
+      "source_format": "pdf",
+      "pdf_page_start": 3,
+      "pdf_page_end": 3
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "geneva-ai-charter.fr#principes-2|a:whole:v1:0000",
+      "source_unit_id": "geneva-ai-charter.fr#principes-2",
+      "text": "2 Principes directeurs\n\nLa Ville de   Genève s'engage à adopter et utiliser l'IA de manière responsable, éthique et transparente, en se\nbasant sur des principes clairs pour garantir que l'IA bénéficie à tous et toutes, en assurant la sécurité, la\nprotection des données et l'égalité d'accès. Ces principes incluent :\n\n1.  Transparence : Les citoyennes et citoyens doivent être informés de l’utilisation des systèmes IA dans les\nservices publics, des finalités poursuivies, et des données utilisées. Cette transparence est essentielle pour\ninstaurer la confiance et permettre une compréhension des technologies employées.\n\n2.  Responsabilité : L’utilisation de l’IA par la Ville doit reposer sur une gouvernance rigoureuse et la mise\nen place de mécanismes de supervision pour garantir les droits des citoyennes et citoyens. En outre, la\nVille s’assure qu’il y ait toujours une intervention humaine dans les processus de décision impliquant de\nl’IA (principe « Human-in-the-loop »).\n\n3.  Éthique : La Ville fait de l’éthique un principe fondamental dans l'utilisation de l'IA. Cela implique que l'IA\nsoit utilisée de manière à respecter les droits humains et à éviter les biais ou discriminations.\n\n4.  Durabilité : La Ville de Genève intègre la durabilité dans l'utilisation de l'IA, en cohérence avec sa\nstratégie climat et son engagement envers le numérique res ponsable. L'IA devra être utilisée de manière\nà minimiser son impact environnemental, en optimisant l'utilisation des ressources et en respectant les\nvaleurs du développement durable et responsable.\n\n5.  Sécurité : La protection des données et la sécurité des systèmes d'IA sont prioritaires. La Ville s'engage à\nrespecter ses obligations en matière de protection des données et à appliquer les normes de\ncybersécurité pour garantir que les systèmes ne soient pas vulnérables aux cyberattaques.\n\n6.  Conformité légale : La Ville s’assure que tous les systèmes d'IA qu’elle utilise respectent les cadres\njuridiques nationaux et internationaux en vigueur.",
+      "char_start": 0,
+      "char_end": 2017,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#principes-2",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 5,
+      "pdf_page_end": 5
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "bk-generative-ai-factsheet.en#further-information|a:whole:v1:0000",
+      "source_unit_id": "bk-generative-ai-factsheet.en#further-information",
+      "text": "Further information:  \nGuidelines \non AI for the \nFederal Administration \nThe seven guidelines on AI for the federal \nadministration continue to apply: Put people \nfirst, ensure regulatory conditions for the development and application of AI, demand \ntransparency, traceability and explainability, \nclearly define accountability, guarantee \nsafety, actively shape AI governance, involving all relevant national and international \nstakeholders in the process.  \nFederal Administration’s code of practice \nfor human-centric and trustworthy \ndata science (and AI)  \nThe Code of practice provides the federal government's administrative units with guidance and practical explanations to raise awareness of the core \nprinciples of human-centric and trustworthy data \nscience (and AI) and enables them to implement \nthese principles in everyday work. The core principles are: Data and information protection, information security, data security, data governance, \nnon-discrimination, explainability, traceability, \ntransparency, reproducibility, neutrality, objectivity \nand ethical handling of data and results.  \n \nThis fact sheet was drafted in the \"AI in the Federal Administration\" working group in the CNAI with the cooperation of representatives from all departments and the FCh.",
+      "char_start": 0,
+      "char_end": 1280,
+      "doc_id": "bk-generative-ai-factsheet",
+      "language": "en",
+      "locator": "bk-generative-ai-factsheet#further-information",
+      "title": "Factsheet on the use of generative AI tools in the Federal Administration",
+      "publisher": "Federal Chancellery (BK)",
+      "canonical_url": "https://www.bk.admin.ch/en/use-of-ai-systems",
+      "authority": "courtesy translation",
+      "fetch_date": "2026-09-04",
+      "source_version": "v1.2, 2024-01-18",
+      "source_date_kind": "versioned",
+      "source_date_value": "2024-01-18",
+      "source_date_precision": "day",
+      "raw_file": "bk-generative-ai-factsheet.en.pdf",
+      "raw_sha256": "bc429c1aedf6478a8d7d780f02ff09f0c950e9c3f97d801ee18e431399b40f96",
+      "source_format": "pdf",
+      "pdf_page_start": 3,
+      "pdf_page_end": 3
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "ai-act.en#art-95|a:whole:v1:0000",
+      "source_unit_id": "ai-act.en#art-95",
+      "text": "Article 95\nCodes of conduct for voluntary application of specific requirements\n1. The AI Office and the Member States shall encourage and facilitate the drawing up of codes of conduct, including \nrelated governance mechanisms, intended to foster the voluntary application to AI systems, other than high-risk AI systems, \nof some or all of the requirements set out in Chapter III, Section 2 taking into account the available technical solutions and \nindustry best practices allowing for the application of such requirements.\n2. The AI Office and the Member States shall facilitate the drawing up of codes of conduct concerning the voluntary \napplication, including by deployers, of specific requirements to all AI systems, on the basis of clear objectives and key \nperformance indicators to measure the achievement of those objectives, including elements such as, but not limited to:\n(a) applicable elements provided for in Union ethical guidelines for trustworthy AI;\n(b) assessing and minimising the impact of AI systems on environmental sustainability, including as regards energy-efficient \nprogramming and techniques for the efficient design, training and use of AI;\n(c) promoting AI literacy, in particular that of persons dealing with the development, operation and use of AI;\n(d) facilitating an inclusive and diverse design of AI systems, including through the establishment of inclusive and diverse \ndevelopment teams and the promotion of stakeholders’ participation in that process;\n(e) assessing and preventing the negative impact of AI systems on vulnerable persons or groups of vulnerable persons, \nincluding as regards accessibility for persons with a disability, as well as on gender equality.\n3. Codes of conduct may be drawn up by individual providers or deployers of AI systems or by organisations \nrepresenting them or by both, including with the involvement of any interested stakeholders and their representative \norganisations, including civil society organisations and academia. Codes of conduct may cover one or more AI systems \ntaking into account the similarity of the intended purpose of the relevant systems.\n4. The AI Office and the Member States shall take into account the specific interests and needs of SMEs, including \nstart-ups, when encouraging and facilitating the drawing up of codes of conduct.",
+      "char_start": 0,
+      "char_end": 2333,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#art-95",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 113,
+      "pdf_page_end": 113
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "geneva-ai-charter.fr#about|a:whole:v1:0000",
+      "source_unit_id": "geneva-ai-charter.fr#about",
+      "text": "À propos de ce document\n\nL’intelligence artificielle (ci-après « IA ») regroupe                  La gouvernance de l’IA constitue un enjeu clé pour\nun ensemble de technologies permettant à des                            minimiser les risques et assurer une utilisation\nsystèmes informatiques de simuler des fonctions                         éthique et sécurisée. À travers cette charte, la Ville\nassociées à l’intelligence humaine, telles que la                       de Genève définit un cadre pour l’adoption et la\ncompréhension du langage, l’apprentissage, la                           supervision des systèmes d’IA, en fixant des\nprise de décisions ou la résolution de problèmes.                       principes directeurs et des exigences de\nCes systèmes s’appuient sur des algorithmes et des                      gouvernance. Son objectif est de maximiser les\ndonnées pour exécuter des tâches de manière                             bénéfices de ces technologies tout en limitant les\nautonome ou assister les humains, en s’améliorant                       risques associés, notamment en matière de\navec l’expérience et l’analyse de nouvelles                             protection des données, d’impact sociétal et de\ninformations.                                                           fiabilité des systèmes déployés.\n\nL’IA constitue aujourd’hui un levier majeur de la                       Cette charte s’adresse aux décideurs et décideuses,\ntransformation numérique, offrant des opportunités                      au personnel de la Ville, à la population genevoise\ninédites pour améliorer l’efficacité, la qualité et                     ainsi qu’à toute partie prenante impliquée dans la\nl’accessibilité des services publics. Elle permet                       conception, l’utilisation ou la supervision des\nd’optimiser les ressources, de simplifier les                           systèmes d’IA en Ville de Genève. Elle constitue un\nprocessus administratifs et d’améliorer l’expérience                    référentiel évolutif qui s’adaptera aux avancées\ndes citoyennes et citoyens.                                             technologiques et aux retours d’expérience des\nutilisateurs et utilisatrices des services publics.\nBien qu’il n’existe pas encore de réglementation\nspécifique à l’IA, son usage s’inscrit dans un cadre                    Un guide pratique d’utilisation de l’IA est également\nnormatif existant aux niveaux municipal, cantonal,                      mis à disposition du personnel de la Ville pour\nnational et international. La Ville de Genève entend                    détailler les recommandations opérationnelles et les\ntirer parti des opportunités offertes par ces                           bonnes pratiques d’implémentation.\ntechnologies tout en garantissant un déploiement\nresponsable et maîtrisé au sein de son\nadministration.",
+      "char_start": 0,
+      "char_end": 2866,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#about",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 4,
+      "pdf_page_end": 4
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "geneva-ai-charter.fr#gouvernance-supervision-5|a:whole:v1:0000",
+      "source_unit_id": "geneva-ai-charter.fr#gouvernance-supervision-5",
+      "text": "5 Gouvernance et supervision de l'intelligence artificielle\n\nL’encadrement de l’IA est intégré aux mécanismes existants de gouvernance des systèmes d’information et de\ncommunication de la Ville, notamment en ce qui concerne les aspects de sécurité et de conformité, qui\nrelèvent déjà des processus institutionnels en place.\n\nUn Comité de suivi de l’IA est institué afin de superviser l’application des principes énoncés dans la présente\ncharte et d’assurer un contrôle continu de l’impact des systèmes IA déployés.\n\nSon rôle se concentre sur les missions suivantes :\n\n–  Suivi et évaluation : effectuer un bilan annuel des usages de l’IA dans l’administration municipale,\nen s’appuyant sur des contrôles réguliers.\n\n–  Émission de recommandations : proposer des ajustements, améliorations ou mises à jour des\npratiques en fonction des retours d’expérience et de l’évolution des cadres réglementaires.\n\n–  Mise à jour de la charte : ajuster périodiquement ce document en fonction des évolutions\ntechnologiques, des retours d’expérience et des changements réglementaires.\n\nLa transparence étant un principe clé de cette gouvernance, un registre public des systèmes IA utilisés par\nla Ville est mis à disposition afin d’assurer l’information des citoyennes et citoyens sur les usages de l’IA dans\nles services municipaux.",
+      "char_start": 0,
+      "char_end": 1318,
+      "doc_id": "geneva-ai-charter",
+      "language": "fr",
+      "locator": "geneva-ai-charter#gouvernance-supervision-5",
+      "title": "Charte IA — Ville de Genève",
+      "publisher": "Ville de Genève",
+      "canonical_url": "https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf",
+      "authority": "official (FR only)",
+      "fetch_date": "2026-09-04",
+      "source_version": "2025",
+      "source_date_kind": "unspecified",
+      "source_date_value": "2025",
+      "source_date_precision": "year",
+      "raw_file": "geneva-ai-charter.fr.pdf",
+      "raw_sha256": "47ed6c41d613c63ffc1d606b63d336420ab6ad62d98ecfd6ecd76b7f8eb841e3",
+      "source_format": "pdf",
+      "pdf_page_start": 8,
+      "pdf_page_end": 8
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "ai-act.en#annex-vii|a:whole:v1:0000",
+      "source_unit_id": "ai-act.en#annex-vii",
+      "text": "ANNEX VII\nConformity based on an assessment of the quality management system and an assessment of the \ntechnical documentation\n1. Introduction\nConformity based on an assessment of the quality management system and an assessment of the technical \ndocumentation is the conformity assessment procedure based on points 2 to 5.\n2. Overview\nThe approved quality management system for the design, development and testing of AI systems pursuant to \nArticle 17 shall be examined in accordance with point 3 and shall be subject to surveillance as specified in point 5. \nThe technical documentation of the AI system shall be examined in accordance with point 4.\n3. Quality management system\n3.1. The application of the provider shall include:\n(a) the name and address of the provider and, if the application is lodged by an authorised representative, also their \nname and address;\n(b) the list of AI systems covered under the same quality management system;\n(c) the technical documentation for each AI system covered under the same quality management system;\n(d) the documentation concerning the quality management system which shall cover all the aspects listed under \nArticle 17;\n(e) a description of the procedures in place to ensure that the quality management system remains adequate and \neffective;\n(f) a written declaration that the same application has not been lodged with any other notified body.\n3.2. The quality management system shall be assessed by the notified body, which shall determine whether it satisfies the \nrequirements referred to in Article 17.\nThe decision shall be notified to the provider or its authorised representative.\nThe notification shall contain the conclusions of the assessment of the quality management system and the reasoned \nassessment decision.\n3.3. The quality management system as approved shall continue to be implemented and maintained by the provider so \nthat it remains adequate and efficient.\n3.4. Any intended change to the approved quality management system or the list of AI systems covered by the latter shall \nbe brought to the attention of the notified body by the provider.\nThe proposed changes shall be examined by the notified body, which shall decide whether the modified quality \nmanagement system continues to satisfy the requirements referred to in point 3.2 or whether a reassessment is \nnecessary.\nThe notified body shall notify the provider of its decision. The notification shall contain the conclusions of the \nexamination of the changes and the reasoned assessment decision.\n4. Control of the technical documentation.\n4.1. In addition to the application referred to in point 3, an application with a notified body of their choice shall be \nlodged by the provider for the assessment of the technical documentation relating to the AI system which the \nprovider intends to place on the market or put into service and which is covered by the quality management system \nreferred to under point 3.\n4.2. The application shall include:\n(a) the name and address of the provider;\n(b) a written declaration that the same application has not been lodged with any other notified body;\n(c) the technical documentation referred to in Annex IV.\n\n4.3. The technical documentation shall be examined by the notified body. Where relevant, and limited to what is \nnecessary to fulfil its tasks, the notified body shall be granted full access to the training, validation, and testing data \nsets used, including, where appropriate and subject to security safeguards, through API or other relevant technical \nmeans and tools enabling remote access.\n4.4. In examining the technical documentation, the notified body may require that the provider supply further evidence \nor carry out further tests so as to enable a proper assessment of the conformity of the AI system with the \nrequirements set out in Chapter III, Section 2. Where the notified body is not satisfied with the tests carried out by \nthe provider, the notified body shall itself directly carry out adequate tests, as appropriate.\n4.5. Where necessary to assess the conformity of the high-risk AI system with the requirements set out in Chapter III, \nSection 2, after all other reasonable means to verify conformity have been exhausted and have proven to be \ninsufficient, and upon a reasoned request, the notified body shall also be granted access to the training and trained \nmodels of the AI system, including its relevant parameters. Such access shall be subject to existing Union law on the \nprotection of intellectual property and trade secrets.\n4.6. The decision of the notified body shall be notified to the provider or its authorised representative. The notification \nshall contain the conclusions of the assessment of the technical documentation and the reasoned assessment \ndecision.\nWhere the AI system is in conformity with the requirements set out in Chapter III, Section 2, the notified body shall \nissue a Union technical documentation assessment certificate. The certificate shall indicate the name and address of \nthe provider, the conclusions of the examination, the conditions (if any) for its validity and the data necessary for the \nidentification of the AI system.\nThe certificate and its annexes shall contain all relevant information to allow the conformity of the AI system to be \nevaluated, and to allow for control of the AI system while in use, where applicable.\nWhere the AI system is not in conformity with the requirements set out in Chapter III, Section 2, the notified body \nshall refuse to issue a Union technical documentation assessment certificate and shall inform the applicant \naccordingly, giving detailed reasons for its refusal.\nWhere the AI system does not meet the requirement relating to the data used to train it, re-training of the AI system \nwill be needed prior to the application for a new conformity assessment. In this case, the reasoned assessment \ndecision of the notified body refusing to issue the Union technical documentation assessment certificate shall \ncontain specific considerations on the quality data used to train the AI system, in particular on the reasons for \nnon-compliance.\n4.7. Any change to the AI system that could affect the compliance of the AI system with the requirements or its intended \npurpose shall be assessed by the notified body which issued the Union technical documentation assessment \ncertificate. The provider shall inform such notified body of its intention to introduce any of the abovementioned \nchanges, or if it otherwise becomes aware of the occurrence of such changes. The intended changes shall be assessed \nby the notified body, which shall decide whether those changes require a new conformity assessment in accordance \nwith Article 43(4) or whether they could be addressed by means of a supplement to the Union technical \ndocumentation assessment certificate. In the latter case, the notified body shall assess the changes, notify the \nprovider of its decision and, where the changes are approved, issue to the provider a supplement to the Union \ntechnical documentation assessment certificate.\n5. Surveillance of the approved quality management system.\n5.1. The purpose of the surveillance carried out by the notified body referred to in Point 3 is to make sure that the \nprovider duly complies with the terms and conditions of the approved quality management system.\n5.2. For assessment purposes, the provider shall allow the notified body to access the premises where the design, \ndevelopment, testing of the AI systems is taking place. The provider shall further share with the notified body all \nnecessary information.\n5.3. The notified body shall carry out periodic audits to make sure that the provider maintains and applies the quality \nmanagement system and shall provide the provider with an audit report. In the context of those audits, the notified \nbody may carry out additional tests of the AI systems for which a Union technical documentation assessment \ncertificate was issued.",
+      "char_start": 0,
+      "char_end": 7990,
+      "doc_id": "ai-act",
+      "language": "en",
+      "locator": "ai-act#annex-vii",
+      "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+      "publisher": "European Union (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.en.pdf",
+      "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+      "source_format": "pdf",
+      "pdf_page_start": 134,
+      "pdf_page_end": 135
+    }
+  ],
+  "language": "en"
+}

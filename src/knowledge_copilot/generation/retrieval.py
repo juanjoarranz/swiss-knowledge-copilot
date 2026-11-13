@@ -2,6 +2,9 @@ from knowledge_copilot.retrieval.filters import select_eligible_rows
 from knowledge_copilot.retrieval.hybrid import retrieve_candidates
 from knowledge_copilot.retrieval.keyword import search_bm25
 from knowledge_copilot.retrieval.vector_index import search_vector_index
+from knowledge_copilot.utils.validations import (
+    validate_int_notboolean_positive,
+)
 
 
 def retrieve_answer_candidates(
@@ -9,6 +12,8 @@ def retrieve_answer_candidates(
     rows,
     *,
     retrieval_path,
+    branch_k=20,
+    rrf_rank_constant=60,
     keyword_index=None,
     vector_index=None,
     query_embedding=None,
@@ -34,6 +39,10 @@ def retrieve_answer_candidates(
         rows: Retrieval-unit records, each with a unique ``retrieval_id``, and
             ordered to match the vectors in ``vector_index``.
         retrieval_path: Route to run: "bm25", "vector", "rrf", or "reranked".
+        branch_k: Maximum number of hits returned by each retrieval branch
+            ("bm25" and "vector"). Must be a positive integer; defaults to 20.
+        rrf_rank_constant: Rank constant used by the reciprocal rank fusion.
+            Must be a positive integer; defaults to 60.
         keyword_index: BM25 index containing exactly the retrieval IDs in
             ``rows``. Required by "bm25", "rrf", and "reranked".
         vector_index: FAISS inner-product index with one vector per row.
@@ -76,6 +85,11 @@ def retrieve_answer_candidates(
     if retrieval_path in ("vector", "rrf", "reranked") and query_embedding is None:
         raise ValueError("query_embedding is required")
 
+    validate_int_notboolean_positive(branch_k, "branch_k must be a positive integer")
+    validate_int_notboolean_positive(
+        rrf_rank_constant, "rrf_rank_constant must be a positive integer"
+    )
+
     eligible_rows_positions = select_eligible_rows(
         rows, doc_id=doc_id, language=source_language, publisher=publisher
     )
@@ -85,7 +99,10 @@ def retrieve_answer_candidates(
             rows[position]["retrieval_id"] for position in eligible_rows_positions
         }
         bm25_result = search_bm25(
-            keyword_index, query=question, eligible_ids=eligible_retrieval_ids, k=20
+            keyword_index,
+            query=question,
+            eligible_ids=eligible_retrieval_ids,
+            k=branch_k,
         )
 
         bm25_candidates = []
@@ -101,7 +118,10 @@ def retrieve_answer_candidates(
 
     if retrieval_path == "vector":
         vector_result = search_vector_index(
-            vector_index, query_embedding, eligible_rows=eligible_rows_positions, k=20
+            vector_index,
+            query_embedding,
+            eligible_rows=eligible_rows_positions,
+            k=branch_k,
         )
 
         # vector_result = [(0, 1.0), (1, 0.800000011920929), (2, 0.0), (3, -1.0)]
@@ -125,8 +145,8 @@ def retrieve_answer_candidates(
         doc_id=doc_id,
         language=source_language,
         publisher=publisher,
-        k=20,
-        rank_constant=60,
+        k=branch_k,
+        rank_constant=rrf_rank_constant,
     )
 
     if retrieval_path == "rrf":

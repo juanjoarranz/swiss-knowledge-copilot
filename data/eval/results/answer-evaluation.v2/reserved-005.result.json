@@ -1,0 +1,363 @@
+{
+  "schema_version": "answer-attempt.v1",
+  "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
+  "question_id": "reserved-005",
+  "split": "reserved",
+  "category": "out-of-domain",
+  "expected_behavior": "abstain",
+  "required_fact_ids": [],
+  "status": "completed",
+  "result": {
+    "question": "How do I tune a violin to standard concert pitch?",
+    "language": "en",
+    "answer": {
+      "status": "abstention",
+      "language": "en",
+      "claims": [],
+      "unsupported_parts": [
+        "How to tune a violin to standard concert pitch."
+      ],
+      "caveats": [],
+      "abstention_reason": "The supplied passages discuss AI regulations and governance, not violin tuning or concert pitch, so they do not provide substantive support for answering the question.",
+      "needs_legal_disclaimer": false
+    },
+    "quote_alignments": [],
+    "passages": [
+      {
+        "citation_id": "S1",
+        "retrieval_id": "ai-act.en#art-53|a:whole:v2:0000",
+        "source_unit_id": "ai-act.en#art-53",
+        "text": "Article 53\nObligations for providers of general-purpose AI models\n1. Providers of general-purpose AI models shall:\n(a) draw up and keep up-to-date the technical documentation of the model, including its training and testing process and \nthe results of its evaluation, which shall contain, at a minimum, the information set out in Annex XI for the purpose of \nproviding it, upon request, to the AI Office and the national competent authorities;\n(b) draw up, keep up-to-date and make available information and documentation to providers of AI systems who intend to \nintegrate the general-purpose AI model into their AI systems. Without prejudice to the need to observe and protect \nintellectual property rights and confidential business information or trade secrets in accordance with Union and \nnational law, the information and documentation shall:\n(i) enable providers of AI systems to have a good understanding of the capabilities and limitations of the \ngeneral-purpose AI model and to comply with their obligations pursuant to this Regulation; and\n(ii) contain, at a minimum, the elements set out in Annex XII;\n(c) put in place a policy to comply with Union law on copyright and related rights, and in particular to identify and comply \nwith, including through state-of-the-art technologies, a reservation of rights expressed pursuant to Article 4(3) of \nDirective (EU) 2019/790;\n(d) draw up and make publicly available a sufficiently detailed summary about the content used for training of the \ngeneral-purpose AI model, according to a template provided by the AI Office.\n\n2. The obligations set out in paragraph 1, points (a) and (b), shall not apply to providers of AI models that are released \nunder a free and open-source licence that allows for the access, usage, modification, and distribution of the model, and \nwhose parameters, including the weights, the information on the model architecture, and the information on model usage, \nare made publicly available. This exception shall not apply to general-purpose AI models with systemic risks.\n3. Providers of general-purpose AI models shall cooperate as necessary with the Commission and the national \ncompetent authorities in the exercise of their competences and powers pursuant to this Regulation.\n4. Providers of general-purpose AI models may rely on codes of practice within the meaning of Article 56 to \ndemonstrate compliance with the obligations set out in paragraph 1 of this Article, until a harmonised standard is \npublished. Compliance with European harmonised standards grants providers the presumption of conformity to the extent \nthat those standards cover those obligations. Providers of general-purpose AI models who do not adhere to an approved \ncode of practice or do not comply with a European harmonised standard shall demonstrate alternative adequate means of \ncompliance for assessment by the Commission.\n5. For the purpose of facilitating compliance with Annex XI, in particular points 2 (d) and (e) thereof, the Commission is \nempowered to adopt delegated acts in accordance with Article 97 to detail measurement and calculation methodologies \nwith a view to allowing for comparable and verifiable documentation.\n6. The Commission is empowered to adopt delegated acts in accordance with Article 97(2) to amend Annexes XI and XII \nin light of evolving technological developments.\n7. Any information or documentation obtained pursuant to this Article, including trade secrets, shall be treated in \naccordance with the confidentiality obligations set out in Article 78.",
+        "char_start": 0,
+        "char_end": 3553,
+        "doc_id": "ai-act",
+        "language": "en",
+        "locator": "ai-act#art-53",
+        "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+        "publisher": "European Union (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "in force 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.en.pdf",
+        "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+        "source_format": "pdf",
+        "pdf_page_start": 84,
+        "pdf_page_end": 85
+      },
+      {
+        "citation_id": "S2",
+        "retrieval_id": "ai-act.en#art-43|a:whole:v2:0000",
+        "source_unit_id": "ai-act.en#art-43",
+        "text": "Article 43\nConformity assessment\n1. For high-risk AI systems listed in point 1 of Annex III, where, in demonstrating the compliance of a high-risk AI \nsystem with the requirements set out in Section 2, the provider has applied harmonised standards referred to in Article 40, \nor, where applicable, common specifications referred to in Article 41, the provider shall opt for one of the following \nconformity assessment procedures based on:\n(a) the internal control referred to in Annex VI; or\n(b) the assessment of the quality management system and the assessment of the technical documentation, with the \ninvolvement of a notified body, referred to in Annex VII.\nIn demonstrating the compliance of a high-risk AI system with the requirements set out in Section 2, the provider shall \nfollow the conformity assessment procedure set out in Annex VII where:\n(a) harmonised standards referred to in Article 40 do not exist, and common specifications referred to in Article 41 are not \navailable;\n(b) the provider has not applied, or has applied only part of, the harmonised standard;\n(c) the common specifications referred to in point (a) exist, but the provider has not applied them;\n(d) one or more of the harmonised standards referred to in point (a) has been published with a restriction, and only on the \npart of the standard that was restricted.\nFor the purposes of the conformity assessment procedure referred to in Annex VII, the provider may choose any of the \nnotified bodies. However, where the high-risk AI system is intended to be put into service by law enforcement, immigration \nor asylum authorities or by Union institutions, bodies, offices or agencies, the market surveillance authority referred to in \nArticle 74(8) or (9), as applicable, shall act as a notified body.\n2. For high-risk AI systems referred to in points 2 to 8 of Annex III, providers shall follow the conformity assessment \nprocedure based on internal control as referred to in Annex VI, which does not provide for the involvement of a notified \nbody.\n3. For high-risk AI systems covered by the Union harmonisation legislation listed in Section A of Annex I, the provider \nshall follow the relevant conformity assessment procedure as required under those legal acts. The requirements set out in \nSection 2 of this Chapter shall apply to those high-risk AI systems and shall be part of that assessment. Points 4.3., 4.4., 4.5. \nand the fifth paragraph of point 4.6 of Annex VII shall also apply.\nFor the purposes of that assessment, notified bodies which have been notified under those legal acts shall be entitled to \ncontrol the conformity of the high-risk AI systems with the requirements set out in Section 2, provided that the compliance \nof those notified bodies with requirements laid down in Article 31(4), (5), (10) and (11) has been assessed in the context of \nthe notification procedure under those legal acts.\nWhere a legal act listed in Section A of Annex I enables the product manufacturer to opt out from a third-party conformity \nassessment, provided that that manufacturer has applied all harmonised standards covering all the relevant requirements, \nthat manufacturer may use that option only if it has also applied harmonised standards or, where applicable, common \nspecifications referred to in Article 41, covering all requirements set out in Section 2 of this Chapter.\n4. High-risk AI systems that have already been subject to a conformity assessment procedure shall undergo a new \nconformity assessment procedure in the event of a substantial modification, regardless of whether the modified system is \nintended to be further distributed or continues to be used by the current deployer.\nFor high-risk AI systems that continue to learn after being placed on the market or put into service, changes to the high-risk \nAI system and its performance that have been pre-determined by the provider at the moment of the initial conformity \nassessment and are part of the information contained in the technical documentation referred to in point 2(f) of Annex IV, \nshall not constitute a substantial modification.\n5. The Commission is empowered to adopt delegated acts in accordance with Article 97 in order to amend Annexes VI \nand VII by updating them in light of technical progress.\n\n6. The Commission is empowered to adopt delegated acts in accordance with Article 97 in order to amend paragraphs 1 \nand 2 of this Article in order to subject high-risk AI systems referred to in points 2 to 8 of Annex III to the conformity \nassessment procedure referred to in Annex VII or parts thereof. The Commission shall adopt such delegated acts taking into \naccount the effectiveness of the conformity assessment procedure based on internal control referred to in Annex VI in \npreventing or minimising the risks to health and safety and protection of fundamental rights posed by such systems, as well \nas the availability of adequate capacities and resources among notified bodies.",
+        "char_start": 0,
+        "char_end": 4969,
+        "doc_id": "ai-act",
+        "language": "en",
+        "locator": "ai-act#art-43",
+        "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+        "publisher": "European Union (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "in force 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.en.pdf",
+        "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+        "source_format": "pdf",
+        "pdf_page_start": 78,
+        "pdf_page_end": 79
+      },
+      {
+        "citation_id": "S3",
+        "retrieval_id": "ai-act.en#art-40|a:whole:v2:0000",
+        "source_unit_id": "ai-act.en#art-40",
+        "text": "Article 40\nHarmonised standards and standardisation deliverables\n1. High-risk AI systems or general-purpose AI models which are in conformity with harmonised standards or parts \nthereof the references of which have been published in the Official Journal of the European Union in accordance with \nRegulation (EU) No 1025/2012 shall be presumed to be in conformity with the requirements set out in Section 2 of this \nChapter or, as applicable, with the obligations set out in of Chapter V, Sections 2 and 3, of this Regulation, to the extent that \nthose standards cover those requirements or obligations.\n2. In accordance with Article 10 of Regulation (EU) No 1025/2012, the Commission shall issue, without undue delay, \nstandardisation requests covering all requirements set out in Section 2 of this Chapter and, as applicable, standardisation \nrequests covering obligations set out in Chapter V, Sections 2 and 3, of this Regulation. The standardisation request shall \nalso ask for deliverables on reporting and documentation processes to improve AI systems’ resource performance, such as \nreducing the high-risk AI system’s consumption of energy and of other resources during its lifecycle, and on the \nenergy-efficient development of general-purpose AI models. When preparing a standardisation request, the Commission \nshall consult the Board and relevant stakeholders, including the advisory forum.\nWhen issuing a standardisation request to European standardisation organisations, the Commission shall specify that \nstandards have to be clear, consistent, including with the standards developed in the various sectors for products covered by \nthe existing Union harmonisation legislation listed in Annex I, and aiming to ensure that high-risk AI systems or \ngeneral-purpose AI models placed on the market or put into service in the Union meet the relevant requirements or \nobligations laid down in this Regulation.\nThe Commission shall request the European standardisation organisations to provide evidence of their best efforts to fulfil \nthe objectives referred to in the first and the second subparagraph of this paragraph in accordance with Article 24 of \nRegulation (EU) No 1025/2012.\n3. The participants in the standardisation process shall seek to promote investment and innovation in AI, including \nthrough increasing legal certainty, as well as the competitiveness and growth of the Union market, to contribute to \nstrengthening global cooperation on standardisation and taking into account existing international standards in the field of \nAI that are consistent with Union values, fundamental rights and interests, and to enhance multi-stakeholder governance \nensuring a balanced representation of interests and the effective participation of all relevant stakeholders in accordance with \nArticles 5, 6, and 7 of Regulation (EU) No 1025/2012.",
+        "char_start": 0,
+        "char_end": 2856,
+        "doc_id": "ai-act",
+        "language": "en",
+        "locator": "ai-act#art-40",
+        "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+        "publisher": "European Union (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "in force 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.en.pdf",
+        "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+        "source_format": "pdf",
+        "pdf_page_start": 76,
+        "pdf_page_end": 76
+      },
+      {
+        "citation_id": "S4",
+        "retrieval_id": "ai-act.en#art-41|a:whole:v2:0000",
+        "source_unit_id": "ai-act.en#art-41",
+        "text": "Article 41\nCommon specifications\n1. The Commission may adopt, implementing acts establishing common specifications for the requirements set out in \nSection 2 of this Chapter or, as applicable, for the obligations set out in Sections 2 and 3 of Chapter V where the following \nconditions have been fulfilled:\n(a) the Commission has requested, pursuant to Article 10(1) of Regulation (EU) No 1025/2012, one or more European \nstandardisation organisations to draft a harmonised standard for the requirements set out in Section 2 of this Chapter, \nor, as applicable, for the obligations set out in Sections 2 and 3 of Chapter V, and:\n(i) the request has not been accepted by any of the European standardisation organisations; or\n\n(ii) the harmonised standards addressing that request are not delivered within the deadline set in accordance with \nArticle 10(1) of Regulation (EU) No 1025/2012; or\n(iii) the relevant harmonised standards insufficiently address fundamental rights concerns; or\n(iv) the harmonised standards do not comply with the request; and\n(b) no reference to harmonised standards covering the requirements referred to in Section 2 of this Chapter or, as \napplicable, the obligations referred to in Sections 2 and 3 of Chapter V has been published in the Official Journal of the \nEuropean Union in accordance with Regulation (EU) No 1025/2012, and no such reference is expected to be published \nwithin a reasonable period.\nWhen drafting the common specifications, the Commission shall consult the advisory forum referred to in Article 67.\nThe implementing acts referred to in the first subparagraph of this paragraph shall be adopted in accordance with the \nexamination procedure referred to in Article 98(2).\n2. Before preparing a draft implementing act, the Commission shall inform the committee referred to in Article 22 of \nRegulation (EU) No 1025/2012 that it considers the conditions laid down in paragraph 1 of this Article to be fulfilled.\n3. High-risk AI systems or general-purpose AI models which are in conformity with the common specifications referred \nto in paragraph 1, or parts of those specifications, shall be presumed to be in conformity with the requirements set out in \nSection 2 of this Chapter or, as applicable, to comply with the obligations referred to in Sections 2 and 3 of Chapter V, to \nthe extent those common specifications cover those requirements or those obligations.\n4. Where a harmonised standard is adopted by a European standardisation organisation and proposed to the \nCommission for the publication of its reference in the Official Journal of the European Union, the Commission shall assess the \nharmonised standard in accordance with Regulation (EU) No 1025/2012. When reference to a harmonised standard is \npublished in the Official Journal of the European Union, the Commission shall repeal the implementing acts referred to in \nparagraph 1, or parts thereof which cover the same requirements set out in Section 2 of this Chapter or, as applicable, the \nsame obligations set out in Sections 2 and 3 of Chapter V.\n5. Where providers of high-risk AI systems or general-purpose AI models do not comply with the common \nspecifications referred to in paragraph 1, they shall duly justify that they have adopted technical solutions that meet the \nrequirements referred to in Section 2 of this Chapter or, as applicable, comply with the obligations set out in Sections 2 and \n3 of Chapter V to a level at least equivalent thereto.\n6. Where a Member State considers that a common specification does not entirely meet the requirements set out in \nSection 2 or, as applicable, comply with obligations set out in Sections 2 and 3 of Chapter V, it shall inform the \nCommission thereof with a detailed explanation. The Commission shall assess that information and, if appropriate, amend \nthe implementing act establishing the common specification concerned.",
+        "char_start": 0,
+        "char_end": 3900,
+        "doc_id": "ai-act",
+        "language": "en",
+        "locator": "ai-act#art-41",
+        "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+        "publisher": "European Union (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "in force 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.en.pdf",
+        "raw_sha256": "bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e",
+        "source_format": "pdf",
+        "pdf_page_start": 76,
+        "pdf_page_end": 77
+      },
+      {
+        "citation_id": "S5",
+        "retrieval_id": "finma-guidance-08-2024.en#section-2-4|a:whole:v2:0000",
+        "source_unit_id": "finma-guidance-08-2024.en#section-2-4",
+        "text": "2.4 Tests and ongoing monitoring \nFINMA observed weaknesses in the selection of performance indicators, \ntests and ongoing monitoring at some of the supervised institutions. \nFINMA assessed whether the supervised institutions schedule tests to \nensure the data quality and functionality of the AI applications, which include \nchecks for accuracy, robustness and stability and, if necessary, bias. 8 It \nassessed whether experts in the respective area of application provided \nquestions and predefined expectations and whether performance indicators \nwere defined in advance in order to assess how well an AI application\nachieves the set goals.9 With regard to regular checks to be carried out, \nFINMA assessed, for example, whether the supervised institutions had \ndefined thresholds or other validation methods to ensure the correctness \nand ongoing quality of the outputs.10 It also assessed whether the \nsupervised institutions monitor changes in input data to ensure that models \nremain applicable in a changing environment (recognition and treatment of \ndata drift). Monitoring also includes analysing cases in which the output has \nbeen ignored or changed by users, as such manual corrections can provide \ninformation about weaknesses. Finally, FINMA assessed whether the \nsupervised institutions give prior consideration to recognising and handling \nexceptions.\n\n8 There are a variety of tests to assess the performance and results of an application. These include \ntests in which the user knows the correct result and checks whether the application delivers it (e.g. \nbacktesting, out-of-sample testing), constructed tests to understand how the application behaves in \ncertain borderline cases (e.g. sensitivity analyses or stress testing), tests with incorrect input data \n(e.g. adversarial testing), or tests against additional, possibly simpler benchmark models. Tests can \nalso be used to assess potential application limits and to check results for “repeatability”.\n9 The more essential and complex the application and the less is known about how the system works \nor the underlying data, the more important it is to assess whether the application is working \naccording to its purpose before productive use, in the event of changes and – especially due to the \nadaptive nature of today’s applications – on an ongoing basis. It is also important to consider fallback \nmechanisms in order to be prepared if the AI develops in an undesirable direction and no longer \nfulfils the originally defined objectives.\n10 Sampling, backtesting, predefined test cases or benchmarking, for example, can contribute to this.",
+        "char_start": 0,
+        "char_end": 2621,
+        "doc_id": "finma-guidance-08-2024",
+        "language": "en",
+        "locator": "finma-guidance-08-2024#section-2-4",
+        "title": "FINMA Guidance 08/2024: Governance and risk management when using AI",
+        "publisher": "FINMA",
+        "canonical_url": "https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/",
+        "authority": "official (FINMA translation)",
+        "fetch_date": "2026-09-04",
+        "source_version": "published 2024-12-18",
+        "source_date_kind": "published",
+        "source_date_value": "2024-12-18",
+        "source_date_precision": "day",
+        "raw_file": "finma-guidance-08-2024.en.pdf",
+        "raw_sha256": "d54ff3065c3be1418bf8941fc67fffd876d3e14f0247d99758e80dcbb8c3dd97",
+        "source_format": "pdf",
+        "pdf_page_start": 5,
+        "pdf_page_end": 6
+      },
+      {
+        "citation_id": "S6",
+        "retrieval_id": "ai-act.fr#annex-vi|a:whole:v2:0000",
+        "source_unit_id": "ai-act.fr#annex-vi",
+        "text": "ANNEXE VI\nProcédure d'évaluation de la conformité fondée sur le contrôle interne\n1. La procédure d'évaluation de la conformité fondée sur le contrôle interne est la procédure d'évaluation de la \nconformité décrite aux points 2, 3 et 4.\n2. Le fournisseur vérifie que le système de gestion de la qualité établi est conforme aux exigences de l'article 17.\n3. Le fournisseur examine les informations contenues dans la documentation technique afin d'évaluer la conformité du \nsystème d'IA aux exigences essentielles pertinentes énoncées au chapitre III, section 2.\n4. Le fournisseur vérifie également que le processus de conception et de développement du système d'IA et son système \nde surveillance après commercialisation prévu à l'article 72 sont cohérents avec la documentation technique.",
+        "char_start": 0,
+        "char_end": 787,
+        "doc_id": "ai-act",
+        "language": "fr",
+        "locator": "ai-act#annex-vi",
+        "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+        "publisher": "Union européenne (EUR-Lex)",
+        "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "en vigueur 2024-08-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2024-08-01",
+        "source_date_precision": "day",
+        "raw_file": "ai-act.fr.pdf",
+        "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+        "source_format": "pdf",
+        "pdf_page_start": 133,
+        "pdf_page_end": 133
+      },
+      {
+        "citation_id": "S7",
+        "retrieval_id": "oecd-ai-principles.en#definitions|a:whole:v2:0000",
+        "source_unit_id": "oecd-ai-principles.en#definitions",
+        "text": "I. AGREES that for the purpose of this Recommendation the following terms should be understood \nas follows: \n‒ AI system: An AI system is a machine -based system that, for explicit or implicit objectives, infers, \nfrom the input it receives, how to generate outputs such as predictions, content, \nrecommendations, or decisions that can influence physical or virtual environments. Different AI \nsystems vary in their levels of autonomy and adaptiveness after deployment.\n‒ AI system lifecycle : An AI system lifecycle typically involves several phases that include to: plan \nand design; collect and process data; build model(s) and/or adapt existing model(s) to specific \ntasks; test, evaluate, verify and validate; make available for use/deploy; operate and monitor; and \nretire/decommission. These phases often take place in an iterative manner and are not \nnecessarily sequential. The decision to retire an AI system from operation may occur at any point \nduring the operation and monitoring phase. \n‒ AI actors : AI actors are those who play an active role in the AI system lifecycle, including \norganisations and individuals that deploy or operate AI. \n‒ AI knowledge: AI knowledge refers to the skills and resources, such as data, code, algorithms, \nmodels, research, know -how, training programmes, governance, processes, and best practices \nrequired to understand and participate in the AI system lifecycle, including managing risks.  \n‒ Stakeholders: Stakeholders encompass all organisations and individuals involved in, or affected \nby, AI systems, directly or indirectly. AI actors are a subset of stakeholders.",
+        "char_start": 0,
+        "char_end": 1621,
+        "doc_id": "oecd-ai-principles",
+        "language": "en",
+        "locator": "oecd-ai-principles#definitions",
+        "title": "Recommendation of the Council on Artificial Intelligence",
+        "publisher": "OECD",
+        "canonical_url": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449",
+        "authority": "official",
+        "fetch_date": "2026-09-04",
+        "source_version": "OECD/LEGAL-0449, amended 2024-05-03",
+        "source_date_kind": "amended",
+        "source_date_value": "2024-05-03",
+        "source_date_precision": "day",
+        "raw_file": "oecd-ai-principles.en.pdf",
+        "raw_sha256": "88227000e69be9aad5864155bd3e06ebead1e76c5b7cf662d63c1605408e5060",
+        "source_format": "pdf",
+        "pdf_page_start": 7,
+        "pdf_page_end": 8
+      },
+      {
+        "citation_id": "S8",
+        "retrieval_id": "dpo.en#art-37|a:whole:v2:0000",
+        "source_unit_id": "dpo.en#art-37",
+        "text": "Art. 37 Method of communication \n1 The FDPIC shall communicate with the Federal Council via the Federal Chancellor. \nThe Federal Chancellor shall pass on the FCPIC’s proposals, opinions and reports \nunedited the Federal Council. \n2 The FDPIC shall submit reports to the Federal Assembly via the Parliamentary Ser-\nvices.",
+        "char_start": 0,
+        "char_end": 320,
+        "doc_id": "dpo",
+        "language": "en",
+        "locator": "dpo#art-37",
+        "title": "Ordinance on Data Protection (SR 235.11)",
+        "publisher": "Swiss Federal Council (fedlex)",
+        "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/en",
+        "authority": "unofficial translation (fedlex)",
+        "fetch_date": "2026-09-04",
+        "source_version": "in force 2023-09-01",
+        "source_date_kind": "in_force",
+        "source_date_value": "2023-09-01",
+        "source_date_precision": "day",
+        "raw_file": "dpo.en.pdf",
+        "raw_sha256": "90f87aae4b2304c65d714f6fa0305e3bf3c5cbc0fae69593b3da98d699929445",
+        "source_format": "pdf",
+        "pdf_page_start": 13,
+        "pdf_page_end": 13
+      }
+    ],
+    "context": {
+      "selected_retrieval_ids": [
+        "ai-act.en#art-53|a:whole:v2:0000",
+        "ai-act.en#art-43|a:whole:v2:0000",
+        "ai-act.en#art-40|a:whole:v2:0000",
+        "ai-act.en#art-41|a:whole:v2:0000",
+        "finma-guidance-08-2024.en#section-2-4|a:whole:v2:0000",
+        "ai-act.fr#annex-vi|a:whole:v2:0000",
+        "oecd-ai-principles.en#definitions|a:whole:v2:0000",
+        "dpo.en#art-37|a:whole:v2:0000"
+      ],
+      "excluded": [
+        {
+          "retrieval_id": "ai-act.en#art-55|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "ai-act.en#art-44|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "dpo.en#art-43|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "fadp.en#art-45|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "ai-act.en#annex-vi|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "fadp.en#art-58|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "fadp.en#art-59|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "ai-act.en#art-32|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "dpo.en#art-33|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "ai-act.en#art-39|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "finma-guidance-08-2024.en#section-2-5|a:whole:v2:0000",
+          "reason": "passage_limit"
+        },
+        {
+          "retrieval_id": "dpo.en#art-10|a:whole:v2:0000",
+          "reason": "passage_limit"
+        }
+      ],
+      "source_tokens_upper_bound": 4162,
+      "source_token_count_method": "responses.input_tokens.count",
+      "max_passages": 8,
+      "max_source_tokens": 6000
+    },
+    "generation": {
+      "requested_model": "gpt-6-luna",
+      "response_model": "gpt-6-luna",
+      "response_id": "resp_0d384c52347a78a4016af2e99a99d887d28f29563471ea78e6",
+      "reasoning_effort": "none",
+      "max_output_tokens": 2048,
+      "answer_format_name": "auditable_answer_v1"
+    },
+    "retrieval": {
+      "corpus_version": "v2",
+      "strategy": "a",
+      "path": "reranked",
+      "filters": {
+        "doc_id": null,
+        "source_language": null,
+        "publisher": null
+      },
+      "eligible_count": 579,
+      "input_fingerprint": "59143bf1445fa5157a2af77bc5cac939c9cad81a3bd24d196cfbf285eaa6fd05",
+      "reranker_config": {
+        "schema_version": "reranker.v1",
+        "model_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+        "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+        "max_sequence_tokens": 512,
+        "candidate_limit": 20,
+        "window_overlap_tokens": 64,
+        "batch_size": 8,
+        "device": "cpu"
+      }
+    }
+  },
+  "error": null,
+  "elapsed_ms": 8815.686000045389,
+  "question": "How do I tune a violin to standard concert pitch?",
+  "language": "en",
+  "usage": {
+    "records": [
+      {
+        "schema_version": "api-usage.v1",
+        "operation": "generation",
+        "call_id": "bc5e7d97-6492-480f-bc0a-5a11480a945c",
+        "model": "gpt-6-luna",
+        "response_model": "gpt-6-luna",
+        "status": "completed",
+        "cost_basis": "provider_tokens",
+        "cost_usd": "0.00101305",
+        "input_tokens": 7765,
+        "output_tokens": 85,
+        "cached_input_tokens": 0,
+        "cache_write_tokens": 7762,
+        "counted_input_tokens": 7765,
+        "max_output_tokens": 2048,
+        "reasoning_effort": "none",
+        "service_tier": "default",
+        "answer_format_name": "auditable_answer_v1",
+        "response_id": "resp_0d384c52347a78a4016af2e99a99d887d28f29563471ea78e6",
+        "provider_request_id": "req_0e63bb1a7bdb4429987c7413e60dd194",
+        "request_sha256": "36a4fae72ea8bf44c9766d805385180335a8e43ea5f916b3ae87fd957cfe5f42",
+        "created_at": "2026-11-10T09:53:32.745439+00:00",
+        "generation_latency_ms": 2423.4957000007853,
+        "price_checked_on": "2026-10-17",
+        "price_source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
+    "observed_usd": "0.00101305",
+    "embedding_call_count": 0,
+    "generation_call_count": 1
+  },
+  "retry_count": 0,
+  "capture_dir": "reserved-005"
+}

@@ -23,6 +23,8 @@ def answer_question(
     publisher=None,
     max_output_tokens=2048,
     rerank_factory=None,
+    final_evaluation=False,
+    corpus_version="v1",
 ) -> dict:
     """Answer a question end to end, from validation to a metadata-rich result.
 
@@ -50,6 +52,8 @@ def answer_question(
         max_output_tokens: Maximum number of generation output tokens.
         rerank_factory: Callable building the reranker from its config.
             Required when ``retrieval_path`` is "reranked".
+        corpus_version: ``v1`` for frozen historical resources or ``v2`` for
+            the repaired, separately indexed Corpus.
 
     Returns:
         A dictionary with the validated answer and its cited passages,
@@ -72,6 +76,8 @@ def answer_question(
 
     if strategy not in ("a", "b"):
         raise ValueError(f"strategy must be 'a' or 'b', got {strategy!r}")
+    if corpus_version not in ("v1", "v2"):
+        raise ValueError(f"corpus_version must be 'v1' or 'v2', got {corpus_version!r}")
 
     if retrieval_path not in ("bm25", "vector", "rrf", "reranked"):
         raise ValueError(
@@ -97,7 +103,12 @@ def answer_question(
         )
 
     # 2. Load the resources.
-    answer_resources = load_answer_resources(root, strategy)
+    if corpus_version == "v1":
+        answer_resources = load_answer_resources(root, strategy)
+    else:
+        answer_resources = load_answer_resources(
+            root, strategy, corpus_version=corpus_version
+        )
 
     # 3. Prepare the reranker only for "reranked".
     if retrieval_path == "reranked":
@@ -150,12 +161,14 @@ def answer_question(
             usage_path=root / "data/eval/results/api-usage.v1.jsonl",
             language=language,
             max_output_tokens=max_output_tokens,
+            final_evaluation=final_evaluation,
         )
 
         # 8. Add metadata to the result and return it.
         return {
             **answer,
             "retrieval": {
+                **({"corpus_version": corpus_version} if corpus_version == "v2" else {}),
                 "strategy": strategy,
                 "path": retrieval_path,
                 "filters": {

@@ -1,0 +1,6 @@
+{
+  "question_id": "seed-016",
+  "recovery": "Archived orphan claim and empty capture directory before retry",
+  "reason": "Interrupted before input capture; no result or provider response was recorded",
+  "original_run": "answer-evaluation.v2"
+}

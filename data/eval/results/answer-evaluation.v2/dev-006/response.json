@@ -1,0 +1,397 @@
+{
+  "response": {
+    "id": "resp_09fb0ac99acea138016af2e8ffc4c887d28365e75cd1e5863e",
+    "access_programs": null,
+    "created_at": 1794304255.0,
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "object": "response",
+    "output": [
+      {
+        "id": "msg_09fb0ac99acea138016af2e90105a487d2859716af88c15799",
+        "content": [
+          {
+            "annotations": [],
+            "text": "{\"status\":\"complete\",\"language\":\"fr\",\"claims\":[{\"text\":\"Sur demande, la personne concernée peut faire valoir son point de vue et exiger que la décision individuelle automatisée soit revue par une personne physique.\",\"evidence\":[{\"citation_id\":\"S2\",\"quote\":\"Si la personne concernée le demande, le responsable du traitement lui donne la possibilité de faire valoir son point de vue.\"},{\"citation_id\":\"S2\",\"quote\":\"La personne concernée peut exiger que la décision individuelle automatisée soit revue par une personne physique.\"}]},{\"text\":\"Les alinéas 1 et 2 ne s’appliquent pas lorsque la décision est directement liée à la conclusion ou à l’exécution d’un contrat entre le responsable du traitement et la personne concernée, et que la demande de cette dernière est satisfaite.\",\"evidence\":[{\"citation_id\":\"S2\",\"quote\":\"la décision individuelle automatisée est en relation directe avec la conclusion ou l’exécution d’un con trat entre le responsable du traitement et la personne concernée et la demande de cette dernière est satisfaite;\"}]},{\"text\":\"La seconde exception est le consentement exprès de la personne concernée à ce que la décision soit prise de manière automatisée.\",\"evidence\":[{\"citation_id\":\"S2\",\"quote\":\"la personne concernée a expressément consenti à ce que la décision soit prise de manière automatisée.\"}]}],\"unsupported_parts\":[],\"caveats\":[],\"abstention_reason\":null,\"needs_legal_disclaimer\":false}",
+            "type": "output_text",
+            "logprobs": []
+          }
+        ],
+        "role": "assistant",
+        "status": "completed",
+        "type": "message",
+        "phase": "final_answer"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": 1.0,
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": 0.98,
+    "background": false,
+    "completed_at": 1794304259.0,
+    "conversation": null,
+    "max_output_tokens": 2048,
+    "max_tool_calls": null,
+    "moderation": null,
+    "previous_response_id": null,
+    "prompt": null,
+    "prompt_cache_diagnostics": null,
+    "prompt_cache_key": null,
+    "prompt_cache_options": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "none",
+      "generate_summary": null,
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "text": {
+      "format": {
+        "name": "auditable_answer_v1",
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "partial",
+                "abstention"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr"
+              ]
+            },
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "citation_id": {
+                          "type": "string"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "citation_id",
+                        "quote"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidence"
+                ]
+              }
+            },
+            "unsupported_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "caveats": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "abstention_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "needs_legal_disclaimer": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "status",
+            "language",
+            "claims",
+            "unsupported_parts",
+            "caveats",
+            "abstention_reason",
+            "needs_legal_disclaimer"
+          ]
+        },
+        "type": "json_schema",
+        "description": null,
+        "strict": true
+      },
+      "verbosity": "medium"
+    },
+    "top_logprobs": 0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 13586,
+      "input_tokens_details": {
+        "cache_write_tokens": 13583,
+        "cached_tokens": 0
+      },
+      "output_tokens": 323,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 13909
+    },
+    "user": null,
+    "billing": {
+      "payer": "openai"
+    },
+    "frequency_penalty": 0.0,
+    "image": {
+      "context_compression": "disabled"
+    },
+    "presence_penalty": 0.0,
+    "store": false,
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    }
+  },
+  "passages": [
+    {
+      "citation_id": "S1",
+      "retrieval_id": "fadp.en#art-21|a:whole:v2:0000",
+      "source_unit_id": "fadp.en#art-21",
+      "text": "Art. 21 Duty to provide information in the case of an automated individual \ndecision \n1 The controller shall inform the data subject about any decision that is based exclu-\nsively on automated processing and that has a legal consequence for or a considerable \nadverse effect on the data subject (automated individual decision).  \n2 It shall on request a llow the data subject to express their point of view. The data \nsubject may request that the automated individual decision be reviewed by a natural \nperson. \n3 Paragraphs 1 and 2 do not apply if:  \na. the automated individual decision is directly connected with the conclusion or \nthe processing of a contract between the controller and the data subject and the \ndata subject's request is granted; or \nb. the data subject has explicitly consented to the decision being automated.  \n4 If the automated individual decision is issued by a federal body, it must designate the \ndecision accordingly. Paragraph 2 does not apply if, in accordance with Article 30 \nparagraph 2 of the Administrative Procedure Act of 20 December 1968 6 (APA) or \nanother federal act, the data subject is not entitled to a hearing before the decision is \ntaken.",
+      "char_start": 0,
+      "char_end": 1188,
+      "doc_id": "fadp",
+      "language": "en",
+      "locator": "fadp#art-21",
+      "title": "Federal Act on Data Protection (SR 235.1)",
+      "publisher": "Swiss Confederation (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "authority": "unofficial translation (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "in force 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.en.pdf",
+      "raw_sha256": "e7050abf82f092dc58ffd7f938647e6aecf3b892cf64f60215e96256f268c6c3",
+      "source_format": "pdf",
+      "pdf_page_start": 9,
+      "pdf_page_end": 10
+    },
+    {
+      "citation_id": "S2",
+      "retrieval_id": "fadp.fr#art-21|a:whole:v2:0000",
+      "source_unit_id": "fadp.fr#art-21",
+      "text": "Art. 21 Devoir d’informer en cas de décision individuelle automatisée \n1 Le responsable du traitement informe la personne concernée de toute décision qui \nest prise exclusivement sur la base d’un traitement de données personnelles automa-\ntisé et qui a des effets juridiques pour elle ou l’affecte de manière significative (déci-\nsion individuelle automatisée). \n2 Si la personne concernée le demande, le responsable du traitement lui donne la pos-\nsibilité de faire valoir son point de vue. La personne concernée peut exiger que la \ndécision individuelle automatisée soit revue par une personne physique.  \n3 Les al. 1 et 2 ne s’appliquent pas dans les cas suivants:  \na. la décision individuelle automatisée est en relation directe avec la conclusion \nou l’exécution d’un con trat entre le responsable du traitement et la personne \nconcernée et la demande de cette dernière est satisfaite; \nb. la personne concernée a expressément consenti à ce que la décision soit prise \nde manière automatisée. \n4 Si la décision individuelle automatisée émane d’un organe fédéral, ce dernier doit la \nqualifier comme telle. L’al. 2 ne s’applique pas lorsque la personne concernée ne doit \npas être entendue avant la décision conformément à l’art. 30, al. 2, de la loi fédérale \ndu 20 décembre 1968 sur la procédure administrative (PA) 6 ou en vertu d’une autre \nloi fédérale.  \n  \n6 RS 172.021",
+      "char_start": 0,
+      "char_end": 1381,
+      "doc_id": "fadp",
+      "language": "fr",
+      "locator": "fadp#art-21",
+      "title": "Loi fédérale sur la protection des données (RS 235.1)",
+      "publisher": "Confédération suisse (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/fr",
+      "authority": "authentic text (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.fr.pdf",
+      "raw_sha256": "9250bf0b04a74ce6f6950f8954e1bfdf51b3da92f65d3e475ba24ef2b0335354",
+      "source_format": "pdf",
+      "pdf_page_start": 10,
+      "pdf_page_end": 10
+    },
+    {
+      "citation_id": "S3",
+      "retrieval_id": "ai-act.fr#art-5|a:whole:v2:0000",
+      "source_unit_id": "ai-act.fr#art-5",
+      "text": "Article 5\nPratiques interdites en matière d’IA\n1. Les pratiques en matière d’IA suivantes sont interdites:\na) la mise sur le marché, la mise en service ou l’utilisation d’un système d’IA qui a recours à des techniques subliminales, \nau-dessous du seuil de conscience d’une personne, ou à des techniques délibérément manipulatrices ou trompeuses, avec \npour objectif ou effet d’altérer substantiellement le comportement d’une personne ou d’un groupe de personnes en \nportant considérablement atteinte à leur capacité à prendre une décision éclairée, amenant ainsi la personne à prendre \nune décision qu’elle n’aurait pas prise autrement, d’une manière qui cause ou est raisonnablement susceptible de causer \nun préjudice important à cette personne, à une autre personne ou à un groupe de personnes;\nb) la mise sur le marché, la mise en service ou l’utilisation d’un système d’IA qui exploite les éventuelles vulnérabilités dues \nà l’âge, au handicap ou à la situation sociale ou économique spécifique d’une personne physique ou d’un groupe de \npersonnes donné avec pour objectif ou effet d’altérer substantiellement le comportement de cette personne ou d’un \nmembre de ce groupe d’une manière qui cause ou est raisonnablement susceptible de causer un préjudice important \nà cette personne ou à un tiers;\nc) la mise sur le marché, la mise en service ou l’utilisation de systèmes d’IA pour l’évaluation ou la classification de \npersonnes physiques ou de groupes de personnes au cours d’une période donnée en fonction de leur comportement \nsocial ou de caractéristiques personnelles ou de personnalité connues, déduites ou prédites, la note sociale conduisant \nà l’une ou l’autre des situations suivantes, ou aux deux:\ni) le traitement préjudiciable ou défavorable de certaines personnes physiques ou de groupes de personnes dans des \ncontextes sociaux dissociés du contexte dans lequel les données ont été générées ou collectées à l’origine;\nii) le traitement préjudiciable ou défavorable de certaines personnes ou de groupes de personnes, qui est injustifié ou \ndisproportionné par rapport à leur comportement social ou à la gravité de celui-ci;\nd) la mise sur le marché, la mise en service à cette fin spécifique ou l’utilisation d’un système d’IA pour mener des \névaluations des risques des personnes physiques visant à évaluer ou à prédire le risque qu’une personne physique \ncommette une infraction pénale, uniquement sur la base du profilage d’une personne physique ou de l’évaluation de ses \ntraits de personnalité ou caractéristiques; cette interdiction ne s’applique pas aux systèmes d’IA utilisés pour étayer \nl’évaluation humaine de l’implication d’une personne dans une activité criminelle, qui est déjà fondée sur des faits \nobjectifs et vérifiables, directement liés à une activité criminelle;\ne) la mise sur le marché, la mise en service à cette fin spécifique ou l’utilisation de systèmes d’IA qui créent ou développent \ndes bases de données de reconnaissance faciale par le moissonnage non ciblé d’images faciales provenant de l’internet ou \nde la vidéosurveillance;\nf) la mise sur le marché, la mise en service à cette fin spécifique ou l’utilisation de systèmes d’IA pour inférer les émotions \nd’une personne physique sur le lieu de travail et dans les établissements d’enseignement, sauf lorsque l’utilisation du \nsystème d’IA est destinée à être mise en place ou mise sur le marché pour des raisons médicales ou de sécurité;\n\ng) la mise sur le marché, la mise en service à cette fin spécifique ou l’utilisation de systèmes de catégorisation biométrique \nqui catégorisent individuellement les personnes physiques sur la base de leurs données biométriques afin d’arriver à des \ndéductions ou des inférences concernant leur race, leurs opinions politiques, leur affiliation à une organisation syndicale, \nleurs convictions religieuses ou philosophiques, leur vie sexuelle ou leur orientation sexuelle; cette interdiction ne couvre \npas l’étiquetage ou le filtrage d’ensembles de données biométriques acquis légalement, tels que des images, fondés sur des \ndonnées biométriques ou la catégorisation de données biométriques dans le domaine répressif;\nh) l’utilisation de systèmes d’identification biométrique à distance en temps réel dans des espaces accessibles au public à des \nfins répressives, sauf si et dans la mesure où cette utilisation est strictement nécessaire eu égard à l’un des objectifs \nsuivants:\ni) la recherche ciblée de victimes spécifiques d’enlèvement, de la traite ou de l’exploitation sexuelle d’êtres humains, \nainsi que la recherche de personnes disparues;\nii) la prévention d’une menace spécifique, substantielle et imminente pour la vie ou la sécurité physique de personnes \nphysiques ou d’une menace réelle et actuelle ou réelle et prévisible d’attaque terroriste;\niii) la localisation ou l’identification d’une personne soupçonnée d’avoir commis une infraction pénale, aux fins de \nmener une enquête pénale, d’engager des poursuites ou d’exécuter une sanction pénale pour des infractions visées \nà l’annexe II et punissables dans l’État membre concerné d’une peine ou d’une mesure de sûreté privatives de liberté \nd’une durée maximale d’au moins quatre ans.\nLe premier alinéa, point h), est sans préjudice de l’article 9 du règlement (UE) 2016/679 pour le traitement des données \nbiométriques à des fins autres que répressives.\n2. L’utilisation de systèmes d’identification biométriques à distance en temps réel dans des espaces accessibles au public \nà des fins répressives en vue de la réalisation de l’un des objectifs énumérés au paragraphe 1, premier alinéa, point h), n’est \ndéployée aux fins énoncées audit point, que pour confirmer l’identité de la personne spécifiquement ciblée et tient compte \ndes éléments suivants:\na) la nature de la situation donnant lieu à un éventuel recours au système, en particulier la gravité, la probabilité et \nl’ampleur du préjudice qui serait causé si le système n’était pas utilisé;\nb) les conséquences de l’utilisation du système sur les droits et libertés de toutes les personnes concernées, notamment la \ngravité, la probabilité et l’ampleur de ces conséquences.\nEn outre, l’utilisation de systèmes d’identification biométriques à distance en temps réel dans des espaces accessibles au \npublic à des fins répressives en vue de la réalisation de l’un des objectifs énumérés au paragraphe 1, premier alinéa, point h), \ndu présent article respecte les garanties et conditions nécessaires et proportionnées en ce qui concerne cette utilisation, \nconformément au droit national qui l’autorise, notamment eu égard aux limitations temporelles, géographiques et relatives \naux personnes. L’utilisation du système d’identification biométrique à distance en temps réel dans des espaces accessibles au \npublic n’est autorisée que si l’autorité répressive a réalisé une analyse d’impact sur les droits fondamentaux conformément \nà l’article 27 et a enregistré le système dans la base de données de l’UE prévue par l’article 49. Toutefois, dans des cas \nd’urgence dûment justifiés, il est possible de commencer à utiliser ces systèmes sans enregistrement dans la base de données \nde l’UE, à condition que cet enregistrement soit effectué sans retard injustifié.\n3. Aux fins du paragraphe 1, premier alinéa, point h), et du paragraphe 2, chaque utilisation à des fins répressives d’un \nsystème d’identification biométrique à distance en temps réel dans des espaces accessibles au public est subordonnée à une \nautorisation préalable octroyée par une autorité judiciaire ou une autorité administrative indépendante dont la décision est \ncontraignante de l’État membre dans lequel cette utilisation doit avoir lieu, délivrée sur demande motivée et conformément \naux règles détaillées du droit national visées au paragraphe 5. Toutefois, dans une situation d’urgence dûment justifiée, il est \npossible de commencer à utiliser ce système sans autorisation à condition que cette autorisation soit demandée sans retard \ninjustifié, au plus tard dans les 24 heures. Si cette autorisation est rejetée, il est mis fin à l’utilisation avec effet immédiat, et \ntoutes les données, ainsi que les résultats et sorties de cette utilisation, sont immédiatement mis au rebut et supprimés.\nL’autorité judiciaire compétente ou une autorité administrative indépendante dont la décision est contraignante n’accorde \nl’autorisation que si elle estime, sur la base d’éléments objectifs ou d’indications claires qui lui sont présentés, que \nl’utilisation du système d’identification biométrique à distance en temps réel concerné est nécessaire et proportionnée à la \nréalisation de l’un des objectifs énumérés au paragraphe 1, premier alinéa, point h), tels qu’indiqués dans la demande et, en \n\nparticulier, que cette utilisation reste limitée au strict nécessaire dans le temps et du point de vue de la portée géographique \net personnelle. Lorsqu’elle statue sur la demande, cette autorité tient compte des éléments visés au paragraphe 2. Aucune \ndécision produisant des effets juridiques défavorables à l’égard d’une personne ne peut être prise sur la seule base de la sortie \ndu système d’identification biométrique à distance «en temps réel».\n4. Sans préjudice du paragraphe 3, toute utilisation d’un système d’identification biométrique à distance en temps réel \ndans des espaces accessibles au public à des fins répressives est notifiée à l’autorité de surveillance du marché concernée et \nà l’autorité nationale chargée de la protection des données, conformément aux règles nationales visées au paragraphe 5. \nCette notification contient, au minimum, les informations visées au paragraphe 6 et n’inclut pas de données opérationnelles \nsensibles.\n5. Un État membre peut décider de prévoir la possibilité d’autoriser totalement ou partiellement l’utilisation de systèmes \nd’identification biométriques à distance en temps réel dans des espaces accessibles au public à des fins répressives, dans les \nlimites et les conditions énumérées au paragraphe 1, premier alinéa, point h), et aux paragraphes 2 et 3. Les États membres \nconcernés établissent dans leur droit national les règles détaillées nécessaires à la demande, à la délivrance et à l’exercice des \nautorisations visées au paragraphe 3, ainsi qu’à la surveillance et à l’établissement de rapports y afférents. Ces règles \nprécisent également pour quels objectifs énumérés au paragraphe 1, premier alinéa, point h), et notamment pour quelles \ninfractions pénales visées au point h), iii), les autorités compétentes peuvent être autorisées à utiliser ces systèmes à des fins \nrépressives. Les États membres notifient ces règles à la Commission au plus tard 30 jours après leur adoption. Les États \nmembres peuvent adopter, conformément au droit de l’Union, des lois plus restrictives sur l’utilisation de systèmes \nd’identification biométrique à distance.\n6. Les autorités nationales de surveillance du marché et les autorités nationales chargées de la protection des données des \nÉtats membres qui ont été notifiées de l’utilisation de systèmes d’identification biométriques à distance en temps réel dans \ndes espaces accessibles au public à des fins répressives, conformément au paragraphe 4, soumettent à la Commission des \nrapports annuels sur cette utilisation. À cette fin, la Commission fournit aux États membres et aux autorités nationales en \nmatière de surveillance du marché et de protection des données un modèle comprenant des informations sur le nombre de \ndécisions prises par les autorités judiciaires compétentes ou par une autorité administrative indépendante dont la décision \nest contraignante en ce qui concerne les demandes d’autorisation conformément au paragraphe 3, ainsi que sur leur \nrésultat.\n7. La Commission publie des rapports annuels sur l’utilisation de systèmes d’identification biométriques à distance en \ntemps réel dans des espaces accessibles au public à des fins répressives, fondés sur des données agrégées dans les États \nmembres sur la base des rapports annuels visés au paragraphe 6. Ces rapports annuels n’incluent pas de données \nopérationnelles sensibles sur les activités répressives connexes.\n8. Le présent article ne porte pas atteinte aux interdictions qui s’appliquent lorsqu’une pratique en matière d’IA enfreint \nd’autres dispositions du droit de l’Union.\nCHAPITRE III\nSYSTÈMES D’IA À HAUT RISQUE\nSECTION 1\nClassification de systèmes d’IA comme systèmes à haut risque",
+      "char_start": 0,
+      "char_end": 12431,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-5",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 51,
+      "pdf_page_end": 53
+    },
+    {
+      "citation_id": "S4",
+      "retrieval_id": "bk-generative-ai-factsheet.fr#using-results|a:whole:v2:0000",
+      "source_unit_id": "bk-generative-ai-factsheet.fr#using-results",
+      "text": "➔ Attention lors de l’utilisation et de la réutilisation des résultats!  \nLa qualité fournie par les outils d’IA générative est très variable. Dans tous les cas, gardez un esprit \ncritique et vérifiez systématiquement l’exactitude et l’exhaustivité des résultats fournis par ces outils. \nN’hésitez pas à les comparer avec ceux provenant d’autres sources. Vous avez la responsabilité de \nl’utilisation des résultats obtenus: vous ne pouvez en aucun cas la déléguer à l’outil d’IA générative.  \nVous devez à tout moment pouvoir justifier une décision que vous avez prise sur la base des \nrésultats obtenus à partir d’un outil d’IA générative. En particulier, les personnes concernées ont le \ndroit d’être informées de toute décision prise exclusivement sur la base d’un traitement de données \npersonnelles automatisé et qui a des effets juridiques pour elles ou les affecte de manière significative \n(décision individuelle automatisée)8. \nLe cas échéant, signalez clairement que vous faites usage d’outils d’IA. Respectez les consignes d’utilisation de l’IA générative choisie, celles-ci contenant généralement des indications sur la réutilisation \ndes contenus (droits d’auteur).\n\n8  art. 21 LPD (RS 235.1). Voir sur la notion de «décision individuelle automatisée» ainsi que sur les autres droits de la personne concernée par \nune décision individuelle automatisée la FAQ de l’OFJ sur la révision totale de la LPD (ch. 6.2.1 et 6.2.2).",
+      "char_start": 0,
+      "char_end": 1435,
+      "doc_id": "bk-generative-ai-factsheet",
+      "language": "fr",
+      "locator": "bk-generative-ai-factsheet#using-results",
+      "title": "Fiche technique sur l'utilisation d'outils d'IA générative au sein de l'administration fédérale",
+      "publisher": "Chancellerie fédérale (BK)",
+      "canonical_url": "https://www.bk.admin.ch/fr/utilisation-de-systemes-ia",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "v1.2, 2024-01-18",
+      "source_date_kind": "versioned",
+      "source_date_value": "2024-01-18",
+      "source_date_precision": "day",
+      "raw_file": "bk-generative-ai-factsheet.fr.pdf",
+      "raw_sha256": "f4e05e01d0704a4c36f77d35bc591d6281f012fe8892671cdaacaada0e202567",
+      "source_format": "pdf",
+      "pdf_page_start": 2,
+      "pdf_page_end": 2
+    },
+    {
+      "citation_id": "S5",
+      "retrieval_id": "dpo.fr#art-9|a:whole:v2:0000",
+      "source_unit_id": "dpo.fr#art-9",
+      "text": "Art. 9 Clauses de protection des données d’un contrat et garanties \nspécifiques  \n1 Les clauses de protection des données d’un contrat au sens de l’art . 16, al. 2, let. b, \nLPD et les garanties spécifiques au sens de l’art. 16, al. 2, let. c, LPD comprennent au \nmoins les points suivants:  \na. l’application des principes de licéité, de bonne foi, de proportionnalité, de \ntransparence, de finalité et d’exactitude; \nb. les catégories de données communiquées et de personnes concernées; \nc. le type et la finalité de la communication des données personnelles; \nd. le cas échéant, le nom des États ou des organismes internationaux auxquels \nsont destinées les données personnelles, et les conditions applicables à la com-\nmunication; \ne. les conditions applicables à la conservation, à l’effacement et à la destruction \ndes données personnelles;  \nf. les destinataires ou les catégories de destinataires; \ng. les mesures visant à garantir la sécurité des données; \nh. l’obligation d’annoncer les violations de la sécurité des données; \ni. l’obligation pour le destinataire, lorsqu’il est responsable du traitement, d’in-\nformer les personnes concernées par le traitement des données; \nj. les droits de la personne concernée, en particulier:  \n1. le droit d’accès et le droit à la remise ou à la transmission des données \npersonnelles, \n2. le droit de s’opposer à la communication des données,  \n3. le droit de demander la rectification, l’effacement ou l a destruction des \ndonnées,  \n4. le droit de saisir en justice une autorité indépendante. \n2 Le responsable du traitement ou, dans le cas de clauses de protection des données \nd’un contrat, le sous-traitant prend les mesures adéquates pour s’assurer que le desti-\nnataire respecte ces clauses ou les garanties spécifiques. \n3 Une fois les clauses de protection des données d’un contrat ou les garanties spéci-\nfiques annoncées au PFPDT, le devoir d’information du responsable du traitement est \nréputé également rempli pour toutes les communications:  \na.  qui se fondent sur les mêmes clauses ou garanties, pour autant que les catégo-\nries de destinataires, les finalités du traitement et les catégories de données \ncommuniquées soient similaires, ou  \nb.  qui sont effectuées au sein d’une même personne morale ou société ou entre \ndes entreprises appartenant au même groupe.",
+      "char_start": 0,
+      "char_end": 2333,
+      "doc_id": "dpo",
+      "language": "fr",
+      "locator": "dpo#art-9",
+      "title": "Ordonnance sur la protection des données (RS 235.11)",
+      "publisher": "Conseil fédéral suisse (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/568/fr",
+      "authority": "authentic text (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "dpo.fr.pdf",
+      "raw_sha256": "6ac970c904d4a3e6284047612980fcdee89386c3b31d46786af7dc6960ca7985",
+      "source_format": "pdf",
+      "pdf_page_start": 5,
+      "pdf_page_end": 6
+    },
+    {
+      "citation_id": "S6",
+      "retrieval_id": "fadp.fr#art-25|a:whole:v2:0000",
+      "source_unit_id": "fadp.fr#art-25",
+      "text": "Art. 25 Droit d’accès  \n1 Toute personne peut demander au responsable du traitement si des données person-\nnelles la concernant sont traitées. \n2 La personne concernée reçoit les informations nécessaires pour qu’elle puisse faire \nvaloir ses droits selon la présente loi et pour que la transparence du traitement soit \ngarantie. Dans tous les cas, elle reçoit les informations suivantes: \na. l’identité et les coordonnées du responsable du traitement; \nb. les données personnelles traitées en tant que telles; \nc. la finalité du traitement; \nd. la durée de conservation des données personnelles ou, si cela n’est pas pos-\nsible, les critères pour fixer cette dernière; \ne. les informations disponibl es sur l’origine des données personnelles, dans la \nmesure où ces données n’ont pas été collectées auprès de la personne concer-\nnée; \nf. le cas échéant, l’existence d’une décision individuelle automatisée ainsi que \nla logique sur laquelle se base la décision; \ng. le cas échéant, les destinataires ou les catégories de destinataires auxquels des \ndonnées personnelles sont communiquées, ainsi que les informations prévues \nà l’art. 19, al. 4. \n3 Des données personnelles sur la santé de la personne concernée peuvent lu i être \ncommuniquées, moyennant son consentement, par l’intermédiaire d’un professionnel \nde la santé qu’elle aura désigné. \n4 Le responsable du traitement qui fait traiter des données personnelles par un sous -\ntraitant demeure tenu de fournir les renseignements demandés.  \n5 Nul ne peut renoncer par avance au droit d’accès. \n6 Le responsable du traitement fournit gratuitement les renseignements demandés. Le \nConseil fédéral peut prévoir des exceptions, notamment si la communication de l’in-\nformation exige des efforts disproportionnés. \n7 En règle générale, les renseignements sont fournis dans un délai de 30 jours.",
+      "char_start": 0,
+      "char_end": 1846,
+      "doc_id": "fadp",
+      "language": "fr",
+      "locator": "fadp#art-25",
+      "title": "Loi fédérale sur la protection des données (RS 235.1)",
+      "publisher": "Confédération suisse (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/fr",
+      "authority": "authentic text (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.fr.pdf",
+      "raw_sha256": "9250bf0b04a74ce6f6950f8954e1bfdf51b3da92f65d3e475ba24ef2b0335354",
+      "source_format": "pdf",
+      "pdf_page_start": 12,
+      "pdf_page_end": 13
+    },
+    {
+      "citation_id": "S7",
+      "retrieval_id": "ai-act.fr#art-82|a:whole:v2:0000",
+      "source_unit_id": "ai-act.fr#art-82",
+      "text": "Article 82\nSystèmes d’IA conformes qui présentent un risque\n1. Lorsque, ayant réalisé une évaluation au titre de l’article 79, après avoir consulté l’autorité publique nationale \nconcernée visée à l’article 77, paragraphe 1, l’autorité de surveillance du marché d’un État membre constate que, bien qu’un \nsystème d’IA à haut risque soit conforme au présent règlement, il comporte néanmoins un risque pour la santé ou la \nsécurité des personnes, pour les droits fondamentaux, ou pour d’autres aspects relatifs à la protection de l’intérêt public, elle \ndemande à l’opérateur concerné de prendre toutes les mesures appropriées pour faire en sorte que le système d’IA concerné, \nune fois mis sur le marché ou mis en service, ne présente plus ce risque, et ce sans retard injustifié, dans un délai qu’elle peut \nprescrire.\n\n2. Le fournisseur ou autre opérateur concerné s’assure que des mesures correctives sont prises pour tous les systèmes \nd’IA concernés qu’il a mis à disposition sur le marché de l’Union dans le délai prescrit par l’autorité de surveillance du \nmarché de l’État membre visée au paragraphe 1.\n3. Les États membres informent immédiatement la Commission et les autres États membres d’une constatation au titre \ndu paragraphe 1. Les informations fournies incluent toutes les précisions disponibles, notamment les données nécessaires \nà l’identification du système d’IA concerné, l’origine et la chaîne d’approvisionnement de ce système d’IA, la nature du \nrisque encouru, ainsi que la nature et la durée des mesures nationales prises.\n4. La Commission entame sans retard injustifié des consultations avec les États membres concernés et les opérateurs \nconcernés, et évalue les mesures nationales prises. En fonction des résultats de cette évaluation, la Commission décide si la \nmesure est justifiée ou non et, si nécessaire, propose d’autres mesures appropriées.\n5. La Commission communique immédiatement sa décision aux États membres concernés ainsi qu’aux opérateurs \nconcernés. Elle en informe également les autres États membres.",
+      "char_start": 0,
+      "char_end": 2047,
+      "doc_id": "ai-act",
+      "language": "fr",
+      "locator": "ai-act#art-82",
+      "title": "Règlement (UE) 2024/1689 (règlement sur l'intelligence artificielle)",
+      "publisher": "Union européenne (EUR-Lex)",
+      "canonical_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/fra",
+      "authority": "official",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2024-08-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2024-08-01",
+      "source_date_precision": "day",
+      "raw_file": "ai-act.fr.pdf",
+      "raw_sha256": "c51f87b9ca120c1a9fbd706991f00eb8ef891d2960c3bc2bd46c046c312350eb",
+      "source_format": "pdf",
+      "pdf_page_start": 108,
+      "pdf_page_end": 109
+    },
+    {
+      "citation_id": "S8",
+      "retrieval_id": "fadp.fr#art-19|a:whole:v2:0000",
+      "source_unit_id": "fadp.fr#art-19",
+      "text": "Art. 19 Devoir d’informer lors de la collecte de données personnelles \n1 Le responsable du traitement informe la personne concernée de manière adéquate de \nla collecte de données personnelles, que celle-ci soit effectuée auprès d’elle ou non. \n2 Lors de la collecte, il communique à la personne concernée les informations néces-\nsaires pour qu’elle puisse faire valoir ses droits selon la présente loi et pour que la \ntransparence des traitements soit garantie; il lui communique au moins:  \na. l’identité et les coordonnées du responsable du traitement;  \nb. la finalité du traitement; \nc. le cas échéant, les destinataires ou les catégories de destinataires auxquels des \ndonnées personnelles sont transmises. \n3 Si les données personnelles ne sont pas collectées auprès de la personne concernée, \nil communique en outre les catégories de données traitées à cette personne. \n4 Lorsque des données personnelles sont communiquées à l’étranger, il communique \négalement à la per sonne concernée le nom de l’État ou de l’organisme international \nauquel elles sont communiquées et, le cas échéant, les garanties prévues à l’art.  16, \nal. 2, ou l’application d’une des exceptions prévues à l’art. 17.  \n5 Si les données personnelles ne sont pas collectées auprès de la personne concernée, \nil communique à cette personne les informations mentionnées aux al.  2 à 4 au plus \ntard un mois après qu’il a obtenu les données personnelles. S’il communique les don-\nnées personnelles avant l’échéance de ce délai, il en informe la personne concernée \nau plus tard lors de la communication.",
+      "char_start": 0,
+      "char_end": 1579,
+      "doc_id": "fadp",
+      "language": "fr",
+      "locator": "fadp#art-19",
+      "title": "Loi fédérale sur la protection des données (RS 235.1)",
+      "publisher": "Confédération suisse (fedlex)",
+      "canonical_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/fr",
+      "authority": "authentic text (fedlex)",
+      "fetch_date": "2026-09-04",
+      "source_version": "en vigueur 2023-09-01",
+      "source_date_kind": "in_force",
+      "source_date_value": "2023-09-01",
+      "source_date_precision": "day",
+      "raw_file": "fadp.fr.pdf",
+      "raw_sha256": "9250bf0b04a74ce6f6950f8954e1bfdf51b3da92f65d3e475ba24ef2b0335354",
+      "source_format": "pdf",
+      "pdf_page_start": 9,
+      "pdf_page_end": 9
+    }
+  ],
+  "language": "fr"
+}
