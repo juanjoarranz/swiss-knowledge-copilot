@@ -10,6 +10,9 @@ The flagship "Auditable Knowledge Copilot for Swiss Organizations": a system tha
 An answer in which every factual claim can be traced to a cited passage of the Corpus.
 _Avoid_: grounded answer, sourced answer
 
+**Partial Answer**:
+A response that answers some requested parts of a question with cited Corpus evidence and explicitly identifies the parts that the retrieved evidence does not support.
+
 **Corpus**:
 The deliberately bounded, versioned collection of public Swiss and EU documents on AI, data protection, and responsible deployment; the only source the system may answer from.
 _Avoid_: knowledge base, document store

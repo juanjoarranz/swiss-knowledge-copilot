@@ -5,22 +5,22 @@
   "strategies": {
     "a": {
       "rows": 579,
-      "missing_unique": 2,
-      "input_fingerprint": "59143bf1445fa5157a2af77bc5cac939c9cad81a3bd24d196cfbf285eaa6fd05",
+      "missing_unique": 0,
+      "input_fingerprint": "ade0903da28b00ef3f576149d2d77cc7ebf52b3cdb28ec4243960d72d4edb8cd",
       "action": "build",
       "bundle_path": "data/derived/vector-index.a.v2"
     },
     "b": {
       "rows": 1044,
-      "missing_unique": 4,
-      "input_fingerprint": "34c5cd435636d9c8a1764a233c9c6e1b36c2f4099ac8dc380bd2ebd397926098",
+      "missing_unique": 0,
+      "input_fingerprint": "0c0422278bb464d7cba0b401cae373f5d8951ecf6926cca15e9613a176064418",
       "action": "build",
       "bundle_path": "data/derived/vector-index.b.v2"
     }
   },
-  "missing_unique_total": 6,
-  "spent_before_usd": "0.092274815",
-  "upper_bound_cost_usd": "0.00098304",
-  "spent_after_usd": "0.092328615",
-  "created_at_utc": "2026-11-10T09:06:13.792471+00:00"
+  "missing_unique_total": 0,
+  "spent_before_usd": "0.158409395",
+  "upper_bound_cost_usd": "0.00",
+  "spent_after_usd": "0.158409395",
+  "created_at_utc": "2026-11-27T12:41:49.344489+00:00"
 }
