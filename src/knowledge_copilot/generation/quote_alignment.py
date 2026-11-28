@@ -15,6 +15,10 @@ INITIAL_CASE_ALIGNMENT_METHOD = "whitespace+apostrophe+initial-case"
 LINE_WRAP_INITIAL_CASE_ALIGNMENT_METHOD = (
     "whitespace+apostrophe+line-wrap+initial-case"
 )
+KERNING_SPACE_ALIGNMENT_METHOD = "whitespace+apostrophe+line-wrap+kerning-space"
+KERNING_SPACE_INITIAL_CASE_ALIGNMENT_METHOD = (
+    "whitespace+apostrophe+line-wrap+kerning-space+initial-case"
+)
 
 
 class QuoteAlignmentError(ValueError):
@@ -25,6 +29,7 @@ def _normalize_whitespace_with_spans(
     text: str,
     *,
     join_wrapped_words: bool = False,
+    drop_wrapped_newline: bool = False,
 ) -> tuple[str, list[tuple[int, int]]]:
     """Collapse whitespace runs and keep the original span of every character.
 
@@ -32,7 +37,9 @@ def _normalize_whitespace_with_spans(
     single space, and the leading and trailing whitespace is dropped. The
     Other characters are left untouched. When ``join_wrapped_words`` is true,
     a hyphen between letters at a physical line break is removed together
-    with the line break. This is only used after stricter matches fail.
+    with the line break. When ``drop_wrapped_newline`` is true, the hyphen is
+    preserved and only the physical line break is removed. Both modes are only
+    used after stricter matches fail.
 
     Args:
         text: The text to normalize.
@@ -49,7 +56,12 @@ def _normalize_whitespace_with_spans(
     length = len(text)
     while index < length:
         char = text[index]
-        if join_wrapped_words and char == "-" and index and text[index - 1].isalpha():
+        if (
+            (join_wrapped_words or drop_wrapped_newline)
+            and char == "-"
+            and index
+            and text[index - 1].isalpha()
+        ):
             next_index = index + 1
             while next_index < length and text[next_index] in " \t":
                 next_index += 1
@@ -60,6 +72,8 @@ def _normalize_whitespace_with_spans(
                 while next_index < length and text[next_index] in " \t":
                     next_index += 1
                 if next_index < length and text[next_index].islower():
+                    if drop_wrapped_newline:
+                        units.append(("-", index, index + 1))
                     index = next_index
                     continue
         if char.isspace():
@@ -114,6 +128,70 @@ def _differs_only_in_initial_letter_case(quote: str, source: str) -> bool:
     )
 
 
+def _find_kerning_space_matches(
+    folded_passage: str,
+    spans: list[tuple[int, int]],
+    passage_text: str,
+    folded_quote: str,
+) -> list[tuple[int, int]]:
+    """Find matches allowing at most one PDF single-space split per quote word.
+
+    A passage space may be bridged only when it is a single horizontal ASCII
+    space ``" "`` in ``passage_text`` sitting between an alphabetic character
+    and a lowercase letter.
+    """
+    passage_len = len(folded_passage)
+    quote_len = len(folded_quote)
+    is_kerning_space = [
+        (
+            folded_passage[index] == " "
+            and 0 < index < passage_len - 1
+            and passage_text[spans[index][0] : spans[index][1]] == " "
+            and folded_passage[index - 1].isalpha()
+            and folded_passage[index + 1].islower()
+        )
+        for index in range(passage_len)
+    ]
+    if not any(is_kerning_space):
+        return []
+
+    matches: list[tuple[int, int]] = []
+    first_char = folded_quote[0]
+    for start in range(passage_len):
+        if folded_passage[start] != first_char:
+            continue
+
+        pi = start
+        qi = 0
+        word_bridges = 0
+        while qi < quote_len and pi < passage_len:
+            quote_char = folded_quote[qi]
+            if folded_passage[pi] == quote_char:
+                if not quote_char.isalpha():
+                    word_bridges = 0
+                pi += 1
+                qi += 1
+            elif (
+                qi > 0
+                and folded_quote[qi - 1].isalpha()
+                and quote_char.islower()
+                and word_bridges == 0
+                and is_kerning_space[pi]
+                and pi + 1 < passage_len
+                and folded_passage[pi + 1] == quote_char
+            ):
+                word_bridges = 1
+                pi += 2
+                qi += 1
+            else:
+                break
+
+        if qi == quote_len:
+            matches.append((start, pi - 1))
+
+    return matches
+
+
 def align_quote_to_passage(quote, passage_text) -> str:
     """Align a quote to the exact excerpt of the passage that supports it.
 
@@ -121,8 +199,11 @@ def align_quote_to_passage(quote, passage_text) -> str:
     or use U+2019 where the passage uses U+0027 (or the reverse). A word split
     by a hyphen at a physical line break can match its joined form. As a last
     fallback, a lowercase initial letter of the quote may match its uppercase
-    form in the source. The returned excerpt is always a slice of the original
-    passage, preserving its exact characters and formatting.
+    form in the source, and a word split by a single horizontal PDF kerning
+    space in the passage (between an alphabetic character and a lowercase
+    letter) may match its joined form at most once per word. The returned
+    excerpt is always a slice of the original passage, preserving its exact
+    characters and formatting.
 
     Args:
         quote: The quoted text to align.
@@ -164,26 +245,86 @@ def align_quote_to_passage(quote, passage_text) -> str:
         folded_passage = normalized_passage.replace("\u2019", "'")
         occurrences = _find_all_occurrences(folded_passage, folded_quote)
         if not occurrences:
-            normalized_quote, _ = _normalize_whitespace_with_spans(
-                quote, join_wrapped_words=True
-            )
-            normalized_passage, spans = _normalize_whitespace_with_spans(
-                passage_text, join_wrapped_words=True
-            )
-            folded_passage = normalized_passage.replace("\u2019", "'")
-            folded_quote = normalized_quote.replace("\u2019", "'")
-            occurrences = _find_all_occurrences(folded_passage, folded_quote)
-            if not occurrences:
-                initial_variant = folded_quote[0].upper()
-                if folded_quote[0].islower() and len(initial_variant) == 1:
-                    occurrences = _find_all_occurrences(
-                        folded_passage, initial_variant + folded_quote[1:]
+            # Try both ways a line-wrapped PDF word can be flattened:
+            # removing hyphen+newline ("compréhensible") or dropping only the
+            # newline while keeping the hyphen ("compréhen-sible").
+            wrap_variants: list[tuple[str, str, list[tuple[int, int]]]] = []
+            for join_flag, drop_nl_flag in ((True, False), (False, True)):
+                var_quote, _ = _normalize_whitespace_with_spans(
+                    quote,
+                    join_wrapped_words=join_flag,
+                    drop_wrapped_newline=drop_nl_flag,
+                )
+                var_passage, var_spans = _normalize_whitespace_with_spans(
+                    passage_text,
+                    join_wrapped_words=join_flag,
+                    drop_wrapped_newline=drop_nl_flag,
+                )
+                wrap_variants.append(
+                    (
+                        var_quote.replace("\u2019", "'"),
+                        var_passage.replace("\u2019", "'"),
+                        var_spans,
                     )
-                if not occurrences:
+                )
+
+            for var_quote, var_passage, var_spans in wrap_variants:
+                occurrences = _find_all_occurrences(var_passage, var_quote)
+                if occurrences:
+                    normalized_quote = var_quote
+                    spans = var_spans
+                    break
+
+            if not occurrences:
+                for var_quote, var_passage, var_spans in wrap_variants:
+                    initial_variant = var_quote[0].upper()
+                    if var_quote[0].islower() and len(initial_variant) == 1:
+                        occurrences = _find_all_occurrences(
+                            var_passage, initial_variant + var_quote[1:]
+                        )
+                        if occurrences:
+                            normalized_quote = var_quote
+                            spans = var_spans
+                            break
+
+            if not occurrences:
+                kerning_matches: list[tuple[int, int]] = []
+                matched_spans: list[tuple[int, int]] = []
+                for var_quote, var_passage, var_spans in wrap_variants:
+                    kerning_matches = _find_kerning_space_matches(
+                        var_passage, var_spans, passage_text, var_quote
+                    )
+                    if kerning_matches:
+                        matched_spans = var_spans
+                        break
+                if not kerning_matches:
+                    for var_quote, var_passage, var_spans in wrap_variants:
+                        initial_variant = var_quote[0].upper()
+                        if var_quote[0].islower() and len(initial_variant) == 1:
+                            kerning_matches = _find_kerning_space_matches(
+                                var_passage,
+                                var_spans,
+                                passage_text,
+                                initial_variant + var_quote[1:],
+                            )
+                            if kerning_matches:
+                                matched_spans = var_spans
+                                break
+                if not kerning_matches:
                     raise QuoteAlignmentError(
                         "Quote not found in the passage after whitespace, "
-                        "apostrophe, line-wrap, and initial-case normalization"
+                        "apostrophe, line-wrap, initial-case, and "
+                        "kerning-space normalization"
                     )
+                if len(kerning_matches) > 1:
+                    raise QuoteAlignmentError(
+                        f"Quote found {len(kerning_matches)} times in the "
+                        "passage, so the intended excerpt is ambiguous"
+                    )
+                match_start, match_end = kerning_matches[0]
+                return passage_text[
+                    matched_spans[match_start][0] : matched_spans[match_end][1]
+                ]
     if len(occurrences) > 1:
         raise QuoteAlignmentError(
             f"Quote found {len(occurrences)} times in the passage, so the "
@@ -392,13 +533,37 @@ def prepare_answer_evidence(answer, passages, *, language) -> dict:
                     joined_aligned, _ = _normalize_whitespace_with_spans(
                         aligned_quote, join_wrapped_words=True
                     )
-                    if _differs_only_in_initial_letter_case(
-                        joined_quote.replace("\u2019", "'"),
-                        joined_aligned.replace("\u2019", "'"),
+                    dropped_nl_quote, _ = _normalize_whitespace_with_spans(
+                        quote, drop_wrapped_newline=True
+                    )
+                    dropped_nl_aligned, _ = _normalize_whitespace_with_spans(
+                        aligned_quote, drop_wrapped_newline=True
+                    )
+                    joined_folded_quote = joined_quote.replace("\u2019", "'")
+                    joined_folded_aligned = joined_aligned.replace("\u2019", "'")
+                    dropped_nl_folded_quote = dropped_nl_quote.replace("\u2019", "'")
+                    dropped_nl_folded_aligned = dropped_nl_aligned.replace("\u2019", "'")
+                    if (
+                        joined_folded_quote == joined_folded_aligned
+                        or dropped_nl_folded_quote == dropped_nl_folded_aligned
+                    ):
+                        method = LINE_WRAP_ALIGNMENT_METHOD
+                    elif _differs_only_in_initial_letter_case(
+                        joined_folded_quote,
+                        joined_folded_aligned,
+                    ) or _differs_only_in_initial_letter_case(
+                        dropped_nl_folded_quote,
+                        dropped_nl_folded_aligned,
                     ):
                         method = LINE_WRAP_INITIAL_CASE_ALIGNMENT_METHOD
+                    elif (
+                        joined_folded_quote[0].islower()
+                        and len(joined_folded_quote[0].upper()) == 1
+                        and joined_folded_quote[0].upper() == joined_folded_aligned[0]
+                    ):
+                        method = KERNING_SPACE_INITIAL_CASE_ALIGNMENT_METHOD
                     else:
-                        method = LINE_WRAP_ALIGNMENT_METHOD
+                        method = KERNING_SPACE_ALIGNMENT_METHOD
                 quote_alignments.append(
                     {
                         "claim_index": claim_index,

@@ -241,6 +241,16 @@ def test_initial_letter_case_variant_rejects_ambiguous_source_excerpts():
             "the application of an ex-\nception under Article 17.",
             "the application of an ex-\nception under Article 17.",
         ),
+        (
+            "de manière concise, transparente, compréhen-sible et facilement accessible.",
+            "de manière concise, transparente, compréhen-\nsible et facilement accessible.",
+            "de manière concise, transparente, compréhen-\nsible et facilement accessible.",
+        ),
+        (
+            "an ex-ception applies",
+            "an ex-\r\n  ception applies",
+            "an ex-\r\n  ception applies",
+        ),
     ],
 )
 def test_pdf_line_wrap_hyphen_returns_the_original_source_excerpt(
@@ -257,8 +267,61 @@ def test_pdf_line_wrap_hyphen_returns_the_original_source_excerpt(
         ("exception", "ex-\nCreation"),
         ("exceptions", "ex-\nception"),
         ("exception", "ex-\nception; ex-\nception"),
+        ("ex-ception", "ex-\nception; ex-\nception"),
+        ("ex-ception", "ex-\nCreation"),
     ],
 )
 def test_pdf_line_wrap_fallback_does_not_hide_other_differences(quote, passage):
+    with pytest.raises(QuoteAlignmentError):
+        align_quote_to_passage(quote, passage)
+
+
+@pytest.mark.parametrize(
+    ("quote", "passage", "expected"),
+    [
+        (
+            "il communique également à la personne concernée le nom de l’État",
+            "il communique \négalement à la per sonne concernée le nom de l’État",
+            "il communique \négalement à la per sonne concernée le nom de l’État",
+        ),
+        (
+            "inform the data subject of the information",
+            "inform the data subject o f the information",
+            "inform the data subject o f the information",
+        ),
+        (
+            "les informations disponibles sur l’origine",
+            "les informations disponibl es sur l’origine",
+            "les informations disponibl es sur l’origine",
+        ),
+        (
+            "lorsque des données sont communiquées à la personne concernée",
+            "Lorsque des données sont communiquées à la per sonne concernée",
+            "Lorsque des données sont communiquées à la per sonne concernée",
+        ),
+    ],
+)
+def test_pdf_kerning_space_fallback_returns_original_source_excerpt(
+    quote, passage, expected
+):
+    result = align_quote_to_passage(quote, passage)
+    assert result == expected
+    assert result in passage
+
+
+@pytest.mark.parametrize(
+    ("quote", "passage"),
+    [
+        ("thecontrollerprovides", "the controller provides"),
+        ("à la per sonne", "à la personne"),
+        ("à la personne", "à la per  sonne"),
+        ("à la personne", "à la per\nsonne"),
+        ("à la personne", "à la per Sonne"),
+        ("à la personne", "à la per sonne; à la per sonne"),
+    ],
+)
+def test_pdf_kerning_space_fallback_rejects_substantive_or_ambiguous_cases(
+    quote, passage
+):
     with pytest.raises(QuoteAlignmentError):
         align_quote_to_passage(quote, passage)

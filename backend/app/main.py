@@ -1,0 +1,337 @@
+import logging
+from pathlib import Path
+from uuid import uuid4
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from openai import APIConnectionError, APITimeoutError, RateLimitError
+from pydantic import TypeAdapter, ValidationError
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
+
+from backend.app.schemas import AnswerResult
+from knowledge_copilot.generation import runtime
+from knowledge_copilot.generation.provider import GenerationRequestError
+from knowledge_copilot.generation.quote_alignment import QuoteAlignmentError
+from knowledge_copilot.generation.rerank_backend import load_rerank_operation
+from knowledge_copilot.generation.response import GenerationResponseError
+from knowledge_copilot.generation.validation import AnswerValidationError
+from knowledge_copilot.retrieval.embeddings import create_embedding_client
+
+from .api import create_router
+
+# This module lives at <project_root>/backend/app/main.py, so the resolved
+# parents are:
+#   parents[0] -> <project_root>/backend/app
+#   parents[1] -> <project_root>/backend      <- NOT the project root
+#   parents[2] -> <project_root>              <- project root
+ROOT = Path(__file__).resolve().parents[2]
+MAX_BODY_BYTES = 16 * 1024
+MAX_OUTPUT_TOKENS = 4096
+logger = logging.getLogger("uvicorn.error")
+
+
+class InvalidUpstreamAnswerError(Exception):
+    pass
+
+
+def _error_response(
+    status_code: int, code: str, request_id: str | None = None
+) -> JSONResponse:
+    resolved_request_id = request_id.strip() if isinstance(request_id, str) else ""
+    if not resolved_request_id:
+        resolved_request_id = str(uuid4())
+    return JSONResponse(
+        status_code=status_code,
+        content={
+            "error": {
+                "code": code,
+                "request_id": resolved_request_id,
+            }
+        },
+    )
+
+
+def _parse_content_length(scope: Scope) -> int | None:
+    # The b prefix marks a bytes literal: in ASGI, header names and values
+    # arrive as bytes, so they are compared as bytes (b"content-length").
+    for name, value in scope.get("headers", ()):
+        if name.lower() == b"content-length":
+            try:
+                return int(value.decode("ascii").strip())
+            except ValueError:
+                return None
+    return None
+
+
+def _handle_core_error(request: Request, exc: Exception) -> JSONResponse:
+    request_id = getattr(request.state, "request_id", None)
+    target = (
+        exc.__cause__
+        if isinstance(exc, GenerationRequestError) and exc.__cause__ is not None
+        else exc
+    )
+
+    if isinstance(target, APITimeoutError):
+        status_code, code = 504, "dependency_timeout"
+    elif isinstance(target, RateLimitError):
+        status_code, code = 429, "quota_exhausted"
+    elif isinstance(
+        target,
+        (
+            InvalidUpstreamAnswerError,
+            GenerationRequestError,
+            GenerationResponseError,
+            AnswerValidationError,
+            QuoteAlignmentError,
+            ValidationError,
+        ),
+    ):
+        status_code, code = 502, "invalid_upstream_answer"
+    elif isinstance(
+        target, (APIConnectionError, FileNotFoundError, ValueError, RuntimeError)
+    ):
+        status_code, code = 503, "service_unavailable"
+    else:
+        status_code, code = 502, "invalid_upstream_answer"
+
+    response = _error_response(status_code, code, request_id)
+    logger.warning(
+        "Handled core error: status=%s code=%s exc_type=%s",
+        status_code,
+        code,
+        type(target).__name__,
+    )
+    return response
+
+
+class BodySizeLimitMiddleware:
+    def __init__(self, app: ASGIApp, *, max_bytes: int = MAX_BODY_BYTES) -> None:
+        self.app = app
+        self.max_bytes = max_bytes
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        content_length = _parse_content_length(scope)
+        if content_length is not None and content_length > self.max_bytes:
+            await self._send_too_large(scope, receive, send)
+            return
+
+        chunks: list[bytes] = []
+        total_bytes = 0
+        more_body = True
+
+        while more_body:
+            message = await receive()
+            if message["type"] == "http.disconnect":
+                return
+            if message["type"] != "http.request":
+                continue
+
+            chunk = message.get("body", b"")
+            total_bytes += len(chunk)
+            if total_bytes > self.max_bytes:
+                await self._send_too_large(scope, receive, send)
+                return
+
+            if chunk:
+                chunks.append(chunk)
+            more_body = message.get("more_body", False)
+
+        body = b"".join(chunks)
+        body_sent = False
+
+        async def replay_receive() -> Message:
+            nonlocal body_sent
+            if not body_sent:
+                body_sent = True
+                return {"type": "http.request", "body": body, "more_body": False}
+            return await receive()
+
+        await self.app(scope, replay_receive, send)
+
+    async def _send_too_large(self, scope: Scope, receive: Receive, send: Send) -> None:
+        request_id = scope.get("state", {}).get("request_id")
+        response = _error_response(413, "request_too_large", request_id)
+        await response(scope, receive, send)
+
+
+def _format_selected_passage(passage: dict) -> str:
+    citation_id = passage.get("citation_id", "?")
+    locator = passage.get("locator")
+    passage_language = passage.get("language")
+    if locator and passage_language:
+        return f"{citation_id}:{locator}({passage_language})"
+    if locator:
+        return f"{citation_id}:{locator}"
+    return str(citation_id)
+
+
+def answer_with_core(question, language) -> AnswerResult:
+    """Answer a question with the knowledge copilot core pipeline.
+
+    The core returns a raw answer payload together with the retrieved passages
+    that back it. This function reshapes that payload into the frontend
+    contract described by ``AnswerResult``:
+
+    - An ``abstention`` reports a reason instead of claims.
+    - Any other status expands every claim with the passage metadata of its
+      cited evidence, so the frontend can render full citations.
+    - A ``partial`` answer additionally reports the unsupported parts.
+
+    Args:
+        question: The natural language question to answer.
+        language: Optional language hint used for retrieval and generation.
+
+    Returns:
+        A dictionary that matches the ``AnswerResult`` schema.
+
+    Raises:
+        InvalidUpstreamAnswerError: If a citation references a passage that is
+            missing from the upstream result.
+    """
+    result = runtime.answer_question(
+        question,
+        root=ROOT,
+        client_factory=create_embedding_client,
+        rerank_factory=load_rerank_operation,
+        corpus_version="v2",
+        strategy="a",
+        retrieval_path="reranked",
+        source_language=None,
+        language=language,
+        max_output_tokens=MAX_OUTPUT_TOKENS,
+    )
+
+    answer = result["answer"]
+    status = answer["status"]
+
+    # Fields that are present for every status.
+    frontend_result = {
+        "status": status,
+        "language": language,
+        "caveats": answer["caveats"],
+        "needs_legal_disclaimer": answer["needs_legal_disclaimer"],
+    }
+
+    if status == "abstention":
+        # An abstention carries a reason rather than grounded claims.
+        frontend_result["abstention_reason"] = answer["abstention_reason"]
+    else:
+        # Index the passages by citation id to resolve the evidence quickly.
+        passage_by_citation_id = {
+            passage["citation_id"]: passage for passage in result["passages"]
+        }
+        claims = []
+        for claim in answer["claims"]:
+            text = claim["text"]
+            citations = []
+            for citation in claim["evidence"]:
+                citation_id = citation["citation_id"]
+                passage = passage_by_citation_id.get(citation_id)
+                if passage is None:
+                    # A dangling citation means the upstream result is invalid.
+                    raise InvalidUpstreamAnswerError(
+                        f"Missing passage for citation_id: {citation_id}"
+                    )
+                # Combine the quote with the metadata of the cited passage.
+                citations.append(
+                    {
+                        "citation_id": citation_id,
+                        "quote": citation["quote"],
+                        "title": passage["title"],
+                        "publisher": passage["publisher"],
+                        "canonical_url": passage["canonical_url"],
+                        "locator": passage["locator"],
+                        "authority": passage["authority"],
+                        "source_version": passage["source_version"],
+                        "source_date_kind": passage["source_date_kind"],
+                        "source_date_value": passage["source_date_value"],
+                        "source_date_precision": passage["source_date_precision"],
+                        "language": passage["language"],
+                        "pdf_page_start": passage["pdf_page_start"],
+                        "pdf_page_end": passage["pdf_page_end"],
+                    }
+                )
+
+            claims.append({"text": text, "citations": citations})
+
+        frontend_result["claims"] = claims
+
+    if status == "partial":
+        # Partial answers list the parts that could not be grounded.
+        frontend_result["unsupported_parts"] = answer["unsupported_parts"]
+
+    # Fail fast if the reshaped payload does not match the frontend schema.
+    TypeAdapter(AnswerResult).validate_python(frontend_result)
+
+    cited_ids = (
+        list(
+            dict.fromkeys(
+                citation["citation_id"]
+                for claim in frontend_result.get("claims", [])
+                for citation in claim["citations"]
+            )
+        )
+        if status != "abstention"
+        else []
+    )
+    selected_summary = ", ".join(
+        _format_selected_passage(passage) for passage in result.get("passages", [])
+    )
+    excluded_count = len(result.get("context", {}).get("excluded", []))
+    logger.info(
+        "Answer completed: status=%s language=%s selected=[%s] cited=[%s] excluded=%s",
+        status,
+        language,
+        selected_summary,
+        ", ".join(cited_ids),
+        excluded_count,
+    )
+
+    return frontend_result
+
+
+def create_app(*, answer_question=answer_with_core) -> FastAPI:
+
+    app = FastAPI(
+        title="Swiss Knowledge Copilot API",
+        description=(
+            "API for grounded question answering (grounded QA) over Swiss "
+            "knowledge sources, with citations to the source documents."
+        ),
+        version="0.1.0",
+    )
+
+    @app.exception_handler(RequestValidationError)
+    async def handle_validation_error(
+        request: Request, _exc: RequestValidationError
+    ) -> JSONResponse:
+        request_id = getattr(request.state, "request_id", None)
+        return _error_response(422, "invalid_request", request_id)
+
+    async def handle_core_error(request: Request, exc: Exception) -> JSONResponse:
+        return _handle_core_error(request, exc)
+
+    for exc_type in (
+        InvalidUpstreamAnswerError,
+        GenerationRequestError,
+        GenerationResponseError,
+        AnswerValidationError,
+        QuoteAlignmentError,
+        APITimeoutError,
+        RateLimitError,
+        APIConnectionError,
+        FileNotFoundError,
+        ValueError,
+        RuntimeError,
+    ):
+        app.add_exception_handler(exc_type, handle_core_error)
+
+    app.add_middleware(BodySizeLimitMiddleware, max_bytes=MAX_BODY_BYTES)
+    app.include_router(create_router(answer_question=answer_question))
+
+    return app

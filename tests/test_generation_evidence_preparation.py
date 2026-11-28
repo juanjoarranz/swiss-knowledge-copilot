@@ -124,6 +124,38 @@ def test_line_wrapped_pdf_word_is_recorded_as_an_alignment(answer, passages):
     )
 
 
+def test_pdf_kerning_space_is_recorded_as_an_alignment(answer, passages):
+    passages[0]["text"] = (
+        "4 Lorsque des données personnelles sont communiquées à l’étranger, "
+        "il communique \négalement à la per sonne concernée le nom de l’État."
+    )
+    answer["language"] = "fr"
+    answer["claims"] = [
+        {
+            "text": "En cas de communication à l’étranger, le nom de l’État doit être indiqué.",
+            "evidence": [
+                {
+                    "citation_id": "S1",
+                    "quote": (
+                        "Lorsque des données personnelles sont communiquées à l’étranger, "
+                        "il communique également à la personne concernée le nom de l’État."
+                    ),
+                }
+            ],
+        }
+    ]
+
+    prepared = prepare_answer_evidence(answer, passages, language="fr")
+
+    assert prepared["answer"]["claims"][0]["evidence"][0]["quote"] == (
+        "Lorsque des données personnelles sont communiquées à l’étranger, "
+        "il communique \négalement à la per sonne concernée le nom de l’État."
+    )
+    assert prepared["quote_alignments"][0]["method"] == (
+        "whitespace+apostrophe+line-wrap+kerning-space"
+    )
+
+
 def test_initial_letter_case_adjustment_is_recorded_separately(answer, passages):
     answer["claims"][0]["evidence"][0]["quote"] = (
         "the controller provides its identity."
