@@ -67,7 +67,9 @@ def check_http(origin):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--origin", help="Check the running HTTP service at this origin")
+    parser.add_argument(
+        "--origin", help="Check the running HTTP service at this origin"
+    )
     args = parser.parse_args()
     if args.origin:
         check_http(args.origin)

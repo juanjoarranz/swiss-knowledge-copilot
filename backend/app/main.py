@@ -29,6 +29,10 @@ from .api import create_router
 ROOT = Path(__file__).resolve().parents[2]
 MAX_BODY_BYTES = 16 * 1024
 MAX_OUTPUT_TOKENS = 4096
+ABSTENTION_REASONS = {
+    "en": "The retrieved evidence is insufficient.",
+    "fr": "Les passages consultés ne suffisent pas à répondre à la question.",
+}
 logger = logging.getLogger("uvicorn.error")
 
 
@@ -214,13 +218,13 @@ def answer_with_core(question, language) -> AnswerResult:
     frontend_result = {
         "status": status,
         "language": language,
-        "caveats": answer["caveats"],
+        "caveats": [] if status == "abstention" else answer["caveats"],
         "needs_legal_disclaimer": answer["needs_legal_disclaimer"],
     }
 
     if status == "abstention":
-        # An abstention carries a reason rather than grounded claims.
-        frontend_result["abstention_reason"] = answer["abstention_reason"]
+        # An abstention carries a fixed language-specific reason rather than grounded claims.
+        frontend_result["abstention_reason"] = ABSTENTION_REASONS[language]
     else:
         # Index the passages by citation id to resolve the evidence quickly.
         passage_by_citation_id = {

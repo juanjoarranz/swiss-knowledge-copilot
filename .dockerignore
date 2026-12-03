@@ -1,0 +1,27 @@
+# Secrets and local environment files
+.env
+.env.*
+.venv
+.git
+.gitignore
+.vscode
+.agents
+.scratch
+.temp
+.pytest_cache
+.ruff_cache
+.jupiter_tests
+__pycache__
+*.pyc
+
+# Local host frontend build artifacts (rebuilt cleanly inside Docker)
+frontend/node_modules
+frontend/dist
+
+# Embedding cache and legacy/unused vector index bundles
+data/derived/embedding-cache.v1
+data/derived/vector-index.a.v1*
+data/derived/vector-index.b.v1*
+data/derived/vector-index.b.v2*
+data/derived/source-audit.v1.md
+data/eval/results

@@ -58,7 +58,9 @@ def core_result(status, language):
         "needs_legal_disclaimer": False,
     }
     if status == "abstention":
-        answer["abstention_reason"] = "The retrieved evidence is insufficient."
+        answer["abstention_reason"] = "The passages mention a separate assessment."
+        answer["caveats"] = ["The assessment applies to a different activity."]
+        answer["needs_legal_disclaimer"] = language == "fr"
     else:
         answer["claims"] = [
             {
@@ -93,7 +95,13 @@ def core_result(status, language):
 
 @pytest.mark.parametrize(
     ("status", "language"),
-    [("complete", "en"), ("complete", "fr"), ("partial", "en"), ("abstention", "en")],
+    [
+        ("complete", "en"),
+        ("complete", "fr"),
+        ("partial", "en"),
+        ("abstention", "en"),
+        ("abstention", "fr"),
+    ],
 )
 def test_normal_app_maps_validated_core_output(http_api, status, language):
     client, core = http_api
@@ -121,10 +129,13 @@ def test_normal_app_maps_validated_core_output(http_api, status, language):
         "status": status,
         "language": language,
         "caveats": [],
-        "needs_legal_disclaimer": False,
+        "needs_legal_disclaimer": status == "abstention" and language == "fr",
     }
     if status == "abstention":
-        expected["abstention_reason"] = result["answer"]["abstention_reason"]
+        expected["abstention_reason"] = {
+            "en": "The retrieved evidence is insufficient.",
+            "fr": "Les passages consultés ne suffisent pas à répondre à la question.",
+        }[language]
     else:
         expected["claims"] = [
             {"text": result["answer"]["claims"][0]["text"], "citations": [citation]}
@@ -226,7 +237,9 @@ def test_completed_answer_logs_post_reranker_passages_without_private_content(
 ):
     client, core = http_api
     result, _ = core_result("complete", "en")
-    result["context"] = {"excluded": [{"retrieval_id": "r9", "reason": "passage_limit"}]}
+    result["context"] = {
+        "excluded": [{"retrieval_id": "r9", "reason": "passage_limit"}]
+    }
     core.return_value = result
 
     with caplog.at_level("INFO", logger="uvicorn.error"):
