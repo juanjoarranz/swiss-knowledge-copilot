@@ -16,36 +16,47 @@ RUN pnpm install --frozen-lockfile
 COPY frontend/ ./
 RUN pnpm run build
 
-
 # ============================================================
-# STAGE 2: Final Linux image with Python 3.13.17 + FastAPI
+# STAGE 2: Shared Python 3.13.17 + uv third-party dependencies
 # ============================================================
-FROM python:3.13.17-slim
+FROM python:3.13.17-slim AS python-deps
 
 WORKDIR /app
 
-# 1. Tooling and Python dependencies (heavy, rarely change)
+# Tooling and third-party Python dependencies (heavy, rarely change)
 COPY --from=ghcr.io/astral-sh/uv:0.13.5 /uv /uvx /bin/
 COPY pyproject.toml uv.lock README.md ./
 RUN --mount=type=cache,target=/root/.cache/uv \
   uv sync --locked --no-dev --extra reranking --no-install-project
 
-COPY src ./src
-RUN uv sync --locked --no-dev --extra reranking
-
 ENV PATH="/app/.venv/bin:$PATH"
 
-# 2. Preload the reranker model (downloads ~1 GB, depends only on src and configs/reranker.v1.json)
-COPY configs ./configs
+# ============================================================
+# STAGE 3: Download pinned reranker files from Hugging Face
+# ============================================================
+FROM python-deps AS reranker-artifacts
+
+COPY configs/reranker.v1.json ./configs/reranker.v1.json
+COPY scripts/download_demo_reranker.py ./scripts/download_demo_reranker.py
+
 ENV HF_HOME=/app/.cache/huggingface
-RUN python -c "import json; from pathlib import Path; from knowledge_copilot.generation.rerank_backend import load_rerank_operation; config = json.loads(Path('configs/reranker.v1.json').read_text(encoding='utf-8')); load_rerank_operation(config)"
+RUN python scripts/download_demo_reranker.py
+
+# ============================================================
+# STAGE 4: Final Linux image with Python 3.13.17 + FastAPI
+# ============================================================
+FROM python-deps
+
+# 1. Preloaded reranker cache from reranker-artifacts (offline at runtime)
+ENV HF_HOME=/app/.cache/huggingface
+COPY --from=reranker-artifacts /app/.cache/huggingface/hub /app/.cache/huggingface/hub
 ENV HF_HUB_OFFLINE=1
 
-# 3. Preload the tiktoken encoding used for query embeddings
+# 2. Preload the tiktoken encoding used for query embeddings
 ENV TIKTOKEN_CACHE_DIR=/app/.cache/tiktoken
 RUN python -c "import tiktoken; tiktoken.encoding_for_model('text-embedding-3-small')"
 
-# 4. Corpus v2 integrity chain (frozen artifacts, rarely change)
+# 3. Corpus v2 integrity chain (frozen artifacts, rarely change)
 COPY docs/corpus-manifest.md ./docs/corpus-manifest.md
 COPY scripts/build_source_units.py \
   scripts/build_retrieval_units.py \
@@ -65,6 +76,12 @@ COPY data/derived/source-units.v1.jsonl \
   ./data/derived/
 COPY data/derived/vector-index.a.v2 ./data/derived/vector-index.a.v2
 RUN mkdir -p /app/data/eval/results
+
+# 4. Runtime configs and project package installation (changes more often than models/corpus)
+COPY configs ./configs
+COPY src ./src
+RUN --mount=type=cache,target=/root/.cache/uv \
+  uv sync --locked --no-dev --extra reranking
 
 # 5. Application code and compiled frontend (changes most often -> placed last)
 COPY backend ./backend

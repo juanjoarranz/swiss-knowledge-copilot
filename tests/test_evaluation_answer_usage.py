@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+
 from knowledge_copilot.evaluation.answer_usage import capture_attempt_usage
 
 
@@ -12,7 +13,9 @@ def usage_row(operation: str, call_id: str, cost: str, response_id=None) -> dict
         "schema_version": "api-usage.v1",
         "call_id": call_id,
         "operation": operation,
-        "model": "gpt-6-luna" if operation == "generation" else "text-embedding-3-small",
+        "model": "gpt-6-luna"
+        if operation == "generation"
+        else "text-embedding-3-small",
         "cost_usd": cost,
         "cost_basis": "provider_tokens",
     }

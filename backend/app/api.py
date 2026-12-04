@@ -1,4 +1,5 @@
 from fastapi import APIRouter
+from fastapi.responses import JSONResponse
 
 from backend.app.schemas import AnswerRequest, AnswerResult
 
@@ -15,8 +16,18 @@ class InvalidProviderResponseError(Exception):
     """Raised when an answer provider returns a malformed or unexpected response."""
 
 
-def create_router(*, answer_question) -> APIRouter:
+def create_router(*, answer_question, check_is_ready) -> APIRouter:
     router = APIRouter()
+
+    @router.get("/healthz")
+    def healthz():
+        return {"status": "ok"}
+
+    @router.get("/readyz")
+    def readyz():
+        if check_is_ready():
+            return {"status": "ready"}
+        return JSONResponse(status_code=503, content={"status": "not_ready"})
 
     @router.post("/api/answer", response_model=AnswerResult)
     def answer(payload: AnswerRequest):

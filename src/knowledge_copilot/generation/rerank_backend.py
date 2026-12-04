@@ -75,7 +75,7 @@ def validate_config(config) -> None:
         )
 
     if config["device"] != "cpu":
-        raise ValueError("config['device'] must be 'cpu', " f"got {config['device']!r}")
+        raise ValueError(f"config['device'] must be 'cpu', got {config['device']!r}")
 
     validate_int_notboolean_positive(
         config["candidate_limit"],
@@ -101,7 +101,7 @@ def validate_config(config) -> None:
         )
 
 
-def load_rerank_operation(config):
+def load_rerank_operation(config, *, local_files_only: bool = False):
     """Build the reranking operation from the pinned local cross-encoder.
 
     Validates the configuration, loads the tokenizer and the sequence
@@ -112,6 +112,10 @@ def load_rerank_operation(config):
     Args:
         config: Mapping with the ``reranker.v1`` settings, as described in
             :func:`validate_config`.
+        local_files_only: When ``True``, the tokenizer and the model are
+            loaded from the local cache only and no download is attempted.
+            When ``False`` (the default), the files are downloaded if they
+            are missing from the local cache.
 
     Returns:
         A ``rerank(question, rows, fused_hits)`` callable that forwards the
@@ -149,6 +153,7 @@ def load_rerank_operation(config):
         revision=config["revision"],
         use_fast=True,
         trust_remote_code=False,
+        local_files_only=local_files_only,
     )
     if config["max_sequence_tokens"] > tokenizer.model_max_length:
         raise ValueError(
@@ -162,6 +167,7 @@ def load_rerank_operation(config):
         revision=config["revision"],
         use_safetensors=True,
         trust_remote_code=False,
+        local_files_only=local_files_only,
     ).to(config["device"])
 
     # 5. Build the function to return.

@@ -4,6 +4,7 @@ import json
 from copy import deepcopy
 
 import pytest
+
 from knowledge_copilot.evaluation.answer_review_packet import (
     build_answer_review_packet,
 )
@@ -96,9 +97,7 @@ def test_packet_places_frozen_facts_beside_answer_and_cited_passages():
     assert packet["attempt_status"] == "completed"
     assert packet["answer"] == recorded_result()["result"]["answer"]
     assert packet["passages"] == recorded_result()["result"]["passages"]
-    assert packet["quote_alignments"] == recorded_result()["result"][
-        "quote_alignments"
-    ]
+    assert packet["quote_alignments"] == recorded_result()["result"]["quote_alignments"]
     assert packet["error"] is None
     assert packet["capture_dir"] == recorded_result()["capture_dir"]
     assert "review" not in packet

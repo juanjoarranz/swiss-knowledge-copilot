@@ -61,9 +61,14 @@ def backend(monkeypatch):
     )
 
 
-def test_loads_the_pinned_tokenizer_and_safetensors_model_on_cpu(config, backend):
+@pytest.mark.parametrize("local_files_only", [False, True])
+def test_loads_the_pinned_tokenizer_and_safetensors_model_on_cpu(
+    config, backend, local_files_only
+):
     before = deepcopy(config)
-    operation = rerank_backend.load_rerank_operation(config)
+    operation = rerank_backend.load_rerank_operation(
+        config, local_files_only=local_files_only
+    )
     assert callable(operation)
     assert config == before
     backend.tokenizer_loader.assert_called_once_with(
@@ -71,12 +76,14 @@ def test_loads_the_pinned_tokenizer_and_safetensors_model_on_cpu(config, backend
         revision=config["revision"],
         use_fast=True,
         trust_remote_code=False,
+        local_files_only=local_files_only,
     )
     backend.model_loader.assert_called_once_with(
         config["model_id"],
         revision=config["revision"],
         use_safetensors=True,
         trust_remote_code=False,
+        local_files_only=local_files_only,
     )
     backend.model.to.assert_called_once_with("cpu")
     backend.rank.assert_not_called()

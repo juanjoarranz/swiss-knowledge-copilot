@@ -28,7 +28,7 @@ def http_api(monkeypatch):
     core = Mock()
     monkeypatch.setattr(runtime, "answer_question", core)
 
-    with TestClient(create_app()) as client:
+    with TestClient(create_app(check_readiness=lambda: None)) as client:
         yield client, core
 
 
@@ -121,6 +121,7 @@ def test_normal_app_maps_validated_core_output(http_api, status, language):
     assert call.kwargs["corpus_version"] == "v2"
     assert call.kwargs["retrieval_path"] == "reranked"
     assert call.kwargs.get("source_language") is None
+    assert call.kwargs["max_input_tokens"] == 16_000
     assert call.kwargs["max_output_tokens"] == 4096
     assert callable(call.kwargs["client_factory"])
     assert callable(call.kwargs["rerank_factory"])

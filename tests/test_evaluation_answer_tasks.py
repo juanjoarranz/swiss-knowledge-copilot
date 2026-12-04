@@ -3,9 +3,9 @@
 from copy import deepcopy
 
 import pytest
-from knowledge_copilot.evaluation.answer_tasks import build_answer_tasks
 
 from knowledge_copilot.evaluation.answer_plan import build_answer_evaluation_plan
+from knowledge_copilot.evaluation.answer_tasks import build_answer_tasks
 
 
 def selection() -> dict:
@@ -72,9 +72,7 @@ def test_returns_exactly_fifty_ordered_tasks_with_original_annotations():
     tasks = build_answer_tasks(plan, approved, dataset, frozen)
 
     assert len(tasks) == 50
-    assert [task["split"] for task in tasks] == ["development"] * 30 + [
-        "reserved"
-    ] * 20
+    assert [task["split"] for task in tasks] == ["development"] * 30 + ["reserved"] * 20
     assert [task["question"]["id"] for task in tasks] == plan["question_ids"]
     assert tasks[1]["question"]["language"] == "fr"
     assert tasks[30]["question"]["language"] == "fr"

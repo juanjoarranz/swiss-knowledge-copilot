@@ -1,4 +1,7 @@
+import json
 import logging
+from collections.abc import Callable
+from contextlib import asynccontextmanager
 from pathlib import Path
 from uuid import uuid4
 
@@ -15,6 +18,7 @@ from knowledge_copilot.generation import runtime
 from knowledge_copilot.generation.provider import GenerationRequestError
 from knowledge_copilot.generation.quote_alignment import QuoteAlignmentError
 from knowledge_copilot.generation.rerank_backend import load_rerank_operation
+from knowledge_copilot.generation.resources import load_answer_resources
 from knowledge_copilot.generation.response import GenerationResponseError
 from knowledge_copilot.generation.validation import AnswerValidationError
 from knowledge_copilot.retrieval.embeddings import create_embedding_client
@@ -300,10 +304,44 @@ def answer_with_core(question, language) -> AnswerResult:
     return frontend_result
 
 
-def create_app(*, answer_question=answer_with_core) -> FastAPI:
+def default_check_readiness() -> None:
+    # Step 1: load_answer_resources(...) + load the reranker with local_files_only=True
+    load_answer_resources(ROOT, "a", corpus_version="v2")
+
+    reranker_config = json.loads(
+        (ROOT / "configs/reranker.v1.json").read_text(encoding="utf-8")
+    )
+    load_rerank_operation(reranker_config, local_files_only=True)
+
+    # Step 2: open and close create_embedding_client(...) using .env if it exists
+    env_path = ROOT / ".env"
+    with create_embedding_client(env_path if env_path.exists() else None):
+        pass
+
+
+def create_app(
+    *,
+    check_readiness: Callable[[], None] | None = None,
+    answer_question=answer_with_core,
+) -> FastAPI:
+
+    readiness_check = check_readiness or default_check_readiness
+    is_ready = False
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        nonlocal is_ready
+        is_ready = False
+        try:
+            readiness_check()
+            is_ready = True
+        except Exception as exc:  # noqa: BLE001 - Keep app live on readiness failure.
+            logger.error("Readiness check failed: %s", type(exc).__name__)
+        yield
 
     app = FastAPI(
         title="Swiss Knowledge Copilot API",
+        lifespan=lifespan,
         description=(
             "API for grounded question answering (grounded QA) over Swiss "
             "knowledge sources, with citations to the source documents."
@@ -336,8 +374,18 @@ def create_app(*, answer_question=answer_with_core) -> FastAPI:
     ):
         app.add_exception_handler(exc_type, handle_core_error)
 
+    def check_is_ready():
+        return is_ready
+
+    def answer_if_ready(question, language) -> AnswerResult:
+        if not check_is_ready():
+            raise RuntimeError("Service is not ready")
+        return answer_question(question, language)
+
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=MAX_BODY_BYTES)
-    app.include_router(create_router(answer_question=answer_question))
+    app.include_router(
+        create_router(answer_question=answer_if_ready, check_is_ready=check_is_ready)
+    )
 
     frontend_dist = ROOT / "frontend" / "dist"
     if frontend_dist.is_dir():

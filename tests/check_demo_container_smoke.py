@@ -1,11 +1,12 @@
 """Exercise the packaged API and the real RAG core without a provider connection."""
 
+import argparse
 import json
 import re
 import socket
 import threading
 import time
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
 from pathlib import Path
 from types import SimpleNamespace
@@ -128,6 +129,7 @@ class ProviderFixture:
         self.by_question = {case.question: case for case in CASES}
         self.embedding_calls = []
         self.token_count_calls = 0
+        self.full_input_tokens = 1_000
         self.generated = {}
 
     def embed(self, *, model, input, dimensions, encoding_format):
@@ -151,7 +153,7 @@ class ProviderFixture:
 
     def count_tokens(self, **kwargs):
         self.token_count_calls += 1
-        tokens = 100 if isinstance(kwargs["input"], str) else 1_000
+        tokens = 100 if isinstance(kwargs["input"], str) else self.full_input_tokens
         return SimpleNamespace(object="response.input_tokens", input_tokens=tokens)
 
     def generate(self, **kwargs):
@@ -258,8 +260,12 @@ def post_case(origin, case):
         headers={"Content-Type": "application/json"},
         method="POST",
     )
+    return request_json(request, timeout=180)
+
+
+def request_json(request, *, timeout):
     try:
-        with urlopen(request, timeout=180) as response:
+        with urlopen(request, timeout=timeout) as response:
             return response.status, json.load(response)
     except HTTPError as error:
         with error:
@@ -315,14 +321,45 @@ def check_result(case, status, payload, fixture):
     print(f"PASS {label}: HTTP {status}")
 
 
+@contextmanager
+def running_server():
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        port = listener.getsockname()[1]
+        server = uvicorn.Server(uvicorn.Config(main.create_app(), log_level="warning"))
+        thread = threading.Thread(
+            target=server.run, kwargs={"sockets": [listener]}, daemon=True
+        )
+        thread.start()
+        try:
+            deadline = time.monotonic() + 60
+            while (
+                not server.started and thread.is_alive() and time.monotonic() < deadline
+            ):
+                time.sleep(0.05)
+            assert server.started, "Uvicorn did not start"
+            yield f"http://127.0.0.1:{port}"
+        finally:
+            server.should_exit = True
+            thread.join(timeout=10)
+
+
+def check_probes(origin, *, ready):
+    expected_readiness = (200, "ready") if ready else (503, "not_ready")
+    for route, expected in (("/healthz", (200, "ok")), ("/readyz", expected_readiness)):
+        status, payload = request_json(f"{origin}{route}", timeout=10)
+        expected_status, expected_state = expected
+        assert (status, payload) == (expected_status, {"status": expected_state}), route
+
+
 def run_smoke():
     resources = load_answer_resources(Path.cwd(), "a", corpus_version="v2")
     fixture = ProviderFixture(resources)
     real_rerank_factory = main.load_rerank_operation
     rerank_runs = []
 
-    def observe_rerank(config):
-        operation = real_rerank_factory(config)
+    def observe_rerank(config, *, local_files_only=False):
+        operation = real_rerank_factory(config, local_files_only=local_files_only)
 
         def rerank(question, rows, hits):
             rerank_runs.append(question)
@@ -343,30 +380,18 @@ def run_smoke():
             "retrieve_answer_candidates",
             Mock(wraps=runtime.retrieve_answer_candidates),
         ) as retrievals,
-        socket.socket() as listener,
+        running_server() as origin,
     ):
-        listener.bind(("127.0.0.1", 0))
-        port = listener.getsockname()[1]
-        origin = f"http://127.0.0.1:{port}"
-        server = uvicorn.Server(uvicorn.Config(main.create_app(), log_level="warning"))
-        thread = threading.Thread(
-            target=server.run, kwargs={"sockets": [listener]}, daemon=True
-        )
-        thread.start()
-        try:
-            deadline = time.monotonic() + 20
-            while (
-                not server.started and thread.is_alive() and time.monotonic() < deadline
-            ):
-                time.sleep(0.05)
-            assert server.started, "Uvicorn did not start"
-            for case in CASES:
-                status, payload = post_case(origin, case)
-                assert case.question in fixture.generated, (case.name, status, payload)
-                check_result(case, status, payload, fixture.generated[case.question])
-        finally:
-            server.should_exit = True
-            thread.join(timeout=10)
+        check_probes(origin, ready=True)
+        assert not fixture.embedding_calls
+        assert fixture.token_count_calls == 0
+        assert not fixture.generated
+        print("PASS health and readiness: HTTP 200 with zero provider calls")
+
+        for case in CASES:
+            status, payload = post_case(origin, case)
+            assert case.question in fixture.generated, (case.name, status, payload)
+            check_result(case, status, payload, fixture.generated[case.question])
 
         questions = [case.question for case in CASES]
         assert fixture.embedding_calls == questions
@@ -382,8 +407,51 @@ def run_smoke():
             assert retrieval.kwargs["retrieval_path"] == "reranked"
             assert retrieval.kwargs.get("source_language") is None
 
+        fixture.full_input_tokens = 16_001
+        with patch.object(fixture, "generate", wraps=fixture.generate) as generate:
+            status, payload = post_case(origin, CASES[0])
+            assert status == 503, (status, payload)
+            assert set(payload) == {"error"}
+            assert set(payload["error"]) == {"code", "request_id"}
+            assert payload["error"]["code"] == "service_unavailable"
+            assert payload["error"]["request_id"].strip()
+            generate.assert_not_called()
+        print("PASS generation input limit: HTTP 503 with zero generation calls")
+
     print(f"{len(CASES)} cases passed through HTTP and Corpus v2 / A/Reranked offline")
 
 
+def run_unready_smoke():
+    with (
+        patch.object(
+            main, "load_answer_resources", wraps=main.load_answer_resources
+        ) as load_resources,
+        patch.object(main, "create_embedding_client") as provider_client,
+        patch.object(runtime, "answer_question") as answer,
+        running_server() as origin,
+    ):
+        check_probes(origin, ready=False)
+        status, payload = post_case(origin, CASES[0])
+        assert status == 503, (status, payload)
+        assert set(payload) == {"error"}
+        assert set(payload["error"]) == {"code", "request_id"}
+        assert payload["error"]["code"] == "service_unavailable"
+        assert payload["error"]["request_id"].strip()
+        load_resources.assert_called_once_with(main.ROOT, "a", corpus_version="v2")
+        answer.assert_not_called()
+        provider_client.assert_not_called()
+
+    print(
+        "PASS incompatible artifact: health 200, readiness and answer 503, zero provider calls"
+    )
+
+
 if __name__ == "__main__":
-    run_smoke()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--expect-unready", action="store_true", help="Expect an incompatible artifact"
+    )
+    if parser.parse_args().expect_unready:
+        run_unready_smoke()
+    else:
+        run_smoke()

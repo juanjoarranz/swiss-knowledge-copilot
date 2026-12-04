@@ -5,8 +5,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from knowledge_copilot.evaluation.answer_workflow import run_answer_attempt
 
+from knowledge_copilot.evaluation.answer_workflow import run_answer_attempt
 from knowledge_copilot.generation import pipeline
 
 
@@ -72,9 +72,7 @@ def test_success_claims_before_call_and_persists_captures_and_usage(
     monkeypatch.setattr(
         pipeline,
         "build_answer_input",
-        lambda question, selected, *, language: [
-            {"role": "user", "content": question}
-        ],
+        lambda question, selected, *, language: [{"role": "user", "content": question}],
     )
     monkeypatch.setattr(
         pipeline,
@@ -98,8 +96,13 @@ def test_success_claims_before_call_and_persists_captures_and_usage(
         }
 
     record = run_answer_attempt(
-        task(), plan(), output_dir=output_dir, usage_path=ledger,
-        answer=answer, clock=clock(), claimed_at_utc="2026-11-09T10:00:00Z",
+        task(),
+        plan(),
+        output_dir=output_dir,
+        usage_path=ledger,
+        answer=answer,
+        clock=clock(),
+        claimed_at_utc="2026-11-09T10:00:00Z",
     )
 
     assert calls == ["Frozen question?"]
@@ -113,9 +116,12 @@ def test_success_claims_before_call_and_persists_captures_and_usage(
     assert json.loads((output_dir / "dev-001" / "input.json").read_text()) == [
         {"role": "user", "content": "Frozen question?"}
     ]
-    assert json.loads((output_dir / "dev-001" / "response.json").read_text())[
-        "response"
-    ]["id"] == "resp-one"
+    assert (
+        json.loads((output_dir / "dev-001" / "response.json").read_text())["response"][
+            "id"
+        ]
+        == "resp-one"
+    )
     assert json.loads((output_dir / "dev-001.result.json").read_text()) == record
 
 
@@ -131,8 +137,13 @@ def test_failed_call_still_writes_operational_failure_and_zero_usage(tmp_path: P
         raise RuntimeError("Provider unavailable")
 
     record = run_answer_attempt(
-        task(), plan(), output_dir=output_dir, usage_path=ledger,
-        answer=fail, clock=clock(), claimed_at_utc="2026-11-09T10:00:00Z",
+        task(),
+        plan(),
+        output_dir=output_dir,
+        usage_path=ledger,
+        answer=fail,
+        clock=clock(),
+        claimed_at_utc="2026-11-09T10:00:00Z",
     )
 
     assert calls == ["Frozen question?"]
@@ -155,13 +166,23 @@ def test_existing_claim_stops_second_attempt_before_answer_call(tmp_path: Path):
         raise RuntimeError("First attempt failed")
 
     run_answer_attempt(
-        task(), plan(), output_dir=output_dir, usage_path=ledger,
-        answer=fail, clock=clock(), claimed_at_utc="2026-11-09T10:00:00Z",
+        task(),
+        plan(),
+        output_dir=output_dir,
+        usage_path=ledger,
+        answer=fail,
+        clock=clock(),
+        claimed_at_utc="2026-11-09T10:00:00Z",
     )
     with pytest.raises(FileExistsError):
         run_answer_attempt(
-            task(), plan(), output_dir=output_dir, usage_path=ledger,
-            answer=fail, clock=clock(), claimed_at_utc="2026-11-09T10:01:00Z",
+            task(),
+            plan(),
+            output_dir=output_dir,
+            usage_path=ledger,
+            answer=fail,
+            clock=clock(),
+            claimed_at_utc="2026-11-09T10:01:00Z",
         )
 
     assert calls == ["Frozen question?"]
@@ -182,8 +203,13 @@ def test_missing_usage_for_success_fails_closed_with_claim_intact(tmp_path: Path
 
     with pytest.raises(ValueError, match="response"):
         run_answer_attempt(
-            task(), plan(), output_dir=output_dir, usage_path=ledger,
-            answer=answer, clock=clock(), claimed_at_utc="2026-11-09T10:00:00Z",
+            task(),
+            plan(),
+            output_dir=output_dir,
+            usage_path=ledger,
+            answer=answer,
+            clock=clock(),
+            claimed_at_utc="2026-11-09T10:00:00Z",
         )
 
     assert (output_dir / "dev-001.claim.json").is_file()
