@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
 from backend.app.schemas import AnswerRequest, AnswerResult
@@ -30,7 +30,7 @@ def create_router(*, answer_question, check_is_ready) -> APIRouter:
         return JSONResponse(status_code=503, content={"status": "not_ready"})
 
     @router.post("/api/answer", response_model=AnswerResult)
-    def answer(payload: AnswerRequest):
-        return answer_question(payload.question, payload.language)
+    def answer(payload: AnswerRequest, request: Request):
+        return answer_question(request, payload.question, payload.language)
 
     return router

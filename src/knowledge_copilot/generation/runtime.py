@@ -6,6 +6,7 @@ from knowledge_copilot.generation.retrieval import retrieve_answer_candidates
 from knowledge_copilot.retrieval.embeddings import embed_texts
 from knowledge_copilot.utils.validations import (
     validate_int_notboolean,
+    validate_int_notboolean_positive,
     validate_nonempty_string,
 )
 
@@ -21,6 +22,7 @@ def answer_question(
     doc_id=None,
     source_language=None,
     publisher=None,
+    max_input_tokens=None,
     max_output_tokens=2048,
     rerank_factory=None,
     final_evaluation=False,
@@ -49,6 +51,9 @@ def answer_question(
         source_language: Required language filter, or None to skip this
             filter.
         publisher: Required publisher filter, or None to skip this filter.
+        max_input_tokens: Maximum number of tokens allowed for the generation
+            input, or None to let the pipeline decide from the provider
+            defaults.
         max_output_tokens: Maximum number of generation output tokens.
         rerank_factory: Callable building the reranker from its config.
             Required when ``retrieval_path`` is "reranked".
@@ -82,6 +87,11 @@ def answer_question(
     if retrieval_path not in ("bm25", "vector", "rrf", "reranked"):
         raise ValueError(
             f"retrieval_path must be one of 'bm25', 'vector', 'rrf', 'reranked'; got {retrieval_path!r}"
+        )
+    if max_input_tokens is not None:
+        validate_int_notboolean_positive(
+            max_input_tokens,
+            "max_input_tokens must be a positive integer, not a boolean",
         )
 
     validate_int_notboolean(
@@ -125,7 +135,6 @@ def answer_question(
     # 4. Open the client using `with`.
     env_path = (root / ".env") if (root / ".env").exists() else None
     with client_factory(env_path) as client:
-
         # 5. Get the query embedding depending on the route.
         if retrieval_path == "bm25":
             query_embedding = None
@@ -160,6 +169,7 @@ def answer_question(
             client=client,
             usage_path=root / "data/eval/results/api-usage.v1.jsonl",
             language=language,
+            max_input_tokens=max_input_tokens,
             max_output_tokens=max_output_tokens,
             final_evaluation=final_evaluation,
         )
@@ -168,7 +178,9 @@ def answer_question(
         return {
             **answer,
             "retrieval": {
-                **({"corpus_version": corpus_version} if corpus_version == "v2" else {}),
+                **(
+                    {"corpus_version": corpus_version} if corpus_version == "v2" else {}
+                ),
                 "strategy": strategy,
                 "path": retrieval_path,
                 "filters": {

@@ -46,6 +46,7 @@ def serving_dependencies(monkeypatch):
         load_reranker=load_reranker,
         provider_client=provider_client,
         answer=answer,
+        admit=Mock(),
     )
 
 
@@ -55,7 +56,8 @@ def test_startup_validates_local_dependencies_once(serving_dependencies):
         (main.ROOT / "configs/reranker.v1.json").read_text(encoding="utf-8")
     )
 
-    with TestClient(main.create_app(answer_question=deps.answer)) as client:
+    app = main.create_app(answer_question=deps.answer, admit_request=deps.admit)
+    with TestClient(app) as client:
         for _ in range(2):
             health = client.get("/healthz")
             assert health.status_code == 200
@@ -66,13 +68,16 @@ def test_startup_validates_local_dependencies_once(serving_dependencies):
             assert readiness.json() == {"status": "ready"}
 
         deps.answer.assert_not_called()
+        deps.admit.assert_not_called()
         deps.load_resources.assert_called_once_with(main.ROOT, "a", corpus_version="v2")
         deps.load_reranker.assert_called_once_with(
             reranker_config, local_files_only=True
         )
         deps.provider_client.assert_called_once()
 
-        assert client.post("/api/answer", json=QUESTION).status_code == 200
+        answer = client.post("/api/answer", json=QUESTION)
+        assert answer.status_code == 200
+        deps.admit.assert_called_once_with(answer.headers["X-Request-ID"])
 
     deps.answer.assert_called_once_with(QUESTION["question"], QUESTION["language"])
 
@@ -92,7 +97,8 @@ def test_failed_startup_check_leaves_process_live_and_blocks_answers(
     deps = serving_dependencies
     getattr(deps, dependency).side_effect = failure(PRIVATE_DETAIL)
 
-    with TestClient(main.create_app(answer_question=deps.answer)) as client:
+    app = main.create_app(answer_question=deps.answer, admit_request=deps.admit)
+    with TestClient(app) as client:
         health = client.get("/healthz")
         assert health.status_code == 200
         assert health.json() == {"status": "ok"}
@@ -116,6 +122,7 @@ def test_failed_startup_check_leaves_process_live_and_blocks_answers(
         assert invalid.json()["error"]["code"] == "invalid_request"
 
     deps.answer.assert_not_called()
+    deps.admit.assert_not_called()
     if dependency != "provider_client":
         deps.provider_client.assert_not_called()
     assert PRIVATE_DETAIL not in response.text

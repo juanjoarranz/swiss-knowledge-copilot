@@ -1,6 +1,9 @@
 import json
 import os
 import warnings
+from contextlib import contextmanager
+from contextvars import ContextVar
+from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -94,6 +97,24 @@ def ensure_budget(
 
 
 def _validate_usage_record(record: object) -> Decimal:
+    """Validate a single usage record against the ``api-usage.v1`` schema.
+
+    The record must be a JSON object whose required fields are
+    non-empty strings, the schema version must be recognized, and the
+    cost must be a finite, non-negative decimal string.
+
+    Args:
+        record: The usage record to validate.
+
+    Returns:
+        The recorded cost in USD as a ``Decimal``.
+
+    Raises:
+        TypeError: If the record is not a JSON object.
+        ValueError: If a required field is missing or empty, the schema
+            version or cost basis is unrecognized, or the cost is not a
+            finite, non-negative decimal string.
+    """
     if not isinstance(record, dict):
         raise TypeError("Usage record must be a JSON object")
 
@@ -197,7 +218,20 @@ def append_usage_record(path: Path, record: dict[str, object]) -> None:
             ``call_id`` is already present.
         OSError: If the ledger cannot be read or written.
     """
-    _validate_usage_record(record)
+    recorded_cost = _validate_usage_record(record)
+
+    usage = _request_usage.get()
+    if usage is not None:
+        if usage.pending_calls <= 0:
+            usage.has_uncertain_cost = True
+            raise RuntimeError("Usage record has no pending provider call")
+
+        usage.pending_calls -= 1
+        if record["cost_basis"] == "provider_tokens":
+            usage.confirmed_usd += recorded_cost
+        else:
+            usage.has_uncertain_cost = True
+        return
 
     serialized = json.dumps(record, allow_nan=False, separators=(",", ":"))
 
@@ -225,9 +259,11 @@ def append_usage_record(path: Path, record: dict[str, object]) -> None:
 def read_budget_total_usd(path: Path) -> Decimal:
     """Compute the total recorded API spend from the usage ledger.
 
-    Read the JSON Lines usage ledger, validating every record, and
-    return the sum of all recorded costs. A missing file is treated as
-    an empty ledger, yielding a total of zero.
+    Inside a :func:`capture_request_usage` context, the confirmed cost
+    accumulated by the request tracker is returned and the ledger is not
+    read. Otherwise, the JSON Lines usage ledger is read, every record
+    is validated, and the sum of all recorded costs is returned. A
+    missing file is treated as an empty ledger, yielding a total of zero.
 
     Args:
         path: Path to the JSON Lines usage ledger file.
@@ -240,5 +276,79 @@ def read_budget_total_usd(path: Path) -> Decimal:
             valid JSON or a valid usage record, or a duplicate
             ``call_id`` is encountered.
     """
+
+    usage = _request_usage.get()
+    if usage is not None:
+        return usage.confirmed_usd
+
     total, _ = _read_usage_records(path)
     return total
+
+
+@dataclass
+class RequestUsage:
+    """Track API usage accumulated during a single request.
+
+    Attributes:
+        confirmed_usd: Cost in USD confirmed by provider token
+            accounting for completed calls.
+        pending_calls: Number of provider calls that have started but
+            have not been recorded yet.
+        has_uncertain_cost: Whether any recorded call used an upper
+            bound cost basis, making the total cost uncertain.
+    """
+
+    confirmed_usd: Decimal = Decimal(0)
+    pending_calls: int = 0
+    has_uncertain_cost: bool = False
+
+    def confirmed_cost_usd(self) -> Decimal | None:
+        """Return the confirmed cost of the request, if it is known.
+
+        The cost is only known when no provider call is still pending
+        and no call was billed using an upper bound cost basis.
+
+        Returns:
+            The confirmed cost in USD as a ``Decimal``, or ``None`` if
+            the total cost is still uncertain.
+        """
+        if self.pending_calls or self.has_uncertain_cost:
+            return None
+        return self.confirmed_usd
+
+
+_request_usage: ContextVar[RequestUsage | None] = ContextVar(
+    "request_usage", default=None
+)
+
+
+@contextmanager
+def capture_request_usage():
+    """Capture API usage for the duration of a request context.
+
+    A fresh :class:`RequestUsage` tracker is stored in the current
+    context and yielded to the caller. Usage recorded inside the
+    context is attributed to the tracker; the previous context value is
+    restored on exit.
+
+    Yields:
+        The :class:`RequestUsage` tracker for the current request.
+    """
+    usage = RequestUsage()
+    token = _request_usage.set(usage)
+    try:
+        yield usage
+    finally:
+        _request_usage.reset(token)
+
+
+def mark_usage_call_started():
+    """Record that a provider API call has started.
+
+    Increments the pending call counter of the tracker bound to the
+    current context, if any. Calls made outside a
+    :func:`capture_request_usage` context are ignored.
+    """
+    usage = _request_usage.get()
+    if usage is not None:
+        usage.pending_calls += 1

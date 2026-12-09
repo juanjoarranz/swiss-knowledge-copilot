@@ -28,7 +28,11 @@ def http_api(monkeypatch):
     core = Mock()
     monkeypatch.setattr(runtime, "answer_question", core)
 
-    with TestClient(create_app(check_readiness=lambda: None)) as client:
+    app = create_app(
+        check_readiness=lambda: None,
+        admit_request=lambda _request_id: None,
+    )
+    with TestClient(app) as client:
         yield client, core
 
 

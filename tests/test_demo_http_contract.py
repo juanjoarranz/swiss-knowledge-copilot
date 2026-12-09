@@ -25,7 +25,11 @@ def api() -> Iterator[tuple[TestClient, list[tuple[str, Language]]]]:
             abstention_reason="The retrieved evidence is insufficient.",
         )
 
-    app = create_app(answer_question=answer_question, check_readiness=lambda: None)
+    app = create_app(
+        answer_question=answer_question,
+        check_readiness=lambda: None,
+        admit_request=lambda _request_id: None,
+    )
     with TestClient(app) as client:
         yield client, calls
 

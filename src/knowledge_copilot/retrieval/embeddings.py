@@ -19,8 +19,11 @@ from knowledge_copilot.retrieval.api_usage import (
     append_usage_record,
     embedding_cost_usd,
     ensure_budget,
+    mark_usage_call_started,
     read_budget_total_usd,
 )
+
+EMBEDDING_MAX_INPUT_TOKENS = 8192
 
 
 def embedding_cache_key(model: str, text: str, dimensions: int | None = None) -> str:
@@ -208,14 +211,13 @@ def embedding_batches(
     if not (1 <= max_tokens <= 300_000):
         raise ValueError("Maximum number of tokens not within the limits")
 
-    if not (1 <= max_input_tokens <= 8192):
+    if not (1 <= max_input_tokens <= EMBEDDING_MAX_INPUT_TOKENS):
         raise ValueError("Maximum number of input tokens not within the limits")
 
     batches: list[list[str]] = []
     batch: list[str] = []
     count_tokens = 0
     for index, text in enumerate(texts):
-
         if text == "":
             raise ValueError("Invalid empty string")
 
@@ -284,7 +286,6 @@ def ordered_embeddings(
     sorted_data = sorted(response.data, key=lambda item: item.index)
     embeddings = []
     for index, item in enumerate(sorted_data):
-
         # validate sequencial and not duplicated embedding index
         if index != item.index:
             raise ValueError("Invalid embedding index")
@@ -386,7 +387,7 @@ def request_embedding_batch(
     total_usage_usd = read_budget_total_usd(usage_path)
 
     # Check the budget using the model's maximum of 8192 tokens per input.
-    upper_bound_usd = embedding_cost_usd(8192 * len(texts))
+    upper_bound_usd = embedding_cost_usd(EMBEDDING_MAX_INPUT_TOKENS * len(texts))
     ensure_budget(
         spent_usd=total_usage_usd,
         estimated_usd=upper_bound_usd,
@@ -400,7 +401,7 @@ def request_embedding_batch(
         "requested_at": datetime.now(UTC).isoformat(),
         "input_count": len(texts),
         "dimensions": dimensions,
-        "upper_bound_input_tokens": 8192 * len(texts),
+        "upper_bound_input_tokens": EMBEDDING_MAX_INPUT_TOKENS * len(texts),
         "prompt_tokens": None,
         "total_tokens": None,
         "usd_per_million_tokens": str(EMBEDDING_USD_PER_MILLION),
@@ -412,6 +413,9 @@ def request_embedding_batch(
 
     # Request the embeddings.
     try:
+        # Record that a provider API call has started
+        mark_usage_call_started()
+
         response = client.embeddings.create(
             model=EMBEDDING_MODEL,
             input=texts,
@@ -419,7 +423,6 @@ def request_embedding_batch(
             encoding_format="float",
         )
     except Exception:
-
         # Record the conservative cost and re-raise the request exception.
         # A connection failure must not be treated as zero consumption.
         append_usage_record(

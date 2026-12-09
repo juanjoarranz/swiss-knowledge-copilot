@@ -16,6 +16,7 @@ def answer_from_candidates(
     usage_path,
     language,
     max_passages=8,
+    max_input_tokens=None,
     max_source_tokens=6000,
     max_output_tokens=2048,
     final_evaluation=False,
@@ -36,6 +37,8 @@ def answer_from_candidates(
         usage_path: Path to the shared API usage JSONL ledger.
         language: Requested answer language, either "en" or "fr".
         max_passages: Maximum number of selected passages.
+        max_input_tokens: Maximum number of input tokens allowed for the
+            generation request. None defers to the provider default.
         max_source_tokens: Maximum conservative source-token count, summed
             from individual passage request counts, not the full request.
         max_output_tokens: Maximum number of generation output tokens.
@@ -89,6 +92,7 @@ def answer_from_candidates(
         input_messages,
         text_format=required_text_format,
         usage_path=usage_path,
+        max_input_tokens=max_input_tokens,
         max_output_tokens=max_output_tokens,
         final_evaluation=final_evaluation,
     )

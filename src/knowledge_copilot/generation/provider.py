@@ -15,6 +15,7 @@ from knowledge_copilot.generation.token_counting import count_request_input_toke
 from knowledge_copilot.retrieval.api_usage import (
     append_usage_record,
     ensure_budget,
+    mark_usage_call_started,
     read_budget_total_usd,
 )
 from knowledge_copilot.utils.validations import (
@@ -37,6 +38,7 @@ def request_generation_once(
     usage_path,
     *,
     max_output_tokens=2048,
+    max_input_tokens=None,
     final_evaluation=False,
 ) -> Response:
     """Check the budget, generate once, and record usage before returning.
@@ -49,6 +51,11 @@ def request_generation_once(
         usage_path: Path to the JSONL usage ledger shared with embeddings.
         max_output_tokens: Positive integer output limit, excluding booleans,
             up to 128,000. Defaults to 2,048.
+        max_input_tokens: Optional positive integer limit, excluding booleans,
+            for the counted input tokens. When provided, the counted input
+            tokens must not exceed it, otherwise ValueError is raised before
+            any generation request. Defaults to None, which preserves the
+            existing input checks.
         final_evaluation: Whether the budget check may use the final evaluation
             reserve. Must be a boolean.
 
@@ -58,12 +65,12 @@ def request_generation_once(
 
     Raises:
         ValueError: Configuration, counting input, or pricing limits are invalid.
+            It is also raised when the counted input tokens exceed
+            max_input_tokens.
         GenerationRequestError: Generation raises OpenAIError, reports invalid
             or missing usage, or returns a status other than completed.
 
     Reads the ledger and counts the full input before checking a one-attempt
-
-
     cost bound. Preflight failures propagate without generation or a generation
     record. After generation, valid usage determines the recorded cost; provider
     errors and invalid usage instead record the preflight upper bound as
@@ -84,6 +91,12 @@ def request_generation_once(
     if max_output_tokens > 128_000:
         raise ValueError("max_output_tokens must not exceed 128,000")
 
+    if max_input_tokens is not None:
+        validate_int_notboolean_positive(
+            max_input_tokens,
+            "max_input_tokens must be a positive integer, not a boolean",
+        )
+
     if not isinstance(final_evaluation, bool):
         raise ValueError("final_evaluation must be a boolean")  # noqa: TRY004
 
@@ -99,6 +112,11 @@ def request_generation_once(
     counted_input_tokens = count_request_input_tokens(
         client, input_data=messages, text_format=text_format
     )
+    if max_input_tokens is not None and counted_input_tokens > max_input_tokens:
+        raise ValueError(
+            f"counted input tokens ({counted_input_tokens}) exceed "
+            f"max_input_tokens ({max_input_tokens})"
+        )
     upper_bound_usd = generation_upper_bound_usd(
         max_input_tokens=counted_input_tokens,
         max_output_tokens=max_output_tokens,
@@ -116,6 +134,9 @@ def request_generation_once(
     provider_error = None
     request_started = perf_counter()
     try:
+        # Record that a provider API has started
+        mark_usage_call_started()
+
         response = client.responses.create(
             model=MODEL,
             input=messages,

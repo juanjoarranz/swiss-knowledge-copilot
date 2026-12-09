@@ -3,6 +3,7 @@ import logging
 from collections.abc import Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Protocol
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
@@ -11,6 +12,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from openai import APIConnectionError, APITimeoutError, RateLimitError
 from pydantic import TypeAdapter, ValidationError
+from starlette.datastructures import MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from backend.app.schemas import AnswerResult
@@ -21,8 +23,12 @@ from knowledge_copilot.generation.rerank_backend import load_rerank_operation
 from knowledge_copilot.generation.resources import load_answer_resources
 from knowledge_copilot.generation.response import GenerationResponseError
 from knowledge_copilot.generation.validation import AnswerValidationError
+from knowledge_copilot.retrieval.api_usage import capture_request_usage
 from knowledge_copilot.retrieval.embeddings import create_embedding_client
 
+from .admission import AdmissionDenied
+from .admission_budget import usd_to_micros
+from .admission_store import AdmissionUnavailable
 from .api import create_router
 
 # This module lives at <project_root>/backend/app/main.py, so the resolved
@@ -32,6 +38,7 @@ from .api import create_router
 #   parents[2] -> <project_root>              <- project root
 ROOT = Path(__file__).resolve().parents[2]
 MAX_BODY_BYTES = 16 * 1024
+MAX_INPUT_TOKENS = 16_000
 MAX_OUTPUT_TOKENS = 4096
 ABSTENTION_REASONS = {
     "en": "The retrieved evidence is insufficient.",
@@ -42,6 +49,10 @@ logger = logging.getLogger("uvicorn.error")
 
 class InvalidUpstreamAnswerError(Exception):
     pass
+
+
+class ReconcileRequest(Protocol):
+    def __call__(self, request_id: str, *, actual_micros: int | None) -> None: ...
 
 
 def _error_response(
@@ -83,7 +94,7 @@ def _handle_core_error(request: Request, exc: Exception) -> JSONResponse:
 
     if isinstance(target, APITimeoutError):
         status_code, code = 504, "dependency_timeout"
-    elif isinstance(target, RateLimitError):
+    elif isinstance(target, (RateLimitError, AdmissionDenied)):
         status_code, code = 429, "quota_exhausted"
     elif isinstance(
         target,
@@ -98,7 +109,14 @@ def _handle_core_error(request: Request, exc: Exception) -> JSONResponse:
     ):
         status_code, code = 502, "invalid_upstream_answer"
     elif isinstance(
-        target, (APIConnectionError, FileNotFoundError, ValueError, RuntimeError)
+        target,
+        (
+            APIConnectionError,
+            FileNotFoundError,
+            ValueError,
+            RuntimeError,
+            AdmissionUnavailable,
+        ),
     ):
         status_code, code = 503, "service_unavailable"
     else:
@@ -112,6 +130,27 @@ def _handle_core_error(request: Request, exc: Exception) -> JSONResponse:
         type(target).__name__,
     )
     return response
+
+
+class RequestIdMiddleware:
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        request_id = str(uuid4())
+        scope.setdefault("state", {})["request_id"] = request_id
+
+        async def send_with_request_id(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                headers = MutableHeaders(scope=message)
+                headers["X-Request-ID"] = request_id
+            await send(message)
+
+        await self.app(scope, receive, send_with_request_id)
 
 
 class BodySizeLimitMiddleware:
@@ -212,6 +251,7 @@ def answer_with_core(question, language) -> AnswerResult:
         retrieval_path="reranked",
         source_language=None,
         language=language,
+        max_input_tokens=MAX_INPUT_TOKENS,
         max_output_tokens=MAX_OUTPUT_TOKENS,
     )
 
@@ -323,6 +363,8 @@ def create_app(
     *,
     check_readiness: Callable[[], None] | None = None,
     answer_question=answer_with_core,
+    admit_request: Callable[[str], None] | None = None,
+    reconcile_request: ReconcileRequest | None = None,
 ) -> FastAPI:
 
     readiness_check = check_readiness or default_check_readiness
@@ -371,18 +413,42 @@ def create_app(
         FileNotFoundError,
         ValueError,
         RuntimeError,
+        AdmissionDenied,
+        AdmissionUnavailable,
     ):
         app.add_exception_handler(exc_type, handle_core_error)
 
     def check_is_ready():
-        return is_ready
+        return is_ready and admit_request is not None
 
-    def answer_if_ready(question, language) -> AnswerResult:
+    def answer_if_ready(request: Request, question, language) -> AnswerResult:
         if not check_is_ready():
-            raise RuntimeError("Service is not ready")
-        return answer_question(question, language)
+            raise AdmissionUnavailable("The answer service is not ready")
+
+        request_id = request.state.request_id
+        admit_request(request_id)
+        with capture_request_usage() as usage:
+            try:
+                return answer_question(question, language)
+            finally:
+                if reconcile_request is not None:
+                    confirmed_cost_usd = usage.confirmed_cost_usd()
+                    actual_micros = (
+                        None
+                        if confirmed_cost_usd is None
+                        else usd_to_micros(confirmed_cost_usd)
+                    )
+                    try:
+                        reconcile_request(request_id, actual_micros=actual_micros)
+                    except AdmissionUnavailable as exc:
+                        logger.warning(
+                            "Request usage reconciliation failed: request_id=%s exc_type=%s",
+                            request_id,
+                            type(exc).__name__,
+                        )
 
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=MAX_BODY_BYTES)
+    app.add_middleware(RequestIdMiddleware)
     app.include_router(
         create_router(answer_question=answer_if_ready, check_is_ready=check_is_ready)
     )
