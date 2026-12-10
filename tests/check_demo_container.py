@@ -3,23 +3,22 @@
 import argparse
 import json
 import re
-from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 
 def check_artifacts():
+    from backend.app.main import ROOT, demo_corpus_root
     from knowledge_copilot.generation.rerank_backend import load_rerank_operation
     from knowledge_copilot.generation.resources import load_answer_resources
 
-    root = Path.cwd()
-    resources = load_answer_resources(root, "a", corpus_version="v2")
+    resources = load_answer_resources(demo_corpus_root(), "a", corpus_version="v2")
     row_count = len(resources["rows"])
     assert row_count == 579, row_count
     assert resources["vector_index"].ntotal == row_count
     fingerprint = resources["input_manifest"]["input_fingerprint"]
 
-    config = json.loads((root / "configs/reranker.v1.json").read_text(encoding="utf-8"))
+    config = json.loads((ROOT / "configs/reranker.v1.json").read_text(encoding="utf-8"))
     assert callable(load_rerank_operation(config))
 
     print(f"Corpus v2 / Strategy A: {row_count} rows, FAISS and BM25 loaded")

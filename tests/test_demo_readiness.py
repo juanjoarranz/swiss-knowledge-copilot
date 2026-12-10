@@ -82,6 +82,23 @@ def test_startup_validates_local_dependencies_once(serving_dependencies):
     deps.answer.assert_called_once_with(QUESTION["question"], QUESTION["language"])
 
 
+def test_readiness_uses_the_configured_corpus_root(
+    serving_dependencies, monkeypatch, tmp_path
+):
+    deps = serving_dependencies
+    corpus_root = tmp_path / "frozen-corpus"
+    monkeypatch.setenv("DEMO_CORPUS_ROOT", str(corpus_root))
+    app = main.create_app(answer_question=deps.answer, admit_request=deps.admit)
+
+    with TestClient(app) as client:
+        assert client.get("/readyz").status_code == 200
+
+    deps.load_resources.assert_called_once_with(corpus_root, "a", corpus_version="v2")
+    deps.load_reranker.assert_called_once()
+    deps.provider_client.assert_called_once()
+    deps.admit.assert_not_called()
+
+
 @pytest.mark.parametrize(
     ("dependency", "failure"),
     [

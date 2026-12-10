@@ -1,6 +1,5 @@
 from collections.abc import Callable
 from decimal import ROUND_CEILING, Decimal
-from functools import partial
 
 from knowledge_copilot.generation.controls import generation_upper_bound_usd
 from knowledge_copilot.retrieval.api_usage import embedding_cost_usd
@@ -59,7 +58,7 @@ def reservation_cost_micros(*, max_input_tokens, max_output_tokens) -> int:
 
 def build_admit_request(
     store, *, monthly_limit_micros, max_input_tokens, max_output_tokens
-) -> Callable:
+) -> Callable[[str], int]:
     """Build the admission request callable for the given budget store.
 
     The returned callable reserves the worst-case cost of a single admission
@@ -89,8 +88,14 @@ def build_admit_request(
         max_input_tokens=max_input_tokens, max_output_tokens=max_output_tokens
     )
 
-    return partial(
-        store.reserve,
-        reservation_micros=reservation_micros,
-        monthly_limit_micros=monthly_limit_micros,
-    )
+    # Returns a function that in turn returns the amount after confirming the reservation.
+    # If store.reserve raises an exception, the return is never reached.
+    def admit(request_id: str) -> int:
+        store.reserve(
+            request_id,
+            reservation_micros=reservation_micros,
+            monthly_limit_micros=monthly_limit_micros,
+        )
+        return reservation_micros
+
+    return admit

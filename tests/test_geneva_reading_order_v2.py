@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from shutil import copyfile, copytree
 
 import pytest
 
@@ -17,6 +18,7 @@ from knowledge_copilot.generation.quote_alignment import (
     prepare_answer_evidence,
 )
 from knowledge_copilot.retrieval.vector_manifest import validate_derived_inputs
+from scripts.prepare_demo_corpus_provenance import prepare_provenance
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_PDF = ROOT / "data/raw/geneva-ai-charter.fr.pdf"
@@ -65,8 +67,20 @@ def test_reflow_rejects_unexpected_pdf_layout(reflow, bad_page: str) -> None:
         reflow(bad_page)
 
 
-def test_v2_repairs_only_two_source_units_without_changing_v1() -> None:
-    validate_derived_inputs(ROOT)
+def test_v2_repairs_only_two_source_units_without_changing_v1(tmp_path: Path) -> None:
+    prepare_provenance(ROOT, tmp_path)
+    copytree(ROOT / "data/raw", tmp_path / "data/raw")
+    derived = tmp_path / "data/derived"
+    derived.mkdir()
+    for name in (
+        "source-units.v1.manifest.json",
+        "source-units.v1.jsonl",
+        "retrieval-units.v1.manifest.json",
+        "retrieval-units.a.v1.jsonl",
+        "retrieval-units.b.v1.jsonl",
+    ):
+        copyfile(ROOT / "data/derived" / name, derived / name)
+    validate_derived_inputs(tmp_path)
     before = SOURCES_V1.read_bytes()
     original = read_source_units(SOURCES_V1)
     repaired = repair_geneva_source_units(original, RAW_PDF)

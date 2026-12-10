@@ -4,6 +4,7 @@ from knowledge_copilot.generation.prompt import answer_text_format, build_answer
 from knowledge_copilot.generation.provider import MODEL, request_generation_once
 from knowledge_copilot.generation.response import prepare_generation_response
 from knowledge_copilot.generation.token_counting import make_source_token_counter
+from knowledge_copilot.generation.tracing import trace_stage
 from knowledge_copilot.utils.validations import validate_nonempty_string
 
 
@@ -20,6 +21,7 @@ def answer_from_candidates(
     max_source_tokens=6000,
     max_output_tokens=2048,
     final_evaluation=False,
+    cache_generation_prompt: bool = True,
 ) -> dict:
     """Generate a validated, auditable answer from ranked retrieval candidates.
 
@@ -43,6 +45,9 @@ def answer_from_candidates(
             from individual passage request counts, not the full request.
         max_output_tokens: Maximum number of generation output tokens.
         final_evaluation: Whether budget checks may use the evaluation reserve.
+        cache_generation_prompt: When True (default), preserves default prompt
+            caching behavior. When False, disables implicit prompt caching for
+            the generation request.
 
     Returns:
         A dictionary containing the original question and language, validated
@@ -87,22 +92,25 @@ def answer_from_candidates(
 
     # 5. Request generation with the output limit and final evaluation flag.
     # ---------------------------------------------------------------------------------------------
-    response = request_generation_once(
-        client,
-        input_messages,
-        text_format=required_text_format,
-        usage_path=usage_path,
-        max_input_tokens=max_input_tokens,
-        max_output_tokens=max_output_tokens,
-        final_evaluation=final_evaluation,
-    )
+    with trace_stage("generation"):
+        response = request_generation_once(
+            client,
+            input_messages,
+            text_format=required_text_format,
+            usage_path=usage_path,
+            max_input_tokens=max_input_tokens,
+            max_output_tokens=max_output_tokens,
+            final_evaluation=final_evaluation,
+            cache_generation_prompt=cache_generation_prompt,
+        )
 
     # 6. Decode the response, align the quotes, and validate the answer
     #    against the same cited passages.
     # ---------------------------------------------------------------------------------------------
-    prepared_response = prepare_generation_response(
-        response=response, passages=passages, language=language
-    )
+    with trace_stage("validation"):
+        prepared_response = prepare_generation_response(
+            response=response, passages=passages, language=language
+        )
 
     # 7. Return the inspectable result.
     # ---------------------------------------------------------------------------------------------

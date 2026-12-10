@@ -125,6 +125,8 @@ def test_normal_app_maps_validated_core_output(http_api, status, language):
     assert call.kwargs["corpus_version"] == "v2"
     assert call.kwargs["retrieval_path"] == "reranked"
     assert call.kwargs.get("source_language") is None
+    assert call.kwargs["cache_query_embeddings"] is False
+    assert call.kwargs["cache_generation_prompt"] is False
     assert call.kwargs["max_input_tokens"] == 16_000
     assert call.kwargs["max_output_tokens"] == 4096
     assert callable(call.kwargs["client_factory"])
@@ -163,6 +165,19 @@ def assert_safe_error(response, expected_status, expected_code):
     assert error["request_id"].strip()
     assert PRIVATE_DETAIL not in response.text
     assert QUESTION not in response.text
+
+
+def test_http_uses_the_configured_corpus_root(http_api, monkeypatch, tmp_path):
+    client, core = http_api
+    corpus_root = tmp_path / "frozen-corpus"
+    monkeypatch.setenv("DEMO_CORPUS_ROOT", str(corpus_root))
+    core.return_value, _ = core_result("abstention", "en")
+
+    response = client.post("/api/answer", json={"question": QUESTION, "language": "en"})
+
+    assert response.status_code == 200
+    assert core.call_args.kwargs["root"] == ROOT
+    assert core.call_args.kwargs["corpus_root"] == corpus_root
 
 
 @pytest.mark.parametrize(

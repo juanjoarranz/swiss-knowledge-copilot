@@ -1,8 +1,10 @@
 import json
 import logging
+import os
 from collections.abc import Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
+from time import perf_counter
 from typing import Protocol
 from uuid import uuid4
 
@@ -22,6 +24,7 @@ from knowledge_copilot.generation.quote_alignment import QuoteAlignmentError
 from knowledge_copilot.generation.rerank_backend import load_rerank_operation
 from knowledge_copilot.generation.resources import load_answer_resources
 from knowledge_copilot.generation.response import GenerationResponseError
+from knowledge_copilot.generation.tracing import capture_rag_trace
 from knowledge_copilot.generation.validation import AnswerValidationError
 from knowledge_copilot.retrieval.api_usage import capture_request_usage
 from knowledge_copilot.retrieval.embeddings import create_embedding_client
@@ -45,6 +48,12 @@ ABSTENTION_REASONS = {
     "fr": "Les passages consultés ne suffisent pas à répondre à la question.",
 }
 logger = logging.getLogger("uvicorn.error")
+CORPUS_VERSION = "v2"
+
+
+def demo_corpus_root() -> Path:
+    configured_root = os.getenv("DEMO_CORPUS_ROOT", "").strip()
+    return Path(configured_root) if configured_root else ROOT
 
 
 class InvalidUpstreamAnswerError(Exception):
@@ -122,6 +131,10 @@ def _handle_core_error(request: Request, exc: Exception) -> JSONResponse:
     else:
         status_code, code = 502, "invalid_upstream_answer"
 
+    trace = getattr(request.state, "api_trace", None)
+    if trace is not None:
+        trace["error_code"] = code
+
     response = _error_response(status_code, code, request_id)
     logger.warning(
         "Handled core error: status=%s code=%s exc_type=%s",
@@ -133,24 +146,74 @@ def _handle_core_error(request: Request, exc: Exception) -> JSONResponse:
 
 
 class RequestIdMiddleware:
-    def __init__(self, app: ASGIApp) -> None:
+    """ASGI middleware that attaches an `X-Request-ID` header and logs API traces."""
+
+    def __init__(self, app: ASGIApp, *, release_id: str) -> None:
         self.app = app
+        self.release_id = release_id
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
 
+        started = perf_counter()
         request_id = str(uuid4())
-        scope.setdefault("state", {})["request_id"] = request_id
+        state = scope.setdefault("state", {})
+        state["request_id"] = request_id
+
+        # The middleware observes both normal responses and the `413`/`422` ones, which end before the RAG.
+        trace: dict[str, str | int | float | None] | None = None
+        if scope["method"] == "POST" and scope["path"] == "/api/answer":
+            trace = {
+                "event": "api_request_completed",
+                "request_id": request_id,
+                "answer_status": None,
+                "error_code": None,
+                "admission": "not_attempted",
+                "quota_reason": None,
+                "reserved_micros": None,
+                "actual_micros": None,
+                "reconciliation": "not_attempted",
+                "release_id": self.release_id,
+                "corpus_version": CORPUS_VERSION,
+            }
+            state["api_trace"] = trace
+
+        response_started = False
 
         async def send_with_request_id(message: Message) -> None:
+            nonlocal response_started
+
             if message["type"] == "http.response.start":
+                # The response status and headers have already been sent or are about to be sent.
+                response_started = True
                 headers = MutableHeaders(scope=message)
                 headers["X-Request-ID"] = request_id
+
+                # The timing measures from the moment the request enters the middleware until FastAPI starts sending the response.
+                if trace is not None:
+                    trace["status_code"] = message["status"]
+                    trace["duration_ms"] = round((perf_counter() - started) * 1_000, 3)
+                    logger.info("%s", json.dumps(trace))
+
             await send(message)
 
-        await self.app(scope, receive, send_with_request_id)
+        try:
+            await self.app(scope, receive, send_with_request_id)
+        except Exception as exc:
+            if trace is None or response_started:
+                raise
+
+            trace["answer_status"] = None
+            trace["error_code"] = "service_unavailable"
+            logger.error(
+                "Unexpected API failure: request_id=%s exc_type=%s",
+                request_id,
+                type(exc).__name__,
+            )
+            response = _error_response(503, "service_unavailable", request_id)
+            await response(scope, receive, send_with_request_id)
 
 
 class BodySizeLimitMiddleware:
@@ -204,6 +267,9 @@ class BodySizeLimitMiddleware:
     async def _send_too_large(self, scope: Scope, receive: Receive, send: Send) -> None:
         request_id = scope.get("state", {}).get("request_id")
         response = _error_response(413, "request_too_large", request_id)
+        trace = scope.get("state", {}).get("api_trace")
+        if trace is not None:
+            trace["error_code"] = "request_too_large"
         await response(scope, receive, send)
 
 
@@ -218,7 +284,7 @@ def _format_selected_passage(passage: dict) -> str:
     return str(citation_id)
 
 
-def answer_with_core(question, language) -> AnswerResult:
+def answer_with_core(question, language, cache_query_embeddings=False) -> AnswerResult:
     """Answer a question with the knowledge copilot core pipeline.
 
     The core returns a raw answer payload together with the retrieved passages
@@ -233,6 +299,8 @@ def answer_with_core(question, language) -> AnswerResult:
     Args:
         question: The natural language question to answer.
         language: Optional language hint used for retrieval and generation.
+        cache_query_embeddings: When ``True``, reuse cached query embeddings
+            instead of recomputing them for the question.
 
     Returns:
         A dictionary that matches the ``AnswerResult`` schema.
@@ -244,15 +312,18 @@ def answer_with_core(question, language) -> AnswerResult:
     result = runtime.answer_question(
         question,
         root=ROOT,
+        corpus_root=demo_corpus_root(),
         client_factory=create_embedding_client,
         rerank_factory=load_rerank_operation,
-        corpus_version="v2",
+        corpus_version=CORPUS_VERSION,
         strategy="a",
         retrieval_path="reranked",
         source_language=None,
         language=language,
         max_input_tokens=MAX_INPUT_TOKENS,
         max_output_tokens=MAX_OUTPUT_TOKENS,
+        cache_query_embeddings=cache_query_embeddings,
+        cache_generation_prompt=False,
     )
 
     answer = result["answer"]
@@ -346,7 +417,7 @@ def answer_with_core(question, language) -> AnswerResult:
 
 def default_check_readiness() -> None:
     # Step 1: load_answer_resources(...) + load the reranker with local_files_only=True
-    load_answer_resources(ROOT, "a", corpus_version="v2")
+    load_answer_resources(demo_corpus_root(), "a", corpus_version=CORPUS_VERSION)
 
     reranker_config = json.loads(
         (ROOT / "configs/reranker.v1.json").read_text(encoding="utf-8")
@@ -363,10 +434,12 @@ def create_app(
     *,
     check_readiness: Callable[[], None] | None = None,
     answer_question=answer_with_core,
-    admit_request: Callable[[str], None] | None = None,
+    admit_request: Callable[[str], int | None] | None = None,
     reconcile_request: ReconcileRequest | None = None,
 ) -> FastAPI:
 
+    # Release identifier for this instance (defaults to "local" when unset).
+    release_id = os.getenv("DEMO_RELEASE_ID", "local").strip() or "local"
     readiness_check = check_readiness or default_check_readiness
     is_ready = False
 
@@ -396,6 +469,9 @@ def create_app(
         request: Request, _exc: RequestValidationError
     ) -> JSONResponse:
         request_id = getattr(request.state, "request_id", None)
+        trace = getattr(request.state, "api_trace", None)
+        if trace is not None:
+            trace["error_code"] = "invalid_request"
         return _error_response(422, "invalid_request", request_id)
 
     async def handle_core_error(request: Request, exc: Exception) -> JSONResponse:
@@ -425,11 +501,50 @@ def create_app(
         if not check_is_ready():
             raise AdmissionUnavailable("The answer service is not ready")
 
+        trace = request.state.api_trace
         request_id = request.state.request_id
-        admit_request(request_id)
-        with capture_request_usage() as usage:
+        try:
+            reserved_micros = admit_request(request_id)
+
+        except AdmissionDenied as exc:
+            trace["admission"] = "denied"
+            if exc.reason in ("minute_limit", "daily_limit", "monthly_allowance"):
+                trace["quota_reason"] = exc.reason
+            raise  # Let the error handler return HTTP 429
+        except AdmissionUnavailable:
+            trace["admission"] = "unavailable"
+            raise  # Let the error handler return HTTP 503
+
+        else:
+            # Record admission only after the reservation succeeds.
+            trace["admission"] = "admitted"
+            if type(reserved_micros) is int and reserved_micros > 0:
+                trace["reserved_micros"] = reserved_micros
+
+            def emit_stage(stage: str, outcome: str, duration_ms: float) -> None:
+                event = {
+                    "event": "rag_stage_completed",
+                    "request_id": request_id,
+                    "release_id": release_id,
+                    "corpus_version": CORPUS_VERSION,
+                    "stage": stage,
+                    "outcome": outcome,
+                    "duration_ms": duration_ms,
+                }
+                logger.info("%s", json.dumps(event))
+
+        with capture_request_usage() as usage, capture_rag_trace(emit_stage):
             try:
-                return answer_question(question, language)
+                result = answer_question(question, language)
+                status = (
+                    result.get("status")
+                    if isinstance(result, dict)
+                    else getattr(result, "status", None)
+                )
+                if status in ("complete", "partial", "abstention"):
+                    trace["answer_status"] = status
+                return result
+
             finally:
                 if reconcile_request is not None:
                     confirmed_cost_usd = usage.confirmed_cost_usd()
@@ -438,17 +553,30 @@ def create_app(
                         if confirmed_cost_usd is None
                         else usd_to_micros(confirmed_cost_usd)
                     )
+                    trace["actual_micros"] = actual_micros
+
                     try:
                         reconcile_request(request_id, actual_micros=actual_micros)
+
                     except AdmissionUnavailable as exc:
+                        # The amount may be known, but the table update could not be confirmed
+                        trace["reconciliation"] = "failed"
                         logger.warning(
                             "Request usage reconciliation failed: request_id=%s exc_type=%s",
                             request_id,
                             type(exc).__name__,
                         )
 
+                    else:
+                        if actual_micros is None:
+                            # The cost is unknown and the reservation is retained
+                            trace["reconciliation"] = "retained"
+                        else:
+                            # The cost is confirmed and the reconciliation completed successfully
+                            trace["reconciliation"] = "settled"
+
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=MAX_BODY_BYTES)
-    app.add_middleware(RequestIdMiddleware)
+    app.add_middleware(RequestIdMiddleware, release_id=release_id)
     app.include_router(
         create_router(answer_question=answer_if_ready, check_is_ready=check_is_ready)
     )

@@ -1,8 +1,10 @@
 import json
+from pathlib import Path
 
 from knowledge_copilot.generation.pipeline import answer_from_candidates
 from knowledge_copilot.generation.resources import load_answer_resources
 from knowledge_copilot.generation.retrieval import retrieve_answer_candidates
+from knowledge_copilot.generation.tracing import trace_stage
 from knowledge_copilot.retrieval.embeddings import embed_texts
 from knowledge_copilot.utils.validations import (
     validate_int_notboolean,
@@ -15,6 +17,7 @@ def answer_question(
     question,
     *,
     root,
+    corpus_root: Path | None = None,
     client_factory,
     language,
     strategy,
@@ -27,6 +30,8 @@ def answer_question(
     rerank_factory=None,
     final_evaluation=False,
     corpus_version="v1",
+    cache_query_embeddings: bool = True,
+    cache_generation_prompt: bool = True,
 ) -> dict:
     """Answer a question end to end, from validation to a metadata-rich result.
 
@@ -39,8 +44,9 @@ def answer_question(
 
     Args:
         question: Non-empty question string.
-        root: Project root used to locate configs, derived data, and the
-            shared API usage ledger.
+        root: Runtime root used to locate configuration and the API usage ledger.
+        corpus_root: Root of the frozen Corpus and its provenance files. Defaults
+            to the runtime root for historical callers.
         client_factory: Callable returning a context manager that yields the
             provider client; it receives the ``.env`` path when one exists.
         language: Answer language, either "en" or "fr".
@@ -59,6 +65,14 @@ def answer_question(
             Required when ``retrieval_path`` is "reranked".
         corpus_version: ``v1`` for frozen historical resources or ``v2`` for
             the repaired, separately indexed Corpus.
+        cache_query_embeddings: When True (the default), the query embedding
+            is cached on disk under ``data/derived/embedding-cache.v1`` to
+            avoid recomputing it across runs. Set it to False to bypass the
+            cache. Has no effect for the "bm25" retrieval path, which does
+            not use embeddings.
+        cache_generation_prompt: When True (the default), preserves default
+            prompt caching behavior on generation requests. Set it to False to
+            disable implicit prompt caching.
 
     Returns:
         A dictionary with the validated answer and its cited passages,
@@ -113,11 +127,12 @@ def answer_question(
         )
 
     # 2. Load the resources.
+    resources_root = root if corpus_root is None else corpus_root
     if corpus_version == "v1":
-        answer_resources = load_answer_resources(root, strategy)
+        answer_resources = load_answer_resources(resources_root, strategy)
     else:
         answer_resources = load_answer_resources(
-            root, strategy, corpus_version=corpus_version
+            resources_root, strategy, corpus_version=corpus_version
         )
 
     # 3. Prepare the reranker only for "reranked".
@@ -139,13 +154,18 @@ def answer_question(
         if retrieval_path == "bm25":
             query_embedding = None
         else:
-            query_embedding = embed_texts(
-                client,
-                texts=[question],
-                cache_dir=root / "data/derived/embedding-cache.v1",
-                usage_path=root / "data/eval/results/api-usage.v1.jsonl",
-                dimensions=answer_resources["embedding_dimensions"],
-            )[0]
+            with trace_stage("embedding"):
+                query_embedding = embed_texts(
+                    client,
+                    texts=[question],
+                    cache_dir=(
+                        root / "data/derived/embedding-cache.v1"
+                        if cache_query_embeddings
+                        else None
+                    ),
+                    usage_path=root / "data/eval/results/api-usage.v1.jsonl",
+                    dimensions=answer_resources["embedding_dimensions"],
+                )[0]
 
         # 6. Retrieve the candidates.
         answer_candidates = retrieve_answer_candidates(
@@ -172,6 +192,7 @@ def answer_question(
             max_input_tokens=max_input_tokens,
             max_output_tokens=max_output_tokens,
             final_evaluation=final_evaluation,
+            cache_generation_prompt=cache_generation_prompt,
         )
 
         # 8. Add metadata to the result and return it.

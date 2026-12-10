@@ -56,14 +56,11 @@ ENV HF_HUB_OFFLINE=1
 ENV TIKTOKEN_CACHE_DIR=/app/.cache/tiktoken
 RUN python -c "import tiktoken; tiktoken.encoding_for_model('text-embedding-3-small')"
 
-# 3. Corpus v2 integrity chain (frozen artifacts, rarely change)
-COPY docs/corpus-manifest.md ./docs/corpus-manifest.md
-COPY scripts/build_source_units.py \
-  scripts/build_retrieval_units.py \
-  scripts/build_geneva_reading_order_v2.py \
-  scripts/build_vector_indexes_v2.py \
-  ./scripts/
-COPY data/raw ./data/raw
+# 3. Frozen Corpus v2 and its original build inputs.
+# Prepare the named corpus-provenance context with scripts/prepare_demo_corpus_provenance.py.
+ENV DEMO_CORPUS_ROOT=/app/corpus-build
+COPY --from=corpus-provenance / /app/corpus-build/
+COPY data/raw /app/corpus-build/data/raw
 COPY data/derived/source-units.v1.jsonl \
   data/derived/source-units.v1.manifest.json \
   data/derived/retrieval-units.v1.manifest.json \
@@ -73,8 +70,8 @@ COPY data/derived/source-units.v1.jsonl \
   data/derived/source-units.v2.jsonl \
   data/derived/retrieval-units.a.v2.jsonl \
   data/derived/retrieval-units.b.v2.jsonl \
-  ./data/derived/
-COPY data/derived/vector-index.a.v2 ./data/derived/vector-index.a.v2
+  /app/corpus-build/data/derived/
+COPY data/derived/vector-index.a.v2 /app/corpus-build/data/derived/vector-index.a.v2
 RUN mkdir -p /app/data/eval/results
 
 # 4. Runtime configs and project package installation (changes more often than models/corpus)
@@ -89,4 +86,5 @@ COPY --from=frontend-builder /frontend/dist ./frontend/dist
 
 EXPOSE 8000
 
-CMD ["python", "-m", "uvicorn", "backend.app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+# --no-access-log disables Uvicorn's access log while preserving application traces.
+CMD ["python", "-m", "uvicorn", "backend.app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]

@@ -484,7 +484,7 @@ def request_embedding_batch(
 def embed_texts(
     client: OpenAI,
     texts: list[str],
-    cache_dir: Path,
+    cache_dir: Path | None,
     usage_path: Path,
     dimensions: int = 1536,
 ) -> list[list[float]]:
@@ -493,13 +493,16 @@ def embed_texts(
     Validate all texts before making any request, then load cached vectors
     and request only missing texts, without duplicates. Save new vectors
     to the cache and return them in the original input order, including
-    repeated texts.
+    repeated texts. When ``cache_dir`` is None, the cache is disabled:
+    no cache is read or written and every text is requested from the API.
 
     Args:
         client: OpenAI client with automatic retries disabled (max_retries=0).
         texts: List of non-empty texts within the default limits of
             ``embedding_batches``.
         cache_dir: Directory used to load and store cached embeddings.
+            None disables the cache entirely, so no cached embedding is
+            reused and no new embedding is stored.
         usage_path: Path to the persistent JSONL usage ledger.
         dimensions: Number of values per embedding, from 1 to 1536.
             Defaults to 1536. Booleans and non-integers are rejected.
@@ -525,8 +528,22 @@ def embed_texts(
     ):
         raise ValueError("Invalid dimensions")
 
+    # A None cache directory disables the cache: request every text and
+    # store nothing on disk.
+
     # Validate all texts before making any request.
-    embedding_batches(texts=texts)
+    batches = embedding_batches(texts=texts)
+    if cache_dir is None:
+        result_embeddings = []
+        for batch in batches:
+            vectors = request_embedding_batch(
+                client=client,
+                texts=batch,
+                usage_path=usage_path,
+                dimensions=dimensions,
+            )
+            result_embeddings.extend(vectors)
+        return result_embeddings
 
     # Build cache keys for unique texts in first-occurrence order.
     cache_keys = {}

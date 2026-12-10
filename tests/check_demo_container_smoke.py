@@ -8,7 +8,6 @@ import threading
 import time
 from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
-from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 from urllib.error import HTTPError
@@ -23,6 +22,9 @@ from knowledge_copilot.generation.resources import load_answer_resources
 from knowledge_copilot.retrieval.api_usage import EMBEDDING_MODEL
 
 INVALID_QUOTE = "This deliberately invalid smoke-test quotation is absent."
+PRIVATE_URL = "synthetic-private-url-4-4"
+PRIVATE_SECRET = "synthetic-private-secret-4-4"
+PRIVATE_EXCEPTION = "synthetic-private-exception-4-4"
 
 
 @dataclass(frozen=True)
@@ -157,6 +159,8 @@ class ProviderFixture:
         return SimpleNamespace(object="response.input_tokens", input_tokens=tokens)
 
     def generate(self, **kwargs):
+        assert kwargs["prompt_cache_options"] == {"mode": "explicit"}
+        assert kwargs["store"] is False
         request = json.loads(kwargs["input"][1]["content"])
         case = self.by_question[request["question"]]
         assert request["answer_language"] == case.language
@@ -255,9 +259,12 @@ class ProviderFixture:
 def post_case(origin, case):
     data = {"question": case.question, "language": case.language}
     request = Request(
-        f"{origin}/api/answer",
+        f"{origin}/api/answer?privacy_probe={PRIVATE_URL}",
         data=json.dumps(data).encode(),
-        headers={"Content-Type": "application/json"},
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {PRIVATE_SECRET}",
+        },
         method="POST",
     )
     return request_json(request, timeout=180)
@@ -266,10 +273,14 @@ def post_case(origin, case):
 def request_json(request, *, timeout):
     try:
         with urlopen(request, timeout=timeout) as response:
-            return response.status, json.load(response)
+            return (
+                response.status,
+                json.load(response),
+                response.headers["X-Request-ID"],
+            )
     except HTTPError as error:
         with error:
-            return error.code, json.load(error)
+            return error.code, json.load(error), error.headers["X-Request-ID"]
 
 
 def check_result(case, status, payload, fixture):
@@ -327,7 +338,9 @@ def running_server():
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
         app = main.create_app(admit_request=lambda _request_id: None)
-        server = uvicorn.Server(uvicorn.Config(app, log_level="warning"))
+        server = uvicorn.Server(
+            uvicorn.Config(app, log_level="info", access_log=False, use_colors=False)
+        )
         thread = threading.Thread(
             target=server.run, kwargs={"sockets": [listener]}, daemon=True
         )
@@ -348,13 +361,21 @@ def running_server():
 def check_probes(origin, *, ready):
     expected_readiness = (200, "ready") if ready else (503, "not_ready")
     for route, expected in (("/healthz", (200, "ok")), ("/readyz", expected_readiness)):
-        status, payload = request_json(f"{origin}{route}", timeout=10)
+        status, payload, _ = request_json(f"{origin}{route}", timeout=10)
         expected_status, expected_state = expected
         assert (status, payload) == (expected_status, {"status": expected_state}), route
 
 
 def run_smoke():
-    resources = load_answer_resources(Path.cwd(), "a", corpus_version="v2")
+    corpus_root = main.demo_corpus_root()
+    resources = load_answer_resources(corpus_root, "a", corpus_version="v2")
+    assert len(resources["rows"]) == resources["vector_index"].ntotal == 579
+    fingerprint = resources["input_manifest"]["input_fingerprint"]
+    assert (
+        fingerprint
+        == "ade0903da28b00ef3f576149d2d77cc7ebf52b3cdb28ec4243960d72d4edb8cd"
+    )
+    print(f"PASS frozen Corpus v2: 579 rows, input_fingerprint={fingerprint}")
     fixture = ProviderFixture(resources)
     real_rerank_factory = main.load_rerank_operation
     rerank_runs = []
@@ -390,9 +411,11 @@ def run_smoke():
         print("PASS health and readiness: HTTP 200 with zero provider calls")
 
         for case in CASES:
-            status, payload = post_case(origin, case)
+            status, payload, request_id = post_case(origin, case)
             assert case.question in fixture.generated, (case.name, status, payload)
             check_result(case, status, payload, fixture.generated[case.question])
+            assert request_id
+            print(f"TRACE {case.name}: request_id={request_id}")
 
         questions = [case.question for case in CASES]
         assert fixture.embedding_calls == questions
@@ -403,6 +426,7 @@ def run_smoke():
         for load, retrieval in zip(
             loads.call_args_list, retrievals.call_args_list, strict=True
         ):
+            assert load.args[0] == corpus_root
             assert load.args[1] == "a"
             assert load.kwargs["corpus_version"] == "v2"
             assert retrieval.kwargs["retrieval_path"] == "reranked"
@@ -410,14 +434,31 @@ def run_smoke():
 
         fixture.full_input_tokens = 16_001
         with patch.object(fixture, "generate", wraps=fixture.generate) as generate:
-            status, payload = post_case(origin, CASES[0])
+            status, payload, request_id = post_case(origin, CASES[0])
             assert status == 503, (status, payload)
             assert set(payload) == {"error"}
             assert set(payload["error"]) == {"code", "request_id"}
             assert payload["error"]["code"] == "service_unavailable"
-            assert payload["error"]["request_id"].strip()
+            assert request_id and payload["error"]["request_id"] == request_id
             generate.assert_not_called()
         print("PASS generation input limit: HTTP 503 with zero generation calls")
+        assert fixture.embedding_calls == [*questions, CASES[0].question]
+        assert not (main.ROOT / "data/derived/embedding-cache.v1").exists()
+        assert not (main.ROOT / "data/eval/results/api-usage.v1.jsonl").exists()
+        print(
+            "PASS repeated question: fresh embedding with no disk cache or usage ledger"
+        )
+
+        with patch.object(
+            runtime, "answer_question", side_effect=LookupError(PRIVATE_EXCEPTION)
+        ):
+            status, payload, request_id = post_case(origin, CASES[0])
+        assert status == 503
+        assert payload == {
+            "error": {"code": "service_unavailable", "request_id": request_id}
+        }
+        assert request_id
+        print(f"PASS unexpected exception: HTTP 503, request_id={request_id}")
 
     print(f"{len(CASES)} cases passed through HTTP and Corpus v2 / A/Reranked offline")
 
@@ -432,13 +473,15 @@ def run_unready_smoke():
         running_server() as origin,
     ):
         check_probes(origin, ready=False)
-        status, payload = post_case(origin, CASES[0])
+        status, payload, request_id = post_case(origin, CASES[0])
         assert status == 503, (status, payload)
         assert set(payload) == {"error"}
         assert set(payload["error"]) == {"code", "request_id"}
         assert payload["error"]["code"] == "service_unavailable"
-        assert payload["error"]["request_id"].strip()
-        load_resources.assert_called_once_with(main.ROOT, "a", corpus_version="v2")
+        assert request_id and payload["error"]["request_id"] == request_id
+        load_resources.assert_called_once_with(
+            main.demo_corpus_root(), "a", corpus_version="v2"
+        )
         answer.assert_not_called()
         provider_client.assert_not_called()
 

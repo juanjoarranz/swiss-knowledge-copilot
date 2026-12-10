@@ -1,3 +1,4 @@
+from knowledge_copilot.generation.tracing import trace_stage
 from knowledge_copilot.retrieval.filters import select_eligible_rows
 from knowledge_copilot.retrieval.hybrid import retrieve_candidates
 from knowledge_copilot.retrieval.keyword import search_bm25
@@ -136,18 +137,19 @@ def retrieve_answer_candidates(
             "eligible_count": len(eligible_rows_positions),
         }
 
-    retrieved_candidates = retrieve_candidates(
-        rows,
-        keyword_index,
-        vector_index,
-        question,
-        query_embedding,
-        doc_id=doc_id,
-        language=source_language,
-        publisher=publisher,
-        k=branch_k,
-        rank_constant=rrf_rank_constant,
-    )
+    with trace_stage("retrieval"):
+        retrieved_candidates = retrieve_candidates(
+            rows,
+            keyword_index,
+            vector_index,
+            question,
+            query_embedding,
+            doc_id=doc_id,
+            language=source_language,
+            publisher=publisher,
+            k=branch_k,
+            rank_constant=rrf_rank_constant,
+        )
 
     if retrieval_path == "rrf":
         rrf_result = retrieved_candidates["rrf"]
@@ -155,7 +157,6 @@ def retrieve_answer_candidates(
         # [ ("r01", 0.03278688524590164), ("r03", 0.03200204813108039), ("r02", 0.016129032258064516), ("r04", 0.015625) ]
         rrf_candidates = []
         for retrieval_id, score in rrf_result:
-
             row = next(row for row in rows if row["retrieval_id"] == retrieval_id)
             rrf_candidates.append({**row, "score": score})
 
@@ -170,7 +171,8 @@ def retrieve_answer_candidates(
 
         reranked_candidates = []
         if len(retrieved_candidates["rrf"]) >= 1:
-            reranked_result = rerank(question, rows, retrieved_candidates["rrf"])
+            with trace_stage("reranking"):
+                reranked_result = rerank(question, rows, retrieved_candidates["rrf"])
             reranked_candidates = reranked_result
 
         return {

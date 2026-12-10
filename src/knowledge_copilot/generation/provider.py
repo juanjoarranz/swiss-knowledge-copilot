@@ -40,6 +40,7 @@ def request_generation_once(
     max_output_tokens=2048,
     max_input_tokens=None,
     final_evaluation=False,
+    cache_generation_prompt: bool = True,
 ) -> Response:
     """Check the budget, generate once, and record usage before returning.
 
@@ -58,6 +59,10 @@ def request_generation_once(
             existing input checks.
         final_evaluation: Whether the budget check may use the final evaluation
             reserve. Must be a boolean.
+        cache_generation_prompt: When True (default), omits explicit prompt
+            cache options so evaluation flows keep their default caching
+            behavior. When False, sets ``prompt_cache_options={"mode": "explicit"}``
+            to disable implicit prompt caching.
 
     Returns:
         The original SDK Response with status completed and valid usage, after
@@ -100,6 +105,9 @@ def request_generation_once(
     if not isinstance(final_evaluation, bool):
         raise ValueError("final_evaluation must be a boolean")  # noqa: TRY004
 
+    if not isinstance(cache_generation_prompt, bool):
+        raise ValueError("cache_generation_prompt must be a boolean")  # noqa: TRY004
+
     if not isinstance(text_format, dict) or "name" not in text_format:
         raise ValueError("text_format must be a dictionary containing a 'name' key")
     validate_nonempty_string(
@@ -130,6 +138,20 @@ def request_generation_once(
 
     # Submit a LLM request
     # ---------------------------------------------
+    request_parameters = {
+        "model": MODEL,
+        "input": messages,
+        "reasoning": {"effort": "none"},
+        "text": {"format": text_format},
+        "max_output_tokens": max_output_tokens,
+        "truncation": "disabled",
+        "store": False,
+        "service_tier": "default",
+        "timeout": 30.0,
+    }
+    if not cache_generation_prompt:
+        request_parameters["prompt_cache_options"] = {"mode": "explicit"}
+
     response = None
     provider_error = None
     request_started = perf_counter()
@@ -137,17 +159,7 @@ def request_generation_once(
         # Record that a provider API has started
         mark_usage_call_started()
 
-        response = client.responses.create(
-            model=MODEL,
-            input=messages,
-            reasoning={"effort": "none"},
-            text={"format": text_format},
-            max_output_tokens=max_output_tokens,
-            truncation="disabled",
-            store=False,
-            service_tier="default",
-            timeout=30.0,
-        )
+        response = client.responses.create(**request_parameters)
     except OpenAIError as error:
         provider_error = error
     response_duration = (perf_counter() - request_started) * 1000
@@ -192,17 +204,6 @@ def request_generation_once(
             cache_write_tokens = None
 
     # request_sha256 calculation
-    request_parameters = {
-        "model": MODEL,
-        "input": messages,
-        "reasoning": {"effort": "none"},
-        "text": {"format": text_format},
-        "max_output_tokens": max_output_tokens,
-        "truncation": "disabled",
-        "store": False,
-        "service_tier": "default",
-        "timeout": 30.0,
-    }
     request_json = json.dumps(
         request_parameters, ensure_ascii=False, sort_keys=True, separators=(",", ":")
     ).encode("utf-8")

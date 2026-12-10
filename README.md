@@ -23,6 +23,24 @@ uv run --locked --extra reranking `
     python scripts/answer_question.py --help
 ```
 
+## Build the demo container
+
+With the frozen raw and derived Corpus v2 files available locally, prepare the
+named Docker context from the recorded build inputs in Git history:
+
+```powershell
+$provenance = '.scratch/flagship-v1-public-demo/corpus-provenance'
+
+uv run --locked python scripts/prepare_demo_corpus_provenance.py --output $provenance
+
+docker build --build-context "corpus-provenance=$provenance" `
+    --tag swiss-knowledge-copilot:local .
+```
+
+The image installs the current application dependencies with the root lockfile.
+Its separate Corpus directory contains the frozen artifacts and the exact build
+inputs required to verify their original hashes.
+
 ## Environment and answering
 
 The measured development runtime is Python 3.13.17. Install the locked project, development tools and optional reranker backend with:
