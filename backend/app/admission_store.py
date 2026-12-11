@@ -375,3 +375,7 @@ class TableAdmissionStore:
         raise AdmissionUnavailable(
             "Reconciliation version conflict persisted after retries"
         )
+
+    def check_readiness(self) -> None:
+        """Verify that the shared quota state exists and can be read."""
+        self._read_state()

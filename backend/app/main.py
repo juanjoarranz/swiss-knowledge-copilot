@@ -2,7 +2,7 @@ import json
 import logging
 import os
 from collections.abc import Callable
-from contextlib import asynccontextmanager
+from contextlib import ExitStack, asynccontextmanager
 from pathlib import Path
 from time import perf_counter
 from typing import Protocol
@@ -33,6 +33,7 @@ from .admission import AdmissionDenied
 from .admission_budget import usd_to_micros
 from .admission_store import AdmissionUnavailable
 from .api import create_router
+from .azure_admission import open_azure_admission
 
 # This module lives at <project_root>/backend/app/main.py, so the resolved
 # parents are:
@@ -442,17 +443,45 @@ def create_app(
     release_id = os.getenv("DEMO_RELEASE_ID", "local").strip() or "local"
     readiness_check = check_readiness or default_check_readiness
     is_ready = False
+    # Admission callables are populated only after startup succeeds.
+    active_admit: Callable[[str], int | None] | None = None
+    active_reconcile: ReconcileRequest | None = None
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
-        nonlocal is_ready
+        nonlocal is_ready, active_admit, active_reconcile
         is_ready = False
-        try:
-            readiness_check()
-            is_ready = True
-        except Exception as exc:  # noqa: BLE001 - Keep app live on readiness failure.
-            logger.error("Readiness check failed: %s", type(exc).__name__)
-        yield
+        active_admit = None
+        active_reconcile = None
+        with ExitStack() as stack:
+            try:
+                readiness_check()
+                if admit_request is not None:
+                    # Reuse the admission and reconciliation functions supplied by the caller.
+                    active_admit = admit_request
+                    active_reconcile = reconcile_request
+                else:
+                    # Keep Azure admission resources open until the application lifespan ends.
+                    active_admit, active_reconcile = stack.enter_context(
+                        open_azure_admission(
+                            max_input_tokens=MAX_INPUT_TOKENS,
+                            max_output_tokens=MAX_OUTPUT_TOKENS,
+                        )
+                    )
+                is_ready = True
+            except Exception as exc:  # noqa: BLE001 - Keep app live on readiness failure.
+                # Leave the app running, but prevent it from processing requests.
+                active_admit = None
+                active_reconcile = None
+                logger.error("Readiness check failed: %s", type(exc).__name__)
+
+            try:
+                yield
+            finally:
+                # Clear runtime state and close context-managed resources during shutdown.
+                is_ready = False
+                active_admit = None
+                active_reconcile = None
 
     app = FastAPI(
         title="Swiss Knowledge Copilot API",
@@ -495,16 +524,20 @@ def create_app(
         app.add_exception_handler(exc_type, handle_core_error)
 
     def check_is_ready():
-        return is_ready and admit_request is not None
+        return is_ready and active_admit is not None
 
     def answer_if_ready(request: Request, question, language) -> AnswerResult:
         if not check_is_ready():
             raise AdmissionUnavailable("The answer service is not ready")
 
+        admit = active_admit
+        if admit is None:
+            raise AdmissionUnavailable("The answer service is not ready")
+
         trace = request.state.api_trace
         request_id = request.state.request_id
         try:
-            reserved_micros = admit_request(request_id)
+            reserved_micros = admit(request_id)
 
         except AdmissionDenied as exc:
             trace["admission"] = "denied"
@@ -546,7 +579,7 @@ def create_app(
                 return result
 
             finally:
-                if reconcile_request is not None:
+                if active_reconcile is not None:
                     confirmed_cost_usd = usage.confirmed_cost_usd()
                     actual_micros = (
                         None
@@ -556,7 +589,7 @@ def create_app(
                     trace["actual_micros"] = actual_micros
 
                     try:
-                        reconcile_request(request_id, actual_micros=actual_micros)
+                        active_reconcile(request_id, actual_micros=actual_micros)
 
                     except AdmissionUnavailable as exc:
                         # The amount may be known, but the table update could not be confirmed

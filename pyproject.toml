@@ -10,6 +10,7 @@ requires-python = ">=3.13"
 dependencies = [
     "azure-core>=1.41.0",
     "azure-data-tables>=12.7.0",
+    "azure-identity>=1.27.1",
     "certifi>=2026.10.19",
     "faiss-cpu>=1.15.1",
     "fastapi>=0.165.0",
