@@ -2,20 +2,26 @@
 
 import argparse
 import json
+import os
 import re
 import socket
 import threading
 import time
 from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from types import SimpleNamespace
+from unittest import TestCase
 from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 import uvicorn
+from azure.core.exceptions import ServiceRequestError
+from fastapi.testclient import TestClient
 
 from backend.app import main
+from backend.app.admission_store import TableAdmissionStore
 from knowledge_copilot.generation import runtime
 from knowledge_copilot.generation.provider import MODEL
 from knowledge_copilot.generation.resources import load_answer_resources
@@ -490,12 +496,89 @@ def run_unready_smoke():
     )
 
 
+def run_fail_closed():
+    """Exercise isolated faults against the packaged API without live services."""
+    if not __debug__:
+        raise RuntimeError("Run without optimization")
+    print("Revision", os.getenv("CONTAINER_APP_REVISION", "local"))
+    case = next(c for c in CASES if c.status == "invalid")
+    fixture = ProviderFixture(
+        load_answer_resources(main.demo_corpus_root(), "a", corpus_version="v2")
+    )
+    table = Mock()
+    table.get_entity.side_effect = ServiceRequestError(PRIVATE_EXCEPTION)
+    store = TableAdmissionStore(
+        table, partition_key="demo", clock=lambda: datetime.now(UTC)
+    )
+
+    def reserve(request_id):
+        store.reserve(request_id, reservation_micros=4212, monthly_limit_micros=1000000)
+
+    def probe(admit, status, code, admission):
+        app = main.create_app(check_readiness=lambda: None, admit_request=admit)
+        with (
+            TestCase().assertLogs(main.logger, level="INFO") as logs,
+            TestClient(app) as client,
+        ):
+            response = client.post(
+                "/api/answer",
+                json={"question": case.question, "language": case.language},
+            )
+        rid = response.headers["X-Request-ID"]
+        assert rid and response.status_code == status, response.status_code
+        assert response.json() == {"error": {"request_id": rid, "code": code}}
+        messages = [record.getMessage() for record in logs.records]
+        for marker in (case.question, INVALID_QUOTE, PRIVATE_EXCEPTION, "Traceback"):
+            assert marker not in str(messages)
+        events = [json.loads(m) for m in messages if m.startswith("{")]
+        assert all(event["request_id"] == rid for event in events)
+        final = events.pop()
+        assert final["event"] == "api_request_completed"
+        assert final["admission"] == admission and final["answer_status"] is None
+        assert final["status_code"] == status and final["error_code"] == code
+        return rid, [(e["stage"], e["outcome"]) for e in events], messages
+
+    with patch.object(
+        main, "create_embedding_client", side_effect=fixture.client_factory
+    ) as factory:
+        rid, stages, messages = probe(
+            lambda _: None, 502, "invalid_upstream_answer", "admitted"
+        )
+        draft, passage = fixture.generated[case.question]
+        assert INVALID_QUOTE not in passage["text"]
+        assert draft["claims"][0]["text"] not in str(messages)
+        assert stages[-2:] == [("generation", "ok"), ("validation", "error")]
+        assert any("QuoteAlignmentError" in m for m in messages)
+        print(f"PASS invalid citation HTTP 502 validation=error request_id={rid}")
+
+        factory.reset_mock()
+        with patch.object(runtime, "answer_question") as core:
+            denied, stages, _ = probe(
+                reserve, 503, "service_unavailable", "unavailable"
+            )
+        assert denied != rid and not stages
+        table.get_entity.assert_called_once_with(partition_key="demo", row_key="state")
+        table.submit_transaction.assert_not_called()
+        core.assert_not_called()
+        factory.assert_not_called()
+        print(
+            f"PASS admission unavailable HTTP 503 zero provider calls request_id={denied}"
+        )
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
+        "--fail-closed", action="store_true", help="Check isolated faults"
+    )
+    modes.add_argument(
         "--expect-unready", action="store_true", help="Expect an incompatible artifact"
     )
-    if parser.parse_args().expect_unready:
+    args = parser.parse_args()
+    if args.fail_closed:
+        run_fail_closed()
+    elif args.expect_unready:
         run_unready_smoke()
     else:
         run_smoke()
