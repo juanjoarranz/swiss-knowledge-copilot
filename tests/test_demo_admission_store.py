@@ -30,6 +30,7 @@ class FakeTable:
         self.state = {
             "PartitionKey": PARTITION,
             "RowKey": "state",
+            "suspended": False,
             "last_admitted_at": "",
             "minute_requests": 0,
             "day_requests": 0,
@@ -362,3 +363,54 @@ def test_inconsistent_monthly_state_never_releases_allowance(pending_reservation
     assert table.submissions == 1
     assert table.state["monthly_committed_micros"] == 50
     assert "actual_micros" not in table.reservations["reservation-request-1"]
+
+
+@pytest.mark.parametrize("value", [None, 0, 1, "false", "true"])
+def test_suspension_requires_a_boolean_on_every_reservation(value):
+    table = FakeTable()
+    store = store_for(table)
+    store.check_readiness()
+    table.state["suspended"] = value
+    with pytest.raises(admission_store.AdmissionUnavailable):
+        reserve(store, "invalid")
+    assert table.submissions == 0
+    assert not table.reservations
+
+
+def test_suspension_wins_a_race_with_an_uncommitted_reservation():
+    table = FakeTable()
+
+    def pause():
+        table.state["suspended"] = True
+        table.etag = "operator-pause"
+
+    table.after_next_read["state"] = pause
+    with pytest.raises(admission_store.AdmissionUnavailable):
+        reserve(store_for(table), "contender")
+    assert table.submissions == 1
+    assert table.state["suspended"] is True
+    assert table.state["last_admitted_at"] == ""
+    assert table.state["minute_requests"] == table.state["day_requests"] == 0
+    assert table.state["monthly_committed_micros"] == 0
+    assert not table.reservations
+
+
+def test_suspension_preserves_settlement_and_remaining_quota(pending_reservation):
+    table, store = pending_reservation
+    table.state["suspended"] = True
+    table.etag = "operator-pause"
+    store.check_readiness()
+    before = table.state.copy()
+    with pytest.raises(admission_store.AdmissionUnavailable):
+        reserve(store, "blocked", amount=10)
+    assert table.state == before
+    assert table.submissions == 1
+    store.reconcile("request-1", actual_micros=25)
+    assert table.state == {**before, "monthly_committed_micros": 25}
+    assert table.reservations["reservation-request-1"]["actual_micros"] == 25
+    table.state["suspended"] = False
+    table.etag = "operator-resume"
+    reserve(store, "resumed", amount=10)
+    assert table.state["day_requests"] == 2
+    assert table.state["monthly_committed_micros"] == 35
+    assert set(table.reservations) == {"reservation-request-1", "reservation-resumed"}

@@ -31,7 +31,7 @@ from knowledge_copilot.retrieval.embeddings import create_embedding_client
 
 from .admission import AdmissionDenied
 from .admission_budget import usd_to_micros
-from .admission_store import AdmissionUnavailable
+from .admission_store import AdmissionSuspended, AdmissionUnavailable
 from .api import create_router
 from .azure_admission import open_azure_admission
 
@@ -544,6 +544,11 @@ def create_app(
             if exc.reason in ("minute_limit", "daily_limit", "monthly_allowance"):
                 trace["quota_reason"] = exc.reason
             raise  # Let the error handler return HTTP 429
+
+        except AdmissionSuspended:
+            trace["admission"] = "suspended"
+            raise  # Let the error handler return HTTP 503
+
         except AdmissionUnavailable:
             trace["admission"] = "unavailable"
             raise  # Let the error handler return HTTP 503

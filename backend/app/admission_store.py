@@ -24,6 +24,10 @@ class AdmissionUnavailable(Exception):
         self.reason = reason
 
 
+class AdmissionSuspended(AdmissionUnavailable):
+    """Raised when an operator has suspended new paid requests."""
+
+
 class TableAdmissionStore:
     """Azure Table Storage-backed store for atomic quota reservations.
 
@@ -53,13 +57,14 @@ class TableAdmissionStore:
         self.partition_key = partition_key
         self.clock = clock
 
-    def _read_state(self) -> tuple[UsageState, str]:
-        """Read and validate the shared ``state`` row and its ETag.
+    def _read_state(self) -> tuple[UsageState, str, bool]:
+        """Read and validate the shared ``state`` row, its ETag and its flag.
 
         Returns:
-            A ``(usage_state, etag)`` tuple representing the current persisted
-            usage counters and the concrete ETag required for optimistic
-            concurrency on the next update.
+            A ``(usage_state, etag, suspended)`` tuple representing the current
+            persisted usage counters, the concrete ETag required for optimistic
+            concurrency on the next update, and the ``suspended`` boolean
+            indicating whether admission is currently suspended.
 
         Raises:
             AdmissionUnavailable: If the row is missing, unreadable, has an
@@ -75,6 +80,10 @@ class TableAdmissionStore:
             etag = entity.metadata["etag"]
             if not isinstance(etag, str) or etag.strip() in {"", "*"}:
                 raise ValueError("Invalid usage state ETag")
+
+            suspended = entity["suspended"]
+            if not isinstance(suspended, bool):
+                raise TypeError("Suspended must be a boolean")
 
             counters = {
                 "minute_requests": entity["minute_requests"],
@@ -100,7 +109,11 @@ class TableAdmissionStore:
                 if last_admitted_at.utcoffset() is None:
                     raise ValueError("Usage state timestamp must include a timezone")
 
-            return UsageState(last_admitted_at=last_admitted_at, **counters), etag
+            return (
+                UsageState(last_admitted_at=last_admitted_at, **counters),
+                etag,
+                suspended,
+            )
 
         except (AzureError, AttributeError, KeyError, TypeError, ValueError) as exc:
             raise AdmissionUnavailable("Cannot read a valid usage state") from exc
@@ -114,6 +127,13 @@ class TableAdmissionStore:
         current clock time, and commits both the ``reservation-<request_id>``
         row and the updated ``state`` row in one entity-group transaction.
 
+        The shared ``state`` row also carries the ``suspended`` flag. It is
+        introduced and validated as part of the state read: it must be a
+        boolean, otherwise the state is considered invalid and the request
+        fails closed with :class:`AdmissionUnavailable`. When the validated
+        flag is ``True``, admission is refused with :class:`AdmissionSuspended`
+        before any quota is evaluated or reserved.
+
         Retries up to ``MAX_ATTEMPTS`` times only on a confirmed optimistic
         concurrency conflict (HTTP 412 on the second transaction operation).
 
@@ -126,14 +146,21 @@ class TableAdmissionStore:
                 micro-units.
 
         Raises:
+            AdmissionSuspended: If the shared state row is flagged as
+                suspended, so no paid request is admitted.
             AdmissionDenied: Propagated from ``reserve_usage`` when a minute,
                 daily, or monthly quota limit is exceeded.
-            AdmissionUnavailable: If the stored state is missing/invalid, the
-                request ID already exists, an Azure or confirmation error
-                occurs, or ETag conflicts persist after all retry attempts.
+            AdmissionUnavailable: If the stored state is missing/invalid
+                (including a non-boolean ``suspended`` flag), the request ID
+                already exists, an Azure or confirmation error occurs, or
+                ETag conflicts persist after all retry attempts.
         """
         for attempt in range(MAX_ATTEMPTS):
-            usage_state, etag = self._read_state()
+            usage_state, etag, suspended = self._read_state()
+
+            if suspended:
+                raise AdmissionSuspended("Paid requests are suspended")
+
             # Re-evaluate the policy with a fresh clock reading on every attempt
             # so retries reflect both the latest state and the current time.
             new_state = reserve_usage(
@@ -247,7 +274,8 @@ class TableAdmissionStore:
 
         reservation_key = f"reservation-{request_id}"
         for _ in range(MAX_ATTEMPTS):
-            usage_state, state_etag = self._read_state()
+            # Previously admitted requests must settle even while admission is suspended.
+            usage_state, state_etag, _ = self._read_state()
 
             try:
                 entity = self.table.get_entity(

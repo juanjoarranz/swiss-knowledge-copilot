@@ -1,5 +1,7 @@
 """Exercise the deployed admission wiring with an offline Azure Table client."""
 
+import json
+import logging
 from types import SimpleNamespace
 from unittest.mock import MagicMock, Mock
 
@@ -36,6 +38,7 @@ def sdk(monkeypatch):
         "state": {
             "PartitionKey": PARTITION,
             "RowKey": "state",
+            "suspended": False,
             "last_admitted_at": "",
             "minute_requests": 0,
             "day_requests": 0,
@@ -206,3 +209,46 @@ def test_offline_injection_retains_precedence_over_azure_configuration(sdk):
     request_id = response.headers["X-Request-ID"]
     admit.assert_called_once_with(request_id)
     reconcile.assert_called_once_with(request_id, actual_micros=0)
+
+
+def test_suspension_missing_at_startup_fails_closed(sdk):
+    del sdk.rows["state"]["suspended"]
+    with TestClient(default_app(sdk)) as client:
+        assert client.get("/healthz").status_code == 200
+        assert client.get("/readyz").status_code == 503
+        assert client.post("/api/answer", json=QUESTION).status_code == 503
+    sdk.table.submit_transaction.assert_not_called()
+    sdk.answer.assert_not_called()
+
+
+def test_suspension_blocks_only_new_work_and_is_visible_in_traces(sdk, caplog):
+    caplog.set_level(logging.INFO, logger="uvicorn.error")
+    with TestClient(default_app(sdk)) as client:
+        sdk.rows["state"]["suspended"] = True
+        assert client.get("/healthz").status_code == 200
+        assert client.get("/readyz").status_code == 200
+        response = client.post("/api/answer", json=QUESTION)
+        assert response.status_code == 503
+        rid = response.headers["X-Request-ID"]
+        assert rid
+        assert response.json() == {
+            "error": {"code": "service_unavailable", "request_id": rid}
+        }
+        sdk.table.submit_transaction.assert_not_called()
+        sdk.answer.assert_not_called()
+        events = [
+            json.loads(record.getMessage())
+            for record in caplog.records
+            if record.getMessage().startswith("{") and rid in record.getMessage()
+        ]
+        (event,) = events
+        assert event["event"] == "api_request_completed"
+        assert event["request_id"] == rid
+        assert event["admission"] == "suspended"
+        assert event["quota_reason"] is None
+        assert event["reserved_micros"] is None
+        assert event["reconciliation"] == "not_attempted"
+        sdk.rows["state"]["suspended"] = False
+        assert client.post("/api/answer", json=QUESTION).status_code == 200
+        sdk.answer.assert_called_once()
+        assert sdk.rows["state"]["day_requests"] == 1
