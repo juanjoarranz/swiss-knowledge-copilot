@@ -2,7 +2,9 @@
 
 Auditable Knowledge Copilot for Swiss Organizations: a RAG system that answers questions about a bounded public corpus of Swiss and EU AI-governance documents with evidence-backed, auditable answers.
 
-The local terminal application now supports independent English and French questions, BM25/vector/RRF retrieval, optional local multilingual reranking and structured cited generation. It returns a complete answer, a partial answer or Abstention. Formal answer-quality evaluation and final retrieval selection remain pending.
+The local terminal application supports independent English and French questions, BM25/vector/RRF retrieval, optional local multilingual reranking and structured cited generation. It returns a complete answer, a partial answer or Abstention. The [Build 13 evaluation](docs/evaluation/build-13-final-report.md) records the retrieval selection and exploratory answer-quality results.
+
+The React and FastAPI demo remains restricted to approved users. The [Checkpoint 2 staging report](docs/evaluation/checkpoint-2-restricted-staging.md) covers the tested releases, rollback rehearsal and cost scenarios behind the decision to hold public interactive access.
 
 ## Local checks
 
