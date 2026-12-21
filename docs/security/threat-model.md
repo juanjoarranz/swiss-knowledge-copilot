@@ -16,7 +16,9 @@ The trust boundaries (TB) and local checks (TC) appear in `docs/security/data-fl
 
 Shared quotas and persistent reservations limit paid work. In staging, four concurrent attempts produced three admissions and one rejection. Suspending admission also blocked the next question before retrieval or generation.
 
-Rejected requests still consume infrastructure resources. Under the measured staging workload, the monthly forecast with the full provider allowance was EUR 15.85. A sustained-traffic scenario without subscription grants projected EUR 29.34 against a combined ceiling of EUR 25. Both figures are projections. The project still needs evidence that public traffic costs can be contained and that an operator can respond in time.
+Rejected requests still consume infrastructure resources. The [staging forecast](../evaluation/checkpoint-2-restricted-staging.md#monthly-cost-decision) projected EUR 15.85 per month at the measured workload and EUR 29.34 under stress without subscription grants. The original EUR 25 ceiling is now the monthly target. The approved maxima are EUR 35 for Azure, EUR 5 for the provider and EUR 40 combined.
+
+The proposed entry page automatically checks readiness, so a visit can start a replica before anyone asks a question. Under the same stress assumptions, eight additional isolated starts per day at seven replica-minutes each would raise Azure spending to EUR 35.65 and combined spending to EUR 36.85. Azure alone would exceed its maximum. Actual public runtime and the time an operator needs to stop excess spending remain unverified.
 
 ### T-02. Prompt injection: Medium
 
