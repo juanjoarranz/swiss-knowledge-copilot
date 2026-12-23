@@ -57,7 +57,7 @@ class TableAdmissionStore:
         self.partition_key = partition_key
         self.clock = clock
 
-    def _read_state(self) -> tuple[UsageState, str, bool]:
+    def read_state(self) -> tuple[UsageState, str, bool]:
         """Read and validate the shared ``state`` row, its ETag and its flag.
 
         Returns:
@@ -156,7 +156,7 @@ class TableAdmissionStore:
                 ETag conflicts persist after all retry attempts.
         """
         for attempt in range(MAX_ATTEMPTS):
-            usage_state, etag, suspended = self._read_state()
+            usage_state, etag, suspended = self.read_state()
 
             if suspended:
                 raise AdmissionSuspended("Paid requests are suspended")
@@ -275,7 +275,7 @@ class TableAdmissionStore:
         reservation_key = f"reservation-{request_id}"
         for _ in range(MAX_ATTEMPTS):
             # Previously admitted requests must settle even while admission is suspended.
-            usage_state, state_etag, _ = self._read_state()
+            usage_state, state_etag, _ = self.read_state()
 
             try:
                 entity = self.table.get_entity(
@@ -406,4 +406,4 @@ class TableAdmissionStore:
 
     def check_readiness(self) -> None:
         """Verify that the shared quota state exists and can be read."""
-        self._read_state()
+        self.read_state()
