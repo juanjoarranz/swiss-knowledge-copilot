@@ -4,6 +4,8 @@ Swiss Knowledge Copilot answers one question at a time in English or French usin
 
 **Staging requires a Microsoft Entra ID sign-in.** An external provider processes the question even though document search runs locally. Visitors should leave out personal and confidential information.
 
+The diagram covers the question-answering service. The [planned static preview](../operations/release-decision.md) serves reviewed examples and citations from files. Browsing it sends no question, readiness probe or other request to the RAG service. Before live release, document the actual hosting and routing boundaries, including which services receive request metadata and how long they retain it.
+
 ## Where data crosses a boundary
 
 ![Four boundaries connect the client, admission store, model provider and telemetry to the service. Two local checks protect prompt construction and answer validation.](assets/trust-boundaries.png)

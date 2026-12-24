@@ -160,7 +160,7 @@ Expect `suspended=true`. Repeat [Inspect current state](#inspect-current-state) 
 
 ## Contain an overrun
 
-1. Restrict direct backend access. If the static entry is deployed, disable automatic readiness requests and redirects. Offer the recorded walkthrough if available. A visit can start a replica before the visitor asks a question.
+1. Restrict direct backend access, including alternate hostnames. Once the [public preview](release-decision.md) is deployed, keep the static content available and switch off live launches. Verify that even an old bookmark cannot reach the live service. Hiding a link alone leaves the backend exposed.
 2. [Suspend new paid work](#suspend-new-paid-work) on each affected store. If a pause cannot be confirmed, keep access blocked and continue shutdown.
 3. Use the Azure Container Apps [Stop operation](https://learn.microsoft.com/en-us/rest/api/resource-manager/containerapps/container-apps/stop?view=rest-resource-manager-containerapps-2025-07-01) for each affected app, including staging when needed. Check that `properties.runningStatus` reaches `Stopped` and verify that replicas cease running. Escalate an unconfirmed stop. Preserve rollback artifacts, credentials and accounting records.
 4. Inspect in-flight work, outstanding reservations and residual charges. Container Registry can continue billing while provisioned. Check storage, secret operations, monitoring and other resources as billing data arrives. Record when the stop was confirmed and when the spending trend was last checked.
@@ -184,7 +184,9 @@ Expect `suspended=true`. Repeat [Inspect current state](#inspect-current-state) 
 }
 ```
 
-Expect `suspended=false`. Inspect the state again, compare the commitment with intervening usage and record the recovery time. Quota limits still apply. Keep staging restricted until a separate public release decision.
+Expect `suspended=false`. Inspect the state again, compare the commitment with intervening usage and record the recovery time. Quota limits still apply. Keep staging restricted. Resuming admission never authorizes a public launch.
+
+For the planned Checkpoint 4 service, keep public traffic blocked until the operator verifies fresh monitoring data, remaining budget, routing controls and recovery approval. Restore live access last and check the preview fallback. Automated shutdown and public recovery still require a rehearsal.
 
 ## Incident record and evidence limits
 

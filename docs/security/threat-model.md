@@ -18,7 +18,9 @@ Shared quotas and persistent reservations limit paid work. In staging, four conc
 
 Rejected requests still consume infrastructure resources. The [staging forecast](../evaluation/checkpoint-2-restricted-staging.md#monthly-cost-decision) projected EUR 15.85 per month at the measured workload and EUR 29.34 under stress without subscription grants. The original EUR 25 ceiling is now the monthly target. The approved maxima are EUR 35 for Azure, EUR 5 for the provider and EUR 40 combined.
 
-The proposed entry page automatically checks readiness, so a visit can start a replica before anyone asks a question. Under the same stress assumptions, eight additional isolated starts per day at seven replica-minutes each would raise Azure spending to EUR 35.65 and combined spending to EUR 36.85. Azure alone would exceed its maximum. Actual public runtime and the time an operator needs to stop excess spending remain unverified.
+The original prototype checked readiness on page load. Under the same stress assumptions, eight additional isolated starts per day at seven replica-minutes each would raise Azure spending to EUR 35.65 and combined spending to EUR 36.85. Azure alone would exceed its maximum.
+
+The [selected design](../operations/release-decision.md) keeps preview visits static. Only an explicit live launch would start readiness checks. Direct HTTP requests and repeated launches could still keep replicas running. Verify traffic limits on every route to the origin, measure replica time and rehearse automatic containment before opening the service. The earlier scenario illustrates exposure under stress. Public traffic and shutdown costs remain unmeasured.
 
 ### T-02. Prompt injection: Medium
 
@@ -48,6 +50,6 @@ An authentic quotation can still support only part of a claim. For example, a re
 
 The live English and French review and isolated failure probes ran on an earlier staging build. The later candidate demonstrated admission controls, replica replacement and a configuration rollback using the same image. The full live quality review was not repeated after restoration.
 
-The project must establish which results carry forward. Until all seven checks pass and the owner approves live access, staging remains restricted. The planned public demonstration is a recorded walkthrough and a case study.
+The project must establish which results carry forward. Staging stays restricted. The planned public preview includes a recorded walkthrough, a case study and reviewed examples. Public inference requires all seven checks to pass and explicit owner approval.
 
 The staging measurements and evaluation limitations are documented in `docs/evaluation/checkpoint-2-restricted-staging.md` and `docs/evaluation/build-13-final-report.md`.
