@@ -48,7 +48,7 @@ flowchart TD
 
 | Delivery | Visitor experience | What starts the RAG service |
 | --- | --- | --- |
-| Checkpoint 3 · Static preview | Watch a 2–5 minute walkthrough, read Case Study 1 and explore reviewed English and French examples with their citations and source passages. No account or access request. | Nothing. The preview uses static files only. |
+| Checkpoint 3 · Static preview | Watch a 2–5 minute walkthrough, read [Case Study 1](../case-studies/case-study-1.md) and explore reviewed English and French examples with their citations and source passages. No account or access request. | Nothing. The preview uses static files only. |
 | Checkpoint 4 · Live service, subject to approval | Choose **Try the live Copilot**, ask an independent question in English or French and inspect the evidence. No account, application form or individual approval. | The visitor chooses live mode. Startup and readiness checks then run automatically with a time limit. |
 
 Label each example as a previously generated result from the real pipeline. Publish only reviewed material cleared for redistribution. Keep the preview available during a live outage, maintenance or quota exhaustion. If the availability signal is missing or stale, offer the preview only. The service must enforce restrictions independently of the link.
