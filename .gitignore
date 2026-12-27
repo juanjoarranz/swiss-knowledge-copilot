@@ -53,3 +53,6 @@ data/derived/
 
 # Raw development captures include supplied Corpus text; keep compact summaries tracked.
 data/eval/results/generation-smokes/
+
+# Walkthrough video is published from the local release bundle.
+preview/assets/video/*.mp4

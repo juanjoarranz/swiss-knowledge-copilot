@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Swiss Knowledge Copilot · Juanjo Arranz (AI Engineering Portfolio)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <a class="brand-group" href="#top" aria-label="Swiss Knowledge Copilot, back to top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#d82c3d"/>
+          <path fill="#ffffff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Swiss Knowledge Copilot</span>
+          <span class="brand-sub">by Juanjo Arranz · AI Engineer</span>
+        </span>
+      </a>
+
+      <div class="header-nav">
+        <nav class="section-links" aria-label="Page sections">
+          <a href="#preview">Explorer</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#case-study">Case Study</a>
+          <a href="#author">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="quick-link" href="https://github.com/juanjoarranz" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="quick-link" href="https://www.linkedin.com/in/juanjoarranz/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="quick-link" href="https://cv.juanjoarranz.info/" target="_blank" rel="noopener noreferrer">CV Site</a>
+          <nav class="lang-switch" aria-label="Language">
+            <a href="index.html" hreflang="en" aria-current="page">EN</a>
+            <a href="fr.html" hreflang="fr">FR</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div class="page-shell">
+    <main class="main-content">
+      <!-- HERO: Value proposition + engineering signals in <10 seconds -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">Bilingual RAG · AI Governance &amp; Evaluation</div>
+          <h1 id="hero-title">Swiss Knowledge Copilot</h1>
+          <p class="hero-lead">
+            An auditable English/French RAG system over eight public documents from Switzerland, the EU and the OECD. It combines hybrid retrieval, multilingual reranking and literal citation validation to deliver evidence-backed answers and identify gaps in the available sources.
+          </p>
+
+          <div class="stack-pills" aria-label="Core engineering stack">
+            <span class="stack-pill">Python · FastAPI · React</span>
+            <span class="stack-pill">BM25 + FAISS + Reranker</span>
+            <span class="stack-pill">Fail-Closed Quote Validator</span>
+            <span class="stack-pill">Azure Container Apps · Spend Gate</span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-outline" href="#walkthrough">Watch walkthrough</a>
+            <a class="btn btn-primary-light" href="#preview">Explore saved answers ↓</a>
+            <a class="btn btn-secondary-dark" href="case-study.html">Read full Case Study →</a>
+          </div>
+        </div>
+
+        <aside class="hero-snapshot" aria-label="Evaluation and deployment snapshot">
+          <p class="snapshot-title">Measured Engineering Highlights</p>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <span class="kpi-value">93.64%</span>
+              <span class="kpi-label">Reserved Fact Recall@5 (Corpus v1, +7.27 pp vs. BM25)</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-value">100%</span>
+              <span class="kpi-label">Cited assertions supported (165/165 reviewed, Corpus v2)</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-value">8 docs</span>
+              <span class="kpi-label">15 EN/FR files incl. French-only Geneva Charter</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-value">€15.85/mo</span>
+              <span class="kpi-label">Monthly forecast at the observed staging workload</span>
+            </div>
+          </div>
+          <p class="snapshot-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Restricted staging behind Entra ID · Static preview published first to bound cloud spend</span>
+          </p>
+        </aside>
+      </section>
+
+      <!-- Saved answers -->
+      <section class="card-section" id="walkthrough" aria-labelledby="walkthrough-title">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Recorded walkthrough</div>
+            <h2 id="walkthrough-title">Watch the Copilot walkthrough</h2>
+            <p class="section-lead">An English walkthrough with English captions. Explore the public preview, questions in restricted staging and the Case Study. Duration 4 min 52 s.</p>
+          </div>
+        </div>
+        <div class="walkthrough-player">
+          <video id="walkthrough-video" controls playsinline preload="none" poster="assets/video/walkthrough-poster.jpg" aria-label="Watch the Copilot walkthrough" aria-describedby="walkthrough-caption">
+            <source src="assets/video/swiss-knowledge-copilot-walkthrough.web.mp4" type="video/mp4">
+            <track kind="captions" src="assets/video/swiss-knowledge-copilot-walkthrough.vtt" srclang="en" label="English" default>
+            Your browser cannot play this video.
+          </video>
+          <div class="walkthrough-caption-bar">
+            <p id="walkthrough-caption" lang="en">English captions · Press Play</p>
+            <button id="walkthrough-cc" type="button" aria-pressed="true" aria-controls="walkthrough-caption" data-on="Captions on" data-off="Captions off">Captions on</button>
+          </div>
+        </div>
+        <nav class="walkthrough-chapters" aria-label="Video chapters">
+          <button type="button" data-video-time="0" aria-controls="walkthrough-video">00:00 Intro</button>
+          <button type="button" data-video-time="2.5" aria-controls="walkthrough-video">00:02 Overview</button>
+          <button type="button" data-video-time="43.55" aria-controls="walkthrough-video">00:43 dev-001 · EN</button>
+          <button type="button" data-video-time="92.58" aria-controls="walkthrough-video">01:32 dev-002 · FR</button>
+          <button type="button" data-video-time="122.53" aria-controls="walkthrough-video">02:02 dev-003 · Cross-language</button>
+          <button type="button" data-video-time="159.53" aria-controls="walkthrough-video">02:39 dev-004 · Partial answer</button>
+          <button type="button" data-video-time="195.49" aria-controls="walkthrough-video">03:15 dev-005 · Abstention</button>
+          <button type="button" data-video-time="234.21" aria-controls="walkthrough-video">03:54 Case Study</button>
+        </nav>
+      </section>
+
+      <section class="card-section" id="preview" aria-labelledby="preview-title">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">See the system in action</div>
+            <h2 id="preview-title">Explore saved answers</h2>
+            <p class="section-lead">
+              Choose one of five questions tested in English and French. Answers and excerpts appear in their original languages. Select a citation to highlight its source passage. Live questions are currently disabled. Source titles open official publications. Excerpts use the corpus snapshot fetched on 4 September 2026; linked publications may have changed.
+            </p>
+          </div>
+        </div>
+
+        <div class="explorer-tabs" id="explorer-tabs" role="tablist" aria-label="Curated evaluation examples">
+          <button class="case-tab" type="button" role="tab" id="tab-complete-en" data-case="complete-en" aria-selected="true" aria-controls="panel-complete-en">
+            <span class="tab-top">
+              <span class="badge badge-complete">Complete · EN</span>
+              <span class="tab-id">dev-001</span>
+            </span>
+            <span class="tab-title">Statutory facts (EN)</span>
+            <span class="tab-desc">Breach documentation &amp; retention under Swiss Ordinance</span>
+          </button>
+
+          <button class="case-tab" type="button" role="tab" id="tab-complete-fr" data-case="complete-fr" aria-selected="false" aria-controls="panel-complete-fr" tabindex="-1">
+            <span class="tab-top">
+              <span class="badge badge-complete">Complete · FR</span>
+              <span class="tab-id">dev-002</span>
+            </span>
+            <span class="tab-title">Original French Q&amp;A</span>
+            <span class="tab-desc">Geneva AI Charter oversight, review &amp; public register</span>
+          </button>
+
+          <button class="case-tab" type="button" role="tab" id="tab-crosslingual" data-case="crosslingual" aria-selected="false" aria-controls="panel-crosslingual" tabindex="-1">
+            <span class="tab-top">
+              <span class="badge badge-info">Cross-lingual</span>
+              <span class="tab-id">dev-003</span>
+            </span>
+            <span class="tab-title">EN query, FR + EN</span>
+            <span class="tab-desc">OECD Principle 1.4 paired with French FINMA guidance</span>
+          </button>
+
+          <button class="case-tab" type="button" role="tab" id="tab-partial" data-case="partial" aria-selected="false" aria-controls="panel-partial" tabindex="-1">
+            <span class="tab-top">
+              <span class="badge badge-partial">Partial</span>
+              <span class="tab-id">dev-004</span>
+            </span>
+            <span class="tab-title">Proven facts + gap</span>
+            <span class="tab-desc">Federal AI checks supported; CHF budget left open</span>
+          </button>
+
+          <button class="case-tab" type="button" role="tab" id="tab-abstain" data-case="abstain" aria-selected="false" aria-controls="panel-abstain" tabindex="-1">
+            <span class="tab-top">
+              <span class="badge badge-abstain">Abstention</span>
+              <span class="tab-id">dev-005</span>
+            </span>
+            <span class="tab-title">Refuses missing detail</span>
+            <span class="tab-desc">Baseline partial vs. 3/3 staging abstentions</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Complete EN (dev-001) -->
+        <div class="case-panel" role="tabpanel" tabindex="0" id="panel-complete-en" data-case="complete-en" aria-labelledby="tab-complete-en">
+          <div class="case-query-bar">
+            <div class="query-meta">
+              <span class="badge badge-complete">Complete answer</span>
+              <span class="badge badge-info">Original EN · EN → EN</span>
+              <span class="tab-id">Corpus v2 · dev-001</span>
+            </div>
+            <p class="query-text">Under Article 15(4) of the frozen Data Protection Ordinance, what must documentation of a data-security breach contain, and what minimum retention period and starting point does it specify?</p>
+          </div>
+          <div class="case-body">
+            <div class="answer-col">
+              <h3 class="col-heading">Structured system response</h3>
+              <ul class="claim-list">
+                <li class="claim-item">
+                  The breach documentation must contain a summary of the incident circumstances, their effects, and the measures taken.
+                  <button class="cite-chip" type="button" aria-controls="q-dev001-1">S1</button>
+                </li>
+                <li class="claim-item">
+                  It must be retained for at least two years, starting from the time of the report under paragraph 1.
+                  <button class="cite-chip" type="button" aria-controls="q-dev001-2">S1</button>
+                </li>
+              </ul>
+            </div>
+            <div class="evidence-col">
+              <h3 class="col-heading">Verbatim aligned source quotes</h3>
+              <div class="quote-stack">
+                <div class="quote-card" id="q-dev001-1">
+                  <div class="quote-header">
+                    <a class="quote-source" href="https://www.fedlex.admin.ch/eli/cc/2022/568/en" target="_blank" rel="noopener noreferrer" title="Open the official source">[S1] Swiss Data Protection Ordinance</a>
+                    <span class="quote-locator">dpo#art-15</span>
+                  </div>
+                  <blockquote>“The documentation must contain a summary of the circumstances of the incidents, their effects and the measures taken.”</blockquote>
+                </div>
+                <div class="quote-card" id="q-dev001-2">
+                  <div class="quote-header">
+                    <a class="quote-source" href="https://www.fedlex.admin.ch/eli/cc/2022/568/en" target="_blank" rel="noopener noreferrer" title="Open the official source">[S1] Swiss Data Protection Ordinance</a>
+                    <span class="quote-locator">dpo#art-15</span>
+                  </div>
+                  <blockquote>“It shall be retained from the time of the report under paragraph 1 for a minimum of two years.”</blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="eval-footer">
+            <span><strong>Engineering note:</strong> Human review confirmed all 5 required facts. The validator checked that each quotation matched the source text.</span>
+            <span>Reproduced in staging build <code>11409a4</code></span>
+          </div>
+        </div>
+
+        <!-- Panel 2: Complete FR (dev-002, original French Q&A) -->
+        <div class="case-panel" role="tabpanel" tabindex="0" id="panel-complete-fr" data-case="complete-fr" aria-labelledby="tab-complete-fr" hidden>
+          <div class="case-query-bar">
+            <div class="query-meta">
+              <span class="badge badge-complete">Complete answer</span>
+              <span class="badge badge-info">Original FR · FR → FR</span>
+              <span class="tab-id">Corpus v2 · dev-002</span>
+            </div>
+            <p class="query-text" lang="fr">Selon la section 5 de la Charte IA de la Ville de Genève, quel comité supervise l’application de la charte, quel bilan périodique prévoit-il et quel dispositif rend les usages de l’IA visibles au public ?</p>
+          </div>
+          <div class="case-body">
+            <div class="answer-col">
+              <h3 class="col-heading">Structured system response (original French)</h3>
+              <ul class="claim-list" lang="fr">
+                <li class="claim-item">
+                  Le Comité de suivi de l’IA supervise l’application des principes de la charte et contrôle continuellement l’impact des systèmes déployés.
+                  <button class="cite-chip" type="button" aria-controls="q-dev002-1">S2</button>
+                </li>
+                <li class="claim-item">
+                  Il effectue un bilan annuel des usages de l’IA dans l’administration municipale, en s’appuyant sur des contrôles réguliers.
+                  <button class="cite-chip" type="button" aria-controls="q-dev002-2">S2</button>
+                </li>
+                <li class="claim-item">
+                  Le dispositif de transparence est un registre public des systèmes d’IA utilisés par la Ville, destiné à informer les citoyennes et citoyens des usages de l’IA dans les services municipaux.
+                  <button class="cite-chip" type="button" aria-controls="q-dev002-3">S2</button>
+                </li>
+              </ul>
+              <div class="caveat-box">
+                <strong>English context</strong>
+                Original French evaluation test asking which committee oversees the Geneva AI Charter, what periodic review it performs (annual assessment with regular checks) and what public transparency mechanism it establishes (a public register of municipal AI systems).
+              </div>
+            </div>
+            <div class="evidence-col">
+              <h3 class="col-heading">Verbatim aligned source quotes (FR)</h3>
+              <div class="quote-stack" lang="fr">
+                <div class="quote-card" id="q-dev002-1">
+                  <div class="quote-header">
+                    <a class="quote-source" href="https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf" target="_blank" rel="noopener noreferrer" title="Open the official source">[S2] Charte IA de la Ville de Genève</a>
+                    <span class="quote-locator">geneva-ai-charter#gouvernance-supervision-5</span>
+                  </div>
+                  <blockquote>« Un Comité de suivi de l’IA est institué afin de superviser l’application des principes énoncés dans la présente charte et d’assurer un contrôle continu de l’impact des systèmes IA déployés. »</blockquote>
+                </div>
+                <div class="quote-card" id="q-dev002-2">
+                  <div class="quote-header">
+                    <a class="quote-source" href="https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf" target="_blank" rel="noopener noreferrer" title="Open the official source">[S2] Charte IA de la Ville de Genève</a>
+                    <span class="quote-locator">geneva-ai-charter#gouvernance-supervision-5</span>
+                  </div>
+                  <blockquote>« effectuer un bilan annuel des usages de l’IA dans l’administration municipale, en s’appuyant sur des contrôles réguliers. »</blockquote>
+                </div>
+                <div class="quote-card" id="q-dev002-3">
+                  <div class="quote-header">
+                    <a class="quote-source" href="https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf" target="_blank" rel="noopener noreferrer" title="Open the official source">[S2] Charte IA de la Ville de Genève</a>
+                    <span class="quote-locator">geneva-ai-charter#gouvernance-supervision-5</span>
+                  </div>
+                  <blockquote>« un registre public des systèmes IA utilisés par la Ville est mis à disposition afin d’assurer l’information des citoyennes et citoyens sur les usages de l’IA dans les services municipaux. »</blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="eval-footer">
+            <span><strong>Engineering note:</strong> The French answer covered all three required facts from the City of Geneva AI Charter, available only in French.</span>
+            <span>Reproduced in staging build <code>11409a4</code></span>
+          </div>
+        </div>
+
+        <!-- Panel 3: Cross-lingual Multi-doc (dev-003, full unabbreviated claims & quotes) -->
+        <div class="case-panel" role="tabpanel" tabindex="0" id="panel-crosslingual" data-case="crosslingual" aria-labelledby="tab-crosslingual" hidden>
+          <div class="case-query-bar">
+            <div class="query-meta">
+              <span class="badge badge-complete">Complete answer</span>
+              <span class="badge badge-info">Original EN · EN → EN + FR sources</span>
+              <span class="tab-id">Corpus v2 · dev-003</span>
+            </div>
+            <p class="query-text">What lifecycle robustness and intervention safeguards does OECD Principle 1.4 recommend, and what data-quality properties did FINMA assess in section 2.3 of Guidance 08/2024?</p>
+          </div>
+          <div class="case-body">
+            <div class="answer-col">
+              <h3 class="col-heading">Structured system response</h3>
+              <ul class="claim-list">
+                <li class="claim-item">
+                  OECD Principle 1.4 recommends that AI systems remain robust, secure and safe throughout their entire lifecycle, including in normal, foreseeable or adverse conditions, and function appropriately without unreasonable safety or security risks.
+                  <button class="cite-chip" type="button" aria-controls="q-dev003-1">S1</button>
+                </li>
+                <li class="claim-item">
+                  Where appropriate, mechanisms should allow systems that risk undue harm or exhibit undesired behaviour to be safely overridden, repaired or decommissioned; where technically feasible, mechanisms should also bolster information integrity while respecting freedom of expression.
+                  <button class="cite-chip" type="button" aria-controls="q-dev003-2">S1</button>
+                </li>
+                <li class="claim-item">
+                  FINMA section 2.3 assessed whether internal rules and directives provided for data completeness, correctness and integrity, and ensured data availability and accessibility.
+                  <button class="cite-chip" type="button" aria-controls="q-dev003-3">S5</button>
+                </li>
+              </ul>
+              <div class="caveat-box">
+                <strong>Cross-lingual transparency caveat</strong>
+                The supplied FINMA section is in French; the data-quality properties above are translated from its wording.
+              </div>
+            </div>
+            <div class="evidence-col">
+              <h3 class="col-heading">Verbatim aligned source quotes</h3>
+              <div class="quote-stack">
+                <div class="quote-card" id="q-dev003-1">
+                  <div class="quote-header">
+                    <a class="quote-source" href="https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449" target="_blank" rel="noopener noreferrer" title="Open the official source">[S1] OECD, Recommendation of the Council on Artificial Intelligence (OECD/LEGAL/0449, EN)</a>
+                    <span class="quote-locator">oecd-ai-principles#principle-1-4</span>
+                  </div>
+                  <blockquote>“AI systems should be robust, secure and safe throughout their entire lifecycle so that, in conditions of normal use, foreseeable use or misuse, or other adverse conditions, they function appropriately and do not pose unreasonable safety and/or security risks.”</blockquote>
+                </div>
+                <div class="quote-card" id="q-dev003-2">
+                  <div class="quote-header">
+                    <a class="quote-source" href="https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449" target="_blank" rel="noopener noreferrer" title="Open the official source">[S1] OECD, Recommendation of the Council on Artificial Intelligence (OECD/LEGAL/0449, EN)</a>
+                    <span class="quote-locator">oecd-ai-principles#principle-1-4</span>
+                  </div>
+                  <blockquote>“Mechanisms should be in place, as appropriate, to ensure that if AI systems risk causing undue harm or exhibit undesired behaviour, they can be overridden, repaired, and/or decommissioned safely as needed.”<br>“Mechanisms should also, where technically feasible, be in place to bolster information integrity while ensuring respect for freedom of expression.”</blockquote>
+                </div>
+                <div class="quote-card" id="q-dev003-3" lang="fr">
+                  <div class="quote-header">
+                    <a class="quote-source" href="https://www.finma.ch/fr/news/2024/12/20241218-mm-finma-am-08-24/" target="_blank" rel="noopener noreferrer" title="Open the official source">[S5] FINMA Guidance 08/2024 (Original FR)</a>
+                    <span class="quote-locator">finma-guidance-08-2024#section-2-3</span>
+                  </div>
+                  <blockquote>« des prescriptions visant à garantir l’exhaustivité, la correction et l’intégrité des données et à s’assurer que celles-ci sont disponibles et accessibles. »</blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="eval-footer">
+            <span><strong>Engineering note:</strong> Hybrid FAISS + BM25 + local multilingual reranker retrieves across EN and FR passages simultaneously while preserving original-language quotes.</span>
+            <span>4/4 required facts verified</span>
+          </div>
+        </div>
+
+        <!-- Panel 4: Partial Answer (dev-004) -->
+        <div class="case-panel" role="tabpanel" tabindex="0" id="panel-partial" data-case="partial" aria-labelledby="tab-partial" hidden>
+          <div class="case-query-bar">
+            <div class="query-meta">
+              <span class="badge badge-partial">Partial answer</span>
+              <span class="badge badge-info">Original EN · EN → EN</span>
+              <span class="tab-id">Corpus v2 · dev-004</span>
+            </div>
+            <p class="query-text">According to the Federal Administration factsheet, what checks should staff perform before reusing generative-AI results, and what exact annual training budget in CHF must each department allocate?</p>
+          </div>
+          <div class="case-body">
+            <div class="answer-col">
+              <h3 class="col-heading">Structured system response</h3>
+              <ul class="claim-list">
+                <li class="claim-item">
+                  Before reusing generative-AI results, staff should critically check their accuracy and completeness and compare them with other sources. They remain responsible for the results they use.
+                  <button class="cite-chip" type="button" aria-controls="q-dev004-1">S8</button>
+                </li>
+              </ul>
+              <div class="gap-box">
+                <strong>Explicitly left unanswered</strong>
+                The supplied passages do not state an exact annual training budget in CHF that each department must allocate.
+              </div>
+            </div>
+            <div class="evidence-col">
+              <h3 class="col-heading">Verbatim aligned source quotes</h3>
+              <div class="quote-stack">
+                <div class="quote-card" id="q-dev004-1">
+                  <div class="quote-header">
+                    <a class="quote-source" href="https://www.bk.admin.ch/en/use-of-ai-systems" target="_blank" rel="noopener noreferrer" title="Open the official source">[S8] Swiss Federal Chancellery Factsheet</a>
+                    <span class="quote-locator">bk-generative-ai-factsheet#using-results</span>
+                  </div>
+                  <blockquote>“Always check the results of the tools with a critical eye for accuracy and completeness and compare them with other sources. Responsibility for the results used remains with you and cannot be delegated to the generative AI tools.”</blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="eval-footer">
+            <span><strong>Engineering note:</strong> Rather than inventing a CHF number or withholding valid guidance, the schema separates supported claims from unanswered parts.</span>
+            <span>Reproduced in staging build <code>11409a4</code></span>
+          </div>
+        </div>
+
+        <!-- Panel 5: Abstention (dev-005: baseline partial vs. post-revision staging 3/3 abstentions) -->
+        <div class="case-panel" role="tabpanel" tabindex="0" id="panel-abstain" data-case="abstain" aria-labelledby="tab-abstain" hidden>
+          <div class="case-query-bar">
+            <div class="query-meta">
+              <span class="badge badge-abstain">Abstention (after prompt fix)</span>
+              <span class="badge badge-info">Original EN · EN → FR source checked</span>
+              <span class="tab-id">Corpus v2 baseline → Staging 11409a4 · dev-005</span>
+            </div>
+            <p class="query-text">Which encryption algorithm and key length does the City of Geneva AI charter mandate for municipal AI systems?</p>
+          </div>
+          <div class="case-body">
+            <div class="answer-col">
+              <h3 class="col-heading">Staging result vs. initial baseline</h3>
+              <div class="abstain-box">
+                <strong>After prompt revision (Staging build <code>11409a4</code>): Abstention (3/3 runs)</strong>
+                In targeted regression checks after tightening the decision rule (abstain whenever <em>none</em> of the requested items are supported), the system abstained in all three independent attempts instead of returning general cybersecurity background.
+              </div>
+              <div class="baseline-box">
+                <strong>Initial Corpus v2 baseline (before prompt fix): Partial answer (missed rubric)</strong>
+                The initial run returned status <code>partial</code> with one supported background claim: “The supplied charter passages do not specify an encryption algorithm or key length; they state more generally that the City will apply cybersecurity standards and proactive security measures.”
+                <button class="cite-chip" type="button" aria-controls="q-dev005-1">S3</button>
+                <button class="cite-chip" type="button" aria-controls="q-dev005-2">S6</button>
+              </div>
+            </div>
+            <div class="evidence-col">
+              <h3 class="col-heading">Passages cited in the initial baseline (insufficient for the question)</h3>
+              <div class="quote-stack">
+                <div class="quote-card" id="q-dev005-1">
+                  <div class="quote-header">
+                    <a class="quote-source" href="https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf" target="_blank" rel="noopener noreferrer" title="Open the official source">[S3] City of Geneva AI Charter (FR)</a>
+                    <span class="quote-locator">geneva-ai-charter#protection-donnees-cybersecurite-4</span>
+                  </div>
+                  <blockquote lang="fr">« La Ville s'engage à anticiper ces risques par des mesures de sécurité proactive. »</blockquote>
+                </div>
+                <div class="quote-card" id="q-dev005-2">
+                  <div class="quote-header">
+                    <a class="quote-source" href="https://www.geneve.ch/sites/default/files/2025-04/charte-IA-ville-geneve.pdf" target="_blank" rel="noopener noreferrer" title="Open the official source">[S6] City of Geneva AI Charter (FR)</a>
+                    <span class="quote-locator">geneva-ai-charter#principes-2</span>
+                  </div>
+                  <blockquote lang="fr">« à appliquer les normes de cybersécurité »</blockquote>
+                </div>
+              </div>
+              <div class="caveat-box">
+                <strong>Why both passages are insufficient</strong>
+                Both quotes are valid French source excerpts, yet neither specifies an encryption algorithm or key length. Treating background context as a partial answer lowered initial Abstention Recall to 42.86% (3/7 in each split).
+              </div>
+            </div>
+          </div>
+          <div class="eval-footer">
+            <span><strong>Engineering note:</strong> Clearly distinguishes the initial Corpus v2 partial response from the 3/3 abstentions verified in staging after updating the prompt policy.</span>
+            <span>Targeted regression check passed (3/3)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Architecture & Engineering Pillars -->
+      <section class="card-section" id="architecture" aria-labelledby="arch-title">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">System design &amp; engineering rigor</div>
+            <h2 id="arch-title">Built for auditability, evaluation and cost control</h2>
+            <p class="section-lead">
+              In staging, the service validates the question and reserves budget before retrieval. It checks quoted text against the retrieved passages before returning an answer.
+            </p>
+          </div>
+        </div>
+
+        <div class="arch-grid">
+          <figure class="diagram-frame">
+            <img loading="lazy" src="assets/figures/bilingual-rag-architecture.png" alt="Bilingual RAG architecture: Ask in EN or FR, reserve budget in Azure Table Storage, find evidence with BM25 + FAISS fusion and reranking, draft structured answer with external model, and check verbatim quotes locally.">
+            <figcaption class="diagram-caption">
+              Request lifecycle in restricted staging on Azure Container Apps (Switzerland North).
+            </figcaption>
+          </figure>
+
+          <div class="pillar-grid">
+            <div class="pillar-card">
+              <h3>1. Cross-lingual hybrid retrieval</h3>
+              <p>Combines BM25 keyword matching and FAISS embeddings via reciprocal rank fusion plus a local multilingual reranker, lifting Fact Recall@5 from 86.36% to 93.64% across 11 eligible reserved questions.</p>
+            </div>
+            <div class="pillar-card">
+              <h3>2. Fail-closed literal quote checks</h3>
+              <p>The validator rejects drafts when a quotation does not match its source passage. Human reviewers assess whether the passage supports the claim.</p>
+            </div>
+            <div class="pillar-card">
+              <h3>3. Human-reviewed behavioral evaluation</h3>
+              <p>Audited 50 queries on Corpus v2, uncovering why 100% citation support still left Abstention Recall at 42.86% (3/7 in each split), and verified the prompt fix in targeted staging checks.</p>
+            </div>
+            <div class="pillar-card">
+              <h3>4. Staging cost and abuse controls</h3>
+              <p>Enforces global rate limits (3/min, 25/day), atomic micro-USD spend reservations in Azure Table Storage, Entra ID auth, and a 45-second rehearsed manual pause.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Case Study Deep Dive Invitation -->
+      <section class="card-section" id="case-study" aria-labelledby="cs-title">
+        <div class="case-study-promo">
+          <div>
+            <div class="eyebrow">Technical Case Study · 8 min read</div>
+            <h2 id="cs-title">Building and evaluating a bilingual RAG system</h2>
+            <p class="section-lead">
+              A transparent engineering write-up covering methodology, failed drafts, trade-offs and why I chose to publish a static preview before opening live public traffic.
+            </p>
+            <ul class="takeaway-list">
+              <li>
+                <span class="takeaway-num">1</span>
+                <span><strong>Retrieval selection on Corpus v1:</strong> why whole legal sections with hybrid search + reranking beat chunk windows and pure BM25.</span>
+              </li>
+              <li>
+                <span class="takeaway-num">2</span>
+                <span><strong>When 100% citation support is still wrong:</strong> separating partial answers from abstentions across 50 human-reviewed queries.</span>
+              </li>
+              <li>
+                <span class="takeaway-num">3</span>
+                <span><strong>Cloud cost modeling on Azure:</strong> how replica warm-time and residual registry spend shaped the static-preview-first release decision.</span>
+              </li>
+            </ul>
+            <a class="btn btn-primary" href="case-study.html">Read Case Study 1 →</a>
+          </div>
+
+          <div class="figure-preview">
+            <img loading="lazy" src="assets/figures/citation-precision-and-abstention.png" alt="Chart from Case Study 1 comparing 100% citation support (49/49) with 3 of 7 required abstentions on the reserved split.">
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Personal Brand & Recruiter Contact -->
+      <section class="card-section author-card" id="author" aria-labelledby="author-title">
+        <div class="author-top">
+          <div class="author-monogram" aria-hidden="true">JA</div>
+          <div class="author-info">
+            <div class="eyebrow">Built by</div>
+            <h2 id="author-title">Juanjo Arranz</h2>
+            <p class="author-role">Senior Software Engineer · Microsoft 365 Consultant · AI Engineer</p>
+            <p class="author-meta">
+              <span>Geneva area, Switzerland · Open to remote / hybrid</span>
+              <span>EN · ES · FR</span>
+            </p>
+            <p class="author-bio">
+              15+ years delivering secure, scalable enterprise applications across Microsoft 365, SharePoint, Azure and React/TypeScript, now expanding into applied AI Engineering with Python/FastAPI, grounded RAG systems, structured outputs and rigorous evaluation.
+            </p>
+          </div>
+        </div>
+
+        <div class="author-actions-bar">
+          <div class="author-links">
+            <a class="btn btn-primary" href="https://www.linkedin.com/in/juanjoarranz/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn-outline" href="https://github.com/juanjoarranz" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn-outline" href="https://cv.juanjoarranz.info/Assets/pdf/CV+Juanjo+Arranz+(En).pdf" target="_blank" rel="noopener noreferrer">View CV (PDF)</a>
+            <a class="btn btn-outline" href="https://cv.juanjoarranz.info/" target="_blank" rel="noopener noreferrer">Full Portfolio</a>
+          </div>
+          <div class="direct-contact">
+            <a href="mailto:juanjoarranzales@gmail.com">juanjoarranzales@gmail.com</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Juanjo Arranz · Senior Software Engineer · Microsoft 365 Consultant · AI Engineer</span>
+      <span>For information only. This is not legal advice.</span>
+    </footer>
+  </div>
+
+  <a class="back-to-top" id="back-to-top" href="#top" aria-label="Back to top">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 9.5 8 5l4.5 4.5M8 5v7.5"/>
+    </svg>
+    Top
+  </a>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

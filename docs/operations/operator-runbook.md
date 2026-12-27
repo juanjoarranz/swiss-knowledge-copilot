@@ -160,7 +160,7 @@ Expect `suspended=true`. Repeat [Inspect current state](#inspect-current-state) 
 
 ## Contain an overrun
 
-1. Restrict direct backend access, including alternate hostnames. Once the [public preview](release-decision.md) is deployed, keep the static content available and switch off live launches. Verify that even an old bookmark cannot reach the live service. Hiding a link alone leaves the backend exposed.
+1. Restrict direct backend access, including alternate hostnames. Keep the [published preview](https://copilot.juanjoarranz.info/) available and switch off live launches. Verify that even an old bookmark cannot reach the live service. Hiding a link alone leaves the backend exposed.
 2. [Suspend new paid work](#suspend-new-paid-work) on each affected store. If a pause cannot be confirmed, keep access blocked and continue shutdown.
 3. Use the Azure Container Apps [Stop operation](https://learn.microsoft.com/en-us/rest/api/resource-manager/containerapps/container-apps/stop?view=rest-resource-manager-containerapps-2025-07-01) for each affected app, including staging when needed. Check that `properties.runningStatus` reaches `Stopped` and verify that replicas cease running. Escalate an unconfirmed stop. Preserve rollback artifacts, credentials and accounting records.
 4. Inspect in-flight work, outstanding reservations and residual charges. Container Registry can continue billing while provisioned. Check storage, secret operations, monitoring and other resources as billing data arrives. Record when the stop was confirmed and when the spending trend was last checked.
@@ -201,3 +201,8 @@ On 2026-12-23 an operator rehearsed a simulated cost alert in restricted staging
 | Admission restored | 310.18 s | Suspension cleared. Committed usage was 18,691 micro-USD before and after. |
 
 This single drill did not measure independent provider call counts, actual alert delivery latency, infrastructure shutdown time or residual billing. The [earlier rollback](../evaluation/checkpoint-2-restricted-staging.md#admission-and-recovery) restored configuration with the same image. Recovery to a different image remains unverified.
+
+
+## Public static preview
+
+The public EN/FR preview, saved examples, case study and recorded walkthrough are published independently of staging. The owner accepted the final private-window and network review on 27 December 2026. Public live questions remain on hold. Use [static preview operations](static-preview.md) for publication and recovery and the [Checkpoint 3 report](../evaluation/checkpoint-3-static-preview.md) for evidence and limitations.

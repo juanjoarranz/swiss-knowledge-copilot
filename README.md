@@ -2,11 +2,13 @@
 
 Swiss Knowledge Copilot answers questions in English and French about AI governance and data protection. Readers can check each claim against quoted passages in eight public documents from Switzerland, the EU and the OECD.
 
+**[Try the public preview](https://copilot.juanjoarranz.info/)** · [Watch the walkthrough](https://copilot.juanjoarranz.info/#walkthrough) · [Français](https://copilot.juanjoarranz.info/fr.html)
+
 **[Case Study 1 · Building and evaluating a bilingual RAG system](docs/case-studies/case-study-1.md)** explores how I chose the retrieval pipeline and why a well-cited response can still leave a question unanswered.
 
 The local terminal application supports independent English and French questions, BM25/vector/RRF retrieval, optional local multilingual reranking and structured cited generation. It returns a complete answer, a partial answer or Abstention. The [Build 13 evaluation](docs/evaluation/build-13-final-report.md) records the retrieval selection and exploratory answer-quality results.
 
-The React and FastAPI demo remains restricted to approved users. The [release plan](docs/operations/release-decision.md) puts a self-guided preview first, followed by live questions once the release checks pass and the owner approves access. The [staging report](docs/evaluation/checkpoint-2-restricted-staging.md) covers the tested releases, rollback rehearsal and cost scenarios.
+The React and FastAPI demo remains restricted to approved users. The [release plan](docs/operations/release-decision.md) records the published self-guided preview and keeps live questions on hold until the release checks pass and the owner approves access. The [staging report](docs/evaluation/checkpoint-2-restricted-staging.md) covers the tested releases, rollback rehearsal and cost scenarios.
 
 ## Local checks
 
@@ -26,6 +28,16 @@ uv run --locked --extra reranking `
 uv run --locked --extra reranking `
     python scripts/answer_question.py --help
 ```
+
+## Review the static preview locally
+
+Serve only [preview/](preview/) from the repository root. The English and French pages include five saved examples and an English case study. They run independently of the React and FastAPI application. The walkthrough is hosted on the same site. Its MP4 is intentionally excluded from Git, so local playback and deployment require the retained web copy. See [static preview operations](docs/operations/static-preview.md) and the [Checkpoint 3 report](docs/evaluation/checkpoint-3-static-preview.md).
+
+```powershell
+python -m http.server 4175 --bind 127.0.0.1 --directory preview
+```
+
+Open [the local preview](http://127.0.0.1:4175/). To check both languages, citation navigation and local-only requests, run `python tests/check_static_preview.py` with a Python installation that has Playwright and its Chromium browser. This optional check starts a separate local server and applies the headers from `staticwebapp.config.json`. The basic HTTP server above serves files only.
 
 ## Build the demo container
 

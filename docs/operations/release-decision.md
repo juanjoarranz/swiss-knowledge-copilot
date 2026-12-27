@@ -2,11 +2,11 @@
 
 **24 December 2026 · Checkpoint 3, exercise 5.3 · Alternative E**
 
-The owner selected a public, self-guided preview first. **Live questions remain on hold.** Restricted staging stays behind Microsoft Entra ID. This decision describes the release plan. Publication and live operation still require verification.
+The owner selected a public, self-guided preview first. **Live questions remain on hold.** Restricted staging stays behind Microsoft Entra ID. The static preview was published and accepted on 27 December 2026. The [Checkpoint 3 report](../evaluation/checkpoint-3-static-preview.md) records its checks and limitations. Live operation still requires the separate release checks and owner approval.
 
 ## Alternative E · Visitor flow
 
-Cloudflare manages DNS for both planned subdomains. Azure Static Web Apps Free hosts the preview independently of the RAG service on Azure Container Apps.
+Cloudflare manages DNS for the published preview and the planned live subdomain. Azure Static Web Apps Free hosts the preview independently of the RAG service on Azure Container Apps.
 
 ```mermaid
 ---

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Case Study 1 · Swiss Knowledge Copilot · Juanjo Arranz</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <a class="brand-group" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#d82c3d"/>
+          <path fill="#ffffff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">← Back to Overview</span>
+          <span class="brand-sub">Swiss Knowledge Copilot · Juanjo Arranz</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="quick-link" href="index.html#preview">Interactive Explorer</a>
+        <a class="quick-link" href="https://www.linkedin.com/in/juanjoarranz/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="quick-link" href="https://github.com/juanjoarranz" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="quick-link" href="https://cv.juanjoarranz.info/" target="_blank" rel="noopener noreferrer">CV Site</a>
+        <nav class="lang-switch" aria-label="Language">
+          <a href="index.html" hreflang="en">EN</a>
+          <a href="fr.html" hreflang="fr">FR</a>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <div class="page-shell">
+    <main class="main-content">
+      <article class="article-shell">
+        <div class="eyebrow">Case Study 1 · Technical Write-Up</div>
+        <h1>Swiss Knowledge Copilot: Building and evaluating a bilingual RAG system</h1>
+        <div class="article-byline">
+          <span><strong>Author:</strong> Juanjo Arranz · Senior Software Engineer · AI Engineer</span>
+          <span>
+            <a href="https://cv.juanjoarranz.info/" target="_blank" rel="noopener noreferrer">Portfolio</a> ·
+            <a href="https://www.linkedin.com/in/juanjoarranz/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+            <a href="https://github.com/juanjoarranz" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+            <a href="https://cv.juanjoarranz.info/Assets/pdf/CV+Juanjo+Arranz+(En).pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+          </span>
+        </div>
+
+        <p>I built Swiss Knowledge Copilot to help readers verify claims about AI governance and data protection against eight public documents. Readers can ask an independent question in English or French, trace every claim to original wording in its source language and see which parts of the question the evidence leaves open. The application is informational and does not provide legal advice.</p>
+        <p>The request flow routes each question through input validation, a persistent spend gate, local search and reranking, external model calls and local citation checks. The hardest design decision was when to answer. <strong>A passage can support every word of a response and still leave the reader’s question unanswered.</strong></p>
+
+        <p><strong>At a glance</strong></p>
+        <ul>
+          <li><strong>Corpus:</strong> Eight frozen public documents from Switzerland, the EU and the OECD (15 English and French files, including the French-only City of Geneva AI Charter).</li>
+          <li><strong>Architecture:</strong> Python RAG core (BM25 + FAISS hybrid search, reciprocal rank fusion, local multilingual reranking, structured JSON output and literal quote validation) behind FastAPI and React on Azure Container Apps.</li>
+          <li><strong>Evaluation:</strong> Separate retrieval comparison on Corpus v1 (30 development and 20 reserved questions) and exploratory human-reviewed answer evaluation on Corpus v2 (50 questions).</li>
+          <li><strong>Cost &amp; abuse controls:</strong> Global rate limits (3 requests/minute, 25/day), atomic monthly spend reservations in Azure Table Storage and a rehearsed manual pause control.</li>
+          <li><strong>Release status:</strong> Restricted staging behind Microsoft Entra ID; static preview planned first, with live public questions on hold until infrastructure spend is bounded under public traffic.</li>
+        </ul>
+
+        <img loading="lazy" src="assets/figures/bilingual-rag-architecture.png" alt="In restricted staging, the app reserves budget, retrieves and reranks passages, requests a draft and checks quotations. It can return a complete or partial answer, abstain or report a controlled error.">
+
+        <h2>One question, two different levels of support</h2>
+        <p>One English test asked what federal staff should check before reusing generative AI output and how much each department must budget for training each year.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>What the reader asked for</th>
+                <th>What the system returned in staging</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Checks before reuse</td>
+                <td>Verify accuracy, check completeness and compare the results with other sources.</td>
+              </tr>
+              <tr>
+                <td>Annual training budget in CHF</td>
+                <td>The retrieved passages gave no amount. The system left this part unanswered.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Under the evaluation rubric, this counted as a <strong>correct partial answer</strong>. The structured response paired supported claims and verbatim quotations with an explicit list of unanswered parts. Withholding the whole answer would have lost useful guidance; supplying a figure would have gone beyond the evidence. The earlier review of this question maps all three checks to the federal factsheet, and a separate staging test reproduced that behavior.</p>
+
+        <h2>How I chose the retrieval pipeline</h2>
+        <p>A reader might use the exact name of a committee, describe its role in different words, or ask in English about a requirement documented in the Geneva AI Charter, which is available only in French in this corpus. To handle both exact terms and cross-lingual wording, I combined BM25 keyword search with vector search in FAISS across all English and French passages together, merged both rankings with reciprocal rank fusion and reranked candidates locally with a multilingual reranker.</p>
+        <p>On Corpus v1, I compared two ways of splitting documents (whole legal articles or sections versus overlapping fixed-size windows) across four retrieval paths on 30 development questions (19 eligible for fact scoring). Because matching a section heading does not guarantee that a passage contains the supporting sentences, I scored retrieval at the <strong>fact level</strong>. The whole-unit hybrid pipeline with reranking led on every retrieval metric in development, so I fixed that choice before opening the 20 reserved questions (11 eligible) in the reserved retrieval test.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Corpus v1 · Top five results</th>
+                <th>Method</th>
+                <th class="num">Fact Recall@5</th>
+                <th class="num">All required facts found</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Development (19 eligible)</td>
+                <td>BM25</td>
+                <td class="num">75.53%</td>
+                <td class="num">13/19</td>
+              </tr>
+              <tr>
+                <td>Development (19 eligible)</td>
+                <td>Hybrid search with reranking</td>
+                <td class="num">96.05%</td>
+                <td class="num">18/19</td>
+              </tr>
+              <tr>
+                <td>Reserved (11 eligible)</td>
+                <td>BM25</td>
+                <td class="num">86.36%</td>
+                <td class="num">9/11</td>
+              </tr>
+              <tr>
+                <td>Reserved (11 eligible)</td>
+                <td>Hybrid search with reranking</td>
+                <td class="num">93.64%</td>
+                <td class="num">9/11</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>One question explains the entire reserved gain of <strong>7.27 percentage points</strong>, calculated before rounding. On <code>reserved-013</code> (an English question spanning the federal factsheet and the French-only Geneva AI Charter), the selected pipeline found four of five required facts in the French charter where BM25 found none. Because the fifth fact from the federal factsheet was still missing, full coverage stayed at 9/11.</p>
+        <img loading="lazy" src="assets/figures/retrieval-strategy-evaluation.png" alt="Corpus v1 reserved case reserved-013: an English question requiring five facts across two documents. BM25 found 0 of 5 facts in the top five, while hybrid search with reranking found 4 of 5 facts from the French-only Geneva Charter and still missed 1 fact from the federal factsheet.">
+
+        <h2>When a well-cited answer is the wrong response</h2>
+        <p>I evaluated generated answers separately on Corpus v2, after fixing a two-column PDF reading-order bug in the Geneva Charter. I reviewed every claim against its cited passages, checked for missing required facts and scored whether the system should have answered, answered partially or abstained. Because I had already opened the reserved questions, this 50-question evaluation was exploratory.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Corpus v2 · Human review</th>
+                <th class="num">Development</th>
+                <th class="num">Reserved</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Completed attempts</td>
+                <td class="num">30/30</td>
+                <td class="num">17/20</td>
+              </tr>
+              <tr>
+                <td>Required-fact completeness</td>
+                <td class="num">67/74 (90.54%)</td>
+                <td class="num">39/43 (90.70%)</td>
+              </tr>
+              <tr>
+                <td>Fully correct answers</td>
+                <td class="num">17/19 (89.47%)</td>
+                <td class="num">9/11 (81.82%)</td>
+              </tr>
+              <tr>
+                <td>Cited assertions supported by the source</td>
+                <td class="num">116/116 (100%)</td>
+                <td class="num">49/49 (100%)</td>
+              </tr>
+              <tr>
+                <td>Abstention precision (abstentions that were required)</td>
+                <td class="num">3/4 (75%)</td>
+                <td class="num">3/3 (100%)</td>
+              </tr>
+              <tr>
+                <td>Abstention recall (correct abstentions when required)</td>
+                <td class="num">3/7 (42.86%)</td>
+                <td class="num">3/7 (42.86%)</td>
+              </tr>
+              <tr>
+                <td>Expected behavior on out-of-domain questions</td>
+                <td class="num">3/3</td>
+                <td class="num">3/3</td>
+              </tr>
+              <tr>
+                <td>Expected behavior on unsupported questions within the topic</td>
+                <td class="num">1/5</td>
+                <td class="num">0/3</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Required-fact completeness and fully correct answer rates cover answerable and multi-document questions. Citation metrics cover delivered assertions, while abstention recall includes every question for which abstention was expected, including operational failures.</p>
+        <p>Two patterns stood out. First, 17 of the 20 reserved attempts completed successfully. The original quotation validator withheld the remaining three drafts because of small wording mismatches: one omitted word (<code>ciblée</code>), one altered word (<code>déliées</code> for <code>déliés</code>) and one capitalization difference (<code>la</code> vs <code>La</code>) on an ambiguous French question. That fail-closed check prevented unverified output and contributed zero claims to citation precision. A later revision added a narrowly scoped initial-letter normalization rule while preserving the original source wording.</p>
+        <p>Second, 100% support across all 165 delivered assertions still hid behavioral failures. The system answered most answerable questions accurately, abstained on every out-of-domain question (<code>3/3</code> in both splits) and was usually right when it abstained (<code>3/4</code> in development, <code>3/3</code> in reserved). The weakness appeared on unsupported questions inside the topic. One reserved test asked which open-source model a regulator’s statement certified. The system correctly noted that the statement named no such model and added relevant data-protection guidance, classifying the answer as partial. The rubric required abstention because the reader had asked for just one thing: a certified model.</p>
+
+        <h3>Partial answer or abstention?</h3>
+        <p>Both responses contained claims supported by their sources. The difference was whether those claims answered any part of the reader’s actual question.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th><code>dev-004</code></th>
+                <th><code>reserved-015</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Reader’s question</td>
+                <td>Required checks and annual training budget</td>
+                <td>Which AI model did the regulator certify?</td>
+              </tr>
+              <tr>
+                <td>Requested information supported by the evidence</td>
+                <td>Some</td>
+                <td>None</td>
+              </tr>
+              <tr>
+                <td>Expected behavior</td>
+                <td>Partial answer</td>
+                <td>Abstention</td>
+              </tr>
+              <tr>
+                <td>Observed behavior</td>
+                <td>Partial answer</td>
+                <td>Partial answer</td>
+              </tr>
+              <tr>
+                <td>Evaluation outcome</td>
+                <td>✅ Correct</td>
+                <td>❌ Incorrect</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>In the first case, the evidence answered one of two requested items. In the second, the evidence provided relevant background information but identified no certified model.</p>
+        <p><strong>The decision rule I adopted was simple.</strong></p>
+        <ul>
+          <li><strong>Complete answer</strong>: the evidence supports all requested information.</li>
+          <li><strong>Partial answer</strong>: the evidence supports some, but not all, requested information.</li>
+          <li><strong>Abstention</strong>: the evidence supports none of the requested information, even when relevant background material is available.</li>
+        </ul>
+        <p>This distinction became the basis for revising the generation instructions.</p>
+        <p>Across the three unsupported reserved questions, all six cited assertions had support in the raw evaluation metrics JSON, yet all three missed the expected behavior. Combined with the rejected ambiguous draft above, which also counted against abstention recall, that left only 3 of 7 required abstentions in the reserved split.</p>
+        <img loading="lazy" src="assets/figures/citation-precision-and-abstention.png" alt="Corpus v2 reserved review. Sources supported all 49 cited claims, but the system abstained in only 3 of 7 required cases.">
+
+        <h2>What I changed and tested</h2>
+        <p>I revised the generation instructions to identify each requested answer, remove background claims that answer none of them and choose the response type from the remaining evidence. The application aligns generated quotations with the original source text using a bounded set of normalization rules. It returns the exact source excerpts and rejects drafts that cannot be validated. Human review assesses whether those excerpts support the claims.</p>
+        <p>In targeted staging tests on staging build <code>11409a4</code>, the system abstained in all three attempts on each of two earlier problem cases, one English and one French. A French question about Geneva’s AI charter also covered all three expected facts, including the annual review and public register.</p>
+        <p>These repeated examples leave the broader result open. My next evaluation would track both missed and unnecessary abstentions on new, previously unseen questions.</p>
+
+        <h2>Why I kept live access restricted</h2>
+        <p>To prevent runaway API spend, I enforced global rate limits of <strong>3 requests per UTC minute and 25 per day</strong> and used Azure Table Storage to atomically reserve a conservative spending allowance before each paid request, releasing unused funds once charges are confirmed and failing closed if the store is unavailable. On the later staging build <code>fd1769b</code>, four concurrent attempts within one minute produced three admissions and one rate-limit rejection (HTTP 429), matching the configured limit. In a separate operator drill, I confirmed a manual pause in 45.01 seconds after a simulated alert: the next question was blocked and committed usage stayed unchanged. The full live quality review still needs verification on the restored build.</p>
+        <p>Even rejected HTTP traffic can keep Azure Container Apps replicas running. My monthly budget target is <strong>EUR 25</strong> across staging and public use, with independently monitored operating limits of <strong>EUR 35 for Azure</strong>, <strong>EUR 5 for the model provider</strong> and <strong>EUR 40 combined</strong>. These limits define when containment is required; Azure budget alerts alone cannot guarantee an automatic spending cutoff. The monthly forecast projected EUR 15.85 at the observed staging workload and EUR 29.34 under stress (already above the EUR 25 target), assuming the full application allowance and no subscription grants. The original prototype checked readiness on every page visit. Under the same stress assumptions, eight extra isolated starts per day at seven replica-minutes each would push Azure alone to EUR 35.65 (EUR 36.85 combined), breaking my EUR 35 Azure ceiling even below the EUR 40 combined limit. Container shutdown time and residual charges such as container registry billing also remain unverified under public traffic.</p>
+        <p>I chose to publish a static preview first. Visitors will be able to explore previously generated answers and inspect their sources without starting a replica. Live questions remain on hold until I can demonstrate infrastructure cost containment under public traffic, rehearse automated containment and recovery, verify the remaining release checks and explicitly approve the release.</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <a href="index.html">← Back to Overview</a>
+      <span>
+        <a href="mailto:juanjoarranzales@gmail.com">juanjoarranzales@gmail.com</a> ·
+        <a href="https://www.linkedin.com/in/juanjoarranz/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="https://github.com/juanjoarranz" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </span>
+    </footer>
+  </div>
+
+  <a class="back-to-top" id="back-to-top" href="#top" aria-label="Back to top">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 9.5 8 5l4.5 4.5M8 5v7.5"/>
+    </svg>
+    Top
+  </a>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
