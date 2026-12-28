@@ -14,7 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture(scope="module")
 def records() -> list[SourceUnit]:
-    return ingest_corpus(ROOT / "data/raw", ROOT / "docs/corpus-manifest.md")
+    raw_dir = ROOT / "data/raw"
+    if not raw_dir.exists() or not any(raw_dir.iterdir()):
+        pytest.skip("Requires local frozen corpus files in data/raw")
+    return ingest_corpus(raw_dir, ROOT / "docs/corpus-manifest.md")
 
 
 def test_source_units_match_registered_provenance(records: list[SourceUnit]) -> None:

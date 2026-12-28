@@ -67,6 +67,10 @@ def test_reflow_rejects_unexpected_pdf_layout(reflow, bad_page: str) -> None:
         reflow(bad_page)
 
 
+@pytest.mark.skipif(
+    not (RAW_PDF.exists() and SOURCES_V1.exists()),
+    reason="Requires local frozen corpus files in data/raw and data/derived",
+)
 def test_v2_repairs_only_two_source_units_without_changing_v1(tmp_path: Path) -> None:
     prepare_provenance(ROOT, tmp_path)
     copytree(ROOT / "data/raw", tmp_path / "data/raw")
@@ -115,6 +119,10 @@ def test_v2_repairs_only_two_source_units_without_changing_v1(tmp_path: Path) ->
         assert old.pdf_page_end == new.pdf_page_end
 
 
+@pytest.mark.skipif(
+    not (RAW_PDF.exists() and SOURCES_V1.exists()),
+    reason="Requires local frozen corpus files in data/raw and data/derived",
+)
 def test_captured_seed_013_quote_aligns_only_with_repaired_source() -> None:
     original = read_source_units(SOURCES_V1)
     repaired = repair_geneva_source_units(original, RAW_PDF)

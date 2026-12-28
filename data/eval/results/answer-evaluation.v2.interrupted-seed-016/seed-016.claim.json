@@ -1,8 +1,0 @@
-{
-  "schema_version": "answer-attempt-claim.v1",
-  "plan_fingerprint": "a49a8f1b85f66732f67165a5d14a491ad602b019ed83be2b2e631a64678dfa4b",
-  "question_id": "seed-016",
-  "split": "development",
-  "question_fingerprint": "54b948012c2510a6e4499a643bddfbb6d2b8ab4f3507ad8c9310ed6ce09d48ff",
-  "claimed_at_utc": "2026-11-10T09:44:02+00:00"
-}

@@ -23,7 +23,7 @@
       <div class="header-actions">
         <a class="quick-link" href="index.html#preview">Interactive Explorer</a>
         <a class="quick-link" href="https://www.linkedin.com/in/juanjoarranz/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="quick-link" href="https://github.com/juanjoarranz" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="quick-link" href="https://github.com/juanjoarranz/swiss-knowledge-copilot" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="quick-link" href="https://cv.juanjoarranz.info/" target="_blank" rel="noopener noreferrer">CV Site</a>
         <nav class="lang-switch" aria-label="Language">
           <a href="index.html" hreflang="en">EN</a>
@@ -57,7 +57,7 @@
           <li><strong>Architecture:</strong> Python RAG core (BM25 + FAISS hybrid search, reciprocal rank fusion, local multilingual reranking, structured JSON output and literal quote validation) behind FastAPI and React on Azure Container Apps.</li>
           <li><strong>Evaluation:</strong> Separate retrieval comparison on Corpus v1 (30 development and 20 reserved questions) and exploratory human-reviewed answer evaluation on Corpus v2 (50 questions).</li>
           <li><strong>Cost &amp; abuse controls:</strong> Global rate limits (3 requests/minute, 25/day), atomic monthly spend reservations in Azure Table Storage and a rehearsed manual pause control.</li>
-          <li><strong>Release status:</strong> Restricted staging behind Microsoft Entra ID; static preview planned first, with live public questions on hold until infrastructure spend is bounded under public traffic.</li>
+          <li><strong>Release status:</strong> Restricted staging behind Microsoft Entra ID; static preview published first, with live public questions on hold until infrastructure spend is bounded under public traffic.</li>
         </ul>
 
         <img loading="lazy" src="assets/figures/bilingual-rag-architecture.png" alt="In restricted staging, the app reserves budget, retrieves and reranks passages, requests a draft and checks quotations. It can return a complete or partial answer, abstain or report a controlled error.">
@@ -252,7 +252,7 @@
         <h2>Why I kept live access restricted</h2>
         <p>To prevent runaway API spend, I enforced global rate limits of <strong>3 requests per UTC minute and 25 per day</strong> and used Azure Table Storage to atomically reserve a conservative spending allowance before each paid request, releasing unused funds once charges are confirmed and failing closed if the store is unavailable. On the later staging build <code>fd1769b</code>, four concurrent attempts within one minute produced three admissions and one rate-limit rejection (HTTP 429), matching the configured limit. In a separate operator drill, I confirmed a manual pause in 45.01 seconds after a simulated alert: the next question was blocked and committed usage stayed unchanged. The full live quality review still needs verification on the restored build.</p>
         <p>Even rejected HTTP traffic can keep Azure Container Apps replicas running. My monthly budget target is <strong>EUR 25</strong> across staging and public use, with independently monitored operating limits of <strong>EUR 35 for Azure</strong>, <strong>EUR 5 for the model provider</strong> and <strong>EUR 40 combined</strong>. These limits define when containment is required; Azure budget alerts alone cannot guarantee an automatic spending cutoff. The monthly forecast projected EUR 15.85 at the observed staging workload and EUR 29.34 under stress (already above the EUR 25 target), assuming the full application allowance and no subscription grants. The original prototype checked readiness on every page visit. Under the same stress assumptions, eight extra isolated starts per day at seven replica-minutes each would push Azure alone to EUR 35.65 (EUR 36.85 combined), breaking my EUR 35 Azure ceiling even below the EUR 40 combined limit. Container shutdown time and residual charges such as container registry billing also remain unverified under public traffic.</p>
-        <p>I chose to publish a static preview first. Visitors will be able to explore previously generated answers and inspect their sources without starting a replica. Live questions remain on hold until I can demonstrate infrastructure cost containment under public traffic, rehearse automated containment and recovery, verify the remaining release checks and explicitly approve the release.</p>
+        <p>I chose to publish a static preview first. Visitors can explore previously generated answers and inspect their sources without starting a replica. Live questions remain on hold until I can demonstrate infrastructure cost containment under public traffic, rehearse automated containment and recovery, verify the remaining release checks and explicitly approve the release.</p>
       </article>
     </main>
 
