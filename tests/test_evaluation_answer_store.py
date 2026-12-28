@@ -4,11 +4,11 @@ import json
 from pathlib import Path
 
 import pytest
+
 from knowledge_copilot.evaluation.answer_store import (
     claim_answer_attempt,
     write_answer_attempt,
 )
-
 from knowledge_copilot.utils.fingerprint import canonical_sha256
 
 

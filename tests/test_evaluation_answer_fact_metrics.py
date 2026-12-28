@@ -1,6 +1,7 @@
 """Check fact coverage and fully correct answer counts from reviewed records."""
 
 import pytest
+
 from knowledge_copilot.evaluation.answer_fact_metrics import summarize_answer_facts
 
 

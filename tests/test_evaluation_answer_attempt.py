@@ -3,6 +3,7 @@
 from copy import deepcopy
 
 import pytest
+
 from knowledge_copilot.evaluation.answer_attempt import execute_answer_task
 
 

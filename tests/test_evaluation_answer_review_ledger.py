@@ -3,6 +3,7 @@
 from copy import deepcopy
 
 import pytest
+
 from knowledge_copilot.evaluation.answer_review_ledger import build_answer_review_ledger
 
 PLAN = "exploratory-v2-plan"

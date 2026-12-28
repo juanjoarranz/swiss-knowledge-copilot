@@ -1,6 +1,7 @@
 """Check the denominators for citation precision and completeness."""
 
 import pytest
+
 from knowledge_copilot.evaluation.answer_citation_metrics import (
     summarize_answer_citations,
 )
